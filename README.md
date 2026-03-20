@@ -32,6 +32,10 @@ Query parameters (URL-decoded by the server): **`portal`** (provider id, require
   `{"paymentId":"…","provider":"…","status":"ok","timestamp":"…"}`
   with **`X-Signature`**: OpenPGP **detached** signature, **base64** — uses **`PRIVATE_WEBHOOK_GPG_PRIVATE_KEY`** and optional **`PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE`** (same env names as coreport). Retries: **10s** and **60s** after failures (3 attempts total). Signing is required whenever `wh` is set.
 
+## System information (`/info`)
+
+The **`/info`** page (locale-aware when i18n is enabled) is the on-site **developer reference**: public routes, **`GET /link`** and **`/generator`**, REST API (`/api/v1/…`), webhooks and **`X-Signature`**, **`POST /api/v1/data`**, key registry, providers, support, and environment variables. Navbar and footer already link to it.
+
 ## Payment embed generator (`/generator`)
 
 Configure the same parameters as `/link`, validate with **Zod**, and copy a **static HTML+CSS** snippet (no JavaScript). The snippet is a **GET** form whose **`action`** is this site’s **`/link`** URL (absolute, from the origin where you generated it—use your production domain when going live), with **hidden inputs** (compact **`address`** as `provider:receiver,…`, matching `parseAddressBookCompact` / `serializeAddressBookCompact`) and a visible **`portal`** `<select>` matching your **ordered** address table (**first row = default**). Hidden **`lang`** is omitted when the embed language is English—`/link` already defaults to **`en`**. Branding uses the CorePay logo from `https://corecdn.info/mark/64/corepay.svg`. **Generate** stays disabled until at least one address row and a valid **currency** are set.
