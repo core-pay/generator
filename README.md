@@ -23,6 +23,8 @@ npm run dev
 
 Installs use [`.npmrc`](.npmrc) **`legacy-peer-deps=true`** so `npm install` / `npm ci` succeed: **`vite-plugin-pwa`** still peers Vite ≤7, while **`@sveltejs/vite-plugin-svelte` v7** requires Vite 8. Remove the flag when `vite-plugin-pwa` adds Vite 8 to its peer range.
 
+Production builds use **`@sveltejs/adapter-cloudflare`** with **`wrangler`** (devDependency) so Cloudflare Pages can run `vite build` without the adapter trying to import a missing `wrangler` package.
+
 ## Payment link gateway (`/link`)
 
 `GET /link` validates query parameters, resolves **`address`** to a single receiver for the selected **`portal`**, merges the provider `refId` from [`src/data/providers.ts`](src/data/providers.ts), appends a hyphen-free UUID as `payment-id`, and **302 redirects** to the provider `paymentUrl` (or `url`).

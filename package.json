@@ -15,7 +15,7 @@
     "i18n:watch": "typesafe-i18n"
   },
   "devDependencies": {
-    "@sveltejs/adapter-auto": "^7.0.1",
+    "@sveltejs/adapter-cloudflare": "^7.2.8",
     "@sveltejs/kit": "^2.55.0",
     "@sveltejs/vite-plugin-svelte": "^7.0.0",
     "@types/node": "^22.19.15",
@@ -28,7 +28,8 @@
     "svelte-check": "^4.4.5",
     "tiged": "^2.12.7",
     "typescript": "^5.9.3",
-    "vite": "^8.0.1"
+    "vite": "^8.0.1",
+    "wrangler": "^4.76.0"
   },
   "dependencies": {
     "@blockchainhub/blo": "^1.2.7",
