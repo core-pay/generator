@@ -1,5 +1,3 @@
-/// <reference types="node" />
-import { randomUUID } from 'node:crypto';
 import type { RequestEvent } from '@sveltejs/kit';
 import { getAvailableLocales } from '$lib/helpers/i18n';
 import { parseAddressBookCompact } from '$lib/helpers/linkAddressBookFormat';
@@ -215,7 +213,7 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 		}
 	}
 
-	const paymentId = randomUUID().replace(/-/g, '');
+	const paymentId = globalThis.crypto.randomUUID().replace(/-/g, '');
 	out.searchParams.set('payment-id', paymentId);
 
 	const redirectUrl = out.toString();
