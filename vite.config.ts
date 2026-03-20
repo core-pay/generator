@@ -93,7 +93,8 @@ const siteConfigClient: Config = {
 					title: 'footer.developers',
 					items: [
 						{ label: 'footer.github', href: 'https://github.com/core-pay', target: '_blank' },
-						{ label: 'footer.payto', href: 'https://payto.money', target: '_blank' }
+						{ label: 'footer.payto', href: 'https://payto.money', target: '_blank' },
+						{ label: 'footer.keyRegistry', to: '/keys' }
 					]
 				},
 				{

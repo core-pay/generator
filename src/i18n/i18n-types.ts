@@ -409,6 +409,65 @@ type RootTranslation = {
 				other: string
 			}
 		}
+		keyRegistry: {
+			/**
+			 * K​e​y​s​ ​R​e​g​i​s​t​r​y
+			 */
+			keyRegistry: string
+			/**
+			 * W​e​l​c​o​m​e​ ​t​o​ ​t​h​e​ ​K​e​y​s​ ​R​e​g​i​s​t​r​y​.​ ​H​e​r​e​ ​y​o​u​ ​c​a​n​ ​f​i​n​d​ ​a​l​l​ ​t​y​p​e​s​ ​o​f​ ​k​e​y​s​ ​f​o​r​ ​o​u​r​ ​s​e​r​v​i​c​e​s​.
+			 */
+			welcome: string
+			/**
+			 * K​e​y​ ​T​y​p​e​s
+			 */
+			keyTypes: string
+			/**
+			 * {​k​e​y​}​ ​K​e​y​s​ ​R​e​g​i​s​t​r​y
+			 * @param {unknown} key
+			 */
+			keyTypeRegistry: RequiredParams<'key'>
+			/**
+			 * R​e​g​i​s​t​r​y​ ​f​o​r​ ​{​k​e​y​}​ ​k​e​y​s​.​ ​H​e​r​e​ ​y​o​u​ ​c​a​n​ ​f​i​n​d​ ​a​l​l​ ​k​e​y​s​ ​u​s​e​d​ ​i​n​ ​o​u​r​ ​s​e​r​v​i​c​e​s​.
+			 * @param {unknown} key
+			 */
+			welcomeTypeRegistry: RequiredParams<'key'>
+			/**
+			 * K​e​y​ ​T​y​p​e​s
+			 */
+			keyTypeInfo: string
+			/**
+			 * P​u​b​l​i​c​ ​K​e​y​ ​f​o​r​ ​{​k​e​y​N​a​m​e​}
+			 * @param {unknown} keyName
+			 */
+			publicKeyFor: RequiredParams<'keyName'>
+			/**
+			 * K​e​y​ ​I​D​:​ ​{​k​e​y​I​d​}
+			 * @param {unknown} keyId
+			 */
+			keyId: RequiredParams<'keyId'>
+			/**
+			 * C​o​p​y​ ​K​e​y
+			 */
+			copyKey: string
+			/**
+			 * D​o​w​n​l​o​a​d​ ​{​k​e​y​N​a​m​e​}
+			 * @param {unknown} keyName
+			 */
+			downloadKey: RequiredParams<'keyName'>
+			/**
+			 * V​i​e​w​ ​o​n​ ​K​e​y​ ​S​e​r​v​e​r
+			 */
+			viewOnKeyServer: string
+			/**
+			 * K​e​y​ ​c​o​p​i​e​d​ ​t​o​ ​c​l​i​p​b​o​a​r​d
+			 */
+			copiedToClipboard: string
+			/**
+			 * F​a​i​l​e​d​ ​t​o​ ​c​o​p​y​ ​k​e​y
+			 */
+			failedToCopy: string
+		}
 	}
 	content: {
 		providersPage: {
@@ -1106,6 +1165,60 @@ export type TranslationFunctions = {
 				 */
 				other: () => LocalizedString
 			}
+		}
+		keyRegistry: {
+			/**
+			 * Keys Registry
+			 */
+			keyRegistry: () => LocalizedString
+			/**
+			 * Welcome to the Keys Registry. Here you can find all types of keys for our services.
+			 */
+			welcome: () => LocalizedString
+			/**
+			 * Key Types
+			 */
+			keyTypes: () => LocalizedString
+			/**
+			 * {key} Keys Registry
+			 */
+			keyTypeRegistry: (arg: { key: unknown }) => LocalizedString
+			/**
+			 * Registry for {key} keys. Here you can find all keys used in our services.
+			 */
+			welcomeTypeRegistry: (arg: { key: unknown }) => LocalizedString
+			/**
+			 * Key Types
+			 */
+			keyTypeInfo: () => LocalizedString
+			/**
+			 * Public Key for {keyName}
+			 */
+			publicKeyFor: (arg: { keyName: unknown }) => LocalizedString
+			/**
+			 * Key ID: {keyId}
+			 */
+			keyId: (arg: { keyId: unknown }) => LocalizedString
+			/**
+			 * Copy Key
+			 */
+			copyKey: () => LocalizedString
+			/**
+			 * Download {keyName}
+			 */
+			downloadKey: (arg: { keyName: unknown }) => LocalizedString
+			/**
+			 * View on Key Server
+			 */
+			viewOnKeyServer: () => LocalizedString
+			/**
+			 * Key copied to clipboard
+			 */
+			copiedToClipboard: () => LocalizedString
+			/**
+			 * Failed to copy key
+			 */
+			failedToCopy: () => LocalizedString
 		}
 	}
 	content: {

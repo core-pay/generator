@@ -124,6 +124,21 @@ const ruPartial: DeepPartial<Translation> = {
 				providerListing: "Размещение в списке провайдеров",
 				other: "Другое"
 			}
+		},
+		keyRegistry: {
+			keyRegistry: "Реестр ключей",
+			welcome: "Добро пожаловать в Реестр ключей. Здесь вы можете найти все виды ключей для наших сервисов.",
+			keyTypes: "Типы ключей",
+			keyTypeRegistry: "Реестр ключей {key}",
+			welcomeTypeRegistry: "Реестр для ключей {key}. Здесь вы можете найти все ключи, используемые в наших сервисах.",
+			keyTypeInfo: "Типы ключей",
+			publicKeyFor: "Публичный ключ для {keyName}",
+			keyId: "ID ключа: {keyId}",
+			copyKey: "Копировать ключ",
+			downloadKey: "Скачать {keyName}",
+			viewOnKeyServer: "Посмотреть на сервере ключей",
+			copiedToClipboard: "Ключ скопирован в буфер обмена",
+			failedToCopy: "Не удалось скопировать ключ"
 		}
 	},
 
