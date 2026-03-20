@@ -57,6 +57,9 @@ const en: Translation = {
 
 	navbar: {
 		home: "Home",
+		generator: "Generator",
+		info: "Info",
+		providers: "Providers",
 		support: "Support",
 		register: "Register",
 		login: "Login",
@@ -73,10 +76,19 @@ const en: Translation = {
 		applications: "Applications",
 		developers: "Developers",
 		contact: "Contact",
+		generator: "Generator",
+		info: "Info",
+		providers: "Providers",
+		github: "GitHub",
+		payto: "PayTo",
+		support: "Support",
+		coretalk: "CoreTalk",
+		x: "X",
 		termsOfService: "Terms of Service",
 		privacyPolicy: "Privacy Policy",
 		keyRegistry: "Key Registry",
-		copyright: "© Copyright 2025-{year} MOTA"
+		copyright: "© Copyright 2025-{year} CorePay",
+		poweredBy: "Powered by MOTA"
 	},
 
 	modules: {},

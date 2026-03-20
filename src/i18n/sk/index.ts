@@ -59,6 +59,9 @@ const skPartial: DeepPartial<Translation> = {
 
 	navbar: {
 		home: "Domov",
+		generator: "Generátor",
+		info: "Info",
+		providers: "Poskytovatelia",
 		support: "Podpora",
 		register: "Registrácia",
 		login: "Prihlásiť sa",
@@ -75,10 +78,19 @@ const skPartial: DeepPartial<Translation> = {
 		applications: "Aplikácie",
 		developers: "Vývojári",
 		contact: "Kontakt",
+		generator: "Generátor",
+		info: "Info",
+		providers: "Poskytovatelia",
+		github: "GitHub",
+		payto: "PayTo",
+		support: "Podpora",
+		coretalk: "CoreTalk",
+		x: "X",
 		termsOfService: "Podmienky používania",
 		privacyPolicy: "Zásady ochrany súkromia",
 		keyRegistry: "Register kľúčov",
-		copyright: "© 2025–{year} MOTA"
+		copyright: "© 2025–{year} CorePay",
+		poweredBy: "Poháňané systémom MOTA"
 	},
 
 	modules: {},

@@ -59,6 +59,9 @@ const ruPartial: DeepPartial<Translation> = {
 
 	navbar: {
 		home: "Главная",
+		generator: "Генератор",
+		info: "Информация",
+		providers: "Провайдеры",
 		support: "Поддержка",
 		register: "Регистрация",
 		login: "Войти",
@@ -75,10 +78,19 @@ const ruPartial: DeepPartial<Translation> = {
 		applications: "Приложения",
 		developers: "Разработчикам",
 		contact: "Контакты",
+		generator: "Генератор",
+		info: "Информация",
+		providers: "Провайдеры",
+		github: "GitHub",
+		payto: "PayTo",
+		support: "Поддержка",
+		coretalk: "CoreTalk",
+		x: "X",
 		termsOfService: "Условия обслуживания",
 		privacyPolicy: "Политика конфиденциальности",
 		keyRegistry: "Реестр ключей",
-		copyright: "© 2025–{year} MOTA"
+		copyright: "© Copyright 2025–{year} CorePay",
+		poweredBy: "На базе MOTA"
 	},
 
 	modules: {},

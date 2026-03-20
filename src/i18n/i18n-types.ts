@@ -183,6 +183,18 @@ type RootTranslation = {
 		 */
 		home: string
 		/**
+		 * G​e​n​e​r​a​t​o​r
+		 */
+		generator: string
+		/**
+		 * I​n​f​o
+		 */
+		info: string
+		/**
+		 * P​r​o​v​i​d​e​r​s
+		 */
+		providers: string
+		/**
 		 * S​u​p​p​o​r​t
 		 */
 		support: string
@@ -237,6 +249,38 @@ type RootTranslation = {
 		 */
 		contact: string
 		/**
+		 * G​e​n​e​r​a​t​o​r
+		 */
+		generator: string
+		/**
+		 * I​n​f​o
+		 */
+		info: string
+		/**
+		 * P​r​o​v​i​d​e​r​s
+		 */
+		providers: string
+		/**
+		 * G​i​t​H​u​b
+		 */
+		github: string
+		/**
+		 * P​a​y​T​o
+		 */
+		payto: string
+		/**
+		 * S​u​p​p​o​r​t
+		 */
+		support: string
+		/**
+		 * C​o​r​e​T​a​l​k
+		 */
+		coretalk: string
+		/**
+		 * X
+		 */
+		x: string
+		/**
 		 * T​e​r​m​s​ ​o​f​ ​S​e​r​v​i​c​e
 		 */
 		termsOfService: string
@@ -249,10 +293,14 @@ type RootTranslation = {
 		 */
 		keyRegistry: string
 		/**
-		 * ©​ ​C​o​p​y​r​i​g​h​t​ ​2​0​2​5​-​{​y​e​a​r​}​ ​M​O​T​A
+		 * ©​ ​C​o​p​y​r​i​g​h​t​ ​2​0​2​5​-​{​y​e​a​r​}​ ​C​o​r​e​P​a​y
 		 * @param {unknown} year
 		 */
 		copyright: RequiredParams<'year'>
+		/**
+		 * P​o​w​e​r​e​d​ ​b​y​ ​M​O​T​A
+		 */
+		poweredBy: string
 	}
 	modules: {
 	}
@@ -423,6 +471,18 @@ export type TranslationFunctions = {
 		 */
 		home: () => LocalizedString
 		/**
+		 * Generator
+		 */
+		generator: () => LocalizedString
+		/**
+		 * Info
+		 */
+		info: () => LocalizedString
+		/**
+		 * Providers
+		 */
+		providers: () => LocalizedString
+		/**
 		 * Support
 		 */
 		support: () => LocalizedString
@@ -477,6 +537,38 @@ export type TranslationFunctions = {
 		 */
 		contact: () => LocalizedString
 		/**
+		 * Generator
+		 */
+		generator: () => LocalizedString
+		/**
+		 * Info
+		 */
+		info: () => LocalizedString
+		/**
+		 * Providers
+		 */
+		providers: () => LocalizedString
+		/**
+		 * GitHub
+		 */
+		github: () => LocalizedString
+		/**
+		 * PayTo
+		 */
+		payto: () => LocalizedString
+		/**
+		 * Support
+		 */
+		support: () => LocalizedString
+		/**
+		 * CoreTalk
+		 */
+		coretalk: () => LocalizedString
+		/**
+		 * X
+		 */
+		x: () => LocalizedString
+		/**
 		 * Terms of Service
 		 */
 		termsOfService: () => LocalizedString
@@ -489,9 +581,13 @@ export type TranslationFunctions = {
 		 */
 		keyRegistry: () => LocalizedString
 		/**
-		 * © Copyright 2025-{year} MOTA
+		 * © Copyright 2025-{year} CorePay
 		 */
 		copyright: (arg: { year: unknown }) => LocalizedString
+		/**
+		 * Powered by MOTA
+		 */
+		poweredBy: () => LocalizedString
 	}
 	modules: {
 	}

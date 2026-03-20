@@ -56,6 +56,11 @@ Addon action folders can contain:
 - `_config*` files are rendered/applied automatically and are never copied.
 - `_config*` currently targets the `modules` block in `vite.config.ts`.
 
+## Resources
+
+- [📦 MOTA addons search](https://github.com/topics/mota-addon)
+- [📖 MOTA skills search](https://skills.sh)
+
 ## Translations
 
 i18n is provided by **typesafe-i18n**.
@@ -65,4 +70,4 @@ i18n is provided by **typesafe-i18n**.
 
 ## License
 
-CORE. See `LICENSE` in the repo root.
+CORE. See [LICENSE](LICENSE) in the repo root.

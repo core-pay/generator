@@ -54,6 +54,9 @@ const thPartial: DeepPartial<Translation> = {
 
 	navbar: {
 		home: "หน้าแรก",
+		generator: "ตัวสร้าง",
+		info: "ข้อมูล",
+		providers: "ผู้ให้บริการ",
 		support: "ช่วยเหลือ",
 		register: "สมัครสมาชิก",
 		login: "เข้าสู่ระบบ",
@@ -70,10 +73,19 @@ const thPartial: DeepPartial<Translation> = {
 		applications: "แอปพลิเคชัน",
 		developers: "นักพัฒนา",
 		contact: "ติดต่อ",
+		generator: "ตัวสร้าง",
+		info: "ข้อมูล",
+		providers: "ผู้ให้บริการ",
+		github: "GitHub",
+		payto: "PayTo",
+		support: "ช่วยเหลือ",
+		coretalk: "CoreTalk",
+		x: "X",
 		termsOfService: "เงื่อนไขการให้บริการ",
 		privacyPolicy: "นโยบายความเป็นส่วนตัว",
 		keyRegistry: "ทะเบียนคีย์",
-		copyright: "© 2025–{year} MOTA"
+		copyright: "© Copyright 2025–{year} CorePay",
+		poweredBy: "ขับเคลื่อนโดย MOTA"
 	},
 
 	modules: {},

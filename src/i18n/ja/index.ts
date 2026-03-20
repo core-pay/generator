@@ -54,6 +54,9 @@ const jaPartial: DeepPartial<Translation> = {
 
 	navbar: {
 		home: "ホーム",
+		generator: "ジェネレーター",
+		info: "情報",
+		providers: "プロバイダー",
 		support: "サポート",
 		register: "登録",
 		login: "ログイン",
@@ -70,10 +73,19 @@ const jaPartial: DeepPartial<Translation> = {
 		applications: "アプリケーション",
 		developers: "開発者",
 		contact: "お問い合わせ",
+		generator: "ジェネレーター",
+		info: "情報",
+		providers: "プロバイダー",
+		github: "GitHub",
+		payto: "PayTo",
+		support: "サポート",
+		coretalk: "CoreTalk",
+		x: "X",
 		termsOfService: "利用規約",
 		privacyPolicy: "プライバシーポリシー",
 		keyRegistry: "キー登録",
-		copyright: "© 2025–{year} MOTA"
+		copyright: "© Copyright 2025–{year} CorePay",
+		poweredBy: "Powered by MOTA"
 	},
 
 	modules: {},

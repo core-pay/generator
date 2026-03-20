@@ -54,6 +54,9 @@ const zhCNPartial: DeepPartial<Translation> = {
 
 	navbar: {
 		home: "首页",
+		generator: "生成器",
+		info: "信息",
+		providers: "提供商",
 		support: "支持",
 		register: "注册",
 		login: "登录",
@@ -70,10 +73,19 @@ const zhCNPartial: DeepPartial<Translation> = {
 		applications: "应用",
 		developers: "开发者",
 		contact: "联系",
+		generator: "生成器",
+		info: "信息",
+		providers: "提供商",
+		github: "GitHub",
+		payto: "PayTo",
+		support: "支持",
+		coretalk: "CoreTalk",
+		x: "X",
 		termsOfService: "服务条款",
 		privacyPolicy: "隐私政策",
 		keyRegistry: "密钥注册表",
-		copyright: "© 2025–{year} MOTA"
+		copyright: "© Copyright 2025–{year} CorePay",
+		poweredBy: "由 MOTA 提供技术支持"
 	},
 
 	modules: {},

@@ -59,6 +59,9 @@ const ptBRPartial: DeepPartial<Translation> = {
 
 	navbar: {
 		home: "Início",
+		generator: "Gerador",
+		info: "Informação",
+		providers: "Provedores",
 		support: "Suporte",
 		register: "Registrar",
 		login: "Entrar",
@@ -75,10 +78,19 @@ const ptBRPartial: DeepPartial<Translation> = {
 		applications: "Aplicações",
 		developers: "Desenvolvedores",
 		contact: "Contato",
+		generator: "Gerador",
+		info: "Informação",
+		providers: "Provedores",
+		github: "GitHub",
+		payto: "PayTo",
+		support: "Suporte",
+		coretalk: "CoreTalk",
+		x: "X",
 		termsOfService: "Termos de Serviço",
 		privacyPolicy: "Política de Privacidade",
 		keyRegistry: "Registro de Chaves",
-		copyright: "© 2025–{year} MOTA"
+		copyright: "© Copyright 2025–{year} CorePay",
+		poweredBy: "Desenvolvido com MOTA"
 	},
 
 	modules: {},
