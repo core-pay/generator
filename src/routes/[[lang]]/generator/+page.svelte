@@ -1,12 +1,14 @@
 <script lang="ts">
 	import { browser } from '$app/environment';
 	import { ChevronDown, ChevronUp, Copy, Plus, Trash2 } from 'lucide-svelte';
+	import { page } from '$app/state';
 	import type { PageData } from './$types';
 	import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
 	import { copyToClipboard } from '$lib/helpers/keys';
 	import { buildLinkEmbedFormHtml } from '$lib/helpers/linkEmbedSnippet';
 	import { get } from 'svelte/store';
-	import { getLLForLocale, LL, t, type LLType } from '$lib/helpers/i18n';
+	import { getLLForLocale, LL, pathWithLocale, t, type LLType } from '$lib/helpers/i18n';
+	import { getSiteConfig } from '$lib/helpers/siteConfig';
 	import {
 		composeRcValue,
 		linkEmbedFormSchema,
@@ -14,6 +16,10 @@
 	} from '$lib/validation/linkEmbedSchema';
 
 	export let data: PageData;
+
+	const defaultLocale = getSiteConfig()?.language?.defaultLocale ?? 'en';
+	$: locale = (page.data as { locale?: string }).locale ?? defaultLocale;
+	$: keysHref = pathWithLocale('/keys', locale, defaultLocale);
 
 	type AddressRow = { providerId: string; receiver: string };
 
@@ -37,6 +43,7 @@
 
 	let fieldErrors: Record<string, string[]> = {};
 	let formError = '';
+	let advancedOpen = false;
 	let snippet = '';
 	let previewPortal = '';
 	let embedLang = data.defaultEmbedLang;
@@ -427,7 +434,6 @@
 							id="gen-amount"
 							bind:value={amount}
 							type="text"
-							placeholder="20.15"
 							class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
 						/>
 						{#if err('amount')}
@@ -485,122 +491,162 @@
 							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('fiat')}</p>
 						{/if}
 					</div>
-					<div>
-						<label for="gen-dl" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
-							>{t('content.generatorPage.fieldDl', $LL)}</label
+					<div class="border-t border-slate-200 pt-2 dark:border-slate-600">
+						<button
+							type="button"
+							id="gen-advanced-toggle"
+							class="flex w-full items-center justify-between gap-2 rounded-lg px-1 py-2 text-left text-sm font-medium text-gray-800 hover:bg-slate-50 dark:text-gray-200 dark:hover:bg-slate-800/60"
+							aria-expanded={advancedOpen}
+							aria-controls="gen-advanced-panel"
+							onclick={() => (advancedOpen = !advancedOpen)}
 						>
-						<p class="mb-1 text-xs text-gray-500 dark:text-gray-400">{t('content.generatorPage.fieldDlHint', $LL)}</p>
-						<input
-							id="gen-dl"
-							bind:value={dl}
-							type="text"
-							class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-						/>
-						{#if err('dl')}
-							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('dl')}</p>
-						{/if}
-					</div>
-					<div>
-						<label for="gen-swap" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
-							>{t('content.generatorPage.fieldSwap', $LL)}</label
-						>
-						<input
-							id="gen-swap"
-							bind:value={swap}
-							type="text"
-							class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-						/>
-						{#if err('swap')}
-							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('swap')}</p>
-						{/if}
-					</div>
-					<div>
-						<label for="gen-org" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
-							>{t('content.generatorPage.fieldOrg', $LL)}</label
-						>
-						<input
-							id="gen-org"
-							bind:value={org}
-							type="text"
-							class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-						/>
-						{#if err('org')}
-							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('org')}</p>
-						{/if}
-					</div>
-					<div>
-						<label for="gen-item" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
-							>{t('content.generatorPage.fieldItem', $LL)}</label
-						>
-						<input
-							id="gen-item"
-							bind:value={item}
-							type="text"
-							class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-						/>
-						{#if err('item')}
-							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('item')}</p>
-						{/if}
-					</div>
-					<div>
-						<label for="gen-photo" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
-							>{t('content.generatorPage.fieldPhoto', $LL)}</label
-						>
-						<input
-							id="gen-photo"
-							bind:value={photo}
-							type="url"
-							class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-						/>
-						{#if err('photo')}
-							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('photo')}</p>
-						{/if}
-					</div>
-					<div>
-						<label for="gen-item-photo" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
-							>{t('content.generatorPage.fieldItemPhoto', $LL)}</label
-						>
-						<input
-							id="gen-item-photo"
-							bind:value={itemPhoto}
-							type="url"
-							class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-						/>
-						{#if err('itemPhoto')}
-							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('itemPhoto')}</p>
-						{/if}
-					</div>
-					<div>
-						<label for="gen-wh" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
-							>{t('content.generatorPage.fieldWh', $LL)}</label
-						>
-						<input
-							id="gen-wh"
-							bind:value={wh}
-							type="url"
-							class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-						/>
-						{#if err('wh')}
-							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('wh')}</p>
-						{/if}
-					</div>
-					{#if wh.trim()}
-						<div>
-							<label for="gen-data" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
-								>{t('content.generatorPage.fieldDataJson', $LL)}</label
-							>
-							<textarea
-								id="gen-data"
-								bind:value={dataJson}
-								rows="3"
-								placeholder={'{"orderId":"…"}'}
-								class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-							></textarea>
-							{#if err('dataJson')}
-								<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('dataJson')}</p>
+							<span>{t('content.generatorPage.sectionAdvancedSettings', $LL)}</span>
+							{#if advancedOpen}
+								<ChevronUp class="size-4 shrink-0 opacity-70" aria-hidden="true" />
+							{:else}
+								<ChevronDown class="size-4 shrink-0 opacity-70" aria-hidden="true" />
 							{/if}
-						</div>
-					{/if}
+						</button>
+						{#if advancedOpen}
+							<div
+								id="gen-advanced-panel"
+								class="mt-3 space-y-4"
+								role="region"
+								aria-labelledby="gen-advanced-toggle"
+							>
+								<div>
+									<label for="gen-dl" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+										>{t('content.generatorPage.fieldDl', $LL)}</label
+									>
+									<p class="mb-1 text-xs text-gray-500 dark:text-gray-400">
+										{t('content.generatorPage.fieldDlHint', $LL)}
+									</p>
+									<input
+										id="gen-dl"
+										bind:value={dl}
+										type="text"
+										class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+									/>
+									{#if err('dl')}
+										<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('dl')}</p>
+									{/if}
+								</div>
+								<div>
+									<label for="gen-swap" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+										>{t('content.generatorPage.fieldSwap', $LL)}</label
+									>
+									<input
+										id="gen-swap"
+										bind:value={swap}
+										type="text"
+										class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+									/>
+									{#if err('swap')}
+										<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('swap')}</p>
+									{/if}
+								</div>
+								<div>
+									<label for="gen-org" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+										>{t('content.generatorPage.fieldOrg', $LL)}</label
+									>
+									<input
+										id="gen-org"
+										bind:value={org}
+										type="text"
+										class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+									/>
+									{#if err('org')}
+										<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('org')}</p>
+									{/if}
+								</div>
+								<div>
+									<label for="gen-item" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+										>{t('content.generatorPage.fieldItem', $LL)}</label
+									>
+									<input
+										id="gen-item"
+										bind:value={item}
+										type="text"
+										class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+									/>
+									{#if err('item')}
+										<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('item')}</p>
+									{/if}
+								</div>
+								<div>
+									<label for="gen-photo" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+										>{t('content.generatorPage.fieldPhoto', $LL)}</label
+									>
+									<input
+										id="gen-photo"
+										bind:value={photo}
+										type="url"
+										class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+									/>
+									{#if err('photo')}
+										<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('photo')}</p>
+									{/if}
+								</div>
+								<div>
+									<label for="gen-item-photo" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+										>{t('content.generatorPage.fieldItemPhoto', $LL)}</label
+									>
+									<input
+										id="gen-item-photo"
+										bind:value={itemPhoto}
+										type="url"
+										class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+									/>
+									{#if err('itemPhoto')}
+										<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('itemPhoto')}</p>
+									{/if}
+								</div>
+								<div>
+									<label for="gen-wh" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+										>{t('content.generatorPage.fieldWh', $LL)}</label
+									>
+									<input
+										id="gen-wh"
+										bind:value={wh}
+										type="url"
+										aria-describedby="gen-wh-hint"
+										class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+									/>
+									<p
+										id="gen-wh-hint"
+										class="mt-1.5 text-xs leading-relaxed text-gray-500 dark:text-gray-400"
+									>
+										{t('content.generatorPage.fieldWhHintBefore', $LL)}<a
+											href={keysHref}
+											class="font-medium text-indigo-600 underline decoration-indigo-600/30 underline-offset-2 hover:text-indigo-500 dark:text-indigo-400 dark:decoration-indigo-400/30">{t(
+												'footer.keyRegistry',
+												$LL
+											)}</a>{t('content.generatorPage.fieldWhHintAfter', $LL)}
+									</p>
+									{#if err('wh')}
+										<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('wh')}</p>
+									{/if}
+								</div>
+								{#if wh.trim()}
+									<div>
+										<label for="gen-data" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+											>{t('content.generatorPage.fieldDataJson', $LL)}</label
+										>
+										<textarea
+											id="gen-data"
+											bind:value={dataJson}
+											rows="3"
+											placeholder={'{"orderId":"…"}'}
+											class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+										></textarea>
+										{#if err('dataJson')}
+											<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('dataJson')}</p>
+										{/if}
+									</div>
+								{/if}
+							</div>
+						{/if}
+					</div>
 				</fieldset>
 
 				{#if formError}

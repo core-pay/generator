@@ -123,7 +123,7 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 
 		const amountRaw = sp.get('amount')?.trim();
 		if (amountRaw) {
-			if (!/^\d+(\.\d+)?$/.test(amountRaw)) throw new Error('Invalid amount (use a decimal number, e.g. 20.15).');
+			if (!/^\d+(\.\d+)?$/.test(amountRaw)) throw new Error('Invalid amount (use a decimal number, e.g. 3.14).');
 			amount = amountRaw;
 		}
 

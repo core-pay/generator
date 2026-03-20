@@ -70,7 +70,7 @@ export const linkEmbedFormSchema = z
 		amount: z
 			.string()
 			.trim()
-			.refine((s) => !s || /^\d+(\.\d+)?$/.test(s), 'Amount must be a decimal number (e.g. 20.15).')
+			.refine((s) => !s || /^\d+(\.\d+)?$/.test(s), 'Amount must be a decimal number (e.g. 3.14).')
 			.transform((s) => (s === '' ? undefined : s)),
 		dl: z
 			.string()

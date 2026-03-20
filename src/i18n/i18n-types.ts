@@ -471,6 +471,20 @@ type RootTranslation = {
 			 */
 			metaDescription: string
 		}
+		keysPage: {
+			/**
+			 * K​e​y​ ​r​e​g​i​s​t​r​y​ ​—​ ​C​o​r​e​P​a​y
+			 */
+			metaTitle: string
+			/**
+			 * P​u​b​l​i​c​ ​O​p​e​n​P​G​P​ ​k​e​y​s​ ​f​o​r​ ​v​e​r​i​f​y​i​n​g​ ​C​o​r​e​P​a​y​ ​w​e​b​h​o​o​k​ ​s​i​g​n​a​t​u​r​e​s​ ​(​X​-​S​i​g​n​a​t​u​r​e​)​ ​a​n​d​ ​o​t​h​e​r​ ​s​i​g​n​e​d​ ​p​a​y​l​o​a​d​s​.
+			 */
+			metaDescription: string
+			/**
+			 * U​s​e​ ​t​h​e​s​e​ ​k​e​y​s​ ​t​o​ ​v​e​r​i​f​y​ ​d​e​t​a​c​h​e​d​ ​O​p​e​n​P​G​P​ ​s​i​g​n​a​t​u​r​e​s​ ​o​n​ ​w​e​b​h​o​o​k​ ​H​T​T​P​ ​r​e​q​u​e​s​t​s​ ​(​h​e​a​d​e​r​ ​X​-​S​i​g​n​a​t​u​r​e​)​.​ ​T​h​e​y​ ​c​o​r​r​e​s​p​o​n​d​ ​t​o​ ​s​i​g​n​i​n​g​ ​m​a​t​e​r​i​a​l​ ​c​o​n​f​i​g​u​r​e​d​ ​o​n​ ​t​h​i​s​ ​C​o​r​e​P​a​y​ ​d​e​p​l​o​y​m​e​n​t​ ​(​s​e​e​ ​R​E​A​D​M​E​:​ ​P​R​I​V​A​T​E​_​W​E​B​H​O​O​K​_​G​P​G​_​P​R​I​V​A​T​E​_​K​E​Y​)​.
+			 */
+			lead: string
+		}
 		generatorPage: {
 			/**
 			 * P​a​y​m​e​n​t​ ​e​m​b​e​d​ ​—​ ​C​o​r​e​P​a​y
@@ -669,9 +683,21 @@ type RootTranslation = {
 			 */
 			fieldWh: string
 			/**
+			 * E​a​c​h​ ​d​e​l​i​v​e​r​y​ ​i​s​ ​s​i​g​n​e​d​ ​w​i​t​h​ ​O​p​e​n​P​G​P​ ​(​H​T​T​P​ ​h​e​a​d​e​r​ ​X​-​S​i​g​n​a​t​u​r​e​)​.​ ​V​e​r​i​f​y​ ​p​a​y​l​o​a​d​s​ ​u​s​i​n​g​ ​p​u​b​l​i​c​ ​k​e​y​s​ ​f​r​o​m​ ​t​h​e​ 
+			 */
+			fieldWhHintBefore: string
+			/**
+			 * .
+			 */
+			fieldWhHintAfter: string
+			/**
 			 * O​p​t​i​o​n​a​l​ ​f​i​e​l​d​s
 			 */
 			optionalLegend: string
+			/**
+			 * A​d​v​a​n​c​e​d​ ​s​e​t​t​i​n​g​s
+			 */
+			sectionAdvancedSettings: string
 			/**
 			 * A​d​d​ ​a​t​ ​l​e​a​s​t​ ​o​n​e​ ​p​r​o​v​i​d​e​r​ ​a​d​d​r​e​s​s​.​ ​C​u​r​r​e​n​c​y​ ​i​s​ ​r​e​q​u​i​r​e​d​.
 			 */
@@ -1138,6 +1164,20 @@ export type TranslationFunctions = {
 			 */
 			metaDescription: () => LocalizedString
 		}
+		keysPage: {
+			/**
+			 * Key registry — CorePay
+			 */
+			metaTitle: () => LocalizedString
+			/**
+			 * Public OpenPGP keys for verifying CorePay webhook signatures (X-Signature) and other signed payloads.
+			 */
+			metaDescription: () => LocalizedString
+			/**
+			 * Use these keys to verify detached OpenPGP signatures on webhook HTTP requests (header X-Signature). They correspond to signing material configured on this CorePay deployment (see README: PRIVATE_WEBHOOK_GPG_PRIVATE_KEY).
+			 */
+			lead: () => LocalizedString
+		}
 		generatorPage: {
 			/**
 			 * Payment embed — CorePay
@@ -1336,9 +1376,21 @@ export type TranslationFunctions = {
 			 */
 			fieldWh: () => LocalizedString
 			/**
+			 * Each delivery is signed with OpenPGP (HTTP header X-Signature). Verify payloads using public keys from the 
+			 */
+			fieldWhHintBefore: () => LocalizedString
+			/**
+			 * .
+			 */
+			fieldWhHintAfter: () => LocalizedString
+			/**
 			 * Optional fields
 			 */
 			optionalLegend: () => LocalizedString
+			/**
+			 * Advanced settings
+			 */
+			sectionAdvancedSettings: () => LocalizedString
 			/**
 			 * Add at least one provider address. Currency is required.
 			 */

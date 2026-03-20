@@ -149,6 +149,12 @@ const en: Translation = {
 			metaDescription:
 				"Get help with CorePay—ask AI for answers or send a support request by email."
 		},
+		keysPage: {
+			metaTitle: "Key registry — CorePay",
+			metaDescription:
+				"Public OpenPGP keys for verifying CorePay webhook signatures (X-Signature) and other signed payloads.",
+			lead: "Use these keys to verify detached OpenPGP signatures on webhook HTTP requests (header X-Signature). They correspond to signing material configured on this CorePay deployment (see README: PRIVATE_WEBHOOK_GPG_PRIVATE_KEY)."
+		},
 		generatorPage: {
 			metaTitle: "Payment embed — CorePay",
 			metaDescription:
@@ -201,7 +207,11 @@ const en: Translation = {
 			fieldPhoto: "Merchant photo URL",
 			fieldItemPhoto: "Item photo URL",
 			fieldWh: "Webhook URL",
+			fieldWhHintBefore:
+				"Each delivery is signed with OpenPGP (HTTP header X-Signature). Verify payloads using public keys from the ",
+			fieldWhHintAfter: ".",
 			optionalLegend: "Optional fields",
+			sectionAdvancedSettings: "Advanced settings",
 			requiredNote: "Add at least one provider address. Currency is required.",
 			snippetEmpty: "Run “Generate HTML” to produce embed code.",
 			embedNote:
