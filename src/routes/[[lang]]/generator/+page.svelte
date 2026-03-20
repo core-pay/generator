@@ -85,6 +85,12 @@
 		title: data.activeProviders.find((p) => p.id === r.providerId)?.title ?? r.providerId
 	}));
 
+	$: canGenerateEmbed =
+		data.activeProviders.length > 0 &&
+		addressRows.length >= 1 &&
+		currency.trim().length > 0 &&
+		/^[a-z0-9._-]+$/i.test(currency.trim());
+
 	$: {
 		addressRows;
 		const ids = portalOptionsForPreview.map((p) => p.id);
@@ -173,10 +179,10 @@
 
 		const d = r.data;
 		const dataCanonical = d.dataJson ? canonicalJson(JSON.parse(d.dataJson)) : undefined;
-		const linkAction = new URL('/link', data.linkBaseUrl).href;
 
 		const resolvedLang = resolveEmbedLangCode();
 		const ll = await getLLForLocale(resolvedLang);
+		const linkAction = new URL('/link', data.linkBaseUrl).href;
 
 		snippet = buildLinkEmbedFormHtml({
 			linkAction,
@@ -603,7 +609,8 @@
 
 				<button
 					type="button"
-					class="w-full rounded-full bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500"
+					disabled={!canGenerateEmbed}
+					class="w-full rounded-full bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-45"
 					onclick={generateEmbed}
 				>
 					{t('content.generatorPage.generate', $LL)}

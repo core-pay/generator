@@ -2,6 +2,7 @@
 import { randomUUID } from 'node:crypto';
 import type { RequestEvent } from '@sveltejs/kit';
 import { getAvailableLocales } from '$lib/helpers/i18n';
+import { parseAddressBookCompact } from '$lib/helpers/linkAddressBookFormat';
 import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
 import { providerInactiveReason } from '$lib/helpers/providerStatus';
 import { LINK_DATA_JSON_MAX_LENGTH } from '$lib/validation/linkEmbedSchema';
@@ -56,29 +57,14 @@ function resolveLinkLangParam(raw: string | null): string {
 	return hit ?? 'en';
 }
 
-/**
- * `address` is either a legacy plain string, or a JSON object `{ [providerId]: receiver }`
- * (from the payment embed). The value for the selected `portal` is forwarded to the provider.
- */
+/** `address` is `providerId:receiver` entries separated by commas; the segment for `portal` is forwarded. */
 function resolveAddressForPortal(addrRaw: string, portal: string): string {
-	const t = addrRaw.trim();
-	if (t.startsWith('{')) {
-		let parsed: unknown;
-		try {
-			parsed = JSON.parse(t) as unknown;
-		} catch {
-			throw new Error('address must be valid JSON when it starts with "{".');
-		}
-		if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
-			throw new Error('address JSON must be an object mapping provider id to receiver wallet or client ID.');
-		}
-		const rec = (parsed as Record<string, unknown>)[portal];
-		if (typeof rec !== 'string' || !rec.trim()) {
-			throw new Error(`No receiving address is defined for provider “${portal}”.`);
-		}
-		return rec.trim();
+	const book = parseAddressBookCompact(addrRaw);
+	const rec = book[portal];
+	if (typeof rec !== 'string' || !rec.trim()) {
+		throw new Error(`No receiving address is defined for provider “${portal}”.`);
 	}
-	return t;
+	return rec.trim();
 }
 
 function validateRc(rc: string | null): string | null {

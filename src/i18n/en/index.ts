@@ -205,7 +205,7 @@ const en: Translation = {
 			requiredNote: "Add at least one provider address. Currency is required.",
 			snippetEmpty: "Run “Generate HTML” to produce embed code.",
 			embedNote:
-				"The form action is this site’s /link URL (from the page you generate on). Use your production domain when going live."
+				"The form submits to this site’s /link URL (absolute URL from the page you generate on). Replace the origin with your production domain when you go live."
 		}
 	}
 };

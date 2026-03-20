@@ -681,7 +681,7 @@ type RootTranslation = {
 			 */
 			snippetEmpty: string
 			/**
-			 * T​h​e​ ​f​o​r​m​ ​a​c​t​i​o​n​ ​i​s​ ​t​h​i​s​ ​s​i​t​e​’​s​ ​/​l​i​n​k​ ​U​R​L​ ​(​f​r​o​m​ ​t​h​e​ ​p​a​g​e​ ​y​o​u​ ​g​e​n​e​r​a​t​e​ ​o​n​)​.​ ​U​s​e​ ​y​o​u​r​ ​p​r​o​d​u​c​t​i​o​n​ ​d​o​m​a​i​n​ ​w​h​e​n​ ​g​o​i​n​g​ ​l​i​v​e​.
+			 * T​h​e​ ​f​o​r​m​ ​s​u​b​m​i​t​s​ ​t​o​ ​t​h​i​s​ ​s​i​t​e​’​s​ ​/​l​i​n​k​ ​U​R​L​ ​(​a​b​s​o​l​u​t​e​ ​U​R​L​ ​f​r​o​m​ ​t​h​e​ ​p​a​g​e​ ​y​o​u​ ​g​e​n​e​r​a​t​e​ ​o​n​)​.​ ​R​e​p​l​a​c​e​ ​t​h​e​ ​o​r​i​g​i​n​ ​w​i​t​h​ ​y​o​u​r​ ​p​r​o​d​u​c​t​i​o​n​ ​d​o​m​a​i​n​ ​w​h​e​n​ ​y​o​u​ ​g​o​ ​l​i​v​e​.
 			 */
 			embedNote: string
 		}
@@ -1348,7 +1348,7 @@ export type TranslationFunctions = {
 			 */
 			snippetEmpty: () => LocalizedString
 			/**
-			 * The form action is this site’s /link URL (from the page you generate on). Use your production domain when going live.
+			 * The form submits to this site’s /link URL (absolute URL from the page you generate on). Replace the origin with your production domain when you go live.
 			 */
 			embedNote: () => LocalizedString
 		}

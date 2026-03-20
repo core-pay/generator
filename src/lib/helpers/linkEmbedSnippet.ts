@@ -39,12 +39,13 @@ export type LinkEmbedSnippetLabels = {
 };
 
 /**
- * Static HTML+CSS embed: GET form to `linkAction` (/link on this site). No JavaScript.
+ * Static HTML+CSS embed: **GET** form to `linkAction` (this site’s `/link`). No JavaScript.
  * Visible control: `<select name="portal">` in **`portalOptions` order**; first option is preselected.
  */
 export function buildLinkEmbedFormHtml(opts: {
+	/** Absolute URL to `GET /link` on the CorePay site (e.g. production origin). */
 	linkAction: string;
-	/** One entry per row in the address book, in order; first portal is the default selection. */
+	/** One entry per address-book row, in order; first portal is the default selection. */
 	portalOptions: Pick<Provider, 'id' | 'title'>[];
 	fields: LinkEmbedFieldValues;
 	labels: LinkEmbedSnippetLabels;
