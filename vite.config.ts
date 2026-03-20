@@ -1,6 +1,4 @@
-// @ts-expect-error
 import path from 'node:path';
-// @ts-expect-error
 import { fileURLToPath } from 'node:url';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
@@ -139,7 +137,8 @@ const siteConfigClient: Config = {
 		}
 	},
 	api: {
-		enabled: false
+		enabled: true,
+		activeVersions: ['v1']
 	},
 	modules: {
 	support: {

@@ -21,6 +21,17 @@ npm install
 npm run dev
 ```
 
+## Payment link gateway (`/link`)
+
+`GET /link` validates query parameters, forwards **`address` unchanged**, merges the provider `refId` from [`src/data/providers.ts`](src/data/providers.ts), appends a hyphen-free UUID as `payment-id`, and **302 redirects** to the provider `paymentUrl` (or `url`).
+
+Query parameters (URL-decoded by the server): **`portal`** (provider id, required), **`address`**, **`currency`** (required, lowercased), optional **`amount`**, **`dl`**, **`fiat`**, **`donate`**, **`rc`**, **`swap`**, **`org`** (≤25 chars), **`item`** (≤40 chars), **`wh`** (webhook URL), **`data`** (JSON object: validated, keys sorted alphabetically at every level, minified via `canonicalJson`, **≤250 characters** in that form; forwarded in the redirect URL with normal **query encoding**), **`photo`**, **`item-photo`**. Internal-only: **`portal`** and **`wh`** are not forwarded to the payment app.
+
+- **`dl`**: if the numeric value is ≤ `400`, it is treated as minutes-from-now and forwarded unchanged; if greater, it is treated as a Unix deadline (seconds if `< 1e12`, else ms) and the link is rejected when that time is in the past.
+- **Webhook** (`wh`): after a successful redirect response, the server POSTs canonical JSON (same rules as coreport `canonicalJson`: sorted keys, `undefined` omitted)
+  `{"paymentId":"…","provider":"…","status":"ok","timestamp":"…"}`
+  with **`X-Signature`**: OpenPGP **detached** signature, **base64** — uses **`PRIVATE_WEBHOOK_GPG_PRIVATE_KEY`** and optional **`PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE`** (same env names as coreport). Retries: **10s** and **60s** after failures (3 attempts total). Signing is required whenever `wh` is set.
+
 ## Addons
 
 Install an addon:

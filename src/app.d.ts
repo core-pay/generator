@@ -828,4 +828,14 @@ declare module '$env/dynamic/private' {
 	 * @description Banking API key (secret). Use when calling banking API from server.
 	 */
 	export const BANKING_API_KEY: string | undefined;
+	/**
+	 * PRIVATE_WEBHOOK_GPG_PRIVATE_KEY
+	 * @description OpenPGP armored private key for /link webhook X-Signature (detached, base64). Same as coreport.
+	 */
+	export const PRIVATE_WEBHOOK_GPG_PRIVATE_KEY: string | undefined;
+	/**
+	 * PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE
+	 * @description Passphrase for the GPG key when encrypted.
+	 */
+	export const PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE: string | undefined;
 }
