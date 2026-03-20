@@ -481,7 +481,7 @@
 
 				<button
 					type="button"
-					class="rounded-full bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500"
+					class="w-full rounded-full bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500"
 					onclick={generateEmbed}
 				>
 					{t('content.generatorPage.generate', $LL)}
