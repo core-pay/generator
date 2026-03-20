@@ -1,7 +1,13 @@
 <script lang="ts">
 	import { ArrowUpRight } from 'lucide-svelte';
+	import { page } from '$app/state';
 	import { providers, type Provider } from '$data/providers';
-	import { LL, t, type LLType } from '$lib/helpers/i18n';
+	import { LL, t, type LLType, pathWithLocale } from '$lib/helpers/i18n';
+	import { getSiteConfig } from '$lib/helpers/siteConfig';
+
+	const defaultLocale = getSiteConfig()?.language?.defaultLocale ?? 'en';
+	$: locale = (page.data as { locale?: string }).locale ?? defaultLocale;
+	$: supportProviderListingHref = `${pathWithLocale('/support', locale, defaultLocale)}?subject=providerListing`;
 
 	function providerOutboundUrl(urlString: string, refId?: string | null): string {
 		let u: URL;
@@ -161,7 +167,7 @@
 			{t('content.providersPage.ctaText', $LL)}
 		</p>
 		<a
-			href="/support"
+			href={supportProviderListingHref}
 			class="relative mx-auto mt-9 flex w-fit min-h-12 cursor-pointer items-center justify-center rounded-full border-0 bg-emerald-600 px-10 py-3.5 text-sm font-semibold leading-snug text-white no-underline shadow-lg shadow-emerald-600/30 transition hover:bg-emerald-700 hover:text-white hover:shadow-xl hover:shadow-emerald-600/35 active:scale-[0.98] dark:bg-emerald-500 dark:shadow-emerald-500/25 dark:hover:bg-emerald-400 dark:hover:text-slate-900 dark:hover:shadow-emerald-400/30"
 			>{t('content.providersPage.ctaButton', $LL)}</a>
 	</section>

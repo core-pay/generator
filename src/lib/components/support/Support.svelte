@@ -2,6 +2,7 @@
 	import { z } from 'zod';
 	import ICAN from '@blockchainhub/ican';
 	import { Send, Sparkles } from 'lucide-svelte';
+	import { page } from '$app/state';
 	import { ListBox } from '$components';
 	import { LL, type LLType } from '$lib/helpers/i18n';
 	import { getSiteConfig } from '$lib/helpers/siteConfig';
@@ -57,9 +58,18 @@
 	// Subject options must update when locale changes
 	// Get subjects from config, fallback to default list
 	$: subjectsFromConfig = supportConfig?.ai?.subjects || ['general'];
-	// Initialize selectedSubject to first subject from config if empty
-	$: if (!selectedSubject && subjectsFromConfig.length > 0) {
-		selectedSubject = subjectsFromConfig[0];
+
+	let urlSubjectSignature = '';
+	$: {
+		const sig = page.url.pathname + page.url.search;
+		const fromUrl = page.url.searchParams.get('subject')?.trim() ?? '';
+		const valid = fromUrl !== '' && subjectsFromConfig.includes(fromUrl);
+		if (valid && urlSubjectSignature !== sig) {
+			selectedSubject = fromUrl;
+			urlSubjectSignature = sig;
+		} else if (!valid && selectedSubject === '' && subjectsFromConfig.length > 0) {
+			selectedSubject = subjectsFromConfig[0];
+		}
 	}
 	$: subjectOptions = subjectsFromConfig.map((subject: string) => {
 		// Dynamically access LL.support.subject[subject]()
