@@ -146,6 +146,11 @@ const thPartial: DeepPartial<Translation> = {
 			metaTitle: 'การสนับสนุน — CorePay',
 			metaDescription:
 				'ขอความช่วยเหลือเกี่ยวกับ CorePay—ถาม AI หรือส่งคำขอสนับสนุนทางอีเมล'
+		},
+		generatorPage: {
+			paymentVia: 'ชำระผ่าน',
+			buttonPayment: 'ชำระเงิน',
+			buttonDonation: 'บริจาค'
 		}
 	}
 };

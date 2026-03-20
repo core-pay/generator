@@ -3,6 +3,17 @@ import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
 
 const RC_RE = /^([1-9]\d*)?[ymwd]$/;
 
+/** `rc` period letter for `/link`; empty string = not recurring in the UI. */
+export type RcPeriodKey = '' | 'd' | 'm' | 'w' | 'y';
+
+/** Builds `rc` for validation: no period → empty; no count → `d` / `m` / …; otherwise `3d`, `2w`, etc. */
+export function composeRcValue(countStr: string, period: RcPeriodKey): string {
+	if (!period) return '';
+	const n = countStr.trim();
+	if (!n) return period;
+	return `${n}${period}`;
+}
+
 /** Same limit as `/link` handler (canonical minified JSON length). */
 export const LINK_DATA_JSON_MAX_LENGTH = 250;
 

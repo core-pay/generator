@@ -151,6 +151,11 @@ const ruPartial: DeepPartial<Translation> = {
 			metaTitle: 'Поддержка — CorePay',
 			metaDescription:
 				'Помощь по CorePay—спросите ИИ или отправьте запрос в поддержку по электронной почте.'
+		},
+		generatorPage: {
+			paymentVia: 'Оплата через',
+			buttonPayment: 'Оплата',
+			buttonDonation: 'Пожертвование'
 		}
 	}
 };

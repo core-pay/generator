@@ -120,6 +120,11 @@ const dePartial: DeepPartial<Translation> = {
 			metaTitle: 'Support — CorePay',
 			metaDescription:
 				'Hilfe zu CorePay—fragen Sie die KI oder senden Sie eine Support-Anfrage per E-Mail.'
+		},
+		generatorPage: {
+			paymentVia: 'Zahlung über',
+			buttonPayment: 'Zahlung',
+			buttonDonation: 'Spende'
 		}
 	}
 };

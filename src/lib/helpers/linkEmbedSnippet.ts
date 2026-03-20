@@ -1,4 +1,19 @@
-import type { Provider } from '$data/providers';
+import { DEFAULT_EMBED_PORTAL_ID, type Provider } from '$data/providers';
+
+function sortProvidersByTitle(ps: Pick<Provider, 'id' | 'title'>[]): Pick<Provider, 'id' | 'title'>[] {
+	return [...ps].sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }));
+}
+
+export function resolveSelectedPortalId(
+	plist: Pick<Provider, 'id' | 'title'>[],
+	preferredId: string | undefined
+): string {
+	const sorted = sortProvidersByTitle(plist);
+	const ids = new Set(sorted.map((p) => p.id));
+	if (preferredId && ids.has(preferredId)) return preferredId;
+	if (ids.has(DEFAULT_EMBED_PORTAL_ID)) return DEFAULT_EMBED_PORTAL_ID;
+	return sorted[0]?.id ?? '';
+}
 
 export function escapeHtmlAttr(s: string): string {
 	return s
@@ -45,12 +60,20 @@ export type LinkEmbedSnippetLabels = {
 export function buildLinkEmbedFormHtml(opts: {
 	linkAction: string;
 	providers: Pick<Provider, 'id' | 'title'>[];
+	/** Which `portal` option is preselected; omit or empty uses Ping when active, else first provider (A–Z by title). */
+	selectedPortalId?: string;
 	fields: LinkEmbedFieldValues;
 	labels: LinkEmbedSnippetLabels;
 	logoUrl?: string;
 }): string {
-	const { linkAction, providers: plist, fields, labels, logoUrl = 'https://corecdn.info/mark/64/corepay.svg' } =
-		opts;
+	const {
+		linkAction,
+		providers: plist,
+		selectedPortalId = '',
+		fields,
+		labels,
+		logoUrl = 'https://corecdn.info/mark/64/corepay.svg'
+	} = opts;
 
 	const hidden: string[] = [];
 	const add = (name: string, value: string) => {
@@ -73,10 +96,12 @@ export function buildLinkEmbedFormHtml(opts: {
 	if (fields.itemPhoto) add('item-photo', fields.itemPhoto);
 	if (fields.wh) add('wh', fields.wh);
 
-	const options = plist
+	const sorted = sortProvidersByTitle(plist);
+	const selectedId = resolveSelectedPortalId(sorted, selectedPortalId?.trim() || undefined);
+	const options = sorted
 		.map(
-			(p, i) =>
-				`<option value="${escapeHtmlAttr(p.id)}"${i === 0 ? ' selected' : ''}>${escapeHtmlText(p.title)}</option>`
+			(p) =>
+				`<option value="${escapeHtmlAttr(p.id)}"${p.id === selectedId ? ' selected' : ''}>${escapeHtmlText(p.title)}</option>`
 		)
 		.join('');
 

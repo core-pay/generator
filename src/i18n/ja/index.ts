@@ -150,7 +150,9 @@ const jaPartial: DeepPartial<Translation> = {
 		generatorPage: {
 			paymentVia: '支払い先',
 			buttonPayment: '支払い',
-			buttonDonation: '寄付'
+			buttonDonation: '寄付',
+			fieldDefaultProvider: 'デフォルトのプロバイダー',
+			defaultProviderPingOption: 'Ping Exchange（既定）'
 		}
 	}
 };

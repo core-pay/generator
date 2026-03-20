@@ -34,7 +34,7 @@ Query parameters (URL-decoded by the server): **`portal`** (provider id, require
 
 ## Payment embed generator (`/generator`)
 
-Configure the same parameters as `/link`, validate with **Zod**, and copy a **static HTML+CSS** snippet (no JavaScript in the embed). The snippet is a **GET** form to `{site}/link` with **hidden inputs** (including **`lang`** from the generator’s language setting) and a visible **provider** `<select>` (providers from [`src/data/providers.ts`](src/data/providers.ts) that are not suspended or expired). **`lang`** is forwarded on the redirect (invalid or missing on `/link` → **`en`**). Branding uses the CorePay logo from `https://corecdn.info/mark/64/corepay.svg`.
+Configure the same parameters as `/link`, validate with **Zod**, and copy a **static HTML+CSS** snippet (no JavaScript in the embed). The snippet is a **GET** form to `{site}/link` with **hidden inputs** (including **`lang`** from the generator’s language setting) and a visible **provider** `<select>` (active providers only; options are **sorted by title**). **Default provider** in embed settings chooses which option is **preselected**; leaving it on the default row uses **`ping.exchange`** when that provider is active, otherwise the first provider alphabetically. **`lang`** is forwarded on the redirect (invalid or missing on `/link` → **`en`**). Branding uses the CorePay logo from `https://corecdn.info/mark/64/corepay.svg`.
 
 ## Addons
 

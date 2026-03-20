@@ -118,6 +118,11 @@ const zhCNPartial: DeepPartial<Translation> = {
 		supportPage: {
 			metaTitle: '支持 — CorePay',
 			metaDescription: '获取 CorePay 帮助—向 AI 提问或通过邮件提交支持请求。'
+		},
+		generatorPage: {
+			paymentVia: '支付渠道',
+			buttonPayment: '付款',
+			buttonDonation: '捐赠'
 		}
 	}
 };

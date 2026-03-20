@@ -20,6 +20,9 @@ export type Provider = {
 	refId?: string;
 };
 
+/** Preselected portal in payment embeds when the generator leaves “default” (Ping). Must match an active provider `id`. */
+export const DEFAULT_EMBED_PORTAL_ID = 'ping.exchange';
+
 export const providers: Provider[] = [
 	{
 		id: 'ping.exchange',

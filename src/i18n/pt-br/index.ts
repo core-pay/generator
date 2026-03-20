@@ -129,7 +129,9 @@ const ptBRPartial: DeepPartial<Translation> = {
 		generatorPage: {
 			paymentVia: 'Pagamento via',
 			buttonPayment: 'Pagamento',
-			buttonDonation: 'Doação'
+			buttonDonation: 'Doação',
+			fieldDefaultProvider: 'Provedor padrão',
+			defaultProviderPingOption: 'Ping Exchange (padrão)'
 		}
 	}
 };

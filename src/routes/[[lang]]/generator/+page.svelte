@@ -2,11 +2,16 @@
 	import { browser } from '$app/environment';
 	import { Copy } from 'lucide-svelte';
 	import type { PageData } from './$types';
+	import { DEFAULT_EMBED_PORTAL_ID } from '$data/providers';
 	import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
-	import { buildLinkEmbedFormHtml } from '$lib/helpers/linkEmbedSnippet';
+	import { buildLinkEmbedFormHtml, resolveSelectedPortalId } from '$lib/helpers/linkEmbedSnippet';
 	import { get } from 'svelte/store';
 	import { getLLForLocale, LL, t, type LLType } from '$lib/helpers/i18n';
-	import { linkEmbedFormSchema } from '$lib/validation/linkEmbedSchema';
+	import {
+		composeRcValue,
+		linkEmbedFormSchema,
+		type RcPeriodKey
+	} from '$lib/validation/linkEmbedSchema';
 
 	export let data: PageData;
 
@@ -16,7 +21,8 @@
 	let dl = '';
 	let fiat = '';
 	let donate = false;
-	let rc = '';
+	let rcCount = '';
+	let rcPeriod: RcPeriodKey = '';
 	let swap = '';
 	let org = '';
 	let item = '';
@@ -29,7 +35,8 @@
 	let formError = '';
 	let snippet = '';
 	let copied = false;
-	let previewPortal = data.activeProviders[0]?.id ?? '';
+	let defaultEmbedPortal = '';
+	let previewPortal = '';
 	let embedLang = data.defaultEmbedLang;
 	let embedPreviewLL: LLType = get(LL) as LLType;
 	let embedPreviewSeq = 0;
@@ -56,6 +63,23 @@
 		void syncEmbedPreviewLL();
 	}
 
+	$: providersSorted = [...data.activeProviders].sort((a, b) =>
+		a.title.localeCompare(b.title, undefined, { sensitivity: 'base' })
+	);
+
+	$: {
+		defaultEmbedPortal;
+		data.activeProviders;
+		previewPortal = resolveSelectedPortalId(
+			data.activeProviders.map((p) => ({ id: p.id, title: p.title })),
+			defaultEmbedPortal.trim() || undefined
+		);
+	}
+
+	$: if (!wh.trim()) {
+		dataJson = '';
+	}
+
 	function collectPayload() {
 		return {
 			address,
@@ -64,7 +88,7 @@
 			dl,
 			fiat,
 			donate,
-			rc,
+			rc: composeRcValue(rcCount, rcPeriod),
 			swap,
 			org,
 			item,
@@ -113,6 +137,7 @@
 		snippet = buildLinkEmbedFormHtml({
 			linkAction,
 			providers: data.activeProviders.map((p) => ({ id: p.id, title: p.title })),
+			selectedPortalId: defaultEmbedPortal.trim() || undefined,
 			fields: {
 				address: d.address,
 				currency: d.currency,
@@ -184,26 +209,6 @@
 	{:else}
 		<div class="grid gap-12 lg:grid-cols-2 lg:items-start">
 			<section class="space-y-6">
-				<fieldset class="space-y-2 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
-					<legend class="px-1 text-sm font-medium text-gray-700 dark:text-gray-300">
-						{t('content.generatorPage.sectionEmbed', $LL)}
-					</legend>
-					<div>
-						<label for="gen-embed-lang" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
-							>{t('content.generatorPage.fieldLanguage', $LL)}</label
-						>
-						<select
-							id="gen-embed-lang"
-							bind:value={embedLang}
-							class="w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-gray-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-						>
-							{#each data.localeOptions as lo (lo.code)}
-								<option value={lo.code}>{lo.name}</option>
-							{/each}
-						</select>
-					</div>
-				</fieldset>
-
 				<h2 class="text-lg font-semibold text-gray-900 dark:text-white">
 					{t('content.generatorPage.sectionForm', $LL)}
 				</h2>
@@ -245,6 +250,43 @@
 					</div>
 				</div>
 
+				<fieldset class="space-y-2 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+					<legend class="px-1 text-sm font-medium text-gray-700 dark:text-gray-300">
+						{t('content.generatorPage.sectionEmbed', $LL)}
+					</legend>
+					<div>
+						<label for="gen-embed-lang" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+							>{t('content.generatorPage.fieldLanguage', $LL)}</label
+						>
+						<select
+							id="gen-embed-lang"
+							bind:value={embedLang}
+							class="w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-gray-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+						>
+							{#each data.localeOptions as lo (lo.code)}
+								<option value={lo.code}>{lo.name}</option>
+							{/each}
+						</select>
+					</div>
+					<div>
+						<label for="gen-default-portal" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+							>{t('content.generatorPage.fieldDefaultProvider', $LL)}</label
+						>
+						<select
+							id="gen-default-portal"
+							bind:value={defaultEmbedPortal}
+							class="w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-gray-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+						>
+							<option value="">{t('content.generatorPage.defaultProviderPingOption', $LL)}</option>
+							{#each providersSorted as p (p.id)}
+								{#if p.id !== DEFAULT_EMBED_PORTAL_ID}
+									<option value={p.id}>{p.title}</option>
+								{/if}
+							{/each}
+						</select>
+					</div>
+				</fieldset>
+
 				<fieldset class="space-y-4 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
 					<legend class="px-1 text-sm font-medium text-gray-700 dark:text-gray-300">
 						{t('content.generatorPage.optionalLegend', $LL)}
@@ -264,19 +306,40 @@
 							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('amount')}</p>
 						{/if}
 					</div>
+					<label class="flex cursor-pointer items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+						<input type="checkbox" bind:checked={donate} class="size-4 rounded border-slate-400" />
+						{t('content.generatorPage.fieldDonate', $LL)}
+					</label>
 					<div>
-						<label for="gen-dl" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
-							>{t('content.generatorPage.fieldDl', $LL)}</label
+						<span class="mb-1 block text-sm text-gray-700 dark:text-gray-300" id="gen-rc-label"
+							>{t('content.generatorPage.fieldRc', $LL)}</span
 						>
-						<p class="mb-1 text-xs text-gray-500 dark:text-gray-400">{t('content.generatorPage.fieldDlHint', $LL)}</p>
-						<input
-							id="gen-dl"
-							bind:value={dl}
-							type="text"
-							class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-						/>
-						{#if err('dl')}
-							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('dl')}</p>
+						<p class="mb-1 text-xs text-gray-500 dark:text-gray-400">{t('content.generatorPage.fieldRcHint', $LL)}</p>
+						<div class="flex flex-wrap items-center gap-2">
+							<input
+								id="gen-rc-count"
+								bind:value={rcCount}
+								type="text"
+								inputmode="numeric"
+								autocomplete="off"
+								aria-labelledby="gen-rc-label"
+								class="w-24 shrink-0 rounded-lg border border-slate-300 bg-white px-3 py-2 tabular-nums dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+							/>
+							<select
+								id="gen-rc-period"
+								bind:value={rcPeriod}
+								aria-labelledby="gen-rc-label"
+								class="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-gray-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+							>
+								<option value="">{t('content.generatorPage.rcPeriodNone', $LL)}</option>
+								<option value="d">{t('content.generatorPage.rcPeriodDay', $LL)}</option>
+								<option value="m">{t('content.generatorPage.rcPeriodMonth', $LL)}</option>
+								<option value="w">{t('content.generatorPage.rcPeriodWeek', $LL)}</option>
+								<option value="y">{t('content.generatorPage.rcPeriodYear', $LL)}</option>
+							</select>
+						</div>
+						{#if err('rc')}
+							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('rc')}</p>
 						{/if}
 					</div>
 					<div>
@@ -294,23 +357,19 @@
 							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('fiat')}</p>
 						{/if}
 					</div>
-					<label class="flex cursor-pointer items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
-						<input type="checkbox" bind:checked={donate} class="size-4 rounded border-slate-400" />
-						{t('content.generatorPage.fieldDonate', $LL)}
-					</label>
 					<div>
-						<label for="gen-rc" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
-							>{t('content.generatorPage.fieldRc', $LL)}</label
+						<label for="gen-dl" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+							>{t('content.generatorPage.fieldDl', $LL)}</label
 						>
-						<p class="mb-1 text-xs text-gray-500 dark:text-gray-400">{t('content.generatorPage.fieldRcHint', $LL)}</p>
+						<p class="mb-1 text-xs text-gray-500 dark:text-gray-400">{t('content.generatorPage.fieldDlHint', $LL)}</p>
 						<input
-							id="gen-rc"
-							bind:value={rc}
+							id="gen-dl"
+							bind:value={dl}
 							type="text"
 							class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
 						/>
-						{#if err('rc')}
-							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('rc')}</p>
+						{#if err('dl')}
+							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('dl')}</p>
 						{/if}
 					</div>
 					<div>
@@ -356,21 +415,6 @@
 						{/if}
 					</div>
 					<div>
-						<label for="gen-data" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
-							>{t('content.generatorPage.fieldDataJson', $LL)}</label
-						>
-						<textarea
-							id="gen-data"
-							bind:value={dataJson}
-							rows="3"
-							placeholder={'{"orderId":"…"}'}
-							class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-						></textarea>
-						{#if err('dataJson')}
-							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('dataJson')}</p>
-						{/if}
-					</div>
-					<div>
 						<label for="gen-photo" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
 							>{t('content.generatorPage.fieldPhoto', $LL)}</label
 						>
@@ -412,6 +456,23 @@
 							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('wh')}</p>
 						{/if}
 					</div>
+					{#if wh.trim()}
+						<div>
+							<label for="gen-data" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+								>{t('content.generatorPage.fieldDataJson', $LL)}</label
+							>
+							<textarea
+								id="gen-data"
+								bind:value={dataJson}
+								rows="3"
+								placeholder={'{"orderId":"…"}'}
+								class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+							></textarea>
+							{#if err('dataJson')}
+								<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('dataJson')}</p>
+							{/if}
+						</div>
+					{/if}
 				</fieldset>
 
 				{#if formError}
@@ -456,7 +517,7 @@
 											class="w-full cursor-context-menu appearance-none border-0 bg-transparent py-1 pr-7 text-sm font-bold text-slate-900 focus:outline-none focus:ring-0"
 											aria-label={t('content.generatorPage.paymentVia', embedPreviewLL)}
 										>
-											{#each data.activeProviders as p (p.id)}
+											{#each providersSorted as p (p.id)}
 												<option value={p.id}>{p.title}</option>
 											{/each}
 										</select>

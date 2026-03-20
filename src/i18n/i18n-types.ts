@@ -501,6 +501,14 @@ type RootTranslation = {
 			 */
 			fieldLanguage: string
 			/**
+			 * D​e​f​a​u​l​t​ ​p​r​o​v​i​d​e​r
+			 */
+			fieldDefaultProvider: string
+			/**
+			 * P​i​n​g​ ​E​x​c​h​a​n​g​e​ ​(​d​e​f​a​u​l​t​)
+			 */
+			defaultProviderPingOption: string
+			/**
 			 * P​a​r​a​m​e​t​e​r​s
 			 */
 			sectionForm: string
@@ -557,7 +565,7 @@ type RootTranslation = {
 			 */
 			fieldAmount: string
 			/**
-			 * D​e​a​d​l​i​n​e​ ​(​d​l​)
+			 * D​e​a​d​l​i​n​e
 			 */
 			fieldDl: string
 			/**
@@ -569,17 +577,37 @@ type RootTranslation = {
 			 */
 			fieldFiat: string
 			/**
-			 * D​o​n​a​t​i​o​n​ ​(​d​o​n​a​t​e​=​1​)
+			 * D​o​n​a​t​i​o​n
 			 */
 			fieldDonate: string
 			/**
-			 * R​e​c​u​r​r​i​n​g​ ​(​r​c​)
+			 * R​e​c​u​r​r​i​n​g
 			 */
 			fieldRc: string
 			/**
-			 * y​,​ ​m​,​ ​w​,​ ​d​ ​o​r​ ​e​.​g​.​ ​3​d​,​ ​2​w​.
+			 * L​e​a​v​e​ ​t​h​e​ ​n​u​m​b​e​r​ ​e​m​p​t​y​ ​t​o​ ​r​e​p​e​a​t​ ​e​v​e​r​y​ ​p​e​r​i​o​d​ ​(​e​.​g​.​ ​e​a​c​h​ ​d​a​y​)​.
 			 */
 			fieldRcHint: string
+			/**
+			 * N​o​n​e
+			 */
+			rcPeriodNone: string
+			/**
+			 * D​a​y
+			 */
+			rcPeriodDay: string
+			/**
+			 * M​o​n​t​h
+			 */
+			rcPeriodMonth: string
+			/**
+			 * W​e​e​k
+			 */
+			rcPeriodWeek: string
+			/**
+			 * Y​e​a​r
+			 */
+			rcPeriodYear: string
 			/**
 			 * S​w​a​p​ ​(​d​e​l​i​v​e​r​e​d​ ​c​u​r​r​e​n​c​y​)
 			 */
@@ -605,7 +633,7 @@ type RootTranslation = {
 			 */
 			fieldItemPhoto: string
 			/**
-			 * W​e​b​h​o​o​k​ ​U​R​L​ ​(​w​h​)
+			 * W​e​b​h​o​o​k​ ​U​R​L
 			 */
 			fieldWh: string
 			/**
@@ -1108,6 +1136,14 @@ export type TranslationFunctions = {
 			 */
 			fieldLanguage: () => LocalizedString
 			/**
+			 * Default provider
+			 */
+			fieldDefaultProvider: () => LocalizedString
+			/**
+			 * Ping Exchange (default)
+			 */
+			defaultProviderPingOption: () => LocalizedString
+			/**
 			 * Parameters
 			 */
 			sectionForm: () => LocalizedString
@@ -1164,7 +1200,7 @@ export type TranslationFunctions = {
 			 */
 			fieldAmount: () => LocalizedString
 			/**
-			 * Deadline (dl)
+			 * Deadline
 			 */
 			fieldDl: () => LocalizedString
 			/**
@@ -1176,17 +1212,37 @@ export type TranslationFunctions = {
 			 */
 			fieldFiat: () => LocalizedString
 			/**
-			 * Donation (donate=1)
+			 * Donation
 			 */
 			fieldDonate: () => LocalizedString
 			/**
-			 * Recurring (rc)
+			 * Recurring
 			 */
 			fieldRc: () => LocalizedString
 			/**
-			 * y, m, w, d or e.g. 3d, 2w.
+			 * Leave the number empty to repeat every period (e.g. each day).
 			 */
 			fieldRcHint: () => LocalizedString
+			/**
+			 * None
+			 */
+			rcPeriodNone: () => LocalizedString
+			/**
+			 * Day
+			 */
+			rcPeriodDay: () => LocalizedString
+			/**
+			 * Month
+			 */
+			rcPeriodMonth: () => LocalizedString
+			/**
+			 * Week
+			 */
+			rcPeriodWeek: () => LocalizedString
+			/**
+			 * Year
+			 */
+			rcPeriodYear: () => LocalizedString
 			/**
 			 * Swap (delivered currency)
 			 */
@@ -1212,7 +1268,7 @@ export type TranslationFunctions = {
 			 */
 			fieldItemPhoto: () => LocalizedString
 			/**
-			 * Webhook URL (wh)
+			 * Webhook URL
 			 */
 			fieldWh: () => LocalizedString
 			/**

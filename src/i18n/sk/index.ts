@@ -151,6 +151,11 @@ const skPartial: DeepPartial<Translation> = {
 			metaTitle: 'Podpora — CorePay',
 			metaDescription:
 				'Pomoc s CorePay—opýtajte sa AI alebo odošlite žiadosť o podporu e-mailom.'
+		},
+		generatorPage: {
+			paymentVia: 'Platba cez',
+			buttonPayment: 'Platba',
+			buttonDonation: 'Dar'
 		}
 	}
 };
