@@ -1,19 +1,4 @@
-import { DEFAULT_EMBED_PORTAL_ID, type Provider } from '$data/providers';
-
-function sortProvidersByTitle(ps: Pick<Provider, 'id' | 'title'>[]): Pick<Provider, 'id' | 'title'>[] {
-	return [...ps].sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }));
-}
-
-export function resolveSelectedPortalId(
-	plist: Pick<Provider, 'id' | 'title'>[],
-	preferredId: string | undefined
-): string {
-	const sorted = sortProvidersByTitle(plist);
-	const ids = new Set(sorted.map((p) => p.id));
-	if (preferredId && ids.has(preferredId)) return preferredId;
-	if (ids.has(DEFAULT_EMBED_PORTAL_ID)) return DEFAULT_EMBED_PORTAL_ID;
-	return sorted[0]?.id ?? '';
-}
+import type { Provider } from '$data/providers';
 
 export function escapeHtmlAttr(s: string): string {
 	return s
@@ -55,25 +40,18 @@ export type LinkEmbedSnippetLabels = {
 
 /**
  * Static HTML+CSS embed: GET form to `linkAction` (/link on this site). No JavaScript.
- * Visible control: `<select name="portal">`; `lang` and other parameters are hidden inputs.
+ * Visible control: `<select name="portal">` in **`portalOptions` order**; first option is preselected.
  */
 export function buildLinkEmbedFormHtml(opts: {
 	linkAction: string;
-	providers: Pick<Provider, 'id' | 'title'>[];
-	/** Which `portal` option is preselected; omit or empty uses Ping when active, else first provider (A–Z by title). */
-	selectedPortalId?: string;
+	/** One entry per row in the address book, in order; first portal is the default selection. */
+	portalOptions: Pick<Provider, 'id' | 'title'>[];
 	fields: LinkEmbedFieldValues;
 	labels: LinkEmbedSnippetLabels;
 	logoUrl?: string;
 }): string {
-	const {
-		linkAction,
-		providers: plist,
-		selectedPortalId = '',
-		fields,
-		labels,
-		logoUrl = 'https://corecdn.info/mark/64/corepay.svg'
-	} = opts;
+	const { linkAction, portalOptions: plist, fields, labels, logoUrl = 'https://corecdn.info/mark/64/corepay.svg' } =
+		opts;
 
 	const hidden: string[] = [];
 	const add = (name: string, value: string) => {
@@ -96,12 +74,10 @@ export function buildLinkEmbedFormHtml(opts: {
 	if (fields.itemPhoto) add('item-photo', fields.itemPhoto);
 	if (fields.wh) add('wh', fields.wh);
 
-	const sorted = sortProvidersByTitle(plist);
-	const selectedId = resolveSelectedPortalId(sorted, selectedPortalId?.trim() || undefined);
-	const options = sorted
+	const options = plist
 		.map(
-			(p) =>
-				`<option value="${escapeHtmlAttr(p.id)}"${p.id === selectedId ? ' selected' : ''}>${escapeHtmlText(p.title)}</option>`
+			(p, i) =>
+				`<option value="${escapeHtmlAttr(p.id)}"${i === 0 ? ' selected' : ''}>${escapeHtmlText(p.title)}</option>`
 		)
 		.join('');
 

@@ -1,5 +1,7 @@
 import * as z from 'zod';
 import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
+import { getActiveProviders } from '$lib/helpers/providerStatus';
+import { providers } from '$data/providers';
 
 const RC_RE = /^([1-9]\d*)?[ymwd]$/;
 
@@ -16,6 +18,9 @@ export function composeRcValue(countStr: string, period: RcPeriodKey): string {
 
 /** Same limit as `/link` handler (canonical minified JSON length). */
 export const LINK_DATA_JSON_MAX_LENGTH = 250;
+
+/** Max length of stringified provider → receiver JSON in the `address` param. */
+export const LINK_ADDRESS_BOOK_JSON_MAX_LENGTH = 8192;
 
 function checkOptionalUrl(s: string | undefined, label: string, ctx: z.RefinementCtx, path: (string | number)[]) {
 	if (!s?.trim()) return;
@@ -37,9 +42,16 @@ function checkOptionalUrl(s: string | undefined, label: string, ctx: z.Refinemen
 	}
 }
 
+const addressBookRowSchema = z.object({
+	providerId: z.string().trim().min(1, 'Provider is required.'),
+	receiver: z.string().trim().min(1, 'Receiver wallet or client ID cannot be empty.')
+});
+
 export const linkEmbedFormSchema = z
 	.object({
-		address: z.string().trim().min(1, 'Address is required.'),
+		addressBookRows: z
+			.array(addressBookRowSchema)
+			.min(1, 'Add at least one provider and receiving address.'),
 		currency: z
 			.string()
 			.trim()
@@ -140,6 +152,42 @@ export const linkEmbedFormSchema = z
 		checkOptionalUrl(val.photo, 'Photo', ctx, ['photo']);
 		checkOptionalUrl(val.itemPhoto, 'Item photo', ctx, ['itemPhoto']);
 		checkOptionalUrl(val.wh, 'Webhook', ctx, ['wh']);
+
+		const activeIds = new Set(getActiveProviders(providers).map((p) => p.id));
+		const seen = new Set<string>();
+		const json = JSON.stringify(
+			Object.fromEntries(val.addressBookRows.map((r) => [r.providerId, r.receiver.trim()] as const))
+		);
+		if (json.length > LINK_ADDRESS_BOOK_JSON_MAX_LENGTH) {
+			ctx.addIssue({
+				code: 'custom',
+				path: ['addressBookRows'],
+				message: `Receiving addresses JSON exceeds ${LINK_ADDRESS_BOOK_JSON_MAX_LENGTH} characters.`
+			});
+		}
+		for (let i = 0; i < val.addressBookRows.length; i++) {
+			const id = val.addressBookRows[i].providerId;
+			if (!activeIds.has(id)) {
+				ctx.addIssue({
+					code: 'custom',
+					path: ['addressBookRows', i, 'providerId'],
+					message: 'Unknown or inactive provider.'
+				});
+			}
+			if (seen.has(id)) {
+				ctx.addIssue({
+					code: 'custom',
+					path: ['addressBookRows', i, 'providerId'],
+					message: 'Each provider can only appear once.'
+				});
+			}
+			seen.add(id);
+		}
+	})
+	.transform((val) => {
+		const { addressBookRows, ...rest } = val;
+		const address = JSON.stringify(Object.fromEntries(addressBookRows.map((r) => [r.providerId, r.receiver.trim()])));
+		return { ...rest, address };
 	});
 
 export type LinkEmbedFormInput = z.input<typeof linkEmbedFormSchema>;

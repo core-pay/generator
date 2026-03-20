@@ -139,7 +139,7 @@ const en: Translation = {
 			badgeSuspended: "Suspended",
 			badgeExpired: "Expired",
 			providers: {
-				'ping.exchange': {
+				ping: {
 					description: "🇨🇭 Swiss-based hybrid exchange for cryptocurrencies and traditional payment methods."
 				}
 			}
@@ -152,14 +152,12 @@ const en: Translation = {
 		generatorPage: {
 			metaTitle: "Payment embed — CorePay",
 			metaDescription:
-				"Build a static HTML payment form that submits to CorePay /link with your parameters and a visible provider selector.",
+				"Build a static HTML payment form that submits to CorePay /link with provider-specific receiving addresses and a visible provider selector.",
 			title: "Payment embed generator",
-			lead: "Fill in the same parameters as the /link gateway. Generate a plain HTML+CSS snippet (no JavaScript) with hidden fields and a visible provider dropdown. Copy it into your site.",
+			lead: "Fill in the same parameters as the /link gateway. Add at least one provider-specific receiving address, then generate a plain HTML+CSS snippet (no JavaScript) with a provider dropdown ordered like your list. Copy it into your site.",
 			noProviders: "There are no active providers right now. Suspended or expired entries are excluded.",
 			sectionEmbed: "Embed settings",
 			fieldLanguage: "Language",
-			fieldDefaultProvider: "Default provider",
-			defaultProviderPingOption: "Ping Exchange (default)",
 			sectionForm: "Parameters",
 			sectionPreview: "Preview",
 			sectionSnippet: "Embed code",
@@ -171,9 +169,18 @@ const en: Translation = {
 			paymentVia: "Payment via",
 			buttonPayment: "Payment",
 			buttonDonation: "Donation",
-			fieldAddress: "Receiving address",
+			fieldAddress: "Receiving addresses",
 			fieldAddressHint:
-				"Client ID or deposit wallet must already exist at the payment provider the payer selects.",
+				"Each row ties one active provider to a receiver wallet or client ID that must already exist at that provider. Reorder rows to set the default portal and dropdown order in the embed.",
+			addressBookPickProvider: "Provider",
+			addressBookReceiverPlaceholder: "Wallet or client ID",
+			addressBookReceiverColumn: "Receiver wallet / ID",
+			addressBookProviderColumn: "Provider",
+			addressBookAdd: "Add",
+			addressBookMoveUp: "Move up",
+			addressBookMoveDown: "Move down",
+			addressBookDelete: "Remove",
+			addressBookEmpty: "No addresses yet—pick a provider, enter a receiver, then add.",
 			fieldCurrency: "Currency",
 			fieldAmount: "Amount",
 			fieldDl: "Deadline",
@@ -195,7 +202,7 @@ const en: Translation = {
 			fieldItemPhoto: "Item photo URL",
 			fieldWh: "Webhook URL",
 			optionalLegend: "Optional fields",
-			requiredNote: "Address and currency are required.",
+			requiredNote: "Add at least one provider address. Currency is required.",
 			snippetEmpty: "Run “Generate HTML” to produce embed code.",
 			embedNote:
 				"The form action is this site’s /link URL (from the page you generate on). Use your production domain when going live."

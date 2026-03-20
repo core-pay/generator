@@ -136,7 +136,7 @@ const thPartial: DeepPartial<Translation> = {
 			badgeSuspended: 'ระงับชั่วคราว',
 			badgeExpired: 'หมดอายุ',
 			providers: {
-				'ping.exchange': {
+				ping: {
 					description:
 						'🇨🇭 ตลาดแลกเปลี่ยนแบบไฮบริดในสวิตเซอร์แลนด์สำหรับสินทรัพย์ดิจิทัลและวิธีชำระเงินแบบดั้งเดิม'
 				}

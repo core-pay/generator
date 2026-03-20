@@ -136,7 +136,7 @@ const esPartial: DeepPartial<Translation> = {
 			badgeSuspended: 'Suspendido',
 			badgeExpired: 'Caducado',
 			providers: {
-				'ping.exchange': {
+				ping: {
 					description:
 						'🇨🇭 Exchange híbrido suizo para criptomonedas y métodos de pago tradicionales.'
 				}

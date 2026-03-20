@@ -56,6 +56,31 @@ function resolveLinkLangParam(raw: string | null): string {
 	return hit ?? 'en';
 }
 
+/**
+ * `address` is either a legacy plain string, or a JSON object `{ [providerId]: receiver }`
+ * (from the payment embed). The value for the selected `portal` is forwarded to the provider.
+ */
+function resolveAddressForPortal(addrRaw: string, portal: string): string {
+	const t = addrRaw.trim();
+	if (t.startsWith('{')) {
+		let parsed: unknown;
+		try {
+			parsed = JSON.parse(t) as unknown;
+		} catch {
+			throw new Error('address must be valid JSON when it starts with "{".');
+		}
+		if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
+			throw new Error('address JSON must be an object mapping provider id to receiver wallet or client ID.');
+		}
+		const rec = (parsed as Record<string, unknown>)[portal];
+		if (typeof rec !== 'string' || !rec.trim()) {
+			throw new Error(`No receiving address is defined for provider “${portal}”.`);
+		}
+		return rec.trim();
+	}
+	return t;
+}
+
 function validateRc(rc: string | null): string | null {
 	if (rc === null || rc.trim() === '') return null;
 	const t = rc.trim().toLowerCase();
@@ -103,7 +128,7 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 	try {
 		const addrRaw = sp.get('address')?.trim();
 		if (!addrRaw) throw new Error('Missing required parameter: address.');
-		address = addrRaw;
+		address = resolveAddressForPortal(addrRaw, portal);
 
 		const cur = sp.get('currency')?.trim();
 		if (!cur) throw new Error('Missing required parameter: currency.');

@@ -136,7 +136,7 @@ const jaPartial: DeepPartial<Translation> = {
 			badgeSuspended: '停止中',
 			badgeExpired: '期限切れ',
 			providers: {
-				'ping.exchange': {
+				ping: {
 					description:
 						'🇨🇭 暗号資産と従来の決済手段に対応するスイス拠点のハイブリッド取引所。'
 				}
@@ -151,10 +151,18 @@ const jaPartial: DeepPartial<Translation> = {
 			paymentVia: '支払い先',
 			buttonPayment: '支払い',
 			buttonDonation: '寄付',
-			fieldDefaultProvider: 'デフォルトのプロバイダー',
-			defaultProviderPingOption: 'Ping Exchange（既定）',
+			fieldAddress: '受取アドレス',
 			fieldAddressHint:
-				'クライアント ID または入金用ウォレットは、支払人が選ぶ決済プロバイダー側に登録済みである必要があります。'
+				'各行で有効なプロバイダーと、そのプロバイダーに登録済みの受取ウォレットまたはクライアント ID を紐づけます。行の並びが埋め込みのデフォルトとドロップダウン順になります。',
+			addressBookPickProvider: 'プロバイダー',
+			addressBookReceiverPlaceholder: 'ウォレットまたはクライアント ID',
+			addressBookReceiverColumn: '受取ウォレット / ID',
+			addressBookProviderColumn: 'プロバイダー',
+			addressBookAdd: '追加',
+			addressBookMoveUp: '上へ',
+			addressBookMoveDown: '下へ',
+			addressBookDelete: '削除',
+			addressBookEmpty: 'まだありません。プロバイダーと受取を入力して追加してください。'
 		}
 	}
 };

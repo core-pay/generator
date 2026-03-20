@@ -453,7 +453,7 @@ type RootTranslation = {
 			 */
 			badgeExpired: string
 			providers: {
-				'ping.exchange': {
+				ping: {
 					/**
 					 * �​�​�​�​ ​S​w​i​s​s​-​b​a​s​e​d​ ​h​y​b​r​i​d​ ​e​x​c​h​a​n​g​e​ ​f​o​r​ ​c​r​y​p​t​o​c​u​r​r​e​n​c​i​e​s​ ​a​n​d​ ​t​r​a​d​i​t​i​o​n​a​l​ ​p​a​y​m​e​n​t​ ​m​e​t​h​o​d​s​.
 					 */
@@ -477,7 +477,7 @@ type RootTranslation = {
 			 */
 			metaTitle: string
 			/**
-			 * B​u​i​l​d​ ​a​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​p​a​y​m​e​n​t​ ​f​o​r​m​ ​t​h​a​t​ ​s​u​b​m​i​t​s​ ​t​o​ ​C​o​r​e​P​a​y​ ​/​l​i​n​k​ ​w​i​t​h​ ​y​o​u​r​ ​p​a​r​a​m​e​t​e​r​s​ ​a​n​d​ ​a​ ​v​i​s​i​b​l​e​ ​p​r​o​v​i​d​e​r​ ​s​e​l​e​c​t​o​r​.
+			 * B​u​i​l​d​ ​a​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​p​a​y​m​e​n​t​ ​f​o​r​m​ ​t​h​a​t​ ​s​u​b​m​i​t​s​ ​t​o​ ​C​o​r​e​P​a​y​ ​/​l​i​n​k​ ​w​i​t​h​ ​p​r​o​v​i​d​e​r​-​s​p​e​c​i​f​i​c​ ​r​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s​e​s​ ​a​n​d​ ​a​ ​v​i​s​i​b​l​e​ ​p​r​o​v​i​d​e​r​ ​s​e​l​e​c​t​o​r​.
 			 */
 			metaDescription: string
 			/**
@@ -485,7 +485,7 @@ type RootTranslation = {
 			 */
 			title: string
 			/**
-			 * F​i​l​l​ ​i​n​ ​t​h​e​ ​s​a​m​e​ ​p​a​r​a​m​e​t​e​r​s​ ​a​s​ ​t​h​e​ ​/​l​i​n​k​ ​g​a​t​e​w​a​y​.​ ​G​e​n​e​r​a​t​e​ ​a​ ​p​l​a​i​n​ ​H​T​M​L​+​C​S​S​ ​s​n​i​p​p​e​t​ ​(​n​o​ ​J​a​v​a​S​c​r​i​p​t​)​ ​w​i​t​h​ ​h​i​d​d​e​n​ ​f​i​e​l​d​s​ ​a​n​d​ ​a​ ​v​i​s​i​b​l​e​ ​p​r​o​v​i​d​e​r​ ​d​r​o​p​d​o​w​n​.​ ​C​o​p​y​ ​i​t​ ​i​n​t​o​ ​y​o​u​r​ ​s​i​t​e​.
+			 * F​i​l​l​ ​i​n​ ​t​h​e​ ​s​a​m​e​ ​p​a​r​a​m​e​t​e​r​s​ ​a​s​ ​t​h​e​ ​/​l​i​n​k​ ​g​a​t​e​w​a​y​.​ ​A​d​d​ ​a​t​ ​l​e​a​s​t​ ​o​n​e​ ​p​r​o​v​i​d​e​r​-​s​p​e​c​i​f​i​c​ ​r​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s​,​ ​t​h​e​n​ ​g​e​n​e​r​a​t​e​ ​a​ ​p​l​a​i​n​ ​H​T​M​L​+​C​S​S​ ​s​n​i​p​p​e​t​ ​(​n​o​ ​J​a​v​a​S​c​r​i​p​t​)​ ​w​i​t​h​ ​a​ ​p​r​o​v​i​d​e​r​ ​d​r​o​p​d​o​w​n​ ​o​r​d​e​r​e​d​ ​l​i​k​e​ ​y​o​u​r​ ​l​i​s​t​.​ ​C​o​p​y​ ​i​t​ ​i​n​t​o​ ​y​o​u​r​ ​s​i​t​e​.
 			 */
 			lead: string
 			/**
@@ -500,14 +500,6 @@ type RootTranslation = {
 			 * L​a​n​g​u​a​g​e
 			 */
 			fieldLanguage: string
-			/**
-			 * D​e​f​a​u​l​t​ ​p​r​o​v​i​d​e​r
-			 */
-			fieldDefaultProvider: string
-			/**
-			 * P​i​n​g​ ​E​x​c​h​a​n​g​e​ ​(​d​e​f​a​u​l​t​)
-			 */
-			defaultProviderPingOption: string
 			/**
 			 * P​a​r​a​m​e​t​e​r​s
 			 */
@@ -553,13 +545,49 @@ type RootTranslation = {
 			 */
 			buttonDonation: string
 			/**
-			 * R​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s
+			 * R​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s​e​s
 			 */
 			fieldAddress: string
 			/**
-			 * C​l​i​e​n​t​ ​I​D​ ​o​r​ ​d​e​p​o​s​i​t​ ​w​a​l​l​e​t​ ​m​u​s​t​ ​a​l​r​e​a​d​y​ ​e​x​i​s​t​ ​a​t​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​p​r​o​v​i​d​e​r​ ​t​h​e​ ​p​a​y​e​r​ ​s​e​l​e​c​t​s​.
+			 * E​a​c​h​ ​r​o​w​ ​t​i​e​s​ ​o​n​e​ ​a​c​t​i​v​e​ ​p​r​o​v​i​d​e​r​ ​t​o​ ​a​ ​r​e​c​e​i​v​e​r​ ​w​a​l​l​e​t​ ​o​r​ ​c​l​i​e​n​t​ ​I​D​ ​t​h​a​t​ ​m​u​s​t​ ​a​l​r​e​a​d​y​ ​e​x​i​s​t​ ​a​t​ ​t​h​a​t​ ​p​r​o​v​i​d​e​r​.​ ​R​e​o​r​d​e​r​ ​r​o​w​s​ ​t​o​ ​s​e​t​ ​t​h​e​ ​d​e​f​a​u​l​t​ ​p​o​r​t​a​l​ ​a​n​d​ ​d​r​o​p​d​o​w​n​ ​o​r​d​e​r​ ​i​n​ ​t​h​e​ ​e​m​b​e​d​.
 			 */
 			fieldAddressHint: string
+			/**
+			 * P​r​o​v​i​d​e​r
+			 */
+			addressBookPickProvider: string
+			/**
+			 * W​a​l​l​e​t​ ​o​r​ ​c​l​i​e​n​t​ ​I​D
+			 */
+			addressBookReceiverPlaceholder: string
+			/**
+			 * R​e​c​e​i​v​e​r​ ​w​a​l​l​e​t​ ​/​ ​I​D
+			 */
+			addressBookReceiverColumn: string
+			/**
+			 * P​r​o​v​i​d​e​r
+			 */
+			addressBookProviderColumn: string
+			/**
+			 * A​d​d
+			 */
+			addressBookAdd: string
+			/**
+			 * M​o​v​e​ ​u​p
+			 */
+			addressBookMoveUp: string
+			/**
+			 * M​o​v​e​ ​d​o​w​n
+			 */
+			addressBookMoveDown: string
+			/**
+			 * R​e​m​o​v​e
+			 */
+			addressBookDelete: string
+			/**
+			 * N​o​ ​a​d​d​r​e​s​s​e​s​ ​y​e​t​—​p​i​c​k​ ​a​ ​p​r​o​v​i​d​e​r​,​ ​e​n​t​e​r​ ​a​ ​r​e​c​e​i​v​e​r​,​ ​t​h​e​n​ ​a​d​d​.
+			 */
+			addressBookEmpty: string
 			/**
 			 * C​u​r​r​e​n​c​y
 			 */
@@ -645,7 +673,7 @@ type RootTranslation = {
 			 */
 			optionalLegend: string
 			/**
-			 * A​d​d​r​e​s​s​ ​a​n​d​ ​c​u​r​r​e​n​c​y​ ​a​r​e​ ​r​e​q​u​i​r​e​d​.
+			 * A​d​d​ ​a​t​ ​l​e​a​s​t​ ​o​n​e​ ​p​r​o​v​i​d​e​r​ ​a​d​d​r​e​s​s​.​ ​C​u​r​r​e​n​c​y​ ​i​s​ ​r​e​q​u​i​r​e​d​.
 			 */
 			requiredNote: string
 			/**
@@ -1092,7 +1120,7 @@ export type TranslationFunctions = {
 			 */
 			badgeExpired: () => LocalizedString
 			providers: {
-				'ping.exchange': {
+				ping: {
 					/**
 					 * 🇨🇭 Swiss-based hybrid exchange for cryptocurrencies and traditional payment methods.
 					 */
@@ -1116,7 +1144,7 @@ export type TranslationFunctions = {
 			 */
 			metaTitle: () => LocalizedString
 			/**
-			 * Build a static HTML payment form that submits to CorePay /link with your parameters and a visible provider selector.
+			 * Build a static HTML payment form that submits to CorePay /link with provider-specific receiving addresses and a visible provider selector.
 			 */
 			metaDescription: () => LocalizedString
 			/**
@@ -1124,7 +1152,7 @@ export type TranslationFunctions = {
 			 */
 			title: () => LocalizedString
 			/**
-			 * Fill in the same parameters as the /link gateway. Generate a plain HTML+CSS snippet (no JavaScript) with hidden fields and a visible provider dropdown. Copy it into your site.
+			 * Fill in the same parameters as the /link gateway. Add at least one provider-specific receiving address, then generate a plain HTML+CSS snippet (no JavaScript) with a provider dropdown ordered like your list. Copy it into your site.
 			 */
 			lead: () => LocalizedString
 			/**
@@ -1139,14 +1167,6 @@ export type TranslationFunctions = {
 			 * Language
 			 */
 			fieldLanguage: () => LocalizedString
-			/**
-			 * Default provider
-			 */
-			fieldDefaultProvider: () => LocalizedString
-			/**
-			 * Ping Exchange (default)
-			 */
-			defaultProviderPingOption: () => LocalizedString
 			/**
 			 * Parameters
 			 */
@@ -1192,13 +1212,49 @@ export type TranslationFunctions = {
 			 */
 			buttonDonation: () => LocalizedString
 			/**
-			 * Receiving address
+			 * Receiving addresses
 			 */
 			fieldAddress: () => LocalizedString
 			/**
-			 * Client ID or deposit wallet must already exist at the payment provider the payer selects.
+			 * Each row ties one active provider to a receiver wallet or client ID that must already exist at that provider. Reorder rows to set the default portal and dropdown order in the embed.
 			 */
 			fieldAddressHint: () => LocalizedString
+			/**
+			 * Provider
+			 */
+			addressBookPickProvider: () => LocalizedString
+			/**
+			 * Wallet or client ID
+			 */
+			addressBookReceiverPlaceholder: () => LocalizedString
+			/**
+			 * Receiver wallet / ID
+			 */
+			addressBookReceiverColumn: () => LocalizedString
+			/**
+			 * Provider
+			 */
+			addressBookProviderColumn: () => LocalizedString
+			/**
+			 * Add
+			 */
+			addressBookAdd: () => LocalizedString
+			/**
+			 * Move up
+			 */
+			addressBookMoveUp: () => LocalizedString
+			/**
+			 * Move down
+			 */
+			addressBookMoveDown: () => LocalizedString
+			/**
+			 * Remove
+			 */
+			addressBookDelete: () => LocalizedString
+			/**
+			 * No addresses yet—pick a provider, enter a receiver, then add.
+			 */
+			addressBookEmpty: () => LocalizedString
 			/**
 			 * Currency
 			 */
@@ -1284,7 +1340,7 @@ export type TranslationFunctions = {
 			 */
 			optionalLegend: () => LocalizedString
 			/**
-			 * Address and currency are required.
+			 * Add at least one provider address. Currency is required.
 			 */
 			requiredNote: () => LocalizedString
 			/**

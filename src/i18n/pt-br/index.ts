@@ -115,7 +115,7 @@ const ptBRPartial: DeepPartial<Translation> = {
 			badgeSuspended: 'Suspenso',
 			badgeExpired: 'Expirado',
 			providers: {
-				'ping.exchange': {
+				ping: {
 					description:
 						'🇨🇭 Exchange híbrida suíça para criptomoedas e métodos de pagamento tradicionais.'
 				}
@@ -130,10 +130,18 @@ const ptBRPartial: DeepPartial<Translation> = {
 			paymentVia: 'Pagamento via',
 			buttonPayment: 'Pagamento',
 			buttonDonation: 'Doação',
-			fieldDefaultProvider: 'Provedor padrão',
-			defaultProviderPingOption: 'Ping Exchange (padrão)',
+			fieldAddress: 'Endereços de recebimento',
 			fieldAddressHint:
-				'O ID do cliente ou a carteira de depósito deve já existir no provedor de pagamento que o pagador escolher.'
+				'Cada linha associa um provedor ativo a uma carteira ou ID de cliente já existente nesse provedor. A ordem define o padrão e a ordem no menu do embed.',
+			addressBookPickProvider: 'Provedor',
+			addressBookReceiverPlaceholder: 'Carteira ou ID do cliente',
+			addressBookReceiverColumn: 'Carteira / ID do recebedor',
+			addressBookProviderColumn: 'Provedor',
+			addressBookAdd: 'Adicionar',
+			addressBookMoveUp: 'Subir',
+			addressBookMoveDown: 'Descer',
+			addressBookDelete: 'Remover',
+			addressBookEmpty: 'Nenhum endereço ainda—escolha o provedor, informe o recebedor e adicione.'
 		}
 	}
 };

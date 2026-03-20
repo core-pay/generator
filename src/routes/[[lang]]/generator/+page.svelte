@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { browser } from '$app/environment';
-	import { Copy } from 'lucide-svelte';
+	import { ChevronDown, ChevronUp, Copy, Plus, Trash2 } from 'lucide-svelte';
 	import type { PageData } from './$types';
-	import { DEFAULT_EMBED_PORTAL_ID } from '$data/providers';
 	import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
-	import { buildLinkEmbedFormHtml, resolveSelectedPortalId } from '$lib/helpers/linkEmbedSnippet';
+	import { copyToClipboard } from '$lib/helpers/keys';
+	import { buildLinkEmbedFormHtml } from '$lib/helpers/linkEmbedSnippet';
 	import { get } from 'svelte/store';
 	import { getLLForLocale, LL, t, type LLType } from '$lib/helpers/i18n';
 	import {
@@ -15,7 +15,11 @@
 
 	export let data: PageData;
 
-	let address = '';
+	type AddressRow = { providerId: string; receiver: string };
+
+	let addressRows: AddressRow[] = [];
+	let addProviderId = '';
+	let addReceiver = '';
 	let currency = '';
 	let amount = '';
 	let dl = '';
@@ -34,8 +38,6 @@
 	let fieldErrors: Record<string, string[]> = {};
 	let formError = '';
 	let snippet = '';
-	let copied = false;
-	let defaultEmbedPortal = '';
 	let previewPortal = '';
 	let embedLang = data.defaultEmbedLang;
 	let embedPreviewLL: LLType = get(LL) as LLType;
@@ -67,13 +69,53 @@
 		a.title.localeCompare(b.title, undefined, { sensitivity: 'base' })
 	);
 
+	$: providersAvailableToAdd = providersSorted.filter(
+		(p) => !addressRows.some((r) => r.providerId === p.id)
+	);
+
 	$: {
-		defaultEmbedPortal;
-		data.activeProviders;
-		previewPortal = resolveSelectedPortalId(
-			data.activeProviders.map((p) => ({ id: p.id, title: p.title })),
-			defaultEmbedPortal.trim() || undefined
-		);
+		providersAvailableToAdd;
+		if (!providersAvailableToAdd.some((p) => p.id === addProviderId)) {
+			addProviderId = providersAvailableToAdd[0]?.id ?? '';
+		}
+	}
+
+	$: portalOptionsForPreview = addressRows.map((r) => ({
+		id: r.providerId,
+		title: data.activeProviders.find((p) => p.id === r.providerId)?.title ?? r.providerId
+	}));
+
+	$: {
+		addressRows;
+		const ids = portalOptionsForPreview.map((p) => p.id);
+		if (!previewPortal || !ids.includes(previewPortal)) {
+			previewPortal = ids[0] ?? '';
+		}
+	}
+
+	function capitalizeProviderId(id: string): string {
+		return id ? id.charAt(0).toUpperCase() + id.slice(1) : id;
+	}
+
+	function addAddressRow() {
+		const pid = addProviderId.trim();
+		const rec = addReceiver.trim();
+		if (!pid || !rec) return;
+		if (addressRows.some((r) => r.providerId === pid)) return;
+		addressRows = [...addressRows, { providerId: pid, receiver: rec }];
+		addReceiver = '';
+	}
+
+	function removeAddressRow(index: number) {
+		addressRows = addressRows.filter((_, i) => i !== index);
+	}
+
+	function moveAddressRow(index: number, delta: number) {
+		const j = index + delta;
+		if (j < 0 || j >= addressRows.length) return;
+		const next = [...addressRows];
+		[next[index], next[j]] = [next[j], next[index]];
+		addressRows = next;
 	}
 
 	$: if (!wh.trim()) {
@@ -82,7 +124,10 @@
 
 	function collectPayload() {
 		return {
-			address,
+			addressBookRows: addressRows.map((r) => ({
+				providerId: r.providerId,
+				receiver: r.receiver
+			})),
 			currency,
 			amount,
 			dl,
@@ -111,7 +156,6 @@
 	}
 
 	async function generateEmbed() {
-		copied = false;
 		formError = '';
 		fieldErrors = {};
 		snippet = '';
@@ -136,8 +180,10 @@
 
 		snippet = buildLinkEmbedFormHtml({
 			linkAction,
-			providers: data.activeProviders.map((p) => ({ id: p.id, title: p.title })),
-			selectedPortalId: defaultEmbedPortal.trim() || undefined,
+			portalOptions: addressRows.map((r) => ({
+				id: r.providerId,
+				title: data.activeProviders.find((p) => p.id === r.providerId)?.title ?? r.providerId
+			})),
 			fields: {
 				address: d.address,
 				currency: d.currency,
@@ -165,17 +211,14 @@
 		});
 	}
 
-	async function copySnippet() {
+	function copySnippet() {
 		if (!browser || !snippet) return;
-		try {
-			await navigator.clipboard.writeText(snippet);
-			copied = true;
-			setTimeout(() => {
-				copied = false;
-			}, 2000);
-		} catch {
-			formError = t('content.generatorPage.copyFailed', $LL);
-		}
+		const ll = get(LL);
+		copyToClipboard(
+			snippet,
+			t('content.generatorPage.copied', ll),
+			t('content.generatorPage.copyFailed', ll)
+		);
 	}
 
 	function err(name: string): string {
@@ -218,22 +261,121 @@
 
 				<div class="space-y-4">
 					<div>
-						<label for="gen-address" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
-							>{t('content.generatorPage.fieldAddress', $LL)}</label
+						<span class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
+							>{t('content.generatorPage.fieldAddress', $LL)}</span
 						>
-						<input
-							id="gen-address"
-							bind:value={address}
-							type="text"
-							autocomplete="off"
-							class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-gray-900 outline-none focus:border-indigo-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-						/>
-						<p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+						<p class="mb-3 text-xs text-gray-500 dark:text-gray-400">
 							{t('content.generatorPage.fieldAddressHint', $LL)}
 						</p>
-						{#if err('address')}
-							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('address')}</p>
+						<div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
+							<table class="w-full min-w-[320px] border-collapse text-left text-sm">
+								<thead>
+									<tr class="border-b border-slate-200 bg-slate-50 dark:border-slate-600 dark:bg-slate-800/80">
+										<th class="px-3 py-2 font-medium text-gray-700 dark:text-gray-300"
+											>{t('content.generatorPage.addressBookProviderColumn', $LL)}</th
+										>
+										<th class="px-3 py-2 font-medium text-gray-700 dark:text-gray-300"
+											>{t('content.generatorPage.addressBookReceiverColumn', $LL)}</th
+										>
+										<th class="w-28 px-2 py-2 font-medium text-gray-700 dark:text-gray-300"></th>
+									</tr>
+								</thead>
+								<tbody>
+									{#if addressRows.length === 0}
+										<tr>
+											<td colspan="3" class="px-3 py-4 text-center text-gray-500 dark:text-gray-400">
+												{t('content.generatorPage.addressBookEmpty', $LL)}
+											</td>
+										</tr>
+									{:else}
+										{#each addressRows as row, i (row.providerId)}
+											<tr class="border-b border-slate-100 last:border-0 dark:border-slate-700/80">
+												<td class="px-3 py-2 align-middle font-medium text-gray-900 dark:text-white">
+													{capitalizeProviderId(row.providerId)}
+												</td>
+												<td class="max-w-[200px] truncate px-3 py-2 align-middle text-gray-800 dark:text-gray-200" title={row.receiver}>
+													{row.receiver}
+												</td>
+												<td class="px-1 py-1 align-middle">
+													<div class="flex flex-wrap items-center justify-end gap-0.5">
+														<button
+															type="button"
+															class="rounded p-1.5 text-gray-600 hover:bg-slate-100 disabled:opacity-30 dark:text-gray-400 dark:hover:bg-slate-700"
+															disabled={i === 0}
+															onclick={() => moveAddressRow(i, -1)}
+															aria-label={t('content.generatorPage.addressBookMoveUp', $LL)}
+														>
+															<ChevronUp class="size-4" aria-hidden="true" />
+														</button>
+														<button
+															type="button"
+															class="rounded p-1.5 text-gray-600 hover:bg-slate-100 disabled:opacity-30 dark:text-gray-400 dark:hover:bg-slate-700"
+															disabled={i === addressRows.length - 1}
+															onclick={() => moveAddressRow(i, 1)}
+															aria-label={t('content.generatorPage.addressBookMoveDown', $LL)}
+														>
+															<ChevronDown class="size-4" aria-hidden="true" />
+														</button>
+														<button
+															type="button"
+															class="rounded p-1.5 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
+															onclick={() => removeAddressRow(i)}
+															aria-label={t('content.generatorPage.addressBookDelete', $LL)}
+														>
+															<Trash2 class="size-4" aria-hidden="true" />
+														</button>
+													</div>
+												</td>
+											</tr>
+										{/each}
+									{/if}
+								</tbody>
+							</table>
+						</div>
+						{#if fieldErrors.addressBookRows?.length}
+							{#each fieldErrors.addressBookRows as msg (msg)}
+								<p class="mt-1 text-sm text-red-600 dark:text-red-400">{msg}</p>
+							{/each}
 						{/if}
+						<div class="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-end">
+							<div class="min-w-0 flex-1 sm:max-w-[200px]">
+								<label for="gen-add-provider" class="mb-1 block text-xs text-gray-600 dark:text-gray-400"
+									>{t('content.generatorPage.addressBookPickProvider', $LL)}</label
+								>
+								<select
+									id="gen-add-provider"
+									bind:value={addProviderId}
+									disabled={!providersAvailableToAdd.length}
+									class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+								>
+									{#each providersAvailableToAdd as p (p.id)}
+										<option value={p.id}>{p.title}</option>
+									{/each}
+								</select>
+							</div>
+							<div class="min-w-0 flex-[2]">
+								<label for="gen-add-receiver" class="mb-1 block text-xs text-gray-600 dark:text-gray-400"
+									>{t('content.generatorPage.addressBookReceiverColumn', $LL)}</label
+								>
+								<input
+									id="gen-add-receiver"
+									bind:value={addReceiver}
+									type="text"
+									autocomplete="off"
+									placeholder={t('content.generatorPage.addressBookReceiverPlaceholder', $LL)}
+									class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+								/>
+							</div>
+							<button
+								type="button"
+								class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-gray-800 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+								disabled={!addProviderId || !addReceiver.trim() || !providersAvailableToAdd.length}
+								onclick={addAddressRow}
+							>
+								<Plus class="size-4" aria-hidden="true" />
+								{t('content.generatorPage.addressBookAdd', $LL)}
+							</button>
+						</div>
 					</div>
 					<div>
 						<label for="gen-currency" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -251,44 +393,21 @@
 							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('currency')}</p>
 						{/if}
 					</div>
-				</div>
-
-				<fieldset class="space-y-2 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
-					<legend class="px-1 text-sm font-medium text-gray-700 dark:text-gray-300">
-						{t('content.generatorPage.sectionEmbed', $LL)}
-					</legend>
 					<div>
-						<label for="gen-embed-lang" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+						<label for="gen-embed-lang" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
 							>{t('content.generatorPage.fieldLanguage', $LL)}</label
 						>
 						<select
 							id="gen-embed-lang"
 							bind:value={embedLang}
-							class="w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-gray-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+							class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-gray-900 outline-none focus:border-indigo-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
 						>
 							{#each data.localeOptions as lo (lo.code)}
 								<option value={lo.code}>{lo.name}</option>
 							{/each}
 						</select>
 					</div>
-					<div>
-						<label for="gen-default-portal" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
-							>{t('content.generatorPage.fieldDefaultProvider', $LL)}</label
-						>
-						<select
-							id="gen-default-portal"
-							bind:value={defaultEmbedPortal}
-							class="w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-gray-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-						>
-							<option value="">{t('content.generatorPage.defaultProviderPingOption', $LL)}</option>
-							{#each providersSorted as p (p.id)}
-								{#if p.id !== DEFAULT_EMBED_PORTAL_ID}
-									<option value={p.id}>{p.title}</option>
-								{/if}
-							{/each}
-						</select>
-					</div>
-				</fieldset>
+				</div>
 
 				<fieldset class="space-y-4 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
 					<legend class="px-1 text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -520,7 +639,7 @@
 											class="w-full cursor-context-menu appearance-none border-0 bg-transparent py-1 pr-7 text-sm font-bold text-slate-900 focus:outline-none focus:ring-0"
 											aria-label={t('content.generatorPage.paymentVia', embedPreviewLL)}
 										>
-											{#each providersSorted as p (p.id)}
+											{#each portalOptionsForPreview as p (p.id)}
 												<option value={p.id}>{p.title}</option>
 											{/each}
 										</select>
@@ -556,11 +675,11 @@
 							><code>{snippet}</code></pre>
 							<button
 								type="button"
-								class="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+								class="flex w-full items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
 								onclick={copySnippet}
 							>
-								<Copy class="size-4" aria-hidden="true" />
-								{copied ? t('content.generatorPage.copied', $LL) : t('content.generatorPage.copy', $LL)}
+								<Copy class="size-4 shrink-0" aria-hidden="true" />
+								{t('content.generatorPage.copy', $LL)}
 							</button>
 						</div>
 					{:else}
