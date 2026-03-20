@@ -37,7 +37,7 @@ export type LinkEmbedFieldValues = {
 export type LinkEmbedSnippetLabels = {
 	brandName: string;
 	paymentVia: string;
-	/** "Payment" or "Donation" (typically from `fields.donate`). */
+	/** “Pay” or “Donate” (plus optional amount text from the generator). */
 	buttonLabel: string;
 };
 

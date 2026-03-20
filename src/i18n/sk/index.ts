@@ -154,8 +154,9 @@ const skPartial: DeepPartial<Translation> = {
 		},
 		generatorPage: {
 			paymentVia: 'Platba cez',
-			buttonPayment: 'Platba',
-			buttonDonation: 'Dar'
+			buttonPayment: 'Zaplatiť',
+			buttonDonation: 'Darovať',
+			buttonPayWithReceiving: 's {currency}'
 		}
 	}
 };

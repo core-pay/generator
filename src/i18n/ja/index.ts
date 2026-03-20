@@ -149,8 +149,9 @@ const jaPartial: DeepPartial<Translation> = {
 		},
 		generatorPage: {
 			paymentVia: '支払い先',
-			buttonPayment: '支払い',
-			buttonDonation: '寄付',
+			buttonPayment: '支払う',
+			buttonDonation: '寄付する',
+			buttonPayWithReceiving: '{currency}で受け取り',
 			fieldAddress: '受取アドレス',
 			fieldAddressHint:
 				'各行で有効なプロバイダーと、そのプロバイダーに登録済みの受取ウォレットまたはクライアント ID を紐づけます。行の並びが埋め込みのデフォルトとドロップダウン順になります。',

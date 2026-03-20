@@ -149,8 +149,9 @@ const thPartial: DeepPartial<Translation> = {
 		},
 		generatorPage: {
 			paymentVia: 'ชำระผ่าน',
-			buttonPayment: 'ชำระเงิน',
-			buttonDonation: 'บริจาค'
+			buttonPayment: 'จ่าย',
+			buttonDonation: 'บริจาค',
+			buttonPayWithReceiving: 'ด้วย {currency}'
 		}
 	}
 };

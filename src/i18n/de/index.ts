@@ -123,8 +123,9 @@ const dePartial: DeepPartial<Translation> = {
 		},
 		generatorPage: {
 			paymentVia: 'Zahlung über',
-			buttonPayment: 'Zahlung',
-			buttonDonation: 'Spende'
+			buttonPayment: 'Zahlen',
+			buttonDonation: 'Spenden',
+			buttonPayWithReceiving: 'mit {currency}'
 		}
 	}
 };

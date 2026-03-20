@@ -8,6 +8,7 @@
 	import { buildLinkEmbedFormHtml } from '$lib/helpers/linkEmbedSnippet';
 	import { get } from 'svelte/store';
 	import { getLLForLocale, LL, pathWithLocale, t, type LLType } from '$lib/helpers/i18n';
+	import { formatPaymentEmbedButtonLabel } from '$lib/helpers/paymentButtonLabel';
 	import { getSiteConfig } from '$lib/helpers/siteConfig';
 	import {
 		composeRcValue,
@@ -217,9 +218,14 @@
 			labels: {
 				brandName: t('content.generatorPage.brandName', ll),
 				paymentVia: t('content.generatorPage.paymentVia', ll),
-				buttonLabel: d.donate
-					? t('content.generatorPage.buttonDonation', ll)
-					: t('content.generatorPage.buttonPayment', ll)
+				buttonLabel: embedButtonLabel(
+					ll,
+					!!d.donate,
+					d.amount ?? '',
+					d.currency,
+					d.fiat ?? '',
+					resolvedLang
+				)
 			}
 		});
 	}
@@ -238,9 +244,36 @@
 		return fieldErrors[name]?.[0] ?? '';
 	}
 
-	$: previewButtonLabel = donate
-		? t('content.generatorPage.buttonDonation', embedPreviewLL)
-		: t('content.generatorPage.buttonPayment', embedPreviewLL);
+	function embedButtonLabel(
+		ll: LLType,
+		donateFlag: boolean,
+		amountStr: string,
+		currencyStr: string,
+		fiatStr: string,
+		embedLocaleCode: string
+	): string {
+		const base = donateFlag
+			? t('content.generatorPage.buttonDonation', ll)
+			: t('content.generatorPage.buttonPayment', ll);
+		return formatPaymentEmbedButtonLabel({
+			baseLabel: base,
+			embedLocaleCode,
+			amount: amountStr,
+			currency: currencyStr,
+			fiat: fiatStr,
+			withReceivingCurrency: (recv) =>
+				t('content.generatorPage.buttonPayWithReceiving', ll, { currency: recv })
+		});
+	}
+
+	$: previewButtonLabel = embedButtonLabel(
+		embedPreviewLL,
+		donate,
+		amount,
+		currency,
+		fiat,
+		resolveEmbedLangCode()
+	);
 </script>
 
 <svelte:head>

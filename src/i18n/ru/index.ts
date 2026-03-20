@@ -154,8 +154,9 @@ const ruPartial: DeepPartial<Translation> = {
 		},
 		generatorPage: {
 			paymentVia: 'Оплата через',
-			buttonPayment: 'Оплата',
-			buttonDonation: 'Пожертвование'
+			buttonPayment: 'Оплатить',
+			buttonDonation: 'Пожертвовать',
+			buttonPayWithReceiving: 'в {currency}'
 		}
 	}
 };

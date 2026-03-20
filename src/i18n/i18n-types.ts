@@ -551,13 +551,18 @@ type RootTranslation = {
 			 */
 			paymentVia: string
 			/**
-			 * P​a​y​m​e​n​t
+			 * P​a​y
 			 */
 			buttonPayment: string
 			/**
-			 * D​o​n​a​t​i​o​n
+			 * D​o​n​a​t​e
 			 */
 			buttonDonation: string
+			/**
+			 * w​i​t​h​ ​{​c​u​r​r​e​n​c​y​}
+			 * @param {unknown} currency
+			 */
+			buttonPayWithReceiving: RequiredParams<'currency'>
 			/**
 			 * R​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s​e​s
 			 */
@@ -1244,13 +1249,17 @@ export type TranslationFunctions = {
 			 */
 			paymentVia: () => LocalizedString
 			/**
-			 * Payment
+			 * Pay
 			 */
 			buttonPayment: () => LocalizedString
 			/**
-			 * Donation
+			 * Donate
 			 */
 			buttonDonation: () => LocalizedString
+			/**
+			 * with {currency}
+			 */
+			buttonPayWithReceiving: (arg: { currency: unknown }) => LocalizedString
 			/**
 			 * Receiving addresses
 			 */

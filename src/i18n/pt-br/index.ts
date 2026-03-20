@@ -128,8 +128,9 @@ const ptBRPartial: DeepPartial<Translation> = {
 		},
 		generatorPage: {
 			paymentVia: 'Pagamento via',
-			buttonPayment: 'Pagamento',
-			buttonDonation: 'Doação',
+			buttonPayment: 'Pagar',
+			buttonDonation: 'Doar',
+			buttonPayWithReceiving: 'com {currency}',
 			fieldAddress: 'Endereços de recebimento',
 			fieldAddressHint:
 				'Cada linha associa um provedor ativo a uma carteira ou ID de cliente já existente nesse provedor. A ordem define o padrão e a ordem no menu do embed.',

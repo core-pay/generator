@@ -173,8 +173,9 @@ const en: Translation = {
 			copyFailed: "Could not copy to the clipboard.",
 			brandName: "CorePay",
 			paymentVia: "Payment via",
-			buttonPayment: "Payment",
-			buttonDonation: "Donation",
+			buttonPayment: "Pay",
+			buttonDonation: "Donate",
+			buttonPayWithReceiving: "with {currency}",
 			fieldAddress: "Receiving addresses",
 			fieldAddressHint:
 				"Each row ties one active provider to a receiver wallet or client ID that must already exist at that provider. Reorder rows to set the default portal and dropdown order in the embed.",

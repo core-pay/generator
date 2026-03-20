@@ -149,8 +149,9 @@ const esPartial: DeepPartial<Translation> = {
 		},
 		generatorPage: {
 			paymentVia: 'Pago mediante',
-			buttonPayment: 'Pago',
-			buttonDonation: 'Donación'
+			buttonPayment: 'Pagar',
+			buttonDonation: 'Donar',
+			buttonPayWithReceiving: 'con {currency}'
 		}
 	}
 };

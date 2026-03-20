@@ -121,8 +121,9 @@ const zhCNPartial: DeepPartial<Translation> = {
 		},
 		generatorPage: {
 			paymentVia: '支付渠道',
-			buttonPayment: '付款',
-			buttonDonation: '捐赠'
+			buttonPayment: '支付',
+			buttonDonation: '捐赠',
+			buttonPayWithReceiving: '以{currency}收款'
 		}
 	}
 };
