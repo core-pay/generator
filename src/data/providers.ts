@@ -8,7 +8,10 @@ export type Provider = {
 	description: string;
 	/** Logo image URL (https) or site-root path e.g. `/img/providers/foo.svg` */
 	icon: string;
+	/** URL, required */
 	url: string;
+	/** Payment URL, default is `url` */
+	paymentUrl?: string;
 	/** When true, listing is shown as inactive (default false if omitted) */
 	suspended?: boolean;
 	/** ISO date `YYYY-MM-DD`; inactive after that calendar day (local). Omit or `null` for no expiry */
@@ -25,6 +28,7 @@ export const providers: Provider[] = [
 			'🇨🇭 Swiss-based hybrid exchange for cryptocurrencies and traditional payment methods.',
 		icon: 'https://corecdn.info/mark/64/ping.svg',
 		url: 'https://app.ping.exchange',
+		paymentUrl: 'https://app.ping.exchange',
 		refId: 'ref-code=spjSUXQo'
 	}
 ];
