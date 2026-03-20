@@ -15,8 +15,11 @@ export function escapeHtmlText(s: string): string {
 export type LinkEmbedFieldValues = {
 	address: string;
 	currency: string;
-	/** Baked in from generator settings; submitted as hidden `lang`. */
-	lang: string;
+	/**
+	 * Optional UI locale for `/link` and the payment app redirect. Omit when English: `/link` defaults to `en`
+	 * (same as `resolveLinkLangParam` when `lang` is missing).
+	 */
+	lang?: string;
 	amount?: string;
 	dl?: string;
 	fiat?: string;
@@ -61,7 +64,7 @@ export function buildLinkEmbedFormHtml(opts: {
 
 	add('address', fields.address);
 	add('currency', fields.currency);
-	add('lang', fields.lang);
+	if (fields.lang?.trim()) add('lang', fields.lang.trim());
 	if (fields.amount) add('amount', fields.amount);
 	if (fields.dl) add('dl', fields.dl);
 	if (fields.fiat) add('fiat', fields.fiat);

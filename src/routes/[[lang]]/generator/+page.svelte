@@ -193,7 +193,7 @@
 			fields: {
 				address: d.address,
 				currency: d.currency,
-				lang: resolvedLang,
+				...(resolvedLang.toLowerCase() !== 'en' ? { lang: resolvedLang } : {}),
 				amount: d.amount,
 				dl: d.dl,
 				fiat: d.fiat,
