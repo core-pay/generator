@@ -303,6 +303,112 @@ type RootTranslation = {
 		poweredBy: string
 	}
 	modules: {
+		support: {
+			/**
+			 * S​u​p​p​o​r​t
+			 */
+			title: string
+			/**
+			 * S​u​p​p​o​r​t​ ​T​y​p​e
+			 */
+			supportType: string
+			/**
+			 * A​s​k​ ​A​I
+			 */
+			askAI: string
+			/**
+			 * C​r​e​a​t​e​ ​T​i​c​k​e​t
+			 */
+			createTicket: string
+			/**
+			 * S​u​b​j​e​c​t
+			 */
+			subject: string
+			/**
+			 * Q​u​e​s​t​i​o​n
+			 */
+			question: string
+			/**
+			 * C​o​r​e​ ​I​D
+			 */
+			coreId: string
+			/**
+			 * F​o​l​l​o​w​-​u​p​ ​Q​u​e​s​t​i​o​n
+			 */
+			followUpQuestion: string
+			/**
+			 * A​s​k​ ​y​o​u​r​ ​q​u​e​s​t​i​o​n​…
+			 */
+			askYourQuestion: string
+			/**
+			 * S​e​n​d
+			 */
+			send: string
+			/**
+			 * P​r​o​c​e​s​s​i​n​g​…
+			 */
+			processing: string
+			/**
+			 * S​e​n​d​ ​T​i​c​k​e​t​ ​b​y​ ​E​m​a​i​l
+			 */
+			sendTicketByEmail: string
+			/**
+			 * A​I​ ​R​e​s​p​o​n​s​e
+			 */
+			aiResponse: string
+			errors: {
+				/**
+				 * P​l​e​a​s​e​ ​e​n​t​e​r​ ​y​o​u​r​ ​q​u​e​s​t​i​o​n
+				 */
+				pleaseEnterYourQuestion: string
+				/**
+				 * A​I​ ​s​e​r​v​i​c​e​ ​i​s​ ​n​o​t​ ​a​v​a​i​l​a​b​l​e
+				 */
+				aiServiceNotAvailable: string
+				/**
+				 * S​u​p​p​o​r​t​ ​e​m​a​i​l​ ​i​s​ ​n​o​t​ ​c​o​n​f​i​g​u​r​e​d
+				 */
+				supportEmailNotConfigured: string
+				/**
+				 * A​n​ ​e​r​r​o​r​ ​o​c​c​u​r​r​e​d​ ​w​h​i​l​e​ ​a​s​k​i​n​g​ ​A​I
+				 */
+				anErrorOccurredWhileAskingAI: string
+				/**
+				 * F​a​i​l​e​d​ ​t​o​ ​g​e​t​ ​A​I​ ​r​e​s​p​o​n​s​e
+				 */
+				failedToGetAIResponse: string
+				/**
+				 * S​u​p​p​o​r​t​ ​i​s​ ​n​o​t​ ​a​v​a​i​l​a​b​l​e
+				 */
+				supportIsNotAvailable: string
+				/**
+				 * P​l​e​a​s​e​ ​e​n​t​e​r​ ​a​ ​v​a​l​i​d​ ​C​o​r​e​ ​I​D
+				 */
+				coreIdError: string
+			}
+			subjects: {
+				/**
+				 * G​e​n​e​r​a​l​ ​I​n​q​u​i​r​y
+				 */
+				general: string
+				/**
+				 * A​c​c​o​u​n​t​ ​I​n​q​u​i​r​y
+				 */
+				account: string
+				/**
+				 * T​e​c​h​n​i​c​a​l​ ​Q​u​e​s​t​i​o​n
+				 */
+				technical: string
+				/**
+				 * P​r​o​v​i​d​e​r​ ​l​i​s​t​i​n​g
+				 */
+				providerListing: string
+				/**
+				 * O​t​h​e​r
+				 */
+				other: string
+			}
+		}
 	}
 	content: {
 		providersPage: {
@@ -338,8 +444,26 @@ type RootTranslation = {
 			 * A​p​p​l​y​ ​a​s​ ​p​r​o​v​i​d​e​r
 			 */
 			ctaButton: string
+			/**
+			 * S​u​s​p​e​n​d​e​d
+			 */
+			badgeSuspended: string
+			/**
+			 * E​x​p​i​r​e​d
+			 */
+			badgeExpired: string
 			providers: {
 			}
+		}
+		supportPage: {
+			/**
+			 * S​u​p​p​o​r​t​ ​—​ ​C​o​r​e​P​a​y
+			 */
+			metaTitle: string
+			/**
+			 * G​e​t​ ​h​e​l​p​ ​w​i​t​h​ ​C​o​r​e​P​a​y​—​a​s​k​ ​A​I​ ​f​o​r​ ​a​n​s​w​e​r​s​ ​o​r​ ​s​e​n​d​ ​a​ ​s​u​p​p​o​r​t​ ​r​e​q​u​e​s​t​ ​b​y​ ​e​m​a​i​l​.
+			 */
+			metaDescription: string
 		}
 	}
 }
@@ -626,6 +750,112 @@ export type TranslationFunctions = {
 		poweredBy: () => LocalizedString
 	}
 	modules: {
+		support: {
+			/**
+			 * Support
+			 */
+			title: () => LocalizedString
+			/**
+			 * Support Type
+			 */
+			supportType: () => LocalizedString
+			/**
+			 * Ask AI
+			 */
+			askAI: () => LocalizedString
+			/**
+			 * Create Ticket
+			 */
+			createTicket: () => LocalizedString
+			/**
+			 * Subject
+			 */
+			subject: () => LocalizedString
+			/**
+			 * Question
+			 */
+			question: () => LocalizedString
+			/**
+			 * Core ID
+			 */
+			coreId: () => LocalizedString
+			/**
+			 * Follow-up Question
+			 */
+			followUpQuestion: () => LocalizedString
+			/**
+			 * Ask your question…
+			 */
+			askYourQuestion: () => LocalizedString
+			/**
+			 * Send
+			 */
+			send: () => LocalizedString
+			/**
+			 * Processing…
+			 */
+			processing: () => LocalizedString
+			/**
+			 * Send Ticket by Email
+			 */
+			sendTicketByEmail: () => LocalizedString
+			/**
+			 * AI Response
+			 */
+			aiResponse: () => LocalizedString
+			errors: {
+				/**
+				 * Please enter your question
+				 */
+				pleaseEnterYourQuestion: () => LocalizedString
+				/**
+				 * AI service is not available
+				 */
+				aiServiceNotAvailable: () => LocalizedString
+				/**
+				 * Support email is not configured
+				 */
+				supportEmailNotConfigured: () => LocalizedString
+				/**
+				 * An error occurred while asking AI
+				 */
+				anErrorOccurredWhileAskingAI: () => LocalizedString
+				/**
+				 * Failed to get AI response
+				 */
+				failedToGetAIResponse: () => LocalizedString
+				/**
+				 * Support is not available
+				 */
+				supportIsNotAvailable: () => LocalizedString
+				/**
+				 * Please enter a valid Core ID
+				 */
+				coreIdError: () => LocalizedString
+			}
+			subjects: {
+				/**
+				 * General Inquiry
+				 */
+				general: () => LocalizedString
+				/**
+				 * Account Inquiry
+				 */
+				account: () => LocalizedString
+				/**
+				 * Technical Question
+				 */
+				technical: () => LocalizedString
+				/**
+				 * Provider listing
+				 */
+				providerListing: () => LocalizedString
+				/**
+				 * Other
+				 */
+				other: () => LocalizedString
+			}
+		}
 	}
 	content: {
 		providersPage: {
@@ -661,8 +891,26 @@ export type TranslationFunctions = {
 			 * Apply as provider
 			 */
 			ctaButton: () => LocalizedString
+			/**
+			 * Suspended
+			 */
+			badgeSuspended: () => LocalizedString
+			/**
+			 * Expired
+			 */
+			badgeExpired: () => LocalizedString
 			providers: {
 			}
+		}
+		supportPage: {
+			/**
+			 * Support — CorePay
+			 */
+			metaTitle: () => LocalizedString
+			/**
+			 * Get help with CorePay—ask AI for answers or send a support request by email.
+			 */
+			metaDescription: () => LocalizedString
 		}
 	}
 }

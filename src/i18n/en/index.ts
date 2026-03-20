@@ -91,7 +91,39 @@ const en: Translation = {
 		poweredBy: "Powered by MOTA"
 	},
 
-	modules: {},
+	modules: {
+		support: {
+			title: "Support",
+			supportType: "Support Type",
+			askAI: "Ask AI",
+			createTicket: "Create Ticket",
+			subject: "Subject",
+			question: "Question",
+			coreId: "Core ID",
+			followUpQuestion: "Follow-up Question",
+			askYourQuestion: "Ask your question…",
+			send: "Send",
+			processing: "Processing…",
+			sendTicketByEmail: "Send Ticket by Email",
+			aiResponse: "AI Response",
+			errors: {
+				pleaseEnterYourQuestion: "Please enter your question",
+				aiServiceNotAvailable: "AI service is not available",
+				supportEmailNotConfigured: "Support email is not configured",
+				anErrorOccurredWhileAskingAI: "An error occurred while asking AI",
+				failedToGetAIResponse: "Failed to get AI response",
+				supportIsNotAvailable: "Support is not available",
+				coreIdError: "Please enter a valid Core ID"
+			},
+			subjects: {
+				general: "General Inquiry",
+				account: "Account Inquiry",
+				technical: "Technical Question",
+				providerListing: "Provider listing",
+				other: "Other"
+			}
+		}
+	},
 
 	content: {
 		providersPage: {
@@ -104,7 +136,14 @@ const en: Translation = {
 			ctaText:
 				"Not listed yet? We’re always expanding the ecosystem. Reach out and we’ll review your provider application.",
 			ctaButton: "Apply as provider",
+			badgeSuspended: "Suspended",
+			badgeExpired: "Expired",
 			providers: {}
+		},
+		supportPage: {
+			metaTitle: "Support — CorePay",
+			metaDescription:
+				"Get help with CorePay—ask AI for answers or send a support request by email."
 		}
 	}
 };

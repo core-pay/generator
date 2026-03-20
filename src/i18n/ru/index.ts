@@ -93,7 +93,39 @@ const ruPartial: DeepPartial<Translation> = {
 		poweredBy: "На базе MOTA"
 	},
 
-	modules: {},
+	modules: {
+		support: {
+			title: "Поддержка",
+			supportType: "Тип поддержки",
+			askAI: "Спросить ИИ",
+			createTicket: "Создать тикет",
+			subject: "Тема",
+			question: "Вопрос",
+			coreId: "Core ID",
+			followUpQuestion: "Дополнительный вопрос",
+			askYourQuestion: "Задайте свой вопрос…",
+			send: "Отправить",
+			processing: "Обработка…",
+			sendTicketByEmail: "Отправить тикет по электронной почте",
+			aiResponse: "Ответ ИИ",
+			errors: {
+				pleaseEnterYourQuestion: "Пожалуйста, введите ваш вопрос",
+				aiServiceNotAvailable: "Сервис ИИ недоступен",
+				supportEmailNotConfigured: "Электронная почта поддержки не настроена",
+				anErrorOccurredWhileAskingAI: "Произошла ошибка при обращении к ИИ",
+				failedToGetAIResponse: "Не удалось получить ответ от ИИ",
+				supportIsNotAvailable: "Поддержка недоступна",
+				coreIdError: "Пожалуйста, введите корректный Core ID"
+			},
+			subjects: {
+				general: "Общий запрос",
+				account: "Вопрос по аккаунту",
+				technical: "Технический вопрос",
+				providerListing: "Размещение в списке провайдеров",
+				other: "Другое"
+			}
+		}
+	},
 
 	content: {
 		providersPage: {
@@ -106,12 +138,19 @@ const ruPartial: DeepPartial<Translation> = {
 			ctaText:
 				'Ещё не в списке? Мы постоянно расширяем экосистему. Напишите нам — мы рассмотрим заявку на статус провайдера.',
 			ctaButton: 'Подать заявку провайдера',
+			badgeSuspended: 'Приостановлено',
+			badgeExpired: 'Истекло',
 			providers: {
 				ping: {
 					description:
-						'Швейцарская гибридная биржа для криптовалют и традиционных способов оплаты.'
+						'🇨🇭 Швейцарская гибридная биржа для криптовалют и традиционных способов оплаты.'
 				}
 			}
+		},
+		supportPage: {
+			metaTitle: 'Поддержка — CorePay',
+			metaDescription:
+				'Помощь по CorePay—спросите ИИ или отправьте запрос в поддержку по электронной почте.'
 		}
 	}
 };

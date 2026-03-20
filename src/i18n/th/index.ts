@@ -88,7 +88,39 @@ const thPartial: DeepPartial<Translation> = {
 		poweredBy: "ขับเคลื่อนโดย MOTA"
 	},
 
-	modules: {},
+	modules: {
+		support: {
+			title: "การสนับสนุน",
+			supportType: "ประเภทการสนับสนุน",
+			askAI: "ถาม AI",
+			createTicket: "สร้างตั๋ว",
+			subject: "หัวข้อ",
+			question: "คำถาม",
+			coreId: "Core ID",
+			followUpQuestion: "คำถามติดตาม",
+			askYourQuestion: "พิมพ์คำถามของคุณ…",
+			send: "ส่ง",
+			processing: "กำลังดำเนินการ…",
+			sendTicketByEmail: "ส่งตั๋วทางอีเมล",
+			aiResponse: "คำตอบจาก AI",
+			errors: {
+				pleaseEnterYourQuestion: "กรุณากรอกคำถามของคุณ",
+				aiServiceNotAvailable: "บริการ AI ไม่พร้อมใช้งาน",
+				supportEmailNotConfigured: "ยังไม่ได้ตั้งค่าอีเมลฝ่ายสนับสนุน",
+				anErrorOccurredWhileAskingAI: "เกิดข้อผิดพลาดขณะสอบถาม AI",
+				failedToGetAIResponse: "ไม่สามารถรับคำตอบจาก AI ได้",
+				supportIsNotAvailable: "การสนับสนุนไม่พร้อมใช้งาน",
+				coreIdError: "กรุณากรอก Core ID ที่ถูกต้อง"
+			},
+			subjects: {
+				general: "สอบถามทั่วไป",
+				account: "สอบถามบัญชี",
+				technical: "คำถามด้านเทคนิค",
+				providerListing: "รายชื่อผู้ให้บริการ",
+				other: "อื่นๆ"
+			}
+		}
+	},
 
 	content: {
 		providersPage: {
@@ -101,12 +133,19 @@ const thPartial: DeepPartial<Translation> = {
 			ctaText:
 				'ยังไม่อยู่ในรายการ? เราขยายระบบนิเวศอยู่เสมอ ติดต่อเราเพื่อให้เราพิจารณาคำขอเป็นผู้ให้บริการ',
 			ctaButton: 'สมัครเป็นผู้ให้บริการ',
+			badgeSuspended: 'ระงับชั่วคราว',
+			badgeExpired: 'หมดอายุ',
 			providers: {
 				ping: {
 					description:
-						'ตลาดแลกเปลี่ยนแบบไฮบริดในสวิตเซอร์แลนด์สำหรับสินทรัพย์ดิจิทัลและวิธีชำระเงินแบบดั้งเดิม'
+						'🇨🇭 ตลาดแลกเปลี่ยนแบบไฮบริดในสวิตเซอร์แลนด์สำหรับสินทรัพย์ดิจิทัลและวิธีชำระเงินแบบดั้งเดิม'
 				}
 			}
+		},
+		supportPage: {
+			metaTitle: 'การสนับสนุน — CorePay',
+			metaDescription:
+				'ขอความช่วยเหลือเกี่ยวกับ CorePay—ถาม AI หรือส่งคำขอสนับสนุนทางอีเมล'
 		}
 	}
 };

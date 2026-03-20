@@ -1,12 +1,51 @@
 <script lang="ts">
 	import { ArrowUpRight } from 'lucide-svelte';
-	import { providers } from '$data/providers';
+	import { providers, type Provider } from '$data/providers';
 	import { LL, t, type LLType } from '$lib/helpers/i18n';
+
+	function providerOutboundUrl(urlString: string, refId?: string | null): string {
+		let u: URL;
+		try {
+			u = new URL(urlString);
+		} catch {
+			if (!refId?.trim()) return urlString;
+			return urlString + (urlString.includes('?') ? '&' : '?') + refId;
+		}
+		if (refId?.trim()) {
+			const extra = new URLSearchParams(refId);
+			for (const [k, v] of extra.entries()) {
+				u.searchParams.append(k, v);
+			}
+		}
+		return u.toString();
+	}
+
+	function providerLinkLabel(urlString: string): string {
+		try {
+			const u = new URL(urlString);
+			const path = u.pathname.replace(/\/$/, '');
+			return u.hostname + path + u.search + u.hash;
+		} catch {
+			return urlString.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+		}
+	}
 
 	function providerDescription(id: string, fallback: string, ll: LLType): string {
 		const key = `content.providersPage.providers.${id}.description`;
 		const v = t(key, ll as Record<string, unknown>);
 		return v === key ? fallback : v;
+	}
+
+	type InactiveReason = 'suspended' | 'expired';
+
+	function providerInactiveReason(p: Provider): InactiveReason | null {
+		if (p.suspended === true) return 'suspended';
+		const exp = p.expiration;
+		if (exp != null && exp !== '') {
+			const today = new Date().toISOString().slice(0, 10);
+			if (today > exp) return 'expired';
+		}
+		return null;
 	}
 </script>
 
@@ -31,12 +70,34 @@
 		class="m-0 grid list-none grid-cols-1 gap-8 p-0 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-9 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-10"
 		aria-label={t('content.providersPage.listAriaLabel', $LL)}
 	>
-		{#each providers as p (p.url)}
+		{#each providers as p (p.id)}
+			{@const inactive = providerInactiveReason(p)}
 			<li
-				class="m-0 flex flex-col rounded-2xl border border-slate-300/55 bg-slate-50/95 p-6 shadow-sm transition-shadow hover:shadow-md md:rounded-[1.25rem] md:p-7 dark:border-slate-600/55 dark:bg-slate-800/40 dark:shadow-none dark:hover:shadow-xl dark:hover:shadow-black/25"
+				class="m-0 flex flex-col rounded-2xl border border-slate-300/55 bg-slate-50/95 p-6 shadow-sm transition-shadow md:rounded-[1.25rem] md:p-7 dark:border-slate-600/55 dark:bg-slate-800/40 dark:shadow-none {inactive
+					? 'border-dashed border-amber-400/60 opacity-[0.88] dark:border-amber-600/45'
+					: 'hover:shadow-md dark:hover:shadow-xl dark:hover:shadow-black/25'}"
 			>
+				{#if inactive}
+					<div class="mb-3 flex flex-wrap gap-2">
+						{#if inactive === 'suspended'}
+							<span
+								class="inline-flex rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-950 dark:bg-amber-900/40 dark:text-amber-100"
+							>
+								{t('content.providersPage.badgeSuspended', $LL)}
+							</span>
+						{:else}
+							<span
+								class="inline-flex rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-semibold text-rose-950 dark:bg-rose-900/40 dark:text-rose-100"
+							>
+								{t('content.providersPage.badgeExpired', $LL)}
+							</span>
+						{/if}
+					</div>
+				{/if}
 				<div
-					class="mb-5 box-border flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-300/40 bg-slate-100/75 md:size-16 md:rounded-2xl dark:border-slate-500/40 dark:bg-slate-950/45"
+					class="mb-5 box-border flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-300/40 bg-slate-100/75 md:size-16 md:rounded-2xl dark:border-slate-500/40 dark:bg-slate-950/45 {inactive
+						? 'grayscale'
+						: ''}"
 				>
 					<img
 						src={p.icon}
@@ -52,15 +113,26 @@
 				<p class="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-gray-600 dark:text-gray-400">
 					{providerDescription(p.id, p.description, $LL)}
 				</p>
-				<a
-					href={p.url}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="mt-5 box-border inline-flex max-w-full items-center gap-2 text-sm font-medium text-emerald-600 no-underline transition-colors hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300"
-				>
-					<span class="min-w-0 truncate">{p.url.replace(/^https?:\/\//, '')}</span>
-					<ArrowUpRight class="size-4 shrink-0 opacity-90" aria-hidden="true" />
-				</a>
+				{#if inactive}
+					<span
+						class="mt-5 inline-flex max-w-full items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-500"
+						title={inactive === 'suspended'
+							? t('content.providersPage.badgeSuspended', $LL)
+							: t('content.providersPage.badgeExpired', $LL)}
+					>
+						<span class="min-w-0 truncate">{providerLinkLabel(p.url)}</span>
+					</span>
+				{:else}
+					<a
+						href={providerOutboundUrl(p.url, p.refId)}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mt-5 box-border inline-flex max-w-full items-center gap-2 text-sm font-medium text-emerald-600 no-underline transition-colors hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300"
+					>
+						<span class="min-w-0 truncate">{providerLinkLabel(p.url)}</span>
+						<ArrowUpRight class="size-4 shrink-0 opacity-90" aria-hidden="true" />
+					</a>
+				{/if}
 			</li>
 		{/each}
 	</ul>

@@ -88,7 +88,39 @@ const esPartial: DeepPartial<Translation> = {
 		poweredBy: "Impulsado por MOTA"
 	},
 
-	modules: {},
+	modules: {
+		support: {
+			title: "Soporte",
+			supportType: "Tipo de soporte",
+			askAI: "Preguntar a la IA",
+			createTicket: "Crear ticket",
+			subject: "Asunto",
+			question: "Pregunta",
+			coreId: "Core ID",
+			followUpQuestion: "Pregunta de seguimiento",
+			askYourQuestion: "Escribe tu pregunta…",
+			send: "Enviar",
+			processing: "Procesando…",
+			sendTicketByEmail: "Enviar ticket por correo",
+			aiResponse: "Respuesta de la IA",
+			errors: {
+				pleaseEnterYourQuestion: "Introduce tu pregunta",
+				aiServiceNotAvailable: "El servicio de IA no está disponible",
+				supportEmailNotConfigured: "El correo de soporte no está configurado",
+				anErrorOccurredWhileAskingAI: "Se produjo un error al consultar la IA",
+				failedToGetAIResponse: "No se pudo obtener la respuesta de la IA",
+				supportIsNotAvailable: "El soporte no está disponible",
+				coreIdError: "Introduce un Core ID válido"
+			},
+			subjects: {
+				general: "Consulta general",
+				account: "Consulta de cuenta",
+				technical: "Pregunta técnica",
+				providerListing: "Listado de proveedores",
+				other: "Otro"
+			}
+		}
+	},
 
 	content: {
 		providersPage: {
@@ -101,12 +133,19 @@ const esPartial: DeepPartial<Translation> = {
 			ctaText:
 				'¿Aún no aparece? Ampliamos el ecosistema continuamente. Escríbanos y revisaremos su solicitud como proveedor.',
 			ctaButton: 'Solicitar ser proveedor',
+			badgeSuspended: 'Suspendido',
+			badgeExpired: 'Caducado',
 			providers: {
 				ping: {
 					description:
-						'Exchange híbrido suizo para criptomonedas y métodos de pago tradicionales.'
+						'🇨🇭 Exchange híbrido suizo para criptomonedas y métodos de pago tradicionales.'
 				}
 			}
+		},
+		supportPage: {
+			metaTitle: 'Soporte — CorePay',
+			metaDescription:
+				'Obtenga ayuda con CorePay: pregunte a la IA o envíe una solicitud de soporte por correo.'
 		}
 	}
 };

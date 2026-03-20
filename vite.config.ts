@@ -141,7 +141,21 @@ const siteConfigClient: Config = {
 	api: {
 		enabled: false
 	},
-	modules: {}
+	modules: {
+	support: {
+		enabled: true,
+		email: process.env.PUBLIC_SUPPORT_EMAIL,
+		requireCoreId: false,
+		ai: {
+			enabled: false,
+			model: "gpt-4o-mini",
+			systemMessage: "You are a helpful support assistant. Provide clear, accurate, and helpful answers.",
+			subjects: ["general", "account", "technical", "providerListing", "other"],
+			temperature: 0.4,
+			maxTokens: 150
+		}
+	}
+}
 };
 
 export default defineConfig({

@@ -93,7 +93,13 @@ const ptBRPartial: DeepPartial<Translation> = {
 		poweredBy: "Desenvolvido com MOTA"
 	},
 
-	modules: {},
+	modules: {
+		support: {
+			subjects: {
+				providerListing: "Listagem de provedores"
+			}
+		}
+	},
 
 	content: {
 		providersPage: {
@@ -106,12 +112,19 @@ const ptBRPartial: DeepPartial<Translation> = {
 			ctaText:
 				'Ainda não está na lista? Estamos sempre ampliando o ecossistema. Entre em contato para analisarmos seu cadastro como provedor.',
 			ctaButton: 'Candidatar-se como provedor',
+			badgeSuspended: 'Suspenso',
+			badgeExpired: 'Expirado',
 			providers: {
 				ping: {
 					description:
-						'Exchange híbrida suíça para criptomoedas e métodos de pagamento tradicionais.'
+						'🇨🇭 Exchange híbrida suíça para criptomoedas e métodos de pagamento tradicionais.'
 				}
 			}
+		},
+		supportPage: {
+			metaTitle: 'Suporte — CorePay',
+			metaDescription:
+				'Obtenha ajuda com o CorePay—pergunte à IA ou envie uma solicitação de suporte por e-mail.'
 		}
 	}
 };

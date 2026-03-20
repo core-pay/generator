@@ -88,7 +88,13 @@ const dePartial: DeepPartial<Translation> = {
 		poweredBy: "Powered by MOTA"
 	},
 
-	modules: {},
+	modules: {
+		support: {
+			subjects: {
+				providerListing: "Anbieterliste"
+			}
+		}
+	},
 
 	content: {
 		providersPage: {
@@ -101,12 +107,19 @@ const dePartial: DeepPartial<Translation> = {
 			ctaText:
 				'Noch nicht gelistet? Wir erweitern das Ökosystem ständig. Melden Sie sich—wir prüfen Ihre Anbieteranfrage.',
 			ctaButton: 'Als Anbieter bewerben',
+			badgeSuspended: 'Ausgesetzt',
+			badgeExpired: 'Abgelaufen',
 			providers: {
 				ping: {
 					description:
-						'Schweizer Hybridbörse für Kryptowährungen und traditionelle Zahlungsmethoden.'
+						'🇨🇭 Schweizer Hybridbörse für Kryptowährungen und traditionelle Zahlungsmethoden.'
 				}
 			}
+		},
+		supportPage: {
+			metaTitle: 'Support — CorePay',
+			metaDescription:
+				'Hilfe zu CorePay—fragen Sie die KI oder senden Sie eine Support-Anfrage per E-Mail.'
 		}
 	}
 };

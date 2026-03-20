@@ -88,7 +88,39 @@ const jaPartial: DeepPartial<Translation> = {
 		poweredBy: "Powered by MOTA"
 	},
 
-	modules: {},
+	modules: {
+		support: {
+			title: "サポート",
+			supportType: "サポートの種類",
+			askAI: "AIに質問",
+			createTicket: "チケットを作成",
+			subject: "件名",
+			question: "質問",
+			coreId: "Core ID",
+			followUpQuestion: "フォローアップの質問",
+			askYourQuestion: "質問を入力してください…",
+			send: "送信",
+			processing: "処理中…",
+			sendTicketByEmail: "メールでチケットを送る",
+			aiResponse: "AIの回答",
+			errors: {
+				pleaseEnterYourQuestion: "質問を入力してください",
+				aiServiceNotAvailable: "AIサービスは利用できません",
+				supportEmailNotConfigured: "サポート用メールが設定されていません",
+				anErrorOccurredWhileAskingAI: "AIへの問い合わせ中にエラーが発生しました",
+				failedToGetAIResponse: "AIからの応答を取得できませんでした",
+				supportIsNotAvailable: "サポートは利用できません",
+				coreIdError: "有効なCore IDを入力してください"
+			},
+			subjects: {
+				general: "一般的なお問い合わせ",
+				account: "アカウントに関するお問い合わせ",
+				technical: "技術的な質問",
+				providerListing: "プロバイダー掲載",
+				other: "その他"
+			}
+		}
+	},
 
 	content: {
 		providersPage: {
@@ -101,12 +133,19 @@ const jaPartial: DeepPartial<Translation> = {
 			ctaText:
 				'まだ掲載されていませんか？エコシステムは拡大中です。お問い合わせいただければプロバイダー申請を確認します。',
 			ctaButton: 'プロバイダーとして申し込む',
+			badgeSuspended: '停止中',
+			badgeExpired: '期限切れ',
 			providers: {
 				ping: {
 					description:
-						'暗号資産と従来の決済手段に対応するスイス拠点のハイブリッド取引所。'
+						'🇨🇭 暗号資産と従来の決済手段に対応するスイス拠点のハイブリッド取引所。'
 				}
 			}
+		},
+		supportPage: {
+			metaTitle: 'サポート — CorePay',
+			metaDescription:
+				'CorePay のサポート—AI に質問するか、メールでお問い合わせください。'
 		}
 	}
 };
