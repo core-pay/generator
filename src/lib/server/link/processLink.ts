@@ -1,6 +1,7 @@
 /// <reference types="node" />
 import { randomUUID } from 'node:crypto';
 import type { RequestEvent } from '@sveltejs/kit';
+import { getAvailableLocales } from '$lib/helpers/i18n';
 import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
 import { providerInactiveReason } from '$lib/helpers/providerStatus';
 import { LINK_DATA_JSON_MAX_LENGTH } from '$lib/validation/linkEmbedSchema';
@@ -46,6 +47,15 @@ function parseOptionalUrl(label: string, value: string | null, { allowHttpLocalh
 	}
 }
 
+/** UI / embed language; defaults to `en` when missing or not in configured locales. */
+function resolveLinkLangParam(raw: string | null): string {
+	const allowed = getAvailableLocales();
+	if (!raw?.trim()) return 'en';
+	const t = raw.trim();
+	const hit = allowed.find((c) => c.toLowerCase() === t.toLowerCase());
+	return hit ?? 'en';
+}
+
 function validateRc(rc: string | null): string | null {
 	if (rc === null || rc.trim() === '') return null;
 	const t = rc.trim().toLowerCase();
@@ -88,6 +98,7 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 	let photo: string | null = null;
 	let itemPhoto: string | null = null;
 	let wh: string | null = null;
+	const langForward = resolveLinkLangParam(sp.get('lang'));
 
 	try {
 		const addrRaw = sp.get('address')?.trim();
@@ -173,6 +184,7 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 
 	out.searchParams.set('address', address);
 	out.searchParams.set('currency', currency);
+	out.searchParams.set('lang', langForward);
 	if (amount) out.searchParams.set('amount', amount);
 	if (dlForward) out.searchParams.set('dl', dlForward);
 	if (fiat) out.searchParams.set('fiat', fiat);

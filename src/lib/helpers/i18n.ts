@@ -1,5 +1,5 @@
 import { browser } from '$app/environment';
-import { writable } from 'svelte/store';
+import { get, writable } from 'svelte/store';
 import { getStoredLocale, setStoredLocale } from '$lib/helpers/storageKeys';
 import { getSiteConfig } from '$lib/helpers/siteConfig';
 
@@ -267,6 +267,31 @@ export const loadLocaleAsync = async (localeToLoad: string) => {
 		// typesafe-i18n or i18n folder not present
 	}
 };
+
+/**
+ * Load a locale dictionary and return a plain tree for {@link t} (previews, snippets, etc.).
+ * Uses `loadedLocales` (raw strings), not `i18nObject` proxies: nested proxies do not work with
+ * `key in object` traversal in {@link t}, so keys would render literally otherwise.
+ * Unknown codes fall back to `baseLocale`. When language is disabled, returns the current `$LL` store value.
+ */
+export async function getLLForLocale(localeToApply: string): Promise<LLType> {
+	if (!config?.enabled) {
+		return get(LL) as LLType;
+	}
+	try {
+		const util = await import('../../i18n/i18n-util');
+		const utilAsync = await import('../../i18n/i18n-util.async');
+		const loc = util.isLocale(localeToApply) ? localeToApply : util.baseLocale;
+		await utilAsync.loadLocaleAsync(loc);
+		const dict = util.loadedLocales[loc];
+		if (dict && typeof dict === 'object' && Object.keys(dict as object).length > 0) {
+			return dict as unknown as LLType;
+		}
+		return get(LL) as LLType;
+	} catch {
+		return get(LL) as LLType;
+	}
+}
 
 // Layout load function for i18n
 // - Preloads the active locale dictionary and the default (base) locale

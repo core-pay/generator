@@ -25,7 +25,7 @@ npm run dev
 
 `GET /link` validates query parameters, forwards **`address` unchanged**, merges the provider `refId` from [`src/data/providers.ts`](src/data/providers.ts), appends a hyphen-free UUID as `payment-id`, and **302 redirects** to the provider `paymentUrl` (or `url`).
 
-Query parameters (URL-decoded by the server): **`portal`** (provider id, required), **`address`**, **`currency`** (required, lowercased), optional **`amount`**, **`dl`**, **`fiat`**, **`donate`**, **`rc`**, **`swap`**, **`org`** (≤25 chars), **`item`** (≤40 chars), **`wh`** (webhook URL), **`data`** (JSON object: validated, keys sorted alphabetically at every level, minified via `canonicalJson`, **≤250 characters** in that form; forwarded in the redirect URL with normal **query encoding**), **`photo`**, **`item-photo`**. Internal-only: **`portal`** and **`wh`** are not forwarded to the payment app.
+Query parameters (URL-decoded by the server): **`portal`** (provider id, required), **`address`**, **`currency`** (required, lowercased), optional **`lang`** (UI / locale hint for the payment app: must be a configured site locale or it falls back to **`en`**; always forwarded on the redirect), optional **`amount`**, **`dl`**, **`fiat`**, **`donate`**, **`rc`**, **`swap`**, **`org`** (≤25 chars), **`item`** (≤40 chars), **`wh`** (webhook URL), **`data`** (JSON object: validated, keys sorted alphabetically at every level, minified via `canonicalJson`, **≤250 characters** in that form; forwarded in the redirect URL with normal **query encoding**), **`photo`**, **`item-photo`**. Internal-only: **`portal`** and **`wh`** are not forwarded to the payment app.
 
 - **`dl`**: if the numeric value is ≤ `400`, it is treated as minutes-from-now and forwarded unchanged; if greater, it is treated as a Unix deadline (seconds if `< 1e12`, else ms) and the link is rejected when that time is in the past.
 - **Webhook** (`wh`): after a successful redirect response, the server POSTs canonical JSON (same rules as coreport `canonicalJson`: sorted keys, `undefined` omitted)
@@ -34,7 +34,7 @@ Query parameters (URL-decoded by the server): **`portal`** (provider id, require
 
 ## Payment embed generator (`/generator`)
 
-Configure the same parameters as `/link`, validate with **Zod**, and copy a **static HTML+CSS** snippet (no JavaScript in the embed). The snippet is a **GET** form to `{site}/link` with **hidden inputs** and a visible **provider** `<select>` (only providers from [`src/data/providers.ts`](src/data/providers.ts) that are not suspended or expired). Branding uses the CorePay logo from `https://corecdn.info/mark/64/corepay.svg`.
+Configure the same parameters as `/link`, validate with **Zod**, and copy a **static HTML+CSS** snippet (no JavaScript in the embed). The snippet is a **GET** form to `{site}/link` with **hidden inputs** (including **`lang`** from the generator’s language setting) and a visible **provider** `<select>` (providers from [`src/data/providers.ts`](src/data/providers.ts) that are not suspended or expired). **`lang`** is forwarded on the redirect (invalid or missing on `/link` → **`en`**). Branding uses the CorePay logo from `https://corecdn.info/mark/64/corepay.svg`.
 
 ## Addons
 

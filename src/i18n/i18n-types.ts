@@ -493,6 +493,14 @@ type RootTranslation = {
 			 */
 			noProviders: string
 			/**
+			 * E​m​b​e​d​ ​s​e​t​t​i​n​g​s
+			 */
+			sectionEmbed: string
+			/**
+			 * L​a​n​g​u​a​g​e
+			 */
+			fieldLanguage: string
+			/**
 			 * P​a​r​a​m​e​t​e​r​s
 			 */
 			sectionForm: string
@@ -1091,6 +1099,14 @@ export type TranslationFunctions = {
 			 * There are no active providers right now. Suspended or expired entries are excluded.
 			 */
 			noProviders: () => LocalizedString
+			/**
+			 * Embed settings
+			 */
+			sectionEmbed: () => LocalizedString
+			/**
+			 * Language
+			 */
+			fieldLanguage: () => LocalizedString
 			/**
 			 * Parameters
 			 */

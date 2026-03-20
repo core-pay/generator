@@ -4,7 +4,8 @@
 	import type { PageData } from './$types';
 	import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
 	import { buildLinkEmbedFormHtml } from '$lib/helpers/linkEmbedSnippet';
-	import { LL, t } from '$lib/helpers/i18n';
+	import { get } from 'svelte/store';
+	import { getLLForLocale, LL, t, type LLType } from '$lib/helpers/i18n';
 	import { linkEmbedFormSchema } from '$lib/validation/linkEmbedSchema';
 
 	export let data: PageData;
@@ -29,6 +30,31 @@
 	let snippet = '';
 	let copied = false;
 	let previewPortal = data.activeProviders[0]?.id ?? '';
+	let embedLang = data.defaultEmbedLang;
+	let embedPreviewLL: LLType = get(LL) as LLType;
+	let embedPreviewSeq = 0;
+
+	function resolveEmbedLangCode(): string {
+		const allowedCodes = data.localeOptions.map((o) => o.code);
+		return (
+			allowedCodes.find((c) => c.toLowerCase() === embedLang.trim().toLowerCase()) ??
+			data.defaultEmbedLang
+		);
+	}
+
+	async function syncEmbedPreviewLL() {
+		const seq = ++embedPreviewSeq;
+		const code = resolveEmbedLangCode();
+		const ll = await getLLForLocale(code);
+		if (seq !== embedPreviewSeq) return;
+		embedPreviewLL = ll;
+	}
+
+	$: {
+		embedLang;
+		data;
+		void syncEmbedPreviewLL();
+	}
 
 	function collectPayload() {
 		return {
@@ -60,7 +86,7 @@
 		return out;
 	}
 
-	function generateEmbed() {
+	async function generateEmbed() {
 		copied = false;
 		formError = '';
 		fieldErrors = {};
@@ -81,12 +107,16 @@
 		const dataCanonical = d.dataJson ? canonicalJson(JSON.parse(d.dataJson)) : undefined;
 		const linkAction = new URL('/link', data.linkBaseUrl).href;
 
+		const resolvedLang = resolveEmbedLangCode();
+		const ll = await getLLForLocale(resolvedLang);
+
 		snippet = buildLinkEmbedFormHtml({
 			linkAction,
 			providers: data.activeProviders.map((p) => ({ id: p.id, title: p.title })),
 			fields: {
 				address: d.address,
 				currency: d.currency,
+				lang: resolvedLang,
 				amount: d.amount,
 				dl: d.dl,
 				fiat: d.fiat,
@@ -101,11 +131,11 @@
 				wh: d.wh
 			},
 			labels: {
-				brandName: t('content.generatorPage.brandName', $LL),
-				paymentVia: t('content.generatorPage.paymentVia', $LL),
+				brandName: t('content.generatorPage.brandName', ll),
+				paymentVia: t('content.generatorPage.paymentVia', ll),
 				buttonLabel: d.donate
-					? t('content.generatorPage.buttonDonation', $LL)
-					: t('content.generatorPage.buttonPayment', $LL)
+					? t('content.generatorPage.buttonDonation', ll)
+					: t('content.generatorPage.buttonPayment', ll)
 			}
 		});
 	}
@@ -128,8 +158,8 @@
 	}
 
 	$: previewButtonLabel = donate
-		? t('content.generatorPage.buttonDonation', $LL)
-		: t('content.generatorPage.buttonPayment', $LL);
+		? t('content.generatorPage.buttonDonation', embedPreviewLL)
+		: t('content.generatorPage.buttonPayment', embedPreviewLL);
 </script>
 
 <svelte:head>
@@ -154,6 +184,26 @@
 	{:else}
 		<div class="grid gap-12 lg:grid-cols-2 lg:items-start">
 			<section class="space-y-6">
+				<fieldset class="space-y-2 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+					<legend class="px-1 text-sm font-medium text-gray-700 dark:text-gray-300">
+						{t('content.generatorPage.sectionEmbed', $LL)}
+					</legend>
+					<div>
+						<label for="gen-embed-lang" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+							>{t('content.generatorPage.fieldLanguage', $LL)}</label
+						>
+						<select
+							id="gen-embed-lang"
+							bind:value={embedLang}
+							class="w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-2 text-gray-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+						>
+							{#each data.localeOptions as lo (lo.code)}
+								<option value={lo.code}>{lo.name}</option>
+							{/each}
+						</select>
+					</div>
+				</fieldset>
+
 				<h2 class="text-lg font-semibold text-gray-900 dark:text-white">
 					{t('content.generatorPage.sectionForm', $LL)}
 				</h2>
@@ -395,16 +445,16 @@
 								decoding="async"
 							/>
 							<div class="min-w-0 flex-1">
-								<div class="mb-2 text-lg font-bold tracking-tight">
-									{t('content.generatorPage.brandName', $LL)}
+								<div class="mb-0.5 text-lg font-bold leading-tight tracking-tight">
+									{t('content.generatorPage.brandName', embedPreviewLL)}
 								</div>
 								<div class="flex flex-wrap items-center gap-2">
-									<span class="whitespace-nowrap text-sm">{t('content.generatorPage.paymentVia', $LL)}</span>
+									<span class="whitespace-nowrap text-sm">{t('content.generatorPage.paymentVia', embedPreviewLL)}</span>
 									<div class="relative min-w-[140px] flex-1">
 										<select
 											bind:value={previewPortal}
-											class="w-full cursor-pointer appearance-none border-0 bg-transparent py-1 pr-7 text-sm font-bold text-slate-900 focus:outline-none focus:ring-0"
-											aria-label={t('content.generatorPage.paymentVia', $LL)}
+											class="w-full cursor-context-menu appearance-none border-0 bg-transparent py-1 pr-7 text-sm font-bold text-slate-900 focus:outline-none focus:ring-0"
+											aria-label={t('content.generatorPage.paymentVia', embedPreviewLL)}
 										>
 											{#each data.activeProviders as p (p.id)}
 												<option value={p.id}>{p.title}</option>
@@ -421,7 +471,7 @@
 						<button
 							type="button"
 							disabled
-							class="mt-3.5 w-full cursor-default rounded-full bg-[#ef6100] py-2.5 text-sm font-semibold text-white shadow-md shadow-orange-500/35"
+							class="mt-3 w-full cursor-pointer rounded-full bg-[#ef6100] py-2.5 text-sm font-semibold text-white shadow-md shadow-orange-500/35"
 						>
 							{previewButtonLabel}
 						</button>

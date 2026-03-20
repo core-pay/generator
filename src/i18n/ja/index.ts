@@ -146,6 +146,11 @@ const jaPartial: DeepPartial<Translation> = {
 			metaTitle: 'サポート — CorePay',
 			metaDescription:
 				'CorePay のサポート—AI に質問するか、メールでお問い合わせください。'
+		},
+		generatorPage: {
+			paymentVia: '支払い先',
+			buttonPayment: '支払い',
+			buttonDonation: '寄付'
 		}
 	}
 };

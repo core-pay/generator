@@ -15,6 +15,8 @@ export function escapeHtmlText(s: string): string {
 export type LinkEmbedFieldValues = {
 	address: string;
 	currency: string;
+	/** Baked in from generator settings; submitted as hidden `lang`. */
+	lang: string;
 	amount?: string;
 	dl?: string;
 	fiat?: string;
@@ -38,7 +40,7 @@ export type LinkEmbedSnippetLabels = {
 
 /**
  * Static HTML+CSS embed: GET form to `linkAction` (/link on this site). No JavaScript.
- * Visible control is `<select name="portal">`; other parameters are hidden inputs.
+ * Visible control: `<select name="portal">`; `lang` and other parameters are hidden inputs.
  */
 export function buildLinkEmbedFormHtml(opts: {
 	linkAction: string;
@@ -57,6 +59,7 @@ export function buildLinkEmbedFormHtml(opts: {
 
 	add('address', fields.address);
 	add('currency', fields.currency);
+	add('lang', fields.lang);
 	if (fields.amount) add('amount', fields.amount);
 	if (fields.dl) add('dl', fields.dl);
 	if (fields.fiat) add('fiat', fields.fiat);
@@ -86,13 +89,13 @@ export function buildLinkEmbedFormHtml(opts: {
 .cp-embed-card{max-width:420px;border:1px solid #475569;border-radius:16px;background:#fde6d8;padding:16px 18px}
 .cp-embed-head{display:flex;align-items:flex-start;gap:14px}
 .cp-embed-logo{width:48px;height:48px;border-radius:10px;flex-shrink:0;object-fit:contain}
-.cp-embed-brand{font-size:1.125rem;font-weight:700;color:#0f172a;margin:2px 0 10px;letter-spacing:-0.02em}
+.cp-embed-brand{font-size:1.125rem;font-weight:700;color:#0f172a;margin:0 0 2px;letter-spacing:-0.02em;line-height:1.25}
 .cp-embed-payline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%}
 .cp-embed-paylabel{font-size:0.875rem;color:#0f172a;font-weight:400;white-space:nowrap}
 .cp-embed-select-wrap{position:relative;flex:1;min-width:140px}
-.cp-embed-select{width:100%;appearance:none;-webkit-appearance:none;background:transparent;border:none;font-size:0.875rem;font-weight:700;color:#0f172a;padding:4px 28px 4px 0;cursor:pointer}
+.cp-embed-select{width:100%;appearance:none;-webkit-appearance:none;background:transparent;border:none;font-size:0.875rem;font-weight:700;color:#0f172a;padding:4px 28px 4px 0;cursor:context-menu}
 .cp-embed-select-wrap::after{content:"";position:absolute;right:4px;top:50%;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #1e293b;transform:translateY(-50%);pointer-events:none}
-.cp-embed-submit{margin-top:14px;width:100%;padding:10px 16px;border-radius:9999px;border:none;background:#ef6100;color:#fff;font-weight:600;font-size:0.875rem;cursor:pointer;box-shadow:0 4px 14px rgba(239,97,0,0.35)}
+.cp-embed-submit{margin-top:12px;width:100%;padding:10px 16px;border-radius:9999px;border:none;background:#ef6100;color:#fff;font-weight:600;font-size:0.875rem;cursor:pointer;box-shadow:0 4px 14px rgba(239,97,0,0.35)}
 .cp-embed-submit:hover{background:#dc5900}
 .cp-embed-submit:active{transform:scale(0.98)}
 </style>

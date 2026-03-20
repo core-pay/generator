@@ -156,6 +156,8 @@ const en: Translation = {
 			title: "Payment embed generator",
 			lead: "Fill in the same parameters as the /link gateway. Generate a plain HTML+CSS snippet (no JavaScript) with hidden fields and a visible provider dropdown. Copy it into your site.",
 			noProviders: "There are no active providers right now. Suspended or expired entries are excluded.",
+			sectionEmbed: "Embed settings",
+			fieldLanguage: "Language",
 			sectionForm: "Parameters",
 			sectionPreview: "Preview",
 			sectionSnippet: "Embed code",
