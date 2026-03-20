@@ -89,7 +89,25 @@ const zhCNPartial: DeepPartial<Translation> = {
 	},
 
 	modules: {},
-	content: {}
+
+	content: {
+		providersPage: {
+			metaTitle: '提供商 — CorePay',
+			metaDescription: 'CorePay 支持的全部提供商与集成。',
+			title: '提供商',
+			lead: 'CorePay 支持的全部提供商与集成——支付以及将 CorePay 接入您的服务。',
+			listAriaLabel: '提供商列表',
+			ctaTitle: '上架您的集成',
+			ctaText:
+				'尚未收录？我们在持续扩展生态。请联系我们，我们将审核您的提供商申请。',
+			ctaButton: '申请成为提供商',
+			providers: {
+				ping: {
+					description: '总部位于瑞士的混合交易所，支持加密货币与传统支付方式。'
+				}
+			}
+		}
+	}
 };
 
 const zhCN: Translation = deepMergeDict(en as any, zhCNPartial as DeepPartial<Translation>);

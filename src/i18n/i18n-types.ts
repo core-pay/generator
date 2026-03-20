@@ -305,6 +305,42 @@ type RootTranslation = {
 	modules: {
 	}
 	content: {
+		providersPage: {
+			/**
+			 * P​r​o​v​i​d​e​r​s​ ​—​ ​C​o​r​e​P​a​y
+			 */
+			metaTitle: string
+			/**
+			 * A​l​l​ ​s​u​p​p​o​r​t​e​d​ ​p​r​o​v​i​d​e​r​s​ ​a​n​d​ ​i​n​t​e​g​r​a​t​i​o​n​s​ ​f​o​r​ ​C​o​r​e​P​a​y​.
+			 */
+			metaDescription: string
+			/**
+			 * P​r​o​v​i​d​e​r​s
+			 */
+			title: string
+			/**
+			 * A​l​l​ ​s​u​p​p​o​r​t​e​d​ ​p​r​o​v​i​d​e​r​s​ ​a​n​d​ ​i​n​t​e​g​r​a​t​i​o​n​s​ ​f​o​r​ ​C​o​r​e​P​a​y​—​p​a​y​m​e​n​t​s​ ​a​n​d​ ​i​n​t​e​g​r​a​t​i​n​g​ ​C​o​r​e​P​a​y​ ​i​n​t​o​ ​y​o​u​r​ ​s​e​r​v​i​c​e​s​.
+			 */
+			lead: string
+			/**
+			 * P​r​o​v​i​d​e​r​ ​l​i​s​t
+			 */
+			listAriaLabel: string
+			/**
+			 * L​i​s​t​ ​y​o​u​r​ ​i​n​t​e​g​r​a​t​i​o​n
+			 */
+			ctaTitle: string
+			/**
+			 * N​o​t​ ​l​i​s​t​e​d​ ​y​e​t​?​ ​W​e​’​r​e​ ​a​l​w​a​y​s​ ​e​x​p​a​n​d​i​n​g​ ​t​h​e​ ​e​c​o​s​y​s​t​e​m​.​ ​R​e​a​c​h​ ​o​u​t​ ​a​n​d​ ​w​e​’​l​l​ ​r​e​v​i​e​w​ ​y​o​u​r​ ​p​r​o​v​i​d​e​r​ ​a​p​p​l​i​c​a​t​i​o​n​.
+			 */
+			ctaText: string
+			/**
+			 * A​p​p​l​y​ ​a​s​ ​p​r​o​v​i​d​e​r
+			 */
+			ctaButton: string
+			providers: {
+			}
+		}
 	}
 }
 
@@ -592,6 +628,42 @@ export type TranslationFunctions = {
 	modules: {
 	}
 	content: {
+		providersPage: {
+			/**
+			 * Providers — CorePay
+			 */
+			metaTitle: () => LocalizedString
+			/**
+			 * All supported providers and integrations for CorePay.
+			 */
+			metaDescription: () => LocalizedString
+			/**
+			 * Providers
+			 */
+			title: () => LocalizedString
+			/**
+			 * All supported providers and integrations for CorePay—payments and integrating CorePay into your services.
+			 */
+			lead: () => LocalizedString
+			/**
+			 * Provider list
+			 */
+			listAriaLabel: () => LocalizedString
+			/**
+			 * List your integration
+			 */
+			ctaTitle: () => LocalizedString
+			/**
+			 * Not listed yet? We’re always expanding the ecosystem. Reach out and we’ll review your provider application.
+			 */
+			ctaText: () => LocalizedString
+			/**
+			 * Apply as provider
+			 */
+			ctaButton: () => LocalizedString
+			providers: {
+			}
+		}
 	}
 }
 

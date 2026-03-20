@@ -95,7 +95,25 @@ const skPartial: DeepPartial<Translation> = {
 
 	modules: {},
 
-	content: {}
+	content: {
+		providersPage: {
+			metaTitle: 'Poskytovatelia — CorePay',
+			metaDescription: 'Všetci podporovaní poskytovatelia a integrácie pre CorePay.',
+			title: 'Poskytovatelia',
+			lead: 'Všetci podporovaní poskytovatelia a integrácie pre CorePay—platby a integrácia CorePay do vašich služieb.',
+			listAriaLabel: 'Zoznam poskytovateľov',
+			ctaTitle: 'Uverejnite svoju integráciu',
+			ctaText:
+				'Ešte nie ste v zozname? Ekosystém neustále rozširujeme. Ozvite sa a posúdime vašu žiadosť o zaradenie medzi poskytovateľov.',
+			ctaButton: 'Prihlásiť sa ako poskytovateľ',
+			providers: {
+				ping: {
+					description:
+						'Švajčiarska hybridná burza pre kryptomeny a tradičné platobné metódy.'
+				}
+			}
+		}
+	}
 };
 
 const sk: Translation = deepMergeDict(en as any, skPartial as DeepPartial<Translation>);

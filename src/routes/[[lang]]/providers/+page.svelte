@@ -1,30 +1,35 @@
 <script lang="ts">
 	import { ArrowUpRight } from 'lucide-svelte';
 	import { providers } from '$data/providers';
+	import { LL, t, type LLType } from '$lib/helpers/i18n';
+
+	function providerDescription(id: string, fallback: string, ll: LLType): string {
+		const key = `content.providersPage.providers.${id}.description`;
+		const v = t(key, ll as Record<string, unknown>);
+		return v === key ? fallback : v;
+	}
 </script>
 
 <svelte:head>
-	<title>Providers — CorePay</title>
-	<meta name="description" content="All supported providers and integrations for CorePay." />
+	<title>{t('content.providersPage.metaTitle', $LL)}</title>
+	<meta name="description" content={t('content.providersPage.metaDescription', $LL)} />
 </svelte:head>
 
 <div
 	class="box-border mx-auto flex max-w-6xl flex-col gap-14 px-4 pb-16 pt-12 md:gap-20 md:py-16 lg:gap-24"
 >
 	<header class="pb-2 text-center md:pb-4">
-		<h1
-			class="mb-5 text-3xl font-bold leading-tight tracking-tight text-gray-900 dark:text-white"
-		>
-			Providers
+		<h1 class="mb-5 text-3xl font-bold leading-tight tracking-tight text-gray-900 dark:text-white">
+			{t('content.providersPage.title', $LL)}
 		</h1>
 		<p class="mx-auto max-w-2xl text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
-			All supported providers and integrations for CorePay—payments, integrating the CorePay into services.
+			{t('content.providersPage.lead', $LL)}
 		</p>
 	</header>
 
 	<ul
 		class="m-0 grid list-none grid-cols-1 gap-8 p-0 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-9 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-10"
-		aria-label="Provider list"
+		aria-label={t('content.providersPage.listAriaLabel', $LL)}
 	>
 		{#each providers as p (p.url)}
 			<li
@@ -43,9 +48,9 @@
 						decoding="async"
 					/>
 				</div>
-				<h2 class="m-0 text-lg font-semibold text-gray-900 md:text-xl dark:text-white">{p.name}</h2>
+				<h2 class="m-0 text-lg font-semibold text-gray-900 md:text-xl dark:text-white">{p.title}</h2>
 				<p class="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-gray-600 dark:text-gray-400">
-					{p.description}
+					{providerDescription(p.id, p.description, $LL)}
 				</p>
 				<a
 					href={p.url}
@@ -76,16 +81,16 @@
 			id="providers-cta-heading"
 			class="relative m-0 text-lg font-semibold text-gray-900 md:text-xl dark:text-white"
 		>
-			List your integration
+			{t('content.providersPage.ctaTitle', $LL)}
 		</h2>
 		<p
 			class="relative mx-auto mt-3 max-w-md text-sm leading-relaxed text-gray-600 md:text-base dark:text-gray-400"
 		>
-			Not listed yet? We’re always expanding the ecosystem. Reach out and we’ll review your provider application.
+			{t('content.providersPage.ctaText', $LL)}
 		</p>
 		<a
 			href="/support"
 			class="relative mx-auto mt-9 flex w-fit min-h-12 cursor-pointer items-center justify-center rounded-full border-0 bg-emerald-600 px-10 py-3.5 text-sm font-semibold leading-snug text-white no-underline shadow-lg shadow-emerald-600/30 transition hover:bg-emerald-700 hover:text-white hover:shadow-xl hover:shadow-emerald-600/35 active:scale-[0.98] dark:bg-emerald-500 dark:shadow-emerald-500/25 dark:hover:bg-emerald-400 dark:hover:text-slate-900 dark:hover:shadow-emerald-400/30"
-			>Apply as provider</a>
+			>{t('content.providersPage.ctaButton', $LL)}</a>
 	</section>
 </div>

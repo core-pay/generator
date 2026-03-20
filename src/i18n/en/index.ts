@@ -93,7 +93,20 @@ const en: Translation = {
 
 	modules: {},
 
-	content: {}
+	content: {
+		providersPage: {
+			metaTitle: "Providers — CorePay",
+			metaDescription: "All supported providers and integrations for CorePay.",
+			title: "Providers",
+			lead: "All supported providers and integrations for CorePay—payments and integrating CorePay into your services.",
+			listAriaLabel: "Provider list",
+			ctaTitle: "List your integration",
+			ctaText:
+				"Not listed yet? We’re always expanding the ecosystem. Reach out and we’ll review your provider application.",
+			ctaButton: "Apply as provider",
+			providers: {}
+		}
+	}
 };
 
 export default en;

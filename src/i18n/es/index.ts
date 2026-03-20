@@ -89,7 +89,26 @@ const esPartial: DeepPartial<Translation> = {
 	},
 
 	modules: {},
-	content: {}
+
+	content: {
+		providersPage: {
+			metaTitle: 'Proveedores — CorePay',
+			metaDescription: 'Todos los proveedores e integraciones admitidos para CorePay.',
+			title: 'Proveedores',
+			lead: 'Todos los proveedores e integraciones admitidos para CorePay: pagos e integración de CorePay en sus servicios.',
+			listAriaLabel: 'Lista de proveedores',
+			ctaTitle: 'Publique su integración',
+			ctaText:
+				'¿Aún no aparece? Ampliamos el ecosistema continuamente. Escríbanos y revisaremos su solicitud como proveedor.',
+			ctaButton: 'Solicitar ser proveedor',
+			providers: {
+				ping: {
+					description:
+						'Exchange híbrido suizo para criptomonedas y métodos de pago tradicionales.'
+				}
+			}
+		}
+	}
 };
 
 const es: Translation = deepMergeDict(en as any, esPartial as DeepPartial<Translation>);

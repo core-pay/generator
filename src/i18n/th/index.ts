@@ -89,7 +89,26 @@ const thPartial: DeepPartial<Translation> = {
 	},
 
 	modules: {},
-	content: {}
+
+	content: {
+		providersPage: {
+			metaTitle: 'ผู้ให้บริการ — CorePay',
+			metaDescription: 'ผู้ให้บริการและการเชื่อมต่อทั้งหมดที่ CorePay รองรับ',
+			title: 'ผู้ให้บริการ',
+			lead: 'ผู้ให้บริการและการเชื่อมต่อทั้งหมดที่ CorePay รองรับ—การชำระเงินและการผสาน CorePay เข้ากับบริการของคุณ',
+			listAriaLabel: 'รายชื่อผู้ให้บริการ',
+			ctaTitle: 'ลงรายการการเชื่อมต่อของคุณ',
+			ctaText:
+				'ยังไม่อยู่ในรายการ? เราขยายระบบนิเวศอยู่เสมอ ติดต่อเราเพื่อให้เราพิจารณาคำขอเป็นผู้ให้บริการ',
+			ctaButton: 'สมัครเป็นผู้ให้บริการ',
+			providers: {
+				ping: {
+					description:
+						'ตลาดแลกเปลี่ยนแบบไฮบริดในสวิตเซอร์แลนด์สำหรับสินทรัพย์ดิจิทัลและวิธีชำระเงินแบบดั้งเดิม'
+				}
+			}
+		}
+	}
 };
 
 const th: Translation = deepMergeDict(en as any, thPartial as DeepPartial<Translation>);

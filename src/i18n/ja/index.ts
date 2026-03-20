@@ -89,7 +89,26 @@ const jaPartial: DeepPartial<Translation> = {
 	},
 
 	modules: {},
-	content: {}
+
+	content: {
+		providersPage: {
+			metaTitle: 'プロバイダー — CorePay',
+			metaDescription: 'CorePay がサポートするプロバイダーと連携一覧です。',
+			title: 'プロバイダー',
+			lead: 'CorePay がサポートするプロバイダーと連携—決済やサービスへの CorePay 組み込み。',
+			listAriaLabel: 'プロバイダー一覧',
+			ctaTitle: '連携を掲載する',
+			ctaText:
+				'まだ掲載されていませんか？エコシステムは拡大中です。お問い合わせいただければプロバイダー申請を確認します。',
+			ctaButton: 'プロバイダーとして申し込む',
+			providers: {
+				ping: {
+					description:
+						'暗号資産と従来の決済手段に対応するスイス拠点のハイブリッド取引所。'
+				}
+			}
+		}
+	}
 };
 
 const ja: Translation = deepMergeDict(en as any, jaPartial as DeepPartial<Translation>);

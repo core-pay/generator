@@ -95,7 +95,25 @@ const ruPartial: DeepPartial<Translation> = {
 
 	modules: {},
 
-	content: {}
+	content: {
+		providersPage: {
+			metaTitle: 'Провайдеры — CorePay',
+			metaDescription: 'Все поддерживаемые провайдеры и интеграции для CorePay.',
+			title: 'Провайдеры',
+			lead: 'Все поддерживаемые провайдеры и интеграции для CorePay—платежи и внедрение CorePay в ваши сервисы.',
+			listAriaLabel: 'Список провайдеров',
+			ctaTitle: 'Разместите свою интеграцию',
+			ctaText:
+				'Ещё не в списке? Мы постоянно расширяем экосистему. Напишите нам — мы рассмотрим заявку на статус провайдера.',
+			ctaButton: 'Подать заявку провайдера',
+			providers: {
+				ping: {
+					description:
+						'Швейцарская гибридная биржа для криптовалют и традиционных способов оплаты.'
+				}
+			}
+		}
+	}
 };
 
 const ru: Translation = deepMergeDict(en as any, ruPartial as DeepPartial<Translation>);
