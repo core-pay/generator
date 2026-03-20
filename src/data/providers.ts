@@ -12,6 +12,8 @@ export type Provider = {
 	url: string;
 	/** Payment URL, default is `url` */
 	paymentUrl?: string;
+	/** Optional data URL - for providing data for webhooks (https) */
+	dataUrl?: string;
 	/** When true, listing is shown as inactive (default false if omitted) */
 	suspended?: boolean;
 	/** ISO date `YYYY-MM-DD`; inactive after that calendar day (local). Omit or `null` for no expiry */
@@ -29,6 +31,7 @@ export const providers: Provider[] = [
 		icon: 'https://corecdn.info/mark/64/ping.svg',
 		url: 'https://app.ping.exchange',
 		paymentUrl: 'https://app.ping.exchange',
+		dataUrl: 'https://app.ping.exchange',
 		refId: 'ref-code=spjSUXQo'
 	}
 ];

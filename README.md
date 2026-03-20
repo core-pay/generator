@@ -39,6 +39,7 @@ Configure the same parameters as `/link`, validate with **Zod**, and copy a **st
 ## API (`/api/v1/…`)
 
 - **`GET /api/v1/providers`** — JSON **`{ "providers": [ { "id", "title", "url", "icon" }, … ] }`** for every provider that is **not** suspended and **not** past **`expiration`** (same rules as [`getActiveProviders`](src/lib/helpers/providerStatus.ts)). CORS matches other **`/api/[version]/…`** routes.
+- **`POST /api/v1/data`** — JSON body must be a **single object**. **`wh`** (string, required) is the HTTPS webhook URL; its **hostname** must **exactly** match the hostname of some **active** provider’s **`dataUrl`** in [`src/data/providers.ts`](src/data/providers.ts) (also HTTPS). If **`wh`** is missing or invalid, the handler logs an error and returns **400** before signing or delivery. **`wh`** is removed from the object; the remainder is canonicalized (**sorted keys** at every level, minified, same as `/link` **`data`** / `canonicalJson`), signed with **`PRIVATE_WEBHOOK_GPG_PRIVATE_KEY`** (OpenPGP detached, base64 in **`X-Signature`**), and POSTed to **`wh`**. Delivery uses the same **3-attempt** retry schedule as payment link webhooks (**immediate**, **+10s**, **+60s**). Response **`{ "ok": true }`** is returned after the webhook is **scheduled** (delivery runs in the background).
 
 ## Addons
 
@@ -89,4 +90,4 @@ i18n is provided by **typesafe-i18n**.
 
 ## License
 
-CORE. See [LICENSE](LICENSE) in the repo root.
+MIT. See [LICENSE](LICENSE) in the repo root.
