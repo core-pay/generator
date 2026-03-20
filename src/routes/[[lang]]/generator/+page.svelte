@@ -228,6 +228,9 @@
 							autocomplete="off"
 							class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-gray-900 outline-none focus:border-indigo-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
 						/>
+						<p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+							{t('content.generatorPage.fieldAddressHint', $LL)}
+						</p>
 						{#if err('address')}
 							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('address')}</p>
 						{/if}

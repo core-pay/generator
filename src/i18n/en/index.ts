@@ -172,6 +172,8 @@ const en: Translation = {
 			buttonPayment: "Payment",
 			buttonDonation: "Donation",
 			fieldAddress: "Receiving address",
+			fieldAddressHint:
+				"Client ID or deposit wallet must already exist at the payment provider the payer selects.",
 			fieldCurrency: "Currency",
 			fieldAmount: "Amount",
 			fieldDl: "Deadline",

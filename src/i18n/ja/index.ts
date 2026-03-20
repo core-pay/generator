@@ -152,7 +152,9 @@ const jaPartial: DeepPartial<Translation> = {
 			buttonPayment: '支払い',
 			buttonDonation: '寄付',
 			fieldDefaultProvider: 'デフォルトのプロバイダー',
-			defaultProviderPingOption: 'Ping Exchange（既定）'
+			defaultProviderPingOption: 'Ping Exchange（既定）',
+			fieldAddressHint:
+				'クライアント ID または入金用ウォレットは、支払人が選ぶ決済プロバイダー側に登録済みである必要があります。'
 		}
 	}
 };

@@ -131,7 +131,9 @@ const ptBRPartial: DeepPartial<Translation> = {
 			buttonPayment: 'Pagamento',
 			buttonDonation: 'Doação',
 			fieldDefaultProvider: 'Provedor padrão',
-			defaultProviderPingOption: 'Ping Exchange (padrão)'
+			defaultProviderPingOption: 'Ping Exchange (padrão)',
+			fieldAddressHint:
+				'O ID do cliente ou a carteira de depósito deve já existir no provedor de pagamento que o pagador escolher.'
 		}
 	}
 };

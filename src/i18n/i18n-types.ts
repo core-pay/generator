@@ -557,6 +557,10 @@ type RootTranslation = {
 			 */
 			fieldAddress: string
 			/**
+			 * C​l​i​e​n​t​ ​I​D​ ​o​r​ ​d​e​p​o​s​i​t​ ​w​a​l​l​e​t​ ​m​u​s​t​ ​a​l​r​e​a​d​y​ ​e​x​i​s​t​ ​a​t​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​p​r​o​v​i​d​e​r​ ​t​h​e​ ​p​a​y​e​r​ ​s​e​l​e​c​t​s​.
+			 */
+			fieldAddressHint: string
+			/**
 			 * C​u​r​r​e​n​c​y
 			 */
 			fieldCurrency: string
@@ -1191,6 +1195,10 @@ export type TranslationFunctions = {
 			 * Receiving address
 			 */
 			fieldAddress: () => LocalizedString
+			/**
+			 * Client ID or deposit wallet must already exist at the payment provider the payer selects.
+			 */
+			fieldAddressHint: () => LocalizedString
 			/**
 			 * Currency
 			 */
