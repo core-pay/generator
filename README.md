@@ -36,6 +36,10 @@ Query parameters (URL-decoded by the server): **`portal`** (provider id, require
 
 Configure the same parameters as `/link`, validate with **Zod**, and copy a **static HTML+CSS** snippet (no JavaScript). The snippet is a **GET** form whose **`action`** is this site’s **`/link`** URL (absolute, from the origin where you generated it—use your production domain when going live), with **hidden inputs** (compact **`address`** as `provider:receiver,…`, matching `parseAddressBookCompact` / `serializeAddressBookCompact`) and a visible **`portal`** `<select>` matching your **ordered** address table (**first row = default**). Hidden **`lang`** is omitted when the embed language is English—`/link` already defaults to **`en`**. Branding uses the CorePay logo from `https://corecdn.info/mark/64/corepay.svg`. **Generate** stays disabled until at least one address row and a valid **currency** are set.
 
+## API (`/api/v1/…`)
+
+- **`GET /api/v1/providers`** — JSON **`{ "providers": [ { "id", "title", "url", "icon" }, … ] }`** for every provider that is **not** suspended and **not** past **`expiration`** (same rules as [`getActiveProviders`](src/lib/helpers/providerStatus.ts)). CORS matches other **`/api/[version]/…`** routes.
+
 ## Addons
 
 Install an addon:
