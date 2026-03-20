@@ -471,6 +471,152 @@ type RootTranslation = {
 			 */
 			metaDescription: string
 		}
+		generatorPage: {
+			/**
+			 * P​a​y​m​e​n​t​ ​e​m​b​e​d​ ​—​ ​C​o​r​e​P​a​y
+			 */
+			metaTitle: string
+			/**
+			 * B​u​i​l​d​ ​a​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​p​a​y​m​e​n​t​ ​f​o​r​m​ ​t​h​a​t​ ​s​u​b​m​i​t​s​ ​t​o​ ​C​o​r​e​P​a​y​ ​/​l​i​n​k​ ​w​i​t​h​ ​y​o​u​r​ ​p​a​r​a​m​e​t​e​r​s​ ​a​n​d​ ​a​ ​v​i​s​i​b​l​e​ ​p​r​o​v​i​d​e​r​ ​s​e​l​e​c​t​o​r​.
+			 */
+			metaDescription: string
+			/**
+			 * P​a​y​m​e​n​t​ ​e​m​b​e​d​ ​g​e​n​e​r​a​t​o​r
+			 */
+			title: string
+			/**
+			 * F​i​l​l​ ​i​n​ ​t​h​e​ ​s​a​m​e​ ​p​a​r​a​m​e​t​e​r​s​ ​a​s​ ​t​h​e​ ​/​l​i​n​k​ ​g​a​t​e​w​a​y​.​ ​G​e​n​e​r​a​t​e​ ​a​ ​p​l​a​i​n​ ​H​T​M​L​+​C​S​S​ ​s​n​i​p​p​e​t​ ​(​n​o​ ​J​a​v​a​S​c​r​i​p​t​)​ ​w​i​t​h​ ​h​i​d​d​e​n​ ​f​i​e​l​d​s​ ​a​n​d​ ​a​ ​v​i​s​i​b​l​e​ ​p​r​o​v​i​d​e​r​ ​d​r​o​p​d​o​w​n​.​ ​C​o​p​y​ ​i​t​ ​i​n​t​o​ ​y​o​u​r​ ​s​i​t​e​.
+			 */
+			lead: string
+			/**
+			 * T​h​e​r​e​ ​a​r​e​ ​n​o​ ​a​c​t​i​v​e​ ​p​r​o​v​i​d​e​r​s​ ​r​i​g​h​t​ ​n​o​w​.​ ​S​u​s​p​e​n​d​e​d​ ​o​r​ ​e​x​p​i​r​e​d​ ​e​n​t​r​i​e​s​ ​a​r​e​ ​e​x​c​l​u​d​e​d​.
+			 */
+			noProviders: string
+			/**
+			 * P​a​r​a​m​e​t​e​r​s
+			 */
+			sectionForm: string
+			/**
+			 * P​r​e​v​i​e​w
+			 */
+			sectionPreview: string
+			/**
+			 * E​m​b​e​d​ ​c​o​d​e
+			 */
+			sectionSnippet: string
+			/**
+			 * G​e​n​e​r​a​t​e​ ​H​T​M​L
+			 */
+			generate: string
+			/**
+			 * C​o​p​y​ ​H​T​M​L
+			 */
+			copy: string
+			/**
+			 * C​o​p​i​e​d
+			 */
+			copied: string
+			/**
+			 * C​o​u​l​d​ ​n​o​t​ ​c​o​p​y​ ​t​o​ ​t​h​e​ ​c​l​i​p​b​o​a​r​d​.
+			 */
+			copyFailed: string
+			/**
+			 * C​o​r​e​P​a​y
+			 */
+			brandName: string
+			/**
+			 * P​a​y​m​e​n​t​ ​v​i​a
+			 */
+			paymentVia: string
+			/**
+			 * P​a​y​m​e​n​t
+			 */
+			buttonPayment: string
+			/**
+			 * D​o​n​a​t​i​o​n
+			 */
+			buttonDonation: string
+			/**
+			 * R​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s
+			 */
+			fieldAddress: string
+			/**
+			 * C​u​r​r​e​n​c​y
+			 */
+			fieldCurrency: string
+			/**
+			 * A​m​o​u​n​t
+			 */
+			fieldAmount: string
+			/**
+			 * D​e​a​d​l​i​n​e​ ​(​d​l​)
+			 */
+			fieldDl: string
+			/**
+			 * ≤​4​0​0​ ​=​ ​m​i​n​u​t​e​s​ ​f​r​o​m​ ​p​a​y​m​e​n​t​;​ ​h​i​g​h​e​r​ ​=​ ​U​n​i​x​ ​t​i​m​e​s​t​a​m​p​ ​(​s​e​c​o​n​d​s​ ​i​f​ ​<​1​e​1​2​,​ ​e​l​s​e​ ​m​s​)​.
+			 */
+			fieldDlHint: string
+			/**
+			 * F​i​a​t​ ​q​u​o​t​e
+			 */
+			fieldFiat: string
+			/**
+			 * D​o​n​a​t​i​o​n​ ​(​d​o​n​a​t​e​=​1​)
+			 */
+			fieldDonate: string
+			/**
+			 * R​e​c​u​r​r​i​n​g​ ​(​r​c​)
+			 */
+			fieldRc: string
+			/**
+			 * y​,​ ​m​,​ ​w​,​ ​d​ ​o​r​ ​e​.​g​.​ ​3​d​,​ ​2​w​.
+			 */
+			fieldRcHint: string
+			/**
+			 * S​w​a​p​ ​(​d​e​l​i​v​e​r​e​d​ ​c​u​r​r​e​n​c​y​)
+			 */
+			fieldSwap: string
+			/**
+			 * O​r​g​a​n​i​z​a​t​i​o​n​ ​(​≤​2​5​ ​c​h​a​r​s​)
+			 */
+			fieldOrg: string
+			/**
+			 * I​t​e​m​ ​/​ ​p​u​r​p​o​s​e​ ​(​≤​4​0​ ​c​h​a​r​s​)
+			 */
+			fieldItem: string
+			/**
+			 * A​d​d​i​t​i​o​n​a​l​ ​d​a​t​a​ ​(​J​S​O​N​ ​o​b​j​e​c​t​,​ ​≤​2​5​0​ ​c​h​a​r​s​ ​c​a​n​o​n​i​c​a​l​)
+			 */
+			fieldDataJson: string
+			/**
+			 * M​e​r​c​h​a​n​t​ ​p​h​o​t​o​ ​U​R​L
+			 */
+			fieldPhoto: string
+			/**
+			 * I​t​e​m​ ​p​h​o​t​o​ ​U​R​L
+			 */
+			fieldItemPhoto: string
+			/**
+			 * W​e​b​h​o​o​k​ ​U​R​L​ ​(​w​h​)
+			 */
+			fieldWh: string
+			/**
+			 * O​p​t​i​o​n​a​l​ ​f​i​e​l​d​s
+			 */
+			optionalLegend: string
+			/**
+			 * A​d​d​r​e​s​s​ ​a​n​d​ ​c​u​r​r​e​n​c​y​ ​a​r​e​ ​r​e​q​u​i​r​e​d​.
+			 */
+			requiredNote: string
+			/**
+			 * R​u​n​ ​“​G​e​n​e​r​a​t​e​ ​H​T​M​L​”​ ​t​o​ ​p​r​o​d​u​c​e​ ​e​m​b​e​d​ ​c​o​d​e​.
+			 */
+			snippetEmpty: string
+			/**
+			 * T​h​e​ ​f​o​r​m​ ​a​c​t​i​o​n​ ​i​s​ ​t​h​i​s​ ​s​i​t​e​’​s​ ​/​l​i​n​k​ ​U​R​L​ ​(​f​r​o​m​ ​t​h​e​ ​p​a​g​e​ ​y​o​u​ ​g​e​n​e​r​a​t​e​ ​o​n​)​.​ ​U​s​e​ ​y​o​u​r​ ​p​r​o​d​u​c​t​i​o​n​ ​d​o​m​a​i​n​ ​w​h​e​n​ ​g​o​i​n​g​ ​l​i​v​e​.
+			 */
+			embedNote: string
+		}
 	}
 }
 
@@ -923,6 +1069,152 @@ export type TranslationFunctions = {
 			 * Get help with CorePay—ask AI for answers or send a support request by email.
 			 */
 			metaDescription: () => LocalizedString
+		}
+		generatorPage: {
+			/**
+			 * Payment embed — CorePay
+			 */
+			metaTitle: () => LocalizedString
+			/**
+			 * Build a static HTML payment form that submits to CorePay /link with your parameters and a visible provider selector.
+			 */
+			metaDescription: () => LocalizedString
+			/**
+			 * Payment embed generator
+			 */
+			title: () => LocalizedString
+			/**
+			 * Fill in the same parameters as the /link gateway. Generate a plain HTML+CSS snippet (no JavaScript) with hidden fields and a visible provider dropdown. Copy it into your site.
+			 */
+			lead: () => LocalizedString
+			/**
+			 * There are no active providers right now. Suspended or expired entries are excluded.
+			 */
+			noProviders: () => LocalizedString
+			/**
+			 * Parameters
+			 */
+			sectionForm: () => LocalizedString
+			/**
+			 * Preview
+			 */
+			sectionPreview: () => LocalizedString
+			/**
+			 * Embed code
+			 */
+			sectionSnippet: () => LocalizedString
+			/**
+			 * Generate HTML
+			 */
+			generate: () => LocalizedString
+			/**
+			 * Copy HTML
+			 */
+			copy: () => LocalizedString
+			/**
+			 * Copied
+			 */
+			copied: () => LocalizedString
+			/**
+			 * Could not copy to the clipboard.
+			 */
+			copyFailed: () => LocalizedString
+			/**
+			 * CorePay
+			 */
+			brandName: () => LocalizedString
+			/**
+			 * Payment via
+			 */
+			paymentVia: () => LocalizedString
+			/**
+			 * Payment
+			 */
+			buttonPayment: () => LocalizedString
+			/**
+			 * Donation
+			 */
+			buttonDonation: () => LocalizedString
+			/**
+			 * Receiving address
+			 */
+			fieldAddress: () => LocalizedString
+			/**
+			 * Currency
+			 */
+			fieldCurrency: () => LocalizedString
+			/**
+			 * Amount
+			 */
+			fieldAmount: () => LocalizedString
+			/**
+			 * Deadline (dl)
+			 */
+			fieldDl: () => LocalizedString
+			/**
+			 * ≤400 = minutes from payment; higher = Unix timestamp (seconds if <1e12, else ms).
+			 */
+			fieldDlHint: () => LocalizedString
+			/**
+			 * Fiat quote
+			 */
+			fieldFiat: () => LocalizedString
+			/**
+			 * Donation (donate=1)
+			 */
+			fieldDonate: () => LocalizedString
+			/**
+			 * Recurring (rc)
+			 */
+			fieldRc: () => LocalizedString
+			/**
+			 * y, m, w, d or e.g. 3d, 2w.
+			 */
+			fieldRcHint: () => LocalizedString
+			/**
+			 * Swap (delivered currency)
+			 */
+			fieldSwap: () => LocalizedString
+			/**
+			 * Organization (≤25 chars)
+			 */
+			fieldOrg: () => LocalizedString
+			/**
+			 * Item / purpose (≤40 chars)
+			 */
+			fieldItem: () => LocalizedString
+			/**
+			 * Additional data (JSON object, ≤250 chars canonical)
+			 */
+			fieldDataJson: () => LocalizedString
+			/**
+			 * Merchant photo URL
+			 */
+			fieldPhoto: () => LocalizedString
+			/**
+			 * Item photo URL
+			 */
+			fieldItemPhoto: () => LocalizedString
+			/**
+			 * Webhook URL (wh)
+			 */
+			fieldWh: () => LocalizedString
+			/**
+			 * Optional fields
+			 */
+			optionalLegend: () => LocalizedString
+			/**
+			 * Address and currency are required.
+			 */
+			requiredNote: () => LocalizedString
+			/**
+			 * Run “Generate HTML” to produce embed code.
+			 */
+			snippetEmpty: () => LocalizedString
+			/**
+			 * The form action is this site’s /link URL (from the page you generate on). Use your production domain when going live.
+			 */
+			embedNote: () => LocalizedString
 		}
 	}
 }

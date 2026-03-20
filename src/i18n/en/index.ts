@@ -148,6 +148,46 @@ const en: Translation = {
 			metaTitle: "Support — CorePay",
 			metaDescription:
 				"Get help with CorePay—ask AI for answers or send a support request by email."
+		},
+		generatorPage: {
+			metaTitle: "Payment embed — CorePay",
+			metaDescription:
+				"Build a static HTML payment form that submits to CorePay /link with your parameters and a visible provider selector.",
+			title: "Payment embed generator",
+			lead: "Fill in the same parameters as the /link gateway. Generate a plain HTML+CSS snippet (no JavaScript) with hidden fields and a visible provider dropdown. Copy it into your site.",
+			noProviders: "There are no active providers right now. Suspended or expired entries are excluded.",
+			sectionForm: "Parameters",
+			sectionPreview: "Preview",
+			sectionSnippet: "Embed code",
+			generate: "Generate HTML",
+			copy: "Copy HTML",
+			copied: "Copied",
+			copyFailed: "Could not copy to the clipboard.",
+			brandName: "CorePay",
+			paymentVia: "Payment via",
+			buttonPayment: "Payment",
+			buttonDonation: "Donation",
+			fieldAddress: "Receiving address",
+			fieldCurrency: "Currency",
+			fieldAmount: "Amount",
+			fieldDl: "Deadline (dl)",
+			fieldDlHint: "≤400 = minutes from payment; higher = Unix timestamp (seconds if <1e12, else ms).",
+			fieldFiat: "Fiat quote",
+			fieldDonate: "Donation (donate=1)",
+			fieldRc: "Recurring (rc)",
+			fieldRcHint: "y, m, w, d or e.g. 3d, 2w.",
+			fieldSwap: "Swap (delivered currency)",
+			fieldOrg: "Organization (≤25 chars)",
+			fieldItem: "Item / purpose (≤40 chars)",
+			fieldDataJson: "Additional data (JSON object, ≤250 chars canonical)",
+			fieldPhoto: "Merchant photo URL",
+			fieldItemPhoto: "Item photo URL",
+			fieldWh: "Webhook URL (wh)",
+			optionalLegend: "Optional fields",
+			requiredNote: "Address and currency are required.",
+			snippetEmpty: "Run “Generate HTML” to produce embed code.",
+			embedNote:
+				"The form action is this site’s /link URL (from the page you generate on). Use your production domain when going live."
 		}
 	}
 };

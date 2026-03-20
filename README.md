@@ -32,6 +32,10 @@ Query parameters (URL-decoded by the server): **`portal`** (provider id, require
   `{"paymentId":"…","provider":"…","status":"ok","timestamp":"…"}`
   with **`X-Signature`**: OpenPGP **detached** signature, **base64** — uses **`PRIVATE_WEBHOOK_GPG_PRIVATE_KEY`** and optional **`PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE`** (same env names as coreport). Retries: **10s** and **60s** after failures (3 attempts total). Signing is required whenever `wh` is set.
 
+## Payment embed generator (`/generator`)
+
+Configure the same parameters as `/link`, validate with **Zod**, and copy a **static HTML+CSS** snippet (no JavaScript in the embed). The snippet is a **GET** form to `{site}/link` with **hidden inputs** and a visible **provider** `<select>` (only providers from [`src/data/providers.ts`](src/data/providers.ts) that are not suspended or expired). Branding uses the CorePay logo from `https://corecdn.info/mark/64/corepay.svg`.
+
 ## Addons
 
 Install an addon:

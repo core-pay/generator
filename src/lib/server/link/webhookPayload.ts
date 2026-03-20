@@ -1,7 +1,8 @@
+import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
 import { env } from '$env/dynamic/private';
-import { canonicalJson, signEd25519Payload } from './webhookSignature';
+import { signEd25519Payload } from './webhookSignature';
 
-export { canonicalJson } from './webhookSignature';
+export { canonicalJson } from '$lib/helpers/linkCanonicalJson';
 
 export function buildWebhookBody(paymentId: string, providerId: string): string {
 	return canonicalJson({

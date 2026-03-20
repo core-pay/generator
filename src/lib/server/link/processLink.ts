@@ -1,20 +1,13 @@
 /// <reference types="node" />
 import { randomUUID } from 'node:crypto';
 import type { RequestEvent } from '@sveltejs/kit';
-import { providers, type Provider } from '$data/providers';
+import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
+import { providerInactiveReason } from '$lib/helpers/providerStatus';
+import { LINK_DATA_JSON_MAX_LENGTH } from '$lib/validation/linkEmbedSchema';
+import { providers } from '$data/providers';
 import { linkGatewayErrorResponse } from './htmlError';
-import { buildWebhookBody, canonicalJson, signLinkWebhookBody } from './webhookPayload';
+import { buildWebhookBody, signLinkWebhookBody } from './webhookPayload';
 import { deliverWebhookWithRetries } from './webhookDeliver';
-
-function providerInactiveReason(p: Provider): 'suspended' | 'expired' | null {
-	if (p.suspended === true) return 'suspended';
-	const exp = p.expiration;
-	if (exp != null && exp !== '') {
-		const today = new Date().toISOString().slice(0, 10);
-		if (today > exp) return 'expired';
-	}
-	return null;
-}
 
 function parseDl(dl: string | null): { expired: boolean; forward: string | null; error?: string } {
 	if (dl === null || dl.trim() === '') return { expired: false, forward: null };
@@ -34,9 +27,6 @@ function parseDl(dl: string | null): { expired: boolean; forward: string | null;
 }
 
 const RC_RE = /^([1-9]\d*)?[ymwd]$/;
-
-/** Max length of canonical minified `data` JSON (UTF-16 code units) after sort-by-key. */
-const LINK_DATA_JSON_MAX_LENGTH = 250;
 
 function parseOptionalUrl(label: string, value: string | null, { allowHttpLocalhost }: { allowHttpLocalhost: boolean }): string | null {
 	if (value === null || value.trim() === '') return null;

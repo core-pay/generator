@@ -50,7 +50,7 @@ const siteConfigClient: Config = {
 					label: 'navbar.generator',
 					to: '/generator',
 					position: 'left',
-					icon: 'magnet'
+					icon: 'zap'
 				},
 				{
 					label: 'navbar.info',

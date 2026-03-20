@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import { providers, type Provider } from '$data/providers';
 	import { LL, t, type LLType, pathWithLocale } from '$lib/helpers/i18n';
+	import { providerInactiveReason } from '$lib/helpers/providerStatus';
 	import { getSiteConfig } from '$lib/helpers/siteConfig';
 
 	const defaultLocale = getSiteConfig()?.language?.defaultLocale ?? 'en';
@@ -43,16 +44,6 @@
 	}
 
 	type InactiveReason = 'suspended' | 'expired';
-
-	function providerInactiveReason(p: Provider): InactiveReason | null {
-		if (p.suspended === true) return 'suspended';
-		const exp = p.expiration;
-		if (exp != null && exp !== '') {
-			const today = new Date().toISOString().slice(0, 10);
-			if (today > exp) return 'expired';
-		}
-		return null;
-	}
 </script>
 
 <svelte:head>
