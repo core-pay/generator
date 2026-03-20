@@ -59,6 +59,9 @@ const ptBRPartial: DeepPartial<Translation> = {
 
 	navbar: {
 		home: "Início",
+		generator: "Gerador",
+		info: "Informação",
+		providers: "Provedores",
 		support: "Suporte",
 		register: "Registrar",
 		login: "Entrar",
@@ -75,14 +78,73 @@ const ptBRPartial: DeepPartial<Translation> = {
 		applications: "Aplicações",
 		developers: "Desenvolvedores",
 		contact: "Contato",
+		generator: "Gerador",
+		info: "Informação",
+		providers: "Provedores",
+		github: "GitHub",
+		payto: "PayTo",
+		support: "Suporte",
+		coretalk: "CoreTalk",
+		x: "X",
 		termsOfService: "Termos de Serviço",
 		privacyPolicy: "Política de Privacidade",
 		keyRegistry: "Registro de Chaves",
-		copyright: "© 2025–{year} MOTA"
+		copyright: "© Copyright 2025–{year} CorePay",
+		poweredBy: "Desenvolvido com MOTA"
 	},
 
-	modules: {},
-	content: {}
+	modules: {
+		support: {
+			subjects: {
+				providerListing: "Listagem de provedores"
+			}
+		}
+	},
+
+	content: {
+		providersPage: {
+			metaTitle: 'Provedores — CorePay',
+			metaDescription: 'Todos os provedores e integrações compatíveis com o CorePay.',
+			title: 'Provedores',
+			lead: 'Todos os provedores e integrações compatíveis com o CorePay—pagamentos e integração do CorePay aos seus serviços.',
+			listAriaLabel: 'Lista de provedores',
+			ctaTitle: 'Torne-se um provedor CorePay',
+			ctaText:
+				'Ainda não está na lista? Estamos sempre ampliando o ecossistema. Entre em contato para analisarmos seu cadastro como provedor.',
+			ctaButton: 'Candidatar-se como provedor',
+			badgeSuspended: 'Suspenso',
+			badgeExpired: 'Expirado',
+			providers: {
+				ping: {
+					description:
+						'🇨🇭 Exchange híbrida suíça para criptomoedas e métodos de pagamento tradicionais.'
+				}
+			}
+		},
+		supportPage: {
+			metaTitle: 'Suporte — CorePay',
+			metaDescription:
+				'Obtenha ajuda com o CorePay—pergunte à IA ou envie uma solicitação de suporte por e-mail.'
+		},
+		generatorPage: {
+			paymentVia: 'Pagamento via',
+			buttonPayment: 'Pagar',
+			buttonDonation: 'Doar',
+			buttonPayWithReceiving: 'com {currency}',
+			fieldAddress: 'Endereços de recebimento',
+			fieldAddressHint:
+				'Cada linha associa um provedor ativo a uma carteira ou ID de cliente já existente nesse provedor. A ordem define o padrão e a ordem no menu do embed.',
+			addressBookPickProvider: 'Provedor',
+			addressBookReceiverPlaceholder: 'Carteira ou ID do cliente',
+			addressBookReceiverColumn: 'Carteira / ID do recebedor',
+			addressBookProviderColumn: 'Provedor',
+			addressBookAdd: 'Adicionar',
+			addressBookMoveUp: 'Subir',
+			addressBookMoveDown: 'Descer',
+			addressBookDelete: 'Remover',
+			addressBookEmpty: 'Nenhum endereço ainda—escolha o provedor, informe o recebedor e adicione.'
+		}
+	}
 };
 
 const ptBR: Translation = deepMergeDict(en as any, ptBRPartial as DeepPartial<Translation>);

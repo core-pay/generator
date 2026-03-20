@@ -54,6 +54,9 @@ const esPartial: DeepPartial<Translation> = {
 
 	navbar: {
 		home: "Inicio",
+		generator: "Generador",
+		info: "Información",
+		providers: "Proveedores",
 		support: "Soporte",
 		register: "Registrarse",
 		login: "Iniciar sesión",
@@ -70,14 +73,102 @@ const esPartial: DeepPartial<Translation> = {
 		applications: "Aplicaciones",
 		developers: "Desarrolladores",
 		contact: "Contacto",
+		generator: "Generador",
+		info: "Información",
+		providers: "Proveedores",
+		github: "GitHub",
+		payto: "PayTo",
+		support: "Soporte",
+		coretalk: "CoreTalk",
+		x: "X",
 		termsOfService: "Términos de servicio",
 		privacyPolicy: "Política de privacidad",
 		keyRegistry: "Registro de claves",
-		copyright: "© 2025–{year} MOTA"
+		copyright: "© Copyright 2025–{year} CorePay",
+		poweredBy: "Impulsado por MOTA"
 	},
 
-	modules: {},
-	content: {}
+	modules: {
+		support: {
+			title: "Soporte",
+			supportType: "Tipo de soporte",
+			askAI: "Preguntar a la IA",
+			createTicket: "Crear ticket",
+			subject: "Asunto",
+			question: "Pregunta",
+			coreId: "Core ID",
+			followUpQuestion: "Pregunta de seguimiento",
+			askYourQuestion: "Escribe tu pregunta…",
+			send: "Enviar",
+			processing: "Procesando…",
+			sendTicketByEmail: "Enviar ticket por correo",
+			aiResponse: "Respuesta de la IA",
+			errors: {
+				pleaseEnterYourQuestion: "Introduce tu pregunta",
+				aiServiceNotAvailable: "El servicio de IA no está disponible",
+				supportEmailNotConfigured: "El correo de soporte no está configurado",
+				anErrorOccurredWhileAskingAI: "Se produjo un error al consultar la IA",
+				failedToGetAIResponse: "No se pudo obtener la respuesta de la IA",
+				supportIsNotAvailable: "El soporte no está disponible",
+				coreIdError: "Introduce un Core ID válido"
+			},
+			subjects: {
+				general: "Consulta general",
+				account: "Consulta de cuenta",
+				technical: "Pregunta técnica",
+				providerListing: "Listado de proveedores",
+				other: "Otro"
+			}
+		},
+		keyRegistry: {
+			keyRegistry: "Registro de claves",
+			welcome: "Bienvenido al Registro de claves. Aquí encontrará todos los tipos de claves para nuestros servicios.",
+			keyTypes: "Tipos de clave",
+			keyTypeRegistry: "Registro de claves {key}",
+			welcomeTypeRegistry: "Registro de claves {key}. Aquí encontrará todas las claves usadas en nuestros servicios.",
+			keyTypeInfo: "Tipos de clave",
+			publicKeyFor: "Clave pública para {keyName}",
+			keyId: "ID de clave: {keyId}",
+			copyKey: "Copiar clave",
+			downloadKey: "Descargar {keyName}",
+			viewOnKeyServer: "Ver en el servidor de claves",
+			copiedToClipboard: "Clave copiada al portapapeles",
+			failedToCopy: "No se pudo copiar la clave"
+		}
+	},
+
+	content: {
+		providersPage: {
+			metaTitle: 'Proveedores — CorePay',
+			metaDescription: 'Todos los proveedores e integraciones admitidos para CorePay.',
+			title: 'Proveedores',
+			lead: 'Todos los proveedores e integraciones admitidos para CorePay: pagos e integración de CorePay en sus servicios.',
+			listAriaLabel: 'Lista de proveedores',
+			ctaTitle: 'Conviértase en proveedor de CorePay',
+			ctaText:
+				'¿Aún no aparece? Ampliamos el ecosistema continuamente. Escríbanos y revisaremos su solicitud como proveedor.',
+			ctaButton: 'Solicitar ser proveedor',
+			badgeSuspended: 'Suspendido',
+			badgeExpired: 'Caducado',
+			providers: {
+				ping: {
+					description:
+						'🇨🇭 Exchange híbrido suizo para criptomonedas y métodos de pago tradicionales.'
+				}
+			}
+		},
+		supportPage: {
+			metaTitle: 'Soporte — CorePay',
+			metaDescription:
+				'Obtenga ayuda con CorePay: pregunte a la IA o envíe una solicitud de soporte por correo.'
+		},
+		generatorPage: {
+			paymentVia: 'Pago mediante',
+			buttonPayment: 'Pagar',
+			buttonDonation: 'Donar',
+			buttonPayWithReceiving: 'con {currency}'
+		}
+	}
 };
 
 const es: Translation = deepMergeDict(en as any, esPartial as DeepPartial<Translation>);

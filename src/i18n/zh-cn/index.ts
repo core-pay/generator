@@ -54,6 +54,9 @@ const zhCNPartial: DeepPartial<Translation> = {
 
 	navbar: {
 		home: "首页",
+		generator: "生成器",
+		info: "信息",
+		providers: "提供商",
 		support: "支持",
 		register: "注册",
 		login: "登录",
@@ -70,14 +73,59 @@ const zhCNPartial: DeepPartial<Translation> = {
 		applications: "应用",
 		developers: "开发者",
 		contact: "联系",
+		generator: "生成器",
+		info: "信息",
+		providers: "提供商",
+		github: "GitHub",
+		payto: "PayTo",
+		support: "支持",
+		coretalk: "CoreTalk",
+		x: "X",
 		termsOfService: "服务条款",
 		privacyPolicy: "隐私政策",
 		keyRegistry: "密钥注册表",
-		copyright: "© 2025–{year} MOTA"
+		copyright: "© Copyright 2025–{year} CorePay",
+		poweredBy: "由 MOTA 提供技术支持"
 	},
 
-	modules: {},
-	content: {}
+	modules: {
+		support: {
+			subjects: {
+				providerListing: "提供商列表"
+			}
+		}
+	},
+
+	content: {
+		providersPage: {
+			metaTitle: '提供商 — CorePay',
+			metaDescription: 'CorePay 支持的全部提供商与集成。',
+			title: '提供商',
+			lead: 'CorePay 支持的全部提供商与集成——支付以及将 CorePay 接入您的服务。',
+			listAriaLabel: '提供商列表',
+			ctaTitle: '成为 CorePay 提供商',
+			ctaText:
+				'尚未收录？我们在持续扩展生态。请联系我们，我们将审核您的提供商申请。',
+			ctaButton: '申请成为提供商',
+			badgeSuspended: '已暂停',
+			badgeExpired: '已过期',
+			providers: {
+				ping: {
+					description: '🇨🇭 总部位于瑞士的混合交易所，支持加密货币与传统支付方式。'
+				}
+			}
+		},
+		supportPage: {
+			metaTitle: '支持 — CorePay',
+			metaDescription: '获取 CorePay 帮助—向 AI 提问或通过邮件提交支持请求。'
+		},
+		generatorPage: {
+			paymentVia: '支付渠道',
+			buttonPayment: '支付',
+			buttonDonation: '捐赠',
+			buttonPayWithReceiving: '以{currency}收款'
+		}
+	}
 };
 
 const zhCN: Translation = deepMergeDict(en as any, zhCNPartial as DeepPartial<Translation>);

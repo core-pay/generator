@@ -59,6 +59,9 @@ const ruPartial: DeepPartial<Translation> = {
 
 	navbar: {
 		home: "Главная",
+		generator: "Генератор",
+		info: "Информация",
+		providers: "Провайдеры",
 		support: "Поддержка",
 		register: "Регистрация",
 		login: "Войти",
@@ -75,15 +78,102 @@ const ruPartial: DeepPartial<Translation> = {
 		applications: "Приложения",
 		developers: "Разработчикам",
 		contact: "Контакты",
+		generator: "Генератор",
+		info: "Информация",
+		providers: "Провайдеры",
+		github: "GitHub",
+		payto: "PayTo",
+		support: "Поддержка",
+		coretalk: "CoreTalk",
+		x: "X",
 		termsOfService: "Условия обслуживания",
 		privacyPolicy: "Политика конфиденциальности",
 		keyRegistry: "Реестр ключей",
-		copyright: "© 2025–{year} MOTA"
+		copyright: "© Copyright 2025–{year} CorePay",
+		poweredBy: "На базе MOTA"
 	},
 
-	modules: {},
+	modules: {
+		support: {
+			title: "Поддержка",
+			supportType: "Тип поддержки",
+			askAI: "Спросить ИИ",
+			createTicket: "Создать тикет",
+			subject: "Тема",
+			question: "Вопрос",
+			coreId: "Core ID",
+			followUpQuestion: "Дополнительный вопрос",
+			askYourQuestion: "Задайте свой вопрос…",
+			send: "Отправить",
+			processing: "Обработка…",
+			sendTicketByEmail: "Отправить тикет по электронной почте",
+			aiResponse: "Ответ ИИ",
+			errors: {
+				pleaseEnterYourQuestion: "Пожалуйста, введите ваш вопрос",
+				aiServiceNotAvailable: "Сервис ИИ недоступен",
+				supportEmailNotConfigured: "Электронная почта поддержки не настроена",
+				anErrorOccurredWhileAskingAI: "Произошла ошибка при обращении к ИИ",
+				failedToGetAIResponse: "Не удалось получить ответ от ИИ",
+				supportIsNotAvailable: "Поддержка недоступна",
+				coreIdError: "Пожалуйста, введите корректный Core ID"
+			},
+			subjects: {
+				general: "Общий запрос",
+				account: "Вопрос по аккаунту",
+				technical: "Технический вопрос",
+				providerListing: "Размещение в списке провайдеров",
+				other: "Другое"
+			}
+		},
+		keyRegistry: {
+			keyRegistry: "Реестр ключей",
+			welcome: "Добро пожаловать в Реестр ключей. Здесь вы можете найти все виды ключей для наших сервисов.",
+			keyTypes: "Типы ключей",
+			keyTypeRegistry: "Реестр ключей {key}",
+			welcomeTypeRegistry: "Реестр для ключей {key}. Здесь вы можете найти все ключи, используемые в наших сервисах.",
+			keyTypeInfo: "Типы ключей",
+			publicKeyFor: "Публичный ключ для {keyName}",
+			keyId: "ID ключа: {keyId}",
+			copyKey: "Копировать ключ",
+			downloadKey: "Скачать {keyName}",
+			viewOnKeyServer: "Посмотреть на сервере ключей",
+			copiedToClipboard: "Ключ скопирован в буфер обмена",
+			failedToCopy: "Не удалось скопировать ключ"
+		}
+	},
 
-	content: {}
+	content: {
+		providersPage: {
+			metaTitle: 'Провайдеры — CorePay',
+			metaDescription: 'Все поддерживаемые провайдеры и интеграции для CorePay.',
+			title: 'Провайдеры',
+			lead: 'Все поддерживаемые провайдеры и интеграции для CorePay—платежи и внедрение CorePay в ваши сервисы.',
+			listAriaLabel: 'Список провайдеров',
+			ctaTitle: 'Станьте провайдером CorePay',
+			ctaText:
+				'Ещё не в списке? Мы постоянно расширяем экосистему. Напишите нам — мы рассмотрим заявку на статус провайдера.',
+			ctaButton: 'Подать заявку провайдера',
+			badgeSuspended: 'Приостановлено',
+			badgeExpired: 'Истекло',
+			providers: {
+				ping: {
+					description:
+						'🇨🇭 Швейцарская гибридная биржа для криптовалют и традиционных способов оплаты.'
+				}
+			}
+		},
+		supportPage: {
+			metaTitle: 'Поддержка — CorePay',
+			metaDescription:
+				'Помощь по CorePay—спросите ИИ или отправьте запрос в поддержку по электронной почте.'
+		},
+		generatorPage: {
+			paymentVia: 'Оплата через',
+			buttonPayment: 'Оплатить',
+			buttonDonation: 'Пожертвовать',
+			buttonPayWithReceiving: 'в {currency}'
+		}
+	}
 };
 
 const ru: Translation = deepMergeDict(en as any, ruPartial as DeepPartial<Translation>);

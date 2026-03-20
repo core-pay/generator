@@ -47,7 +47,7 @@ declare module 'vite-plugin-config' {
 				 * logo
 				 * @description Logo paths for light and dark theme, plus alt text.
 				 */
-				logo?: { src: string; srcDark: string; alt: string };
+				logo?: { src: string; srcDark?: string; alt?: string };
 				/**
 				 * items
 				 * @description Nav items: use `to` for internal, `href` for external; action keys: manualConnect, disconnectWallet, signin, signout.
@@ -105,7 +105,7 @@ declare module 'vite-plugin-config' {
 				 * logo
 				 * @description Footer logo: src path and alt text.
 				 */
-				logo?: { src: string; alt: string };
+				logo?: { src: string; alt?: string };
 				/**
 				 * links
 				 * @description Link groups: each has title and items (FooterLinkItem[]).
@@ -828,4 +828,14 @@ declare module '$env/dynamic/private' {
 	 * @description Banking API key (secret). Use when calling banking API from server.
 	 */
 	export const BANKING_API_KEY: string | undefined;
+	/**
+	 * PRIVATE_WEBHOOK_GPG_PRIVATE_KEY
+	 * @description OpenPGP armored private key for /link webhook X-Signature (detached, base64). Same as coreport.
+	 */
+	export const PRIVATE_WEBHOOK_GPG_PRIVATE_KEY: string | undefined;
+	/**
+	 * PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE
+	 * @description Passphrase for the GPG key when encrypted.
+	 */
+	export const PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE: string | undefined;
 }

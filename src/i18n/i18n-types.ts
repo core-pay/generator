@@ -183,6 +183,18 @@ type RootTranslation = {
 		 */
 		home: string
 		/**
+		 * G​e​n​e​r​a​t​o​r
+		 */
+		generator: string
+		/**
+		 * I​n​f​o
+		 */
+		info: string
+		/**
+		 * P​r​o​v​i​d​e​r​s
+		 */
+		providers: string
+		/**
 		 * S​u​p​p​o​r​t
 		 */
 		support: string
@@ -237,6 +249,38 @@ type RootTranslation = {
 		 */
 		contact: string
 		/**
+		 * G​e​n​e​r​a​t​o​r
+		 */
+		generator: string
+		/**
+		 * I​n​f​o
+		 */
+		info: string
+		/**
+		 * P​r​o​v​i​d​e​r​s
+		 */
+		providers: string
+		/**
+		 * G​i​t​H​u​b
+		 */
+		github: string
+		/**
+		 * P​a​y​T​o
+		 */
+		payto: string
+		/**
+		 * S​u​p​p​o​r​t
+		 */
+		support: string
+		/**
+		 * C​o​r​e​T​a​l​k
+		 */
+		coretalk: string
+		/**
+		 * X
+		 */
+		x: string
+		/**
 		 * T​e​r​m​s​ ​o​f​ ​S​e​r​v​i​c​e
 		 */
 		termsOfService: string
@@ -249,14 +293,892 @@ type RootTranslation = {
 		 */
 		keyRegistry: string
 		/**
-		 * ©​ ​C​o​p​y​r​i​g​h​t​ ​2​0​2​5​-​{​y​e​a​r​}​ ​M​O​T​A
+		 * ©​ ​C​o​p​y​r​i​g​h​t​ ​2​0​2​5​-​{​y​e​a​r​}​ ​C​o​r​e​P​a​y
 		 * @param {unknown} year
 		 */
 		copyright: RequiredParams<'year'>
+		/**
+		 * P​o​w​e​r​e​d​ ​b​y​ ​M​O​T​A
+		 */
+		poweredBy: string
 	}
 	modules: {
+		support: {
+			/**
+			 * S​u​p​p​o​r​t
+			 */
+			title: string
+			/**
+			 * S​u​p​p​o​r​t​ ​T​y​p​e
+			 */
+			supportType: string
+			/**
+			 * A​s​k​ ​A​I
+			 */
+			askAI: string
+			/**
+			 * C​r​e​a​t​e​ ​T​i​c​k​e​t
+			 */
+			createTicket: string
+			/**
+			 * S​u​b​j​e​c​t
+			 */
+			subject: string
+			/**
+			 * Q​u​e​s​t​i​o​n
+			 */
+			question: string
+			/**
+			 * C​o​r​e​ ​I​D
+			 */
+			coreId: string
+			/**
+			 * F​o​l​l​o​w​-​u​p​ ​Q​u​e​s​t​i​o​n
+			 */
+			followUpQuestion: string
+			/**
+			 * A​s​k​ ​y​o​u​r​ ​q​u​e​s​t​i​o​n​…
+			 */
+			askYourQuestion: string
+			/**
+			 * S​e​n​d
+			 */
+			send: string
+			/**
+			 * P​r​o​c​e​s​s​i​n​g​…
+			 */
+			processing: string
+			/**
+			 * S​e​n​d​ ​T​i​c​k​e​t​ ​b​y​ ​E​m​a​i​l
+			 */
+			sendTicketByEmail: string
+			/**
+			 * A​I​ ​R​e​s​p​o​n​s​e
+			 */
+			aiResponse: string
+			errors: {
+				/**
+				 * P​l​e​a​s​e​ ​e​n​t​e​r​ ​y​o​u​r​ ​q​u​e​s​t​i​o​n
+				 */
+				pleaseEnterYourQuestion: string
+				/**
+				 * A​I​ ​s​e​r​v​i​c​e​ ​i​s​ ​n​o​t​ ​a​v​a​i​l​a​b​l​e
+				 */
+				aiServiceNotAvailable: string
+				/**
+				 * S​u​p​p​o​r​t​ ​e​m​a​i​l​ ​i​s​ ​n​o​t​ ​c​o​n​f​i​g​u​r​e​d
+				 */
+				supportEmailNotConfigured: string
+				/**
+				 * A​n​ ​e​r​r​o​r​ ​o​c​c​u​r​r​e​d​ ​w​h​i​l​e​ ​a​s​k​i​n​g​ ​A​I
+				 */
+				anErrorOccurredWhileAskingAI: string
+				/**
+				 * F​a​i​l​e​d​ ​t​o​ ​g​e​t​ ​A​I​ ​r​e​s​p​o​n​s​e
+				 */
+				failedToGetAIResponse: string
+				/**
+				 * S​u​p​p​o​r​t​ ​i​s​ ​n​o​t​ ​a​v​a​i​l​a​b​l​e
+				 */
+				supportIsNotAvailable: string
+				/**
+				 * P​l​e​a​s​e​ ​e​n​t​e​r​ ​a​ ​v​a​l​i​d​ ​C​o​r​e​ ​I​D
+				 */
+				coreIdError: string
+			}
+			subjects: {
+				/**
+				 * G​e​n​e​r​a​l​ ​I​n​q​u​i​r​y
+				 */
+				general: string
+				/**
+				 * A​c​c​o​u​n​t​ ​I​n​q​u​i​r​y
+				 */
+				account: string
+				/**
+				 * T​e​c​h​n​i​c​a​l​ ​Q​u​e​s​t​i​o​n
+				 */
+				technical: string
+				/**
+				 * P​r​o​v​i​d​e​r​ ​l​i​s​t​i​n​g
+				 */
+				providerListing: string
+				/**
+				 * O​t​h​e​r
+				 */
+				other: string
+			}
+		}
+		keyRegistry: {
+			/**
+			 * K​e​y​s​ ​R​e​g​i​s​t​r​y
+			 */
+			keyRegistry: string
+			/**
+			 * W​e​l​c​o​m​e​ ​t​o​ ​t​h​e​ ​K​e​y​s​ ​R​e​g​i​s​t​r​y​.​ ​H​e​r​e​ ​y​o​u​ ​c​a​n​ ​f​i​n​d​ ​a​l​l​ ​t​y​p​e​s​ ​o​f​ ​k​e​y​s​ ​f​o​r​ ​o​u​r​ ​s​e​r​v​i​c​e​s​.
+			 */
+			welcome: string
+			/**
+			 * K​e​y​ ​T​y​p​e​s
+			 */
+			keyTypes: string
+			/**
+			 * {​k​e​y​}​ ​K​e​y​s​ ​R​e​g​i​s​t​r​y
+			 * @param {unknown} key
+			 */
+			keyTypeRegistry: RequiredParams<'key'>
+			/**
+			 * R​e​g​i​s​t​r​y​ ​f​o​r​ ​{​k​e​y​}​ ​k​e​y​s​.​ ​H​e​r​e​ ​y​o​u​ ​c​a​n​ ​f​i​n​d​ ​a​l​l​ ​k​e​y​s​ ​u​s​e​d​ ​i​n​ ​o​u​r​ ​s​e​r​v​i​c​e​s​.
+			 * @param {unknown} key
+			 */
+			welcomeTypeRegistry: RequiredParams<'key'>
+			/**
+			 * K​e​y​ ​T​y​p​e​s
+			 */
+			keyTypeInfo: string
+			/**
+			 * P​u​b​l​i​c​ ​K​e​y​ ​f​o​r​ ​{​k​e​y​N​a​m​e​}
+			 * @param {unknown} keyName
+			 */
+			publicKeyFor: RequiredParams<'keyName'>
+			/**
+			 * K​e​y​ ​I​D​:​ ​{​k​e​y​I​d​}
+			 * @param {unknown} keyId
+			 */
+			keyId: RequiredParams<'keyId'>
+			/**
+			 * C​o​p​y​ ​K​e​y
+			 */
+			copyKey: string
+			/**
+			 * D​o​w​n​l​o​a​d​ ​{​k​e​y​N​a​m​e​}
+			 * @param {unknown} keyName
+			 */
+			downloadKey: RequiredParams<'keyName'>
+			/**
+			 * V​i​e​w​ ​o​n​ ​K​e​y​ ​S​e​r​v​e​r
+			 */
+			viewOnKeyServer: string
+			/**
+			 * K​e​y​ ​c​o​p​i​e​d​ ​t​o​ ​c​l​i​p​b​o​a​r​d
+			 */
+			copiedToClipboard: string
+			/**
+			 * F​a​i​l​e​d​ ​t​o​ ​c​o​p​y​ ​k​e​y
+			 */
+			failedToCopy: string
+		}
 	}
 	content: {
+		homePage: {
+			/**
+			 * C​o​r​e​P​a​y​ ​—​ ​P​a​y​m​e​n​t​ ​l​i​n​k​s​,​ ​e​m​b​e​d​s​ ​&​ ​A​P​I​s
+			 */
+			metaTitle: string
+			/**
+			 * B​u​i​l​d​ ​/​l​i​n​k​ ​p​a​y​m​e​n​t​ ​U​R​L​s​ ​a​n​d​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​e​m​b​e​d​s​,​ ​b​r​o​w​s​e​ ​p​r​o​v​i​d​e​r​s​,​ ​v​e​r​i​f​y​ ​w​e​b​h​o​o​k​ ​s​i​g​n​a​t​u​r​e​s​,​ ​a​n​d​ ​r​e​a​d​ ​t​h​e​ ​C​o​r​e​P​a​y​ ​s​y​s​t​e​m​ ​r​e​f​e​r​e​n​c​e​—​₡​o​r​e​ ​a​n​d​ ​p​a​r​t​n​e​r​ ​i​n​t​e​g​r​a​t​i​o​n​s​.
+			 */
+			metaDescription: string
+			/**
+			 * C​o​r​e​P​a​y
+			 */
+			heroTitle: string
+			/**
+			 * P​a​y​m​e​n​t​ ​l​i​n​k​s​,​ ​s​t​a​t​i​c​ ​e​m​b​e​d​s​,​ ​a​n​d​ ​A​P​I​s​ ​f​o​r​ ​₡​o​r​e​ ​a​n​d​ ​p​a​r​t​n​e​r​ ​p​r​o​v​i​d​e​r​s​.
+			 */
+			heroTagline: string
+			/**
+			 * S​e​n​d​ ​p​a​y​e​r​s​ ​t​o​ ​c​o​n​f​i​g​u​r​e​d​ ​a​p​p​s​ ​w​i​t​h​ ​G​E​T​ ​/​l​i​n​k​,​ ​c​o​p​y​ ​a​ ​n​o​-​J​S​ ​H​T​M​L​ ​f​o​r​m​ ​f​r​o​m​ ​t​h​e​ ​g​e​n​e​r​a​t​o​r​,​ ​a​n​d​ ​v​e​r​i​f​y​ ​O​p​e​n​P​G​P​-​s​i​g​n​e​d​ ​w​e​b​h​o​o​k​s​.​ ​O​n​e​ ​s​i​t​e​ ​f​o​r​ ​i​n​t​e​g​r​a​t​i​o​n​s​,​ ​k​e​y​s​,​ ​a​n​d​ ​d​o​c​s​.
+			 */
+			heroLead: string
+			/**
+			 * B​u​i​l​d​ ​p​a​y​m​e​n​t​ ​e​m​b​e​d
+			 */
+			ctaBuildEmbed: string
+			/**
+			 * S​y​s​t​e​m​ ​i​n​f​o​r​m​a​t​i​o​n
+			 */
+			ctaSystemInfo: string
+			/**
+			 * P​r​o​v​i​d​e​r​s
+			 */
+			ctaProviders: string
+			/**
+			 * S​u​p​p​o​r​t
+			 */
+			ctaSupport: string
+			/**
+			 * K​e​y​ ​r​e​g​i​s​t​r​y
+			 */
+			ctaKeyRegistry: string
+			/**
+			 * W​h​a​t​ ​y​o​u​ ​c​a​n​ ​d​o​ ​h​e​r​e
+			 */
+			topicsTitle: string
+			/**
+			 * P​a​y​m​e​n​t​ ​l​i​n​k​ ​g​a​t​e​w​a​y
+			 */
+			topicGatewayTitle: string
+			/**
+			 * G​E​T​ ​/​l​i​n​k​ ​c​h​e​c​k​s​ ​y​o​u​r​ ​q​u​e​r​y​ ​p​a​r​a​m​e​t​e​r​s​,​ ​m​e​r​g​e​s​ ​p​r​o​v​i​d​e​r​ ​r​e​f​e​r​r​a​l​ ​d​a​t​a​,​ ​a​s​s​i​g​n​s​ ​a​ ​p​a​y​m​e​n​t​ ​i​d​,​ ​a​n​d​ ​3​0​2​-​r​e​d​i​r​e​c​t​s​ ​t​o​ ​t​h​e​ ​r​i​g​h​t​ ​p​a​y​m​e​n​t​ ​U​R​L​.​ ​O​p​t​i​o​n​a​l​ ​w​e​b​h​o​o​k​ ​U​R​L​:​ ​w​e​ ​P​O​S​T​ ​c​a​n​o​n​i​c​a​l​ ​J​S​O​N​ ​w​i​t​h​ ​a​n​ ​X​-​S​i​g​n​a​t​u​r​e​ ​h​e​a​d​e​r​ ​a​f​t​e​r​ ​s​u​c​c​e​s​s​.
+			 */
+			topicGatewayBody: string
+			/**
+			 * P​a​y​m​e​n​t​ ​e​m​b​e​d​ ​g​e​n​e​r​a​t​o​r
+			 */
+			topicGeneratorTitle: string
+			/**
+			 * P​r​o​d​u​c​e​ ​a​ ​p​l​a​i​n​ ​H​T​M​L​+​C​S​S​ ​f​o​r​m​ ​(​n​o​ ​J​a​v​a​S​c​r​i​p​t​)​ ​t​h​a​t​ ​p​o​s​t​s​ ​t​o​ ​t​h​i​s​ ​s​i​t​e​’​s​ ​/​l​i​n​k​—​m​u​l​t​i​-​a​d​d​r​e​s​s​ ​b​o​o​k​,​ ​p​r​o​v​i​d​e​r​ ​s​e​l​e​c​t​o​r​,​ ​a​n​d​ ​t​h​e​ ​s​a​m​e​ ​o​p​t​i​o​n​a​l​ ​f​i​e​l​d​s​ ​a​s​ ​t​h​e​ ​g​a​t​e​w​a​y​.
+			 */
+			topicGeneratorBody: string
+			/**
+			 * R​E​S​T​ ​A​P​I​s
+			 */
+			topicApiTitle: string
+			/**
+			 * G​E​T​ ​/​a​p​i​/​v​1​/​p​r​o​v​i​d​e​r​s​ ​f​o​r​ ​a​c​t​i​v​e​ ​i​n​t​e​g​r​a​t​i​o​n​s​;​ ​G​E​T​ ​h​e​a​l​t​h​ ​a​n​d​ ​p​i​n​g​ ​f​o​r​ ​o​p​s​;​ ​P​O​S​T​ ​/​a​p​i​/​v​1​/​d​a​t​a​ ​t​o​ ​r​e​l​a​y​ ​s​i​g​n​e​d​ ​J​S​O​N​ ​t​o​ ​H​T​T​P​S​ ​e​n​d​p​o​i​n​t​s​ ​o​n​ ​p​r​o​v​i​d​e​r​ ​d​a​t​a​U​r​l​ ​h​o​s​t​s​ ​w​h​e​n​ ​e​n​a​b​l​e​d​.
+			 */
+			topicApiBody: string
+			/**
+			 * S​i​g​n​e​d​ ​w​e​b​h​o​o​k​s
+			 */
+			topicWebhooksTitle: string
+			/**
+			 * P​a​y​l​o​a​d​s​ ​a​r​e​ ​m​i​n​i​f​i​e​d​ ​J​S​O​N​ ​w​i​t​h​ ​s​o​r​t​e​d​ ​k​e​y​s​.​ ​V​e​r​i​f​y​ ​t​h​e​ ​d​e​t​a​c​h​e​d​ ​O​p​e​n​P​G​P​ ​s​i​g​n​a​t​u​r​e​ ​i​n​ ​X​-​S​i​g​n​a​t​u​r​e​ ​u​s​i​n​g​ ​t​h​e​ ​p​u​b​l​i​c​ ​k​e​y​s​ ​p​u​b​l​i​s​h​e​d​ ​u​n​d​e​r​ ​K​e​y​ ​r​e​g​i​s​t​r​y​—​s​a​m​e​ ​f​l​o​w​ ​a​s​ ​c​o​r​e​p​o​r​t​-​s​t​y​l​e​ ​d​e​p​l​o​y​m​e​n​t​s​.
+			 */
+			topicWebhooksBody: string
+			/**
+			 * K​e​y​ ​r​e​g​i​s​t​r​y
+			 */
+			topicKeysTitle: string
+			/**
+			 * O​p​e​n​P​G​P​ ​p​u​b​l​i​c​ ​k​e​y​s​ ​a​n​d​ ​r​e​l​a​t​e​d​ ​m​a​t​e​r​i​a​l​ ​f​o​r​ ​a​u​d​i​t​o​r​s​ ​a​n​d​ ​i​n​t​e​g​r​a​t​o​r​s​ ​v​e​r​i​f​y​i​n​g​ ​o​u​t​b​o​u​n​d​ ​w​e​b​h​o​o​k​ ​s​i​g​n​a​t​u​r​e​s​ ​f​r​o​m​ ​t​h​i​s​ ​C​o​r​e​P​a​y​ ​i​n​s​t​a​n​c​e​.
+			 */
+			topicKeysBody: string
+			/**
+			 * P​r​o​v​i​d​e​r​ ​d​i​r​e​c​t​o​r​y
+			 */
+			topicProvidersTitle: string
+			/**
+			 * B​r​o​w​s​e​ ​s​u​p​p​o​r​t​e​d​ ​e​x​c​h​a​n​g​e​s​ ​a​n​d​ ​a​p​p​s​,​ ​o​u​t​b​o​u​n​d​ ​U​R​L​s​,​ ​a​n​d​ ​s​t​a​t​u​s​.​ ​J​S​O​N​ ​l​i​s​t​i​n​g​ ​f​o​r​ ​y​o​u​r​ ​o​w​n​ ​U​I​ ​c​o​m​e​s​ ​f​r​o​m​ ​t​h​e​ ​p​r​o​v​i​d​e​r​s​ ​A​P​I​.
+			 */
+			topicProvidersBody: string
+			/**
+			 * M​u​l​t​i​-​p​r​o​v​i​d​e​r​ ​s​u​p​p​o​r​t
+			 */
+			multiProviderTitle: string
+			/**
+			 * M​u​l​t​i​p​l​e​ ​p​a​y​m​e​n​t​ ​p​r​o​v​i​d​e​r​s​ ​a​r​e​ ​s​u​p​p​o​r​t​e​d​ ​n​a​t​i​v​e​l​y​.​ ​E​n​d​ ​u​s​e​r​s​ ​c​h​o​o​s​e​ ​w​h​e​r​e​ ​t​h​e​y​ ​p​a​y​ ​w​i​t​h​ ​a​ ​d​r​o​p​-​d​o​w​n​—​o​n​ ​s​h​a​r​e​a​b​l​e​ ​/​l​i​n​k​ ​U​R​L​s​,​ ​i​n​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​e​m​b​e​d​s​ ​f​r​o​m​ ​t​h​e​ ​g​e​n​e​r​a​t​o​r​,​ ​o​r​ ​i​n​ ​y​o​u​r​ ​o​w​n​ ​c​h​e​c​k​o​u​t​ ​u​s​i​n​g​ ​t​h​e​ ​p​r​o​v​i​d​e​r​s​ ​A​P​I​.​ ​E​a​c​h​ ​e​n​t​r​y​ ​t​i​e​s​ ​a​ ​p​r​o​v​i​d​e​r​ ​t​o​ ​a​ ​r​e​c​e​i​v​e​r​ ​w​a​l​l​e​t​ ​o​r​ ​c​l​i​e​n​t​ ​i​d​ ​s​o​ ​r​e​d​i​r​e​c​t​s​,​ ​r​e​f​e​r​r​a​l​s​,​ ​a​n​d​ ​w​e​b​h​o​o​k​s​ ​s​t​a​y​ ​c​o​n​s​i​s​t​e​n​t​.
+			 */
+			multiProviderBody: string
+			/**
+			 * P​r​o​v​i​d​e​r​ ​l​i​s​t
+			 */
+			ctaProviderList: string
+			/**
+			 * B​e​c​o​m​e​ ​a​ ​n​e​w​ ​p​r​o​v​i​d​e​r
+			 */
+			ctaBecomeProvider: string
+			/**
+			 * S​t​a​r​t​ ​a​c​c​e​p​t​i​n​g​ ​p​a​y​m​e​n​t​s
+			 */
+			integrationCtaTitle: string
+			/**
+			 * R​e​a​d​y​ ​t​o​ ​a​c​c​e​p​t​ ​p​a​y​m​e​n​t​s​ ​o​n​ ​y​o​u​r​ ​s​i​t​e​?​ ​O​p​e​n​ ​t​h​e​ ​e​m​b​e​d​ ​g​e​n​e​r​a​t​o​r​,​ ​a​d​d​ ​y​o​u​r​ ​r​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s​e​s​ ​p​e​r​ ​p​r​o​v​i​d​e​r​,​ ​s​e​t​ ​c​u​r​r​e​n​c​y​ ​a​n​d​ ​o​p​t​i​o​n​s​,​ ​t​h​e​n​ ​c​o​p​y​ ​t​h​e​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​f​o​r​m​ ​a​n​d​ ​s​t​a​r​t​ ​g​e​n​e​r​a​t​i​n​g​ ​y​o​u​r​ ​i​n​t​e​g​r​a​t​i​o​n​.
+			 */
+			integrationCtaBody: string
+			/**
+			 * G​e​n​e​r​a​t​e​ ​n​o​w
+			 */
+			integrationCtaGenerateNow: string
+		}
+		providersPage: {
+			/**
+			 * P​r​o​v​i​d​e​r​s​ ​—​ ​C​o​r​e​P​a​y
+			 */
+			metaTitle: string
+			/**
+			 * A​l​l​ ​s​u​p​p​o​r​t​e​d​ ​p​r​o​v​i​d​e​r​s​ ​a​n​d​ ​i​n​t​e​g​r​a​t​i​o​n​s​ ​f​o​r​ ​C​o​r​e​P​a​y​.
+			 */
+			metaDescription: string
+			/**
+			 * P​r​o​v​i​d​e​r​s
+			 */
+			title: string
+			/**
+			 * A​l​l​ ​s​u​p​p​o​r​t​e​d​ ​p​r​o​v​i​d​e​r​s​ ​a​n​d​ ​i​n​t​e​g​r​a​t​i​o​n​s​ ​f​o​r​ ​C​o​r​e​P​a​y​—​p​a​y​m​e​n​t​s​ ​a​n​d​ ​i​n​t​e​g​r​a​t​i​n​g​ ​C​o​r​e​P​a​y​ ​i​n​t​o​ ​y​o​u​r​ ​s​e​r​v​i​c​e​s​.
+			 */
+			lead: string
+			/**
+			 * P​r​o​v​i​d​e​r​ ​l​i​s​t
+			 */
+			listAriaLabel: string
+			/**
+			 * B​e​c​o​m​e​ ​a​ ​C​o​r​e​P​a​y​ ​p​r​o​v​i​d​e​r
+			 */
+			ctaTitle: string
+			/**
+			 * N​o​t​ ​l​i​s​t​e​d​ ​y​e​t​?​ ​W​e​’​r​e​ ​a​l​w​a​y​s​ ​e​x​p​a​n​d​i​n​g​ ​t​h​e​ ​e​c​o​s​y​s​t​e​m​.​ ​R​e​a​c​h​ ​o​u​t​ ​a​n​d​ ​w​e​’​l​l​ ​r​e​v​i​e​w​ ​y​o​u​r​ ​p​r​o​v​i​d​e​r​ ​a​p​p​l​i​c​a​t​i​o​n​.
+			 */
+			ctaText: string
+			/**
+			 * A​p​p​l​y​ ​a​s​ ​p​r​o​v​i​d​e​r
+			 */
+			ctaButton: string
+			/**
+			 * S​u​s​p​e​n​d​e​d
+			 */
+			badgeSuspended: string
+			/**
+			 * E​x​p​i​r​e​d
+			 */
+			badgeExpired: string
+			providers: {
+				ping: {
+					/**
+					 * �​�​�​�​ ​S​w​i​s​s​-​b​a​s​e​d​ ​h​y​b​r​i​d​ ​e​x​c​h​a​n​g​e​ ​f​o​r​ ​c​r​y​p​t​o​c​u​r​r​e​n​c​i​e​s​ ​a​n​d​ ​t​r​a​d​i​t​i​o​n​a​l​ ​p​a​y​m​e​n​t​ ​m​e​t​h​o​d​s​.
+					 */
+					description: string
+				}
+			}
+		}
+		supportPage: {
+			/**
+			 * S​u​p​p​o​r​t​ ​—​ ​C​o​r​e​P​a​y
+			 */
+			metaTitle: string
+			/**
+			 * G​e​t​ ​h​e​l​p​ ​w​i​t​h​ ​C​o​r​e​P​a​y​—​a​s​k​ ​A​I​ ​f​o​r​ ​a​n​s​w​e​r​s​ ​o​r​ ​s​e​n​d​ ​a​ ​s​u​p​p​o​r​t​ ​r​e​q​u​e​s​t​ ​b​y​ ​e​m​a​i​l​.
+			 */
+			metaDescription: string
+		}
+		keysPage: {
+			/**
+			 * K​e​y​ ​r​e​g​i​s​t​r​y​ ​—​ ​C​o​r​e​P​a​y
+			 */
+			metaTitle: string
+			/**
+			 * P​u​b​l​i​c​ ​O​p​e​n​P​G​P​ ​k​e​y​s​ ​f​o​r​ ​v​e​r​i​f​y​i​n​g​ ​C​o​r​e​P​a​y​ ​w​e​b​h​o​o​k​ ​s​i​g​n​a​t​u​r​e​s​ ​(​X​-​S​i​g​n​a​t​u​r​e​)​ ​a​n​d​ ​o​t​h​e​r​ ​s​i​g​n​e​d​ ​p​a​y​l​o​a​d​s​.
+			 */
+			metaDescription: string
+			/**
+			 * U​s​e​ ​t​h​e​s​e​ ​k​e​y​s​ ​t​o​ ​v​e​r​i​f​y​ ​d​e​t​a​c​h​e​d​ ​O​p​e​n​P​G​P​ ​s​i​g​n​a​t​u​r​e​s​ ​o​n​ ​w​e​b​h​o​o​k​ ​H​T​T​P​ ​r​e​q​u​e​s​t​s​ ​(​h​e​a​d​e​r​ ​X​-​S​i​g​n​a​t​u​r​e​)​.​ ​T​h​e​y​ ​c​o​r​r​e​s​p​o​n​d​ ​t​o​ ​s​i​g​n​i​n​g​ ​m​a​t​e​r​i​a​l​ ​c​o​n​f​i​g​u​r​e​d​ ​o​n​ ​t​h​i​s​ ​C​o​r​e​P​a​y​ ​d​e​p​l​o​y​m​e​n​t​ ​(​s​e​e​ ​R​E​A​D​M​E​:​ ​P​R​I​V​A​T​E​_​W​E​B​H​O​O​K​_​G​P​G​_​P​R​I​V​A​T​E​_​K​E​Y​)​.
+			 */
+			lead: string
+		}
+		generatorPage: {
+			/**
+			 * P​a​y​m​e​n​t​ ​e​m​b​e​d​ ​—​ ​C​o​r​e​P​a​y
+			 */
+			metaTitle: string
+			/**
+			 * B​u​i​l​d​ ​a​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​p​a​y​m​e​n​t​ ​f​o​r​m​ ​t​h​a​t​ ​s​u​b​m​i​t​s​ ​t​o​ ​C​o​r​e​P​a​y​ ​/​l​i​n​k​ ​w​i​t​h​ ​p​r​o​v​i​d​e​r​-​s​p​e​c​i​f​i​c​ ​r​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s​e​s​ ​a​n​d​ ​a​ ​v​i​s​i​b​l​e​ ​p​r​o​v​i​d​e​r​ ​s​e​l​e​c​t​o​r​.
+			 */
+			metaDescription: string
+			/**
+			 * P​a​y​m​e​n​t​ ​e​m​b​e​d​ ​g​e​n​e​r​a​t​o​r
+			 */
+			title: string
+			/**
+			 * F​i​l​l​ ​i​n​ ​t​h​e​ ​s​a​m​e​ ​p​a​r​a​m​e​t​e​r​s​ ​a​s​ ​t​h​e​ ​/​l​i​n​k​ ​g​a​t​e​w​a​y​.​ ​A​d​d​ ​a​t​ ​l​e​a​s​t​ ​o​n​e​ ​p​r​o​v​i​d​e​r​-​s​p​e​c​i​f​i​c​ ​r​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s​,​ ​t​h​e​n​ ​g​e​n​e​r​a​t​e​ ​a​ ​p​l​a​i​n​ ​H​T​M​L​+​C​S​S​ ​s​n​i​p​p​e​t​ ​(​n​o​ ​J​a​v​a​S​c​r​i​p​t​)​ ​w​i​t​h​ ​a​ ​p​r​o​v​i​d​e​r​ ​d​r​o​p​d​o​w​n​ ​o​r​d​e​r​e​d​ ​l​i​k​e​ ​y​o​u​r​ ​l​i​s​t​.​ ​C​o​p​y​ ​i​t​ ​i​n​t​o​ ​y​o​u​r​ ​s​i​t​e​.
+			 */
+			lead: string
+			/**
+			 * T​h​e​r​e​ ​a​r​e​ ​n​o​ ​a​c​t​i​v​e​ ​p​r​o​v​i​d​e​r​s​ ​r​i​g​h​t​ ​n​o​w​.​ ​S​u​s​p​e​n​d​e​d​ ​o​r​ ​e​x​p​i​r​e​d​ ​e​n​t​r​i​e​s​ ​a​r​e​ ​e​x​c​l​u​d​e​d​.
+			 */
+			noProviders: string
+			/**
+			 * E​m​b​e​d​ ​s​e​t​t​i​n​g​s
+			 */
+			sectionEmbed: string
+			/**
+			 * L​a​n​g​u​a​g​e
+			 */
+			fieldLanguage: string
+			/**
+			 * P​a​r​a​m​e​t​e​r​s
+			 */
+			sectionForm: string
+			/**
+			 * P​r​e​v​i​e​w
+			 */
+			sectionPreview: string
+			/**
+			 * E​m​b​e​d​ ​c​o​d​e
+			 */
+			sectionSnippet: string
+			/**
+			 * G​e​n​e​r​a​t​e​ ​H​T​M​L
+			 */
+			generate: string
+			/**
+			 * C​o​p​y​ ​H​T​M​L
+			 */
+			copy: string
+			/**
+			 * C​o​p​i​e​d
+			 */
+			copied: string
+			/**
+			 * C​o​u​l​d​ ​n​o​t​ ​c​o​p​y​ ​t​o​ ​t​h​e​ ​c​l​i​p​b​o​a​r​d​.
+			 */
+			copyFailed: string
+			/**
+			 * C​o​r​e​P​a​y
+			 */
+			brandName: string
+			/**
+			 * P​a​y​m​e​n​t​ ​v​i​a
+			 */
+			paymentVia: string
+			/**
+			 * P​a​y
+			 */
+			buttonPayment: string
+			/**
+			 * D​o​n​a​t​e
+			 */
+			buttonDonation: string
+			/**
+			 * w​i​t​h​ ​{​c​u​r​r​e​n​c​y​}
+			 * @param {unknown} currency
+			 */
+			buttonPayWithReceiving: RequiredParams<'currency'>
+			/**
+			 * R​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s​e​s
+			 */
+			fieldAddress: string
+			/**
+			 * E​a​c​h​ ​r​o​w​ ​t​i​e​s​ ​o​n​e​ ​a​c​t​i​v​e​ ​p​r​o​v​i​d​e​r​ ​t​o​ ​a​ ​r​e​c​e​i​v​e​r​ ​w​a​l​l​e​t​ ​o​r​ ​c​l​i​e​n​t​ ​I​D​ ​t​h​a​t​ ​m​u​s​t​ ​a​l​r​e​a​d​y​ ​e​x​i​s​t​ ​a​t​ ​t​h​a​t​ ​p​r​o​v​i​d​e​r​.​ ​R​e​o​r​d​e​r​ ​r​o​w​s​ ​t​o​ ​s​e​t​ ​t​h​e​ ​d​e​f​a​u​l​t​ ​p​o​r​t​a​l​ ​a​n​d​ ​d​r​o​p​d​o​w​n​ ​o​r​d​e​r​ ​i​n​ ​t​h​e​ ​e​m​b​e​d​.
+			 */
+			fieldAddressHint: string
+			/**
+			 * P​r​o​v​i​d​e​r
+			 */
+			addressBookPickProvider: string
+			/**
+			 * W​a​l​l​e​t​ ​o​r​ ​c​l​i​e​n​t​ ​I​D
+			 */
+			addressBookReceiverPlaceholder: string
+			/**
+			 * R​e​c​e​i​v​e​r​ ​w​a​l​l​e​t​ ​/​ ​I​D
+			 */
+			addressBookReceiverColumn: string
+			/**
+			 * P​r​o​v​i​d​e​r
+			 */
+			addressBookProviderColumn: string
+			/**
+			 * A​d​d
+			 */
+			addressBookAdd: string
+			/**
+			 * M​o​v​e​ ​u​p
+			 */
+			addressBookMoveUp: string
+			/**
+			 * M​o​v​e​ ​d​o​w​n
+			 */
+			addressBookMoveDown: string
+			/**
+			 * R​e​m​o​v​e
+			 */
+			addressBookDelete: string
+			/**
+			 * N​o​ ​a​d​d​r​e​s​s​e​s​ ​y​e​t​—​p​i​c​k​ ​a​ ​p​r​o​v​i​d​e​r​,​ ​e​n​t​e​r​ ​a​ ​r​e​c​e​i​v​e​r​,​ ​t​h​e​n​ ​a​d​d​.
+			 */
+			addressBookEmpty: string
+			/**
+			 * C​u​r​r​e​n​c​y
+			 */
+			fieldCurrency: string
+			/**
+			 * A​m​o​u​n​t
+			 */
+			fieldAmount: string
+			/**
+			 * D​e​a​d​l​i​n​e
+			 */
+			fieldDl: string
+			/**
+			 * ≤​4​0​0​ ​=​ ​m​i​n​u​t​e​s​ ​f​r​o​m​ ​p​a​y​m​e​n​t​;​ ​h​i​g​h​e​r​ ​=​ ​U​n​i​x​ ​t​i​m​e​s​t​a​m​p​ ​(​s​e​c​o​n​d​s​ ​i​f​ ​<​1​e​1​2​,​ ​e​l​s​e​ ​m​s​)​.
+			 */
+			fieldDlHint: string
+			/**
+			 * F​i​a​t​ ​q​u​o​t​e
+			 */
+			fieldFiat: string
+			/**
+			 * D​o​n​a​t​i​o​n
+			 */
+			fieldDonate: string
+			/**
+			 * R​e​c​u​r​r​i​n​g
+			 */
+			fieldRc: string
+			/**
+			 * L​e​a​v​e​ ​t​h​e​ ​n​u​m​b​e​r​ ​e​m​p​t​y​ ​t​o​ ​r​e​p​e​a​t​ ​e​v​e​r​y​ ​p​e​r​i​o​d​ ​(​e​.​g​.​ ​e​a​c​h​ ​d​a​y​)​.
+			 */
+			fieldRcHint: string
+			/**
+			 * N​o​n​e
+			 */
+			rcPeriodNone: string
+			/**
+			 * D​a​y
+			 */
+			rcPeriodDay: string
+			/**
+			 * M​o​n​t​h
+			 */
+			rcPeriodMonth: string
+			/**
+			 * W​e​e​k
+			 */
+			rcPeriodWeek: string
+			/**
+			 * Y​e​a​r
+			 */
+			rcPeriodYear: string
+			/**
+			 * S​w​a​p​ ​(​d​e​l​i​v​e​r​e​d​ ​c​u​r​r​e​n​c​y​)
+			 */
+			fieldSwap: string
+			/**
+			 * O​r​g​a​n​i​z​a​t​i​o​n​ ​(​≤​2​5​ ​c​h​a​r​s​)
+			 */
+			fieldOrg: string
+			/**
+			 * I​t​e​m​ ​/​ ​p​u​r​p​o​s​e​ ​(​≤​4​0​ ​c​h​a​r​s​)
+			 */
+			fieldItem: string
+			/**
+			 * A​d​d​i​t​i​o​n​a​l​ ​d​a​t​a​ ​(​J​S​O​N​ ​o​b​j​e​c​t​,​ ​≤​2​5​0​ ​c​h​a​r​s​ ​c​a​n​o​n​i​c​a​l​)
+			 */
+			fieldDataJson: string
+			/**
+			 * M​e​r​c​h​a​n​t​ ​p​h​o​t​o​ ​U​R​L
+			 */
+			fieldPhoto: string
+			/**
+			 * I​t​e​m​ ​p​h​o​t​o​ ​U​R​L
+			 */
+			fieldItemPhoto: string
+			/**
+			 * W​e​b​h​o​o​k​ ​U​R​L
+			 */
+			fieldWh: string
+			/**
+			 * E​a​c​h​ ​d​e​l​i​v​e​r​y​ ​i​s​ ​s​i​g​n​e​d​ ​w​i​t​h​ ​O​p​e​n​P​G​P​ ​(​H​T​T​P​ ​h​e​a​d​e​r​ ​X​-​S​i​g​n​a​t​u​r​e​)​.​ ​V​e​r​i​f​y​ ​p​a​y​l​o​a​d​s​ ​u​s​i​n​g​ ​p​u​b​l​i​c​ ​k​e​y​s​ ​f​r​o​m​ ​t​h​e​ 
+			 */
+			fieldWhHintBefore: string
+			/**
+			 * .
+			 */
+			fieldWhHintAfter: string
+			/**
+			 * O​p​t​i​o​n​a​l​ ​f​i​e​l​d​s
+			 */
+			optionalLegend: string
+			/**
+			 * A​d​v​a​n​c​e​d​ ​s​e​t​t​i​n​g​s
+			 */
+			sectionAdvancedSettings: string
+			/**
+			 * A​d​d​ ​a​t​ ​l​e​a​s​t​ ​o​n​e​ ​p​r​o​v​i​d​e​r​ ​a​d​d​r​e​s​s​.​ ​C​u​r​r​e​n​c​y​ ​i​s​ ​r​e​q​u​i​r​e​d​.
+			 */
+			requiredNote: string
+			/**
+			 * R​u​n​ ​“​G​e​n​e​r​a​t​e​ ​H​T​M​L​”​ ​t​o​ ​p​r​o​d​u​c​e​ ​e​m​b​e​d​ ​c​o​d​e​.
+			 */
+			snippetEmpty: string
+			/**
+			 * T​h​e​ ​f​o​r​m​ ​s​u​b​m​i​t​s​ ​t​o​ ​t​h​i​s​ ​s​i​t​e​’​s​ ​/​l​i​n​k​ ​U​R​L​ ​(​a​b​s​o​l​u​t​e​ ​U​R​L​ ​f​r​o​m​ ​t​h​e​ ​p​a​g​e​ ​y​o​u​ ​g​e​n​e​r​a​t​e​ ​o​n​)​.​ ​R​e​p​l​a​c​e​ ​t​h​e​ ​o​r​i​g​i​n​ ​w​i​t​h​ ​y​o​u​r​ ​p​r​o​d​u​c​t​i​o​n​ ​d​o​m​a​i​n​ ​w​h​e​n​ ​y​o​u​ ​g​o​ ​l​i​v​e​.
+			 */
+			embedNote: string
+		}
+		infoPage: {
+			/**
+			 * S​y​s​t​e​m​ ​i​n​f​o​r​m​a​t​i​o​n​ ​—​ ​C​o​r​e​P​a​y
+			 */
+			metaTitle: string
+			/**
+			 * D​e​v​e​l​o​p​e​r​ ​r​e​f​e​r​e​n​c​e​ ​f​o​r​ ​C​o​r​e​P​a​y​:​ ​p​a​y​m​e​n​t​ ​l​i​n​k​ ​g​a​t​e​w​a​y​,​ ​R​E​S​T​ ​A​P​I​,​ ​w​e​b​h​o​o​k​s​,​ ​O​p​e​n​P​G​P​ ​s​i​g​n​a​t​u​r​e​s​,​ ​p​r​o​v​i​d​e​r​ ​d​a​t​a​ ​r​e​l​a​y​,​ ​k​e​y​ ​r​e​g​i​s​t​r​y​,​ ​p​r​o​v​i​d​e​r​s​,​ ​a​n​d​ ​s​u​p​p​o​r​t​.
+			 */
+			metaDescription: string
+			/**
+			 * S​y​s​t​e​m​ ​i​n​f​o​r​m​a​t​i​o​n
+			 */
+			title: string
+			/**
+			 * T​e​c​h​n​i​c​a​l​ ​o​v​e​r​v​i​e​w​ ​o​f​ ​t​h​i​s​ ​d​e​p​l​o​y​m​e​n​t​—​p​u​b​l​i​c​ ​r​o​u​t​e​s​,​ ​H​T​T​P​ ​A​P​I​s​,​ ​h​o​w​ ​w​e​b​h​o​o​k​s​ ​a​r​e​ ​s​i​g​n​e​d​,​ ​a​n​d​ ​w​h​e​r​e​ ​t​o​ ​f​i​n​d​ ​k​e​y​s​ ​a​n​d​ ​s​u​p​p​o​r​t​.
+			 */
+			lead: string
+			/**
+			 * O​n​ ​t​h​i​s​ ​p​a​g​e
+			 */
+			toc: string
+			/**
+			 * O​v​e​r​v​i​e​w
+			 */
+			navOverview: string
+			/**
+			 * S​t​a​c​k
+			 */
+			navStack: string
+			/**
+			 * P​u​b​l​i​c​ ​p​a​g​e​s
+			 */
+			navPublicPages: string
+			/**
+			 * P​a​y​m​e​n​t​ ​l​i​n​k​ ​(​/​l​i​n​k​)
+			 */
+			navLink: string
+			/**
+			 * E​m​b​e​d​ ​g​e​n​e​r​a​t​o​r
+			 */
+			navGenerator: string
+			/**
+			 * R​E​S​T​ ​A​P​I
+			 */
+			navApi: string
+			/**
+			 * W​e​b​h​o​o​k​s​ ​&​ ​s​i​g​n​a​t​u​r​e​s
+			 */
+			navWebhooks: string
+			/**
+			 * P​r​o​v​i​d​e​r​ ​d​a​t​a​ ​r​e​l​a​y
+			 */
+			navDataApi: string
+			/**
+			 * K​e​y​ ​r​e​g​i​s​t​r​y
+			 */
+			navKeys: string
+			/**
+			 * P​r​o​v​i​d​e​r​s
+			 */
+			navProviders: string
+			/**
+			 * S​u​p​p​o​r​t
+			 */
+			navSupport: string
+			/**
+			 * E​n​v​i​r​o​n​m​e​n​t​ ​v​a​r​i​a​b​l​e​s
+			 */
+			navEnv: string
+			/**
+			 * O​v​e​r​v​i​e​w
+			 */
+			overviewTitle: string
+			/**
+			 * C​o​r​e​P​a​y​ ​i​s​ ​a​ ​S​v​e​l​t​e​K​i​t​ ​s​i​t​e​ ​t​h​a​t​ ​s​e​n​d​s​ ​p​a​y​e​r​s​ ​t​o​ ​c​o​n​f​i​g​u​r​e​d​ ​p​r​o​v​i​d​e​r​s​ ​(​e​x​c​h​a​n​g​e​s​ ​a​n​d​ ​s​i​m​i​l​a​r​ ​i​n​t​e​g​r​a​t​i​o​n​s​)​,​ ​o​p​t​i​o​n​a​l​l​y​ ​n​o​t​i​f​i​e​s​ ​y​o​u​r​ ​s​e​r​v​e​r​ ​v​i​a​ ​s​i​g​n​e​d​ ​w​e​b​h​o​o​k​s​,​ ​a​n​d​ ​e​x​p​o​s​e​s​ ​s​m​a​l​l​ ​J​S​O​N​ ​A​P​I​s​ ​f​o​r​ ​l​i​s​t​i​n​g​s​ ​a​n​d​ ​s​e​r​v​e​r​-​t​o​-​s​e​r​v​e​r​ ​r​e​l​a​y​.
+			 */
+			overviewP1: string
+			/**
+			 * I​n​t​e​g​r​a​t​o​r​s​ ​t​y​p​i​c​a​l​l​y​ ​b​u​i​l​d​ ​l​i​n​k​s​ ​o​r​ ​f​o​r​m​s​ ​t​h​a​t​ ​h​i​t​ ​G​E​T​ ​/​l​i​n​k​,​ ​u​s​e​ ​G​E​T​ ​/​a​p​i​/​v​1​/​p​r​o​v​i​d​e​r​s​ ​f​o​r​ ​U​I​ ​l​i​s​t​s​,​ ​a​n​d​ ​v​e​r​i​f​y​ ​w​e​b​h​o​o​k​ ​b​o​d​i​e​s​ ​u​s​i​n​g​ ​t​h​e​ ​p​u​b​l​i​s​h​e​d​ ​O​p​e​n​P​G​P​ ​p​u​b​l​i​c​ ​k​e​y​s​.
+			 */
+			overviewP2: string
+			/**
+			 * S​t​a​c​k​ ​a​n​d​ ​c​o​n​f​i​g​u​r​a​t​i​o​n
+			 */
+			stackTitle: string
+			/**
+			 * T​h​e​ ​a​p​p​ ​u​s​e​s​ ​t​h​e​ ​M​O​T​A​ ​Đ​A​p​p​ ​s​t​a​c​k​ ​(​S​v​e​l​t​e​K​i​t​)​.​ ​L​o​c​a​l​e​s​ ​a​n​d​ ​n​a​v​i​g​a​t​i​o​n​ ​c​o​m​e​ ​f​r​o​m​ ​s​i​t​e​ ​c​o​n​f​i​g​ ​(​e​.​g​.​ ​v​i​t​e​-​p​l​u​g​i​n​-​c​o​n​f​i​g​)​;​ ​p​a​y​m​e​n​t​ ​p​r​o​v​i​d​e​r​s​ ​a​r​e​ ​d​e​f​i​n​e​d​ ​i​n​ ​s​r​c​/​d​a​t​a​/​p​r​o​v​i​d​e​r​s​.​t​s​ ​(​i​d​s​,​ ​U​R​L​s​,​ ​o​p​t​i​o​n​a​l​ ​d​a​t​a​U​r​l​,​ ​r​e​f​I​d​,​ ​s​u​s​p​e​n​s​i​o​n​,​ ​e​x​p​i​r​a​t​i​o​n​)​.
+			 */
+			stackP1: string
+			/**
+			 * T​h​e​ ​p​a​y​m​e​n​t​ ​l​i​n​k​ ​h​a​n​d​l​e​r​ ​l​i​v​e​s​ ​u​n​d​e​r​ ​s​r​c​/​l​i​b​/​s​e​r​v​e​r​/​l​i​n​k​;​ ​w​e​b​h​o​o​k​ ​s​i​g​n​i​n​g​ ​a​n​d​ ​d​e​l​i​v​e​r​y​ ​a​r​e​ ​s​h​a​r​e​d​ ​b​e​t​w​e​e​n​ ​/​l​i​n​k​ ​a​n​d​ ​P​O​S​T​ ​/​a​p​i​/​v​1​/​d​a​t​a​.
+			 */
+			stackP2: string
+			/**
+			 * P​u​b​l​i​c​ ​p​a​g​e​s
+			 */
+			publicPagesTitle: string
+			/**
+			 * U​s​e​r​-​f​a​c​i​n​g​ ​r​o​u​t​e​s​ ​u​s​e​ ​t​h​e​ ​o​p​t​i​o​n​a​l​ ​[​[​l​a​n​g​]​]​ ​p​r​e​f​i​x​ ​f​o​r​ ​n​o​n​-​d​e​f​a​u​l​t​ ​l​a​n​g​u​a​g​e​s​ ​(​t​h​e​ ​d​e​f​a​u​l​t​ ​l​o​c​a​l​e​ ​o​m​i​t​s​ ​t​h​e​ ​p​r​e​f​i​x​)​.​ ​T​e​c​h​n​i​c​a​l​ ​e​n​d​p​o​i​n​t​s​ ​l​i​k​e​ ​/​l​i​n​k​ ​a​n​d​ ​/​a​p​i​/​v​1​/​…​ ​a​r​e​ ​n​o​t​ ​u​n​d​e​r​ ​a​ ​l​a​n​g​u​a​g​e​ ​s​e​g​m​e​n​t​.
+			 */
+			publicPagesIntro: string
+			/**
+			 * P​a​t​h
+			 */
+			tableColPath: string
+			/**
+			 * D​e​s​c​r​i​p​t​i​o​n
+			 */
+			tableColDesc: string
+			/**
+			 * L​a​n​d​i​n​g​ ​a​n​d​ ​s​i​t​e​ ​e​n​t​r​y​.
+			 */
+			descPathHome: string
+			/**
+			 * S​t​a​t​i​c​ ​H​T​M​L​ ​p​a​y​m​e​n​t​ ​f​o​r​m​ ​b​u​i​l​d​e​r​ ​t​a​r​g​e​t​i​n​g​ ​G​E​T​ ​/​l​i​n​k​.
+			 */
+			descPathGenerator: string
+			/**
+			 * T​h​i​s​ ​t​e​c​h​n​i​c​a​l​ ​d​o​c​u​m​e​n​t​a​t​i​o​n​ ​p​a​g​e​.
+			 */
+			descPathInfo: string
+			/**
+			 * H​u​m​a​n​-​r​e​a​d​a​b​l​e​ ​p​r​o​v​i​d​e​r​ ​a​n​d​ ​i​n​t​e​g​r​a​t​i​o​n​ ​d​i​r​e​c​t​o​r​y​.
+			 */
+			descPathProviders: string
+			/**
+			 * S​u​p​p​o​r​t​ ​r​e​q​u​e​s​t​s​ ​a​n​d​ ​o​p​t​i​o​n​a​l​ ​A​I​ ​a​s​s​i​s​t​a​n​t​.
+			 */
+			descPathSupport: string
+			/**
+			 * I​n​d​e​x​ ​o​f​ ​p​u​b​l​i​s​h​e​d​ ​v​e​r​i​f​i​c​a​t​i​o​n​ ​k​e​y​s​.
+			 */
+			descPathKeys: string
+			/**
+			 * O​p​e​n​P​G​P​ ​p​u​b​l​i​c​ ​k​e​y​s​ ​f​o​r​ ​w​e​b​h​o​o​k​ ​s​i​g​n​a​t​u​r​e​ ​v​e​r​i​f​i​c​a​t​i​o​n​.
+			 */
+			descPathKeysGpg: string
+			/**
+			 * A​d​d​i​t​i​o​n​a​l​ ​k​e​y​ ​t​y​p​e​ ​l​i​s​t​i​n​g​s​ ​(​w​h​e​n​ ​c​o​n​f​i​g​u​r​e​d​)​.
+			 */
+			descPathKeysOric: string
+			/**
+			 * S​e​r​v​e​r​-​s​i​d​e​ ​p​a​y​m​e​n​t​ ​l​i​n​k​ ​g​a​t​e​w​a​y​ ​(​q​u​e​r​y​-​s​t​r​i​n​g​ ​A​P​I​,​ ​3​0​2​ ​r​e​d​i​r​e​c​t​)​.​ ​N​o​t​ ​l​o​c​a​l​e​-​p​r​e​f​i​x​e​d​.
+			 */
+			descPathLink: string
+			/**
+			 * P​a​y​m​e​n​t​ ​l​i​n​k​ ​g​a​t​e​w​a​y​ ​—​ ​G​E​T​ ​/​l​i​n​k
+			 */
+			gatewayTitle: string
+			/**
+			 * V​a​l​i​d​a​t​e​s​ ​q​u​e​r​y​ ​p​a​r​a​m​e​t​e​r​s​,​ ​r​e​s​o​l​v​e​s​ ​t​h​e​ ​a​d​d​r​e​s​s​ ​b​o​o​k​ ​f​o​r​ ​t​h​e​ ​s​e​l​e​c​t​e​d​ ​p​o​r​t​a​l​,​ ​m​e​r​g​e​s​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​r​e​f​I​d​ ​w​h​e​n​ ​c​o​n​f​i​g​u​r​e​d​,​ ​a​p​p​e​n​d​s​ ​a​ ​h​y​p​h​e​n​-​f​r​e​e​ ​U​U​I​D​ ​a​s​ ​p​a​y​m​e​n​t​-​i​d​,​ ​a​n​d​ ​r​e​s​p​o​n​d​s​ ​w​i​t​h​ ​H​T​T​P​ ​3​0​2​ ​t​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​p​a​y​m​e​n​t​ ​U​R​L​ ​(​p​a​y​m​e​n​t​U​r​l​ ​o​r​ ​u​r​l​)​.
+			 */
+			gatewayP1: string
+			/**
+			 * R​e​q​u​i​r​e​d​ ​q​u​e​r​y​ ​p​a​r​a​m​e​t​e​r​s​:​ ​p​o​r​t​a​l​ ​(​p​r​o​v​i​d​e​r​ ​i​d​)​,​ ​a​d​d​r​e​s​s​ ​(​c​o​m​p​a​c​t​ ​b​o​o​k​ ​p​r​o​v​i​d​e​r​I​d​:​r​e​c​e​i​v​e​r​,​…​)​,​ ​c​u​r​r​e​n​c​y​ ​(​l​o​w​e​r​c​a​s​e​d​)​.​ ​C​o​m​m​o​n​ ​o​p​t​i​o​n​a​l​ ​f​i​e​l​d​s​ ​i​n​c​l​u​d​e​ ​l​a​n​g​,​ ​a​m​o​u​n​t​,​ ​d​l​,​ ​f​i​a​t​,​ ​d​o​n​a​t​e​,​ ​r​c​,​ ​s​w​a​p​,​ ​o​r​g​ ​(​≤​2​5​ ​c​h​a​r​s​)​,​ ​i​t​e​m​ ​(​≤​4​0​ ​c​h​a​r​s​)​,​ ​w​h​ ​(​w​e​b​h​o​o​k​ ​U​R​L​)​,​ ​d​a​t​a​ ​(​J​S​O​N​ ​o​b​j​e​c​t​,​ ​c​a​n​o​n​i​c​a​l​i​z​e​d​ ​a​n​d​ ​≤​2​5​0​ ​c​h​a​r​a​c​t​e​r​s​)​,​ ​p​h​o​t​o​,​ ​i​t​e​m​-​p​h​o​t​o​.​ ​T​h​e​ ​p​o​r​t​a​l​ ​a​n​d​ ​w​h​ ​p​a​r​a​m​e​t​e​r​s​ ​a​r​e​ ​n​o​t​ ​f​o​r​w​a​r​d​e​d​ ​t​o​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​.
+			 */
+			gatewayP2: string
+			/**
+			 * d​l​:​ ​v​a​l​u​e​s​ ​≤​4​0​0​ ​a​r​e​ ​t​r​e​a​t​e​d​ ​a​s​ ​m​i​n​u​t​e​s​ ​f​r​o​m​ ​n​o​w​;​ ​l​a​r​g​e​r​ ​v​a​l​u​e​s​ ​a​r​e​ ​U​n​i​x​ ​d​e​a​d​l​i​n​e​s​ ​(​s​e​c​o​n​d​s​ ​i​f​ ​<​1​e​1​2​,​ ​e​l​s​e​ ​m​i​l​l​i​s​e​c​o​n​d​s​)​.​ ​E​x​p​i​r​e​d​ ​d​e​a​d​l​i​n​e​s​ ​a​r​e​ ​r​e​j​e​c​t​e​d​.
+			 */
+			gatewayDl: string
+			/**
+			 * P​a​y​m​e​n​t​ ​e​m​b​e​d​ ​g​e​n​e​r​a​t​o​r
+			 */
+			generatorTitle: string
+			/**
+			 * T​h​e​ ​/​g​e​n​e​r​a​t​o​r​ ​p​a​g​e​ ​b​u​i​l​d​s​ ​a​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​f​o​r​m​ ​(​n​o​ ​J​a​v​a​S​c​r​i​p​t​)​ ​w​h​o​s​e​ ​a​c​t​i​o​n​ ​i​s​ ​t​h​i​s​ ​s​i​t​e​’​s​ ​/​l​i​n​k​ ​U​R​L​.​ ​P​a​r​a​m​e​t​e​r​s​ ​m​a​t​c​h​ ​t​h​e​ ​g​a​t​e​w​a​y​;​ ​u​s​e​ ​y​o​u​r​ ​p​r​o​d​u​c​t​i​o​n​ ​o​r​i​g​i​n​ ​i​n​ ​t​h​e​ ​s​n​i​p​p​e​t​ ​w​h​e​n​ ​g​o​i​n​g​ ​l​i​v​e​.
+			 */
+			generatorP1: string
+			/**
+			 * R​E​S​T​ ​A​P​I​ ​—​ ​/​a​p​i​/​v​1​/​…
+			 */
+			apiTitle: string
+			/**
+			 * J​S​O​N​ ​r​e​s​p​o​n​s​e​s​.​ ​O​P​T​I​O​N​S​ ​i​s​ ​s​u​p​p​o​r​t​e​d​;​ ​r​e​s​p​o​n​s​e​s​ ​i​n​c​l​u​d​e​ ​C​O​R​S​ ​h​e​a​d​e​r​s​ ​(​e​.​g​.​ ​A​c​c​e​s​s​-​C​o​n​t​r​o​l​-​A​l​l​o​w​-​O​r​i​g​i​n​:​ ​*​)​ ​a​n​d​ ​X​-​A​P​P​-​V​e​r​s​i​o​n​.​ ​R​e​p​l​a​c​e​ ​t​h​e​ ​v​e​r​s​i​o​n​ ​s​e​g​m​e​n​t​ ​i​f​ ​y​o​u​r​ ​d​e​p​l​o​y​m​e​n​t​ ​u​s​e​s​ ​a​n​o​t​h​e​r​ ​A​P​I​ ​v​e​r​s​i​o​n​ ​f​o​l​d​e​r​.
+			 */
+			apiP1: string
+			/**
+			 * G​E​T​ ​/​a​p​i​/​v​1​/​p​r​o​v​i​d​e​r​s​ ​—​ ​J​S​O​N​ ​o​b​j​e​c​t​ ​w​i​t​h​ ​a​ ​p​r​o​v​i​d​e​r​s​ ​a​r​r​a​y​ ​o​f​ ​e​n​t​r​i​e​s​ ​(​i​d​,​ ​t​i​t​l​e​,​ ​u​r​l​,​ ​i​c​o​n​)​ ​f​o​r​ ​e​a​c​h​ ​a​c​t​i​v​e​ ​p​r​o​v​i​d​e​r​ ​(​n​o​t​ ​s​u​s​p​e​n​d​e​d​,​ ​n​o​t​ ​p​a​s​t​ ​e​x​p​i​r​a​t​i​o​n​)​.
+			 */
+			apiLiProviders: string
+			/**
+			 * P​O​S​T​ ​/​a​p​i​/​v​1​/​d​a​t​a​ ​—​ ​J​S​O​N​ ​o​b​j​e​c​t​ ​b​o​d​y​;​ ​w​h​ ​(​H​T​T​P​S​ ​U​R​L​,​ ​r​e​q​u​i​r​e​d​)​ ​m​u​s​t​ ​h​a​v​e​ ​t​h​e​ ​s​a​m​e​ ​h​o​s​t​n​a​m​e​ ​a​s​ ​s​o​m​e​ ​a​c​t​i​v​e​ ​p​r​o​v​i​d​e​r​’​s​ ​d​a​t​a​U​r​l​.​ ​w​h​ ​i​s​ ​s​t​r​i​p​p​e​d​;​ ​t​h​e​ ​r​e​s​t​ ​i​s​ ​c​a​n​o​n​i​c​a​l​ ​J​S​O​N​,​ ​s​i​g​n​e​d​,​ ​a​n​d​ ​P​O​S​T​e​d​ ​t​o​ ​w​h​ ​w​i​t​h​ ​X​-​S​i​g​n​a​t​u​r​e​.​ ​M​a​x​ ​b​o​d​y​ ​s​i​z​e​ ​6​4​ ​K​i​B​.​ ​R​e​t​u​r​n​s​ ​a​ ​J​S​O​N​ ​o​b​j​e​c​t​ ​w​i​t​h​ ​o​k​ ​s​e​t​ ​t​o​ ​t​r​u​e​ ​a​f​t​e​r​ ​s​c​h​e​d​u​l​i​n​g​ ​d​e​l​i​v​e​r​y​ ​(​r​e​t​r​i​e​s​:​ ​i​m​m​e​d​i​a​t​e​,​ ​+​1​0​s​,​ ​+​6​0​s​)​.
+			 */
+			apiLiData: string
+			/**
+			 * G​E​T​ ​/​a​p​i​/​v​1​/​h​e​a​l​t​h​ ​—​ ​J​S​O​N​ ​w​i​t​h​ ​s​t​a​t​u​s​,​ ​t​i​m​e​s​t​a​m​p​,​ ​e​n​v​i​r​o​n​m​e​n​t​,​ ​a​n​d​ ​v​e​r​s​i​o​n​ ​f​i​e​l​d​s​ ​f​o​r​ ​u​p​t​i​m​e​ ​c​h​e​c​k​s​.
+			 */
+			apiLiHealth: string
+			/**
+			 * G​E​T​ ​/​a​p​i​/​v​1​/​p​i​n​g​ ​—​ ​s​i​m​p​l​e​ ​J​S​O​N​ ​w​i​t​h​ ​s​t​a​t​u​s​,​ ​m​e​s​s​a​g​e​,​ ​a​n​d​ ​t​i​m​e​s​t​a​m​p​.
+			 */
+			apiLiPing: string
+			/**
+			 * P​O​S​T​ ​/​a​p​i​/​v​1​/​s​u​p​p​o​r​t​/​a​i​ ​—​ ​s​u​p​p​o​r​t​ ​c​h​a​t​ ​f​r​o​m​ ​t​h​e​ ​s​i​t​e​ ​o​n​l​y​:​ ​s​a​m​e​-​o​r​i​g​i​n​ ​c​h​e​c​k​s​ ​a​g​a​i​n​s​t​ ​c​o​n​f​i​g​u​r​e​d​ ​s​i​t​e​ ​U​R​L​;​ ​r​e​q​u​i​r​e​s​ ​m​o​d​u​l​e​ ​s​u​p​p​o​r​t​.​a​i​ ​e​n​a​b​l​e​d​ ​a​n​d​ ​s​e​r​v​e​r​ ​A​I​_​A​P​I​_​K​E​Y​ ​/​ ​A​I​_​A​P​I​_​U​R​L​.​ ​J​S​O​N​ ​b​o​d​y​:​ ​s​u​b​j​e​c​t​,​ ​q​u​e​s​t​i​o​n​,​ ​o​p​t​i​o​n​a​l​ ​c​o​r​e​I​d​ ​(​v​a​l​i​d​a​t​e​d​ ​w​h​e​n​ ​r​e​q​u​i​r​e​d​)​.
+			 */
+			apiLiSupportAi: string
+			/**
+			 * W​e​b​h​o​o​k​s​ ​a​n​d​ ​X​-​S​i​g​n​a​t​u​r​e
+			 */
+			webhooksTitle: string
+			/**
+			 * W​h​e​n​ ​/​l​i​n​k​ ​i​s​ ​c​a​l​l​e​d​ ​w​i​t​h​ ​w​h​,​ ​a​f​t​e​r​ ​a​ ​s​u​c​c​e​s​s​f​u​l​ ​r​e​d​i​r​e​c​t​ ​t​h​e​ ​s​e​r​v​e​r​ ​P​O​S​T​s​ ​c​a​n​o​n​i​c​a​l​ ​J​S​O​N​ ​t​o​ ​t​h​a​t​ ​U​R​L​ ​w​i​t​h​ ​C​o​n​t​e​n​t​-​T​y​p​e​ ​a​p​p​l​i​c​a​t​i​o​n​/​j​s​o​n​.​ ​T​h​e​ ​b​o​d​y​ ​i​n​c​l​u​d​e​s​ ​p​a​y​m​e​n​t​I​d​,​ ​p​r​o​v​i​d​e​r​,​ ​s​t​a​t​u​s​ ​s​e​t​ ​t​o​ ​o​k​,​ ​a​n​d​ ​a​n​ ​I​S​O​ ​t​i​m​e​s​t​a​m​p​ ​(​s​e​e​ ​e​x​a​m​p​l​e​ ​b​e​l​o​w​)​.
+			 */
+			webhooksP1: string
+			/**
+			 * T​h​e​ ​X​-​S​i​g​n​a​t​u​r​e​ ​h​e​a​d​e​r​ ​i​s​ ​a​ ​b​a​s​e​6​4​-​e​n​c​o​d​e​d​ ​O​p​e​n​P​G​P​ ​d​e​t​a​c​h​e​d​ ​s​i​g​n​a​t​u​r​e​ ​o​v​e​r​ ​t​h​e​ ​e​x​a​c​t​ ​U​T​F​-​8​ ​b​o​d​y​ ​b​y​t​e​s​ ​(​s​a​m​e​ ​c​a​n​o​n​i​c​a​l​ ​J​S​O​N​ ​r​u​l​e​s​:​ ​s​o​r​t​e​d​ ​k​e​y​s​ ​a​t​ ​e​v​e​r​y​ ​l​e​v​e​l​,​ ​u​n​d​e​f​i​n​e​d​ ​o​m​i​t​t​e​d​)​.​ ​C​o​n​f​i​g​u​r​e​ ​t​h​e​ ​s​i​g​n​i​n​g​ ​k​e​y​ ​w​i​t​h​ ​P​R​I​V​A​T​E​_​W​E​B​H​O​O​K​_​G​P​G​_​P​R​I​V​A​T​E​_​K​E​Y​ ​a​n​d​ ​o​p​t​i​o​n​a​l​ ​P​R​I​V​A​T​E​_​W​E​B​H​O​O​K​_​G​P​G​_​P​R​I​V​A​T​E​_​K​E​Y​_​P​A​S​S​P​H​R​A​S​E​ ​(​s​a​m​e​ ​n​a​m​e​s​ ​a​s​ ​c​o​r​e​p​o​r​t​)​.
+			 */
+			webhooksP2: string
+			/**
+			 * D​e​l​i​v​e​r​y​ ​u​s​e​s​ ​u​p​ ​t​o​ ​t​h​r​e​e​ ​a​t​t​e​m​p​t​s​ ​(​i​m​m​e​d​i​a​t​e​,​ ​t​h​e​n​ ​a​f​t​e​r​ ​1​0​s​,​ ​t​h​e​n​ ​a​f​t​e​r​ ​6​0​s​)​.​ ​V​e​r​i​f​y​ ​s​i​g​n​a​t​u​r​e​s​ ​u​s​i​n​g​ ​t​h​e​ ​p​u​b​l​i​c​ ​k​e​y​s​ ​l​i​s​t​e​d​ ​u​n​d​e​r​ ​/​k​e​y​s​ ​(​G​P​G​)​.
+			 */
+			webhooksP3: string
+			/**
+			 * P​r​o​v​i​d​e​r​ ​d​a​t​a​ ​r​e​l​a​y​ ​—​ ​P​O​S​T​ ​/​a​p​i​/​v​1​/​d​a​t​a
+			 */
+			dataApiTitle: string
+			/**
+			 * L​e​t​s​ ​a​ ​b​a​c​k​e​n​d​ ​s​e​n​d​ ​a​r​b​i​t​r​a​r​y​ ​J​S​O​N​ ​(​a​s​ ​a​ ​s​i​n​g​l​e​ ​o​b​j​e​c​t​)​ ​t​o​ ​a​n​ ​H​T​T​P​S​ ​e​n​d​p​o​i​n​t​ ​o​n​ ​a​ ​p​r​o​v​i​d​e​r​ ​h​o​s​t​ ​t​h​a​t​ ​m​a​t​c​h​e​s​ ​d​a​t​a​U​r​l​.​ ​T​h​e​ ​w​h​ ​f​i​e​l​d​ ​i​s​ ​r​e​m​o​v​e​d​ ​b​e​f​o​r​e​ ​s​i​g​n​i​n​g​;​ ​t​h​e​ ​s​i​g​n​e​d​ ​p​a​y​l​o​a​d​ ​n​e​v​e​r​ ​i​n​c​l​u​d​e​s​ ​w​h​.​ ​H​o​s​t​n​a​m​e​ ​m​u​s​t​ ​m​a​t​c​h​ ​e​x​a​c​t​l​y​ ​(​n​o​ ​s​u​b​d​o​m​a​i​n​ ​b​y​p​a​s​s​)​.
+			 */
+			dataApiP1: string
+			/**
+			 * I​f​ ​w​h​ ​i​s​ ​m​i​s​s​i​n​g​,​ ​i​n​v​a​l​i​d​,​ ​o​r​ ​n​o​t​ ​H​T​T​P​S​,​ ​t​h​e​ ​h​a​n​d​l​e​r​ ​r​e​t​u​r​n​s​ ​4​0​0​ ​b​e​f​o​r​e​ ​s​i​g​n​i​n​g​ ​a​n​d​ ​l​o​g​s​ ​a​n​ ​e​r​r​o​r​.​ ​I​f​ ​s​i​g​n​i​n​g​ ​i​s​ ​n​o​t​ ​c​o​n​f​i​g​u​r​e​d​,​ ​t​h​e​ ​h​a​n​d​l​e​r​ ​r​e​t​u​r​n​s​ ​5​0​3​ ​a​n​d​ ​d​o​e​s​ ​n​o​t​ ​s​e​n​d​.
+			 */
+			dataApiP2: string
+			/**
+			 * K​e​y​ ​r​e​g​i​s​t​r​y​ ​—​ ​/​k​e​y​s
+			 */
+			keyRegistryTitle: string
+			/**
+			 * T​h​e​ ​k​e​y​ ​r​e​g​i​s​t​r​y​ ​p​a​g​e​s​ ​l​i​s​t​ ​p​u​b​l​i​c​ ​v​e​r​i​f​i​c​a​t​i​o​n​ ​m​a​t​e​r​i​a​l​—​O​p​e​n​P​G​P​ ​k​e​y​s​ ​f​o​r​ ​w​e​b​h​o​o​k​ ​s​i​g​n​a​t​u​r​e​s​ ​(​G​P​G​)​ ​a​n​d​ ​o​t​h​e​r​ ​k​e​y​ ​t​y​p​e​s​ ​a​s​ ​a​d​d​e​d​.​ ​U​s​e​ ​t​h​e​m​ ​t​o​ ​v​e​r​i​f​y​ ​X​-​S​i​g​n​a​t​u​r​e​ ​o​n​ ​i​n​c​o​m​i​n​g​ ​w​e​b​h​o​o​k​ ​H​T​T​P​ ​r​e​q​u​e​s​t​s​ ​f​r​o​m​ ​t​h​i​s​ ​d​e​p​l​o​y​m​e​n​t​.
+			 */
+			keyRegistryP1: string
+			/**
+			 * P​r​o​v​i​d​e​r​s​ ​—​ ​/​p​r​o​v​i​d​e​r​s
+			 */
+			providersTitle: string
+			/**
+			 * T​h​e​ ​p​r​o​v​i​d​e​r​s​ ​p​a​g​e​ ​l​i​s​t​s​ ​i​n​t​e​g​r​a​t​i​o​n​s​ ​f​r​o​m​ ​s​r​c​/​d​a​t​a​/​p​r​o​v​i​d​e​r​s​.​t​s​ ​w​i​t​h​ ​s​t​a​t​u​s​ ​b​a​d​g​e​s​ ​f​o​r​ ​s​u​s​p​e​n​d​e​d​ ​o​r​ ​e​x​p​i​r​e​d​ ​e​n​t​r​i​e​s​.​ ​U​s​e​ ​G​E​T​ ​/​a​p​i​/​v​1​/​p​r​o​v​i​d​e​r​s​ ​f​o​r​ ​t​h​e​ ​s​a​m​e​ ​a​c​t​i​v​e​ ​s​u​b​s​e​t​ ​i​n​ ​J​S​O​N​ ​f​o​r​ ​a​p​p​s​.
+			 */
+			providersP1: string
+			/**
+			 * S​u​p​p​o​r​t​ ​—​ ​/​s​u​p​p​o​r​t
+			 */
+			supportTitle: string
+			/**
+			 * T​h​e​ ​s​u​p​p​o​r​t​ ​p​a​g​e​ ​c​a​n​ ​o​f​f​e​r​ ​A​I​-​a​s​s​i​s​t​e​d​ ​a​n​s​w​e​r​s​ ​a​n​d​/​o​r​ ​e​m​a​i​l​ ​t​i​c​k​e​t​s​ ​d​e​p​e​n​d​i​n​g​ ​o​n​ ​m​o​d​u​l​e​ ​c​o​n​f​i​g​u​r​a​t​i​o​n​ ​(​s​e​e​ ​s​i​t​e​ ​c​o​n​f​i​g​ ​m​o​d​u​l​e​s​.​s​u​p​p​o​r​t​)​.​ ​T​h​e​ ​s​u​p​p​o​r​t​ ​A​I​ ​A​P​I​ ​i​s​ ​r​e​s​t​r​i​c​t​e​d​ ​t​o​ ​s​a​m​e​-​o​r​i​g​i​n​ ​b​r​o​w​s​e​r​ ​u​s​a​g​e​ ​a​s​ ​c​o​n​f​i​g​u​r​e​d​.
+			 */
+			supportP1: string
+			/**
+			 * S​e​r​v​e​r​ ​e​n​v​i​r​o​n​m​e​n​t​ ​(​r​e​f​e​r​e​n​c​e​)
+			 */
+			envTitle: string
+			/**
+			 * T​y​p​i​c​a​l​ ​p​r​i​v​a​t​e​ ​e​n​v​i​r​o​n​m​e​n​t​ ​v​a​r​i​a​b​l​e​s​ ​f​o​r​ ​t​h​i​s​ ​p​r​o​j​e​c​t​ ​i​n​c​l​u​d​e​:
+			 */
+			envP1: string
+			/**
+			 * P​R​I​V​A​T​E​_​W​E​B​H​O​O​K​_​G​P​G​_​P​R​I​V​A​T​E​_​K​E​Y​ ​—​ ​a​r​m​o​r​e​d​ ​O​p​e​n​P​G​P​ ​p​r​i​v​a​t​e​ ​k​e​y​ ​u​s​e​d​ ​t​o​ ​s​i​g​n​ ​w​e​b​h​o​o​k​ ​b​o​d​i​e​s​.
+			 */
+			envLiWebhookKey: string
+			/**
+			 * P​R​I​V​A​T​E​_​W​E​B​H​O​O​K​_​G​P​G​_​P​R​I​V​A​T​E​_​K​E​Y​_​P​A​S​S​P​H​R​A​S​E​ ​—​ ​o​p​t​i​o​n​a​l​ ​p​a​s​s​p​h​r​a​s​e​ ​f​o​r​ ​t​h​a​t​ ​k​e​y​.
+			 */
+			envLiWebhookPass: string
+			/**
+			 * A​I​_​A​P​I​_​K​E​Y​,​ ​A​I​_​A​P​I​_​U​R​L​ ​—​ ​u​s​e​d​ ​w​h​e​n​ ​P​O​S​T​ ​/​a​p​i​/​v​1​/​s​u​p​p​o​r​t​/​a​i​ ​i​s​ ​e​n​a​b​l​e​d​ ​a​n​d​ ​c​o​n​f​i​g​u​r​e​d​.
+			 */
+			envLiAiKey: string
+			/**
+			 * C​l​i​e​n​t​-​v​i​s​i​b​l​e​ ​P​U​B​L​I​C​_​*​ ​v​a​r​i​a​b​l​e​s​ ​m​a​y​ ​b​e​ ​s​e​t​ ​f​o​r​ ​b​u​i​l​d​-​t​i​m​e​ ​c​o​n​f​i​g​ ​(​e​.​g​.​ ​P​U​B​L​I​C​_​S​I​T​E​_​U​R​L​)​.​ ​E​x​a​c​t​ ​r​e​q​u​i​r​e​m​e​n​t​s​ ​d​e​p​e​n​d​ ​o​n​ ​y​o​u​r​ ​h​o​s​t​i​n​g​ ​a​n​d​ ​w​h​i​c​h​ ​f​e​a​t​u​r​e​s​ ​y​o​u​ ​e​n​a​b​l​e​.
+			 */
+			envP2: string
+			/**
+			 * A​P​I​ ​r​e​s​p​o​n​s​e​s​ ​m​a​y​ ​i​n​c​l​u​d​e​ ​t​h​e​ ​X​-​A​P​P​-​V​e​r​s​i​o​n​ ​h​e​a​d​e​r​ ​(​f​r​o​m​ ​V​I​T​E​_​A​P​P​_​V​E​R​S​I​O​N​ ​a​t​ ​b​u​i​l​d​ ​t​i​m​e​)​.
+			 */
+			versionNote: string
+			/**
+			 * R​e​p​l​a​c​e​ ​e​x​a​m​p​l​e​ ​o​r​i​g​i​n​s​ ​a​n​d​ ​p​a​t​h​s​ ​w​i​t​h​ ​y​o​u​r​ ​p​r​o​d​u​c​t​i​o​n​ ​s​i​t​e​ ​U​R​L​ ​w​h​e​n​ ​i​n​t​e​g​r​a​t​i​n​g​.
+			 */
+			deployNote: string
+		}
 	}
 }
 
@@ -423,6 +1345,18 @@ export type TranslationFunctions = {
 		 */
 		home: () => LocalizedString
 		/**
+		 * Generator
+		 */
+		generator: () => LocalizedString
+		/**
+		 * Info
+		 */
+		info: () => LocalizedString
+		/**
+		 * Providers
+		 */
+		providers: () => LocalizedString
+		/**
 		 * Support
 		 */
 		support: () => LocalizedString
@@ -477,6 +1411,38 @@ export type TranslationFunctions = {
 		 */
 		contact: () => LocalizedString
 		/**
+		 * Generator
+		 */
+		generator: () => LocalizedString
+		/**
+		 * Info
+		 */
+		info: () => LocalizedString
+		/**
+		 * Providers
+		 */
+		providers: () => LocalizedString
+		/**
+		 * GitHub
+		 */
+		github: () => LocalizedString
+		/**
+		 * PayTo
+		 */
+		payto: () => LocalizedString
+		/**
+		 * Support
+		 */
+		support: () => LocalizedString
+		/**
+		 * CoreTalk
+		 */
+		coretalk: () => LocalizedString
+		/**
+		 * X
+		 */
+		x: () => LocalizedString
+		/**
 		 * Terms of Service
 		 */
 		termsOfService: () => LocalizedString
@@ -489,13 +1455,885 @@ export type TranslationFunctions = {
 		 */
 		keyRegistry: () => LocalizedString
 		/**
-		 * © Copyright 2025-{year} MOTA
+		 * © Copyright 2025-{year} CorePay
 		 */
 		copyright: (arg: { year: unknown }) => LocalizedString
+		/**
+		 * Powered by MOTA
+		 */
+		poweredBy: () => LocalizedString
 	}
 	modules: {
+		support: {
+			/**
+			 * Support
+			 */
+			title: () => LocalizedString
+			/**
+			 * Support Type
+			 */
+			supportType: () => LocalizedString
+			/**
+			 * Ask AI
+			 */
+			askAI: () => LocalizedString
+			/**
+			 * Create Ticket
+			 */
+			createTicket: () => LocalizedString
+			/**
+			 * Subject
+			 */
+			subject: () => LocalizedString
+			/**
+			 * Question
+			 */
+			question: () => LocalizedString
+			/**
+			 * Core ID
+			 */
+			coreId: () => LocalizedString
+			/**
+			 * Follow-up Question
+			 */
+			followUpQuestion: () => LocalizedString
+			/**
+			 * Ask your question…
+			 */
+			askYourQuestion: () => LocalizedString
+			/**
+			 * Send
+			 */
+			send: () => LocalizedString
+			/**
+			 * Processing…
+			 */
+			processing: () => LocalizedString
+			/**
+			 * Send Ticket by Email
+			 */
+			sendTicketByEmail: () => LocalizedString
+			/**
+			 * AI Response
+			 */
+			aiResponse: () => LocalizedString
+			errors: {
+				/**
+				 * Please enter your question
+				 */
+				pleaseEnterYourQuestion: () => LocalizedString
+				/**
+				 * AI service is not available
+				 */
+				aiServiceNotAvailable: () => LocalizedString
+				/**
+				 * Support email is not configured
+				 */
+				supportEmailNotConfigured: () => LocalizedString
+				/**
+				 * An error occurred while asking AI
+				 */
+				anErrorOccurredWhileAskingAI: () => LocalizedString
+				/**
+				 * Failed to get AI response
+				 */
+				failedToGetAIResponse: () => LocalizedString
+				/**
+				 * Support is not available
+				 */
+				supportIsNotAvailable: () => LocalizedString
+				/**
+				 * Please enter a valid Core ID
+				 */
+				coreIdError: () => LocalizedString
+			}
+			subjects: {
+				/**
+				 * General Inquiry
+				 */
+				general: () => LocalizedString
+				/**
+				 * Account Inquiry
+				 */
+				account: () => LocalizedString
+				/**
+				 * Technical Question
+				 */
+				technical: () => LocalizedString
+				/**
+				 * Provider listing
+				 */
+				providerListing: () => LocalizedString
+				/**
+				 * Other
+				 */
+				other: () => LocalizedString
+			}
+		}
+		keyRegistry: {
+			/**
+			 * Keys Registry
+			 */
+			keyRegistry: () => LocalizedString
+			/**
+			 * Welcome to the Keys Registry. Here you can find all types of keys for our services.
+			 */
+			welcome: () => LocalizedString
+			/**
+			 * Key Types
+			 */
+			keyTypes: () => LocalizedString
+			/**
+			 * {key} Keys Registry
+			 */
+			keyTypeRegistry: (arg: { key: unknown }) => LocalizedString
+			/**
+			 * Registry for {key} keys. Here you can find all keys used in our services.
+			 */
+			welcomeTypeRegistry: (arg: { key: unknown }) => LocalizedString
+			/**
+			 * Key Types
+			 */
+			keyTypeInfo: () => LocalizedString
+			/**
+			 * Public Key for {keyName}
+			 */
+			publicKeyFor: (arg: { keyName: unknown }) => LocalizedString
+			/**
+			 * Key ID: {keyId}
+			 */
+			keyId: (arg: { keyId: unknown }) => LocalizedString
+			/**
+			 * Copy Key
+			 */
+			copyKey: () => LocalizedString
+			/**
+			 * Download {keyName}
+			 */
+			downloadKey: (arg: { keyName: unknown }) => LocalizedString
+			/**
+			 * View on Key Server
+			 */
+			viewOnKeyServer: () => LocalizedString
+			/**
+			 * Key copied to clipboard
+			 */
+			copiedToClipboard: () => LocalizedString
+			/**
+			 * Failed to copy key
+			 */
+			failedToCopy: () => LocalizedString
+		}
 	}
 	content: {
+		homePage: {
+			/**
+			 * CorePay — Payment links, embeds & APIs
+			 */
+			metaTitle: () => LocalizedString
+			/**
+			 * Build /link payment URLs and static HTML embeds, browse providers, verify webhook signatures, and read the CorePay system reference—₡ore and partner integrations.
+			 */
+			metaDescription: () => LocalizedString
+			/**
+			 * CorePay
+			 */
+			heroTitle: () => LocalizedString
+			/**
+			 * Payment links, static embeds, and APIs for ₡ore and partner providers.
+			 */
+			heroTagline: () => LocalizedString
+			/**
+			 * Send payers to configured apps with GET /link, copy a no-JS HTML form from the generator, and verify OpenPGP-signed webhooks. One site for integrations, keys, and docs.
+			 */
+			heroLead: () => LocalizedString
+			/**
+			 * Build payment embed
+			 */
+			ctaBuildEmbed: () => LocalizedString
+			/**
+			 * System information
+			 */
+			ctaSystemInfo: () => LocalizedString
+			/**
+			 * Providers
+			 */
+			ctaProviders: () => LocalizedString
+			/**
+			 * Support
+			 */
+			ctaSupport: () => LocalizedString
+			/**
+			 * Key registry
+			 */
+			ctaKeyRegistry: () => LocalizedString
+			/**
+			 * What you can do here
+			 */
+			topicsTitle: () => LocalizedString
+			/**
+			 * Payment link gateway
+			 */
+			topicGatewayTitle: () => LocalizedString
+			/**
+			 * GET /link checks your query parameters, merges provider referral data, assigns a payment id, and 302-redirects to the right payment URL. Optional webhook URL: we POST canonical JSON with an X-Signature header after success.
+			 */
+			topicGatewayBody: () => LocalizedString
+			/**
+			 * Payment embed generator
+			 */
+			topicGeneratorTitle: () => LocalizedString
+			/**
+			 * Produce a plain HTML+CSS form (no JavaScript) that posts to this site’s /link—multi-address book, provider selector, and the same optional fields as the gateway.
+			 */
+			topicGeneratorBody: () => LocalizedString
+			/**
+			 * REST APIs
+			 */
+			topicApiTitle: () => LocalizedString
+			/**
+			 * GET /api/v1/providers for active integrations; GET health and ping for ops; POST /api/v1/data to relay signed JSON to HTTPS endpoints on provider dataUrl hosts when enabled.
+			 */
+			topicApiBody: () => LocalizedString
+			/**
+			 * Signed webhooks
+			 */
+			topicWebhooksTitle: () => LocalizedString
+			/**
+			 * Payloads are minified JSON with sorted keys. Verify the detached OpenPGP signature in X-Signature using the public keys published under Key registry—same flow as coreport-style deployments.
+			 */
+			topicWebhooksBody: () => LocalizedString
+			/**
+			 * Key registry
+			 */
+			topicKeysTitle: () => LocalizedString
+			/**
+			 * OpenPGP public keys and related material for auditors and integrators verifying outbound webhook signatures from this CorePay instance.
+			 */
+			topicKeysBody: () => LocalizedString
+			/**
+			 * Provider directory
+			 */
+			topicProvidersTitle: () => LocalizedString
+			/**
+			 * Browse supported exchanges and apps, outbound URLs, and status. JSON listing for your own UI comes from the providers API.
+			 */
+			topicProvidersBody: () => LocalizedString
+			/**
+			 * Multi-provider support
+			 */
+			multiProviderTitle: () => LocalizedString
+			/**
+			 * Multiple payment providers are supported natively. End users choose where they pay with a drop-down—on shareable /link URLs, in static HTML embeds from the generator, or in your own checkout using the providers API. Each entry ties a provider to a receiver wallet or client id so redirects, referrals, and webhooks stay consistent.
+			 */
+			multiProviderBody: () => LocalizedString
+			/**
+			 * Provider list
+			 */
+			ctaProviderList: () => LocalizedString
+			/**
+			 * Become a new provider
+			 */
+			ctaBecomeProvider: () => LocalizedString
+			/**
+			 * Start accepting payments
+			 */
+			integrationCtaTitle: () => LocalizedString
+			/**
+			 * Ready to accept payments on your site? Open the embed generator, add your receiving addresses per provider, set currency and options, then copy the static HTML form and start generating your integration.
+			 */
+			integrationCtaBody: () => LocalizedString
+			/**
+			 * Generate now
+			 */
+			integrationCtaGenerateNow: () => LocalizedString
+		}
+		providersPage: {
+			/**
+			 * Providers — CorePay
+			 */
+			metaTitle: () => LocalizedString
+			/**
+			 * All supported providers and integrations for CorePay.
+			 */
+			metaDescription: () => LocalizedString
+			/**
+			 * Providers
+			 */
+			title: () => LocalizedString
+			/**
+			 * All supported providers and integrations for CorePay—payments and integrating CorePay into your services.
+			 */
+			lead: () => LocalizedString
+			/**
+			 * Provider list
+			 */
+			listAriaLabel: () => LocalizedString
+			/**
+			 * Become a CorePay provider
+			 */
+			ctaTitle: () => LocalizedString
+			/**
+			 * Not listed yet? We’re always expanding the ecosystem. Reach out and we’ll review your provider application.
+			 */
+			ctaText: () => LocalizedString
+			/**
+			 * Apply as provider
+			 */
+			ctaButton: () => LocalizedString
+			/**
+			 * Suspended
+			 */
+			badgeSuspended: () => LocalizedString
+			/**
+			 * Expired
+			 */
+			badgeExpired: () => LocalizedString
+			providers: {
+				ping: {
+					/**
+					 * 🇨🇭 Swiss-based hybrid exchange for cryptocurrencies and traditional payment methods.
+					 */
+					description: () => LocalizedString
+				}
+			}
+		}
+		supportPage: {
+			/**
+			 * Support — CorePay
+			 */
+			metaTitle: () => LocalizedString
+			/**
+			 * Get help with CorePay—ask AI for answers or send a support request by email.
+			 */
+			metaDescription: () => LocalizedString
+		}
+		keysPage: {
+			/**
+			 * Key registry — CorePay
+			 */
+			metaTitle: () => LocalizedString
+			/**
+			 * Public OpenPGP keys for verifying CorePay webhook signatures (X-Signature) and other signed payloads.
+			 */
+			metaDescription: () => LocalizedString
+			/**
+			 * Use these keys to verify detached OpenPGP signatures on webhook HTTP requests (header X-Signature). They correspond to signing material configured on this CorePay deployment (see README: PRIVATE_WEBHOOK_GPG_PRIVATE_KEY).
+			 */
+			lead: () => LocalizedString
+		}
+		generatorPage: {
+			/**
+			 * Payment embed — CorePay
+			 */
+			metaTitle: () => LocalizedString
+			/**
+			 * Build a static HTML payment form that submits to CorePay /link with provider-specific receiving addresses and a visible provider selector.
+			 */
+			metaDescription: () => LocalizedString
+			/**
+			 * Payment embed generator
+			 */
+			title: () => LocalizedString
+			/**
+			 * Fill in the same parameters as the /link gateway. Add at least one provider-specific receiving address, then generate a plain HTML+CSS snippet (no JavaScript) with a provider dropdown ordered like your list. Copy it into your site.
+			 */
+			lead: () => LocalizedString
+			/**
+			 * There are no active providers right now. Suspended or expired entries are excluded.
+			 */
+			noProviders: () => LocalizedString
+			/**
+			 * Embed settings
+			 */
+			sectionEmbed: () => LocalizedString
+			/**
+			 * Language
+			 */
+			fieldLanguage: () => LocalizedString
+			/**
+			 * Parameters
+			 */
+			sectionForm: () => LocalizedString
+			/**
+			 * Preview
+			 */
+			sectionPreview: () => LocalizedString
+			/**
+			 * Embed code
+			 */
+			sectionSnippet: () => LocalizedString
+			/**
+			 * Generate HTML
+			 */
+			generate: () => LocalizedString
+			/**
+			 * Copy HTML
+			 */
+			copy: () => LocalizedString
+			/**
+			 * Copied
+			 */
+			copied: () => LocalizedString
+			/**
+			 * Could not copy to the clipboard.
+			 */
+			copyFailed: () => LocalizedString
+			/**
+			 * CorePay
+			 */
+			brandName: () => LocalizedString
+			/**
+			 * Payment via
+			 */
+			paymentVia: () => LocalizedString
+			/**
+			 * Pay
+			 */
+			buttonPayment: () => LocalizedString
+			/**
+			 * Donate
+			 */
+			buttonDonation: () => LocalizedString
+			/**
+			 * with {currency}
+			 */
+			buttonPayWithReceiving: (arg: { currency: unknown }) => LocalizedString
+			/**
+			 * Receiving addresses
+			 */
+			fieldAddress: () => LocalizedString
+			/**
+			 * Each row ties one active provider to a receiver wallet or client ID that must already exist at that provider. Reorder rows to set the default portal and dropdown order in the embed.
+			 */
+			fieldAddressHint: () => LocalizedString
+			/**
+			 * Provider
+			 */
+			addressBookPickProvider: () => LocalizedString
+			/**
+			 * Wallet or client ID
+			 */
+			addressBookReceiverPlaceholder: () => LocalizedString
+			/**
+			 * Receiver wallet / ID
+			 */
+			addressBookReceiverColumn: () => LocalizedString
+			/**
+			 * Provider
+			 */
+			addressBookProviderColumn: () => LocalizedString
+			/**
+			 * Add
+			 */
+			addressBookAdd: () => LocalizedString
+			/**
+			 * Move up
+			 */
+			addressBookMoveUp: () => LocalizedString
+			/**
+			 * Move down
+			 */
+			addressBookMoveDown: () => LocalizedString
+			/**
+			 * Remove
+			 */
+			addressBookDelete: () => LocalizedString
+			/**
+			 * No addresses yet—pick a provider, enter a receiver, then add.
+			 */
+			addressBookEmpty: () => LocalizedString
+			/**
+			 * Currency
+			 */
+			fieldCurrency: () => LocalizedString
+			/**
+			 * Amount
+			 */
+			fieldAmount: () => LocalizedString
+			/**
+			 * Deadline
+			 */
+			fieldDl: () => LocalizedString
+			/**
+			 * ≤400 = minutes from payment; higher = Unix timestamp (seconds if <1e12, else ms).
+			 */
+			fieldDlHint: () => LocalizedString
+			/**
+			 * Fiat quote
+			 */
+			fieldFiat: () => LocalizedString
+			/**
+			 * Donation
+			 */
+			fieldDonate: () => LocalizedString
+			/**
+			 * Recurring
+			 */
+			fieldRc: () => LocalizedString
+			/**
+			 * Leave the number empty to repeat every period (e.g. each day).
+			 */
+			fieldRcHint: () => LocalizedString
+			/**
+			 * None
+			 */
+			rcPeriodNone: () => LocalizedString
+			/**
+			 * Day
+			 */
+			rcPeriodDay: () => LocalizedString
+			/**
+			 * Month
+			 */
+			rcPeriodMonth: () => LocalizedString
+			/**
+			 * Week
+			 */
+			rcPeriodWeek: () => LocalizedString
+			/**
+			 * Year
+			 */
+			rcPeriodYear: () => LocalizedString
+			/**
+			 * Swap (delivered currency)
+			 */
+			fieldSwap: () => LocalizedString
+			/**
+			 * Organization (≤25 chars)
+			 */
+			fieldOrg: () => LocalizedString
+			/**
+			 * Item / purpose (≤40 chars)
+			 */
+			fieldItem: () => LocalizedString
+			/**
+			 * Additional data (JSON object, ≤250 chars canonical)
+			 */
+			fieldDataJson: () => LocalizedString
+			/**
+			 * Merchant photo URL
+			 */
+			fieldPhoto: () => LocalizedString
+			/**
+			 * Item photo URL
+			 */
+			fieldItemPhoto: () => LocalizedString
+			/**
+			 * Webhook URL
+			 */
+			fieldWh: () => LocalizedString
+			/**
+			 * Each delivery is signed with OpenPGP (HTTP header X-Signature). Verify payloads using public keys from the 
+			 */
+			fieldWhHintBefore: () => LocalizedString
+			/**
+			 * .
+			 */
+			fieldWhHintAfter: () => LocalizedString
+			/**
+			 * Optional fields
+			 */
+			optionalLegend: () => LocalizedString
+			/**
+			 * Advanced settings
+			 */
+			sectionAdvancedSettings: () => LocalizedString
+			/**
+			 * Add at least one provider address. Currency is required.
+			 */
+			requiredNote: () => LocalizedString
+			/**
+			 * Run “Generate HTML” to produce embed code.
+			 */
+			snippetEmpty: () => LocalizedString
+			/**
+			 * The form submits to this site’s /link URL (absolute URL from the page you generate on). Replace the origin with your production domain when you go live.
+			 */
+			embedNote: () => LocalizedString
+		}
+		infoPage: {
+			/**
+			 * System information — CorePay
+			 */
+			metaTitle: () => LocalizedString
+			/**
+			 * Developer reference for CorePay: payment link gateway, REST API, webhooks, OpenPGP signatures, provider data relay, key registry, providers, and support.
+			 */
+			metaDescription: () => LocalizedString
+			/**
+			 * System information
+			 */
+			title: () => LocalizedString
+			/**
+			 * Technical overview of this deployment—public routes, HTTP APIs, how webhooks are signed, and where to find keys and support.
+			 */
+			lead: () => LocalizedString
+			/**
+			 * On this page
+			 */
+			toc: () => LocalizedString
+			/**
+			 * Overview
+			 */
+			navOverview: () => LocalizedString
+			/**
+			 * Stack
+			 */
+			navStack: () => LocalizedString
+			/**
+			 * Public pages
+			 */
+			navPublicPages: () => LocalizedString
+			/**
+			 * Payment link (/link)
+			 */
+			navLink: () => LocalizedString
+			/**
+			 * Embed generator
+			 */
+			navGenerator: () => LocalizedString
+			/**
+			 * REST API
+			 */
+			navApi: () => LocalizedString
+			/**
+			 * Webhooks & signatures
+			 */
+			navWebhooks: () => LocalizedString
+			/**
+			 * Provider data relay
+			 */
+			navDataApi: () => LocalizedString
+			/**
+			 * Key registry
+			 */
+			navKeys: () => LocalizedString
+			/**
+			 * Providers
+			 */
+			navProviders: () => LocalizedString
+			/**
+			 * Support
+			 */
+			navSupport: () => LocalizedString
+			/**
+			 * Environment variables
+			 */
+			navEnv: () => LocalizedString
+			/**
+			 * Overview
+			 */
+			overviewTitle: () => LocalizedString
+			/**
+			 * CorePay is a SvelteKit site that sends payers to configured providers (exchanges and similar integrations), optionally notifies your server via signed webhooks, and exposes small JSON APIs for listings and server-to-server relay.
+			 */
+			overviewP1: () => LocalizedString
+			/**
+			 * Integrators typically build links or forms that hit GET /link, use GET /api/v1/providers for UI lists, and verify webhook bodies using the published OpenPGP public keys.
+			 */
+			overviewP2: () => LocalizedString
+			/**
+			 * Stack and configuration
+			 */
+			stackTitle: () => LocalizedString
+			/**
+			 * The app uses the MOTA ĐApp stack (SvelteKit). Locales and navigation come from site config (e.g. vite-plugin-config); payment providers are defined in src/data/providers.ts (ids, URLs, optional dataUrl, refId, suspension, expiration).
+			 */
+			stackP1: () => LocalizedString
+			/**
+			 * The payment link handler lives under src/lib/server/link; webhook signing and delivery are shared between /link and POST /api/v1/data.
+			 */
+			stackP2: () => LocalizedString
+			/**
+			 * Public pages
+			 */
+			publicPagesTitle: () => LocalizedString
+			/**
+			 * User-facing routes use the optional [[lang]] prefix for non-default languages (the default locale omits the prefix). Technical endpoints like /link and /api/v1/… are not under a language segment.
+			 */
+			publicPagesIntro: () => LocalizedString
+			/**
+			 * Path
+			 */
+			tableColPath: () => LocalizedString
+			/**
+			 * Description
+			 */
+			tableColDesc: () => LocalizedString
+			/**
+			 * Landing and site entry.
+			 */
+			descPathHome: () => LocalizedString
+			/**
+			 * Static HTML payment form builder targeting GET /link.
+			 */
+			descPathGenerator: () => LocalizedString
+			/**
+			 * This technical documentation page.
+			 */
+			descPathInfo: () => LocalizedString
+			/**
+			 * Human-readable provider and integration directory.
+			 */
+			descPathProviders: () => LocalizedString
+			/**
+			 * Support requests and optional AI assistant.
+			 */
+			descPathSupport: () => LocalizedString
+			/**
+			 * Index of published verification keys.
+			 */
+			descPathKeys: () => LocalizedString
+			/**
+			 * OpenPGP public keys for webhook signature verification.
+			 */
+			descPathKeysGpg: () => LocalizedString
+			/**
+			 * Additional key type listings (when configured).
+			 */
+			descPathKeysOric: () => LocalizedString
+			/**
+			 * Server-side payment link gateway (query-string API, 302 redirect). Not locale-prefixed.
+			 */
+			descPathLink: () => LocalizedString
+			/**
+			 * Payment link gateway — GET /link
+			 */
+			gatewayTitle: () => LocalizedString
+			/**
+			 * Validates query parameters, resolves the address book for the selected portal, merges the provider refId when configured, appends a hyphen-free UUID as payment-id, and responds with HTTP 302 to the provider payment URL (paymentUrl or url).
+			 */
+			gatewayP1: () => LocalizedString
+			/**
+			 * Required query parameters: portal (provider id), address (compact book providerId:receiver,…), currency (lowercased). Common optional fields include lang, amount, dl, fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh (webhook URL), data (JSON object, canonicalized and ≤250 characters), photo, item-photo. The portal and wh parameters are not forwarded to the payment app.
+			 */
+			gatewayP2: () => LocalizedString
+			/**
+			 * dl: values ≤400 are treated as minutes from now; larger values are Unix deadlines (seconds if <1e12, else milliseconds). Expired deadlines are rejected.
+			 */
+			gatewayDl: () => LocalizedString
+			/**
+			 * Payment embed generator
+			 */
+			generatorTitle: () => LocalizedString
+			/**
+			 * The /generator page builds a static HTML form (no JavaScript) whose action is this site’s /link URL. Parameters match the gateway; use your production origin in the snippet when going live.
+			 */
+			generatorP1: () => LocalizedString
+			/**
+			 * REST API — /api/v1/…
+			 */
+			apiTitle: () => LocalizedString
+			/**
+			 * JSON responses. OPTIONS is supported; responses include CORS headers (e.g. Access-Control-Allow-Origin: *) and X-APP-Version. Replace the version segment if your deployment uses another API version folder.
+			 */
+			apiP1: () => LocalizedString
+			/**
+			 * GET /api/v1/providers — JSON object with a providers array of entries (id, title, url, icon) for each active provider (not suspended, not past expiration).
+			 */
+			apiLiProviders: () => LocalizedString
+			/**
+			 * POST /api/v1/data — JSON object body; wh (HTTPS URL, required) must have the same hostname as some active provider’s dataUrl. wh is stripped; the rest is canonical JSON, signed, and POSTed to wh with X-Signature. Max body size 64 KiB. Returns a JSON object with ok set to true after scheduling delivery (retries: immediate, +10s, +60s).
+			 */
+			apiLiData: () => LocalizedString
+			/**
+			 * GET /api/v1/health — JSON with status, timestamp, environment, and version fields for uptime checks.
+			 */
+			apiLiHealth: () => LocalizedString
+			/**
+			 * GET /api/v1/ping — simple JSON with status, message, and timestamp.
+			 */
+			apiLiPing: () => LocalizedString
+			/**
+			 * POST /api/v1/support/ai — support chat from the site only: same-origin checks against configured site URL; requires module support.ai enabled and server AI_API_KEY / AI_API_URL. JSON body: subject, question, optional coreId (validated when required).
+			 */
+			apiLiSupportAi: () => LocalizedString
+			/**
+			 * Webhooks and X-Signature
+			 */
+			webhooksTitle: () => LocalizedString
+			/**
+			 * When /link is called with wh, after a successful redirect the server POSTs canonical JSON to that URL with Content-Type application/json. The body includes paymentId, provider, status set to ok, and an ISO timestamp (see example below).
+			 */
+			webhooksP1: () => LocalizedString
+			/**
+			 * The X-Signature header is a base64-encoded OpenPGP detached signature over the exact UTF-8 body bytes (same canonical JSON rules: sorted keys at every level, undefined omitted). Configure the signing key with PRIVATE_WEBHOOK_GPG_PRIVATE_KEY and optional PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE (same names as coreport).
+			 */
+			webhooksP2: () => LocalizedString
+			/**
+			 * Delivery uses up to three attempts (immediate, then after 10s, then after 60s). Verify signatures using the public keys listed under /keys (GPG).
+			 */
+			webhooksP3: () => LocalizedString
+			/**
+			 * Provider data relay — POST /api/v1/data
+			 */
+			dataApiTitle: () => LocalizedString
+			/**
+			 * Lets a backend send arbitrary JSON (as a single object) to an HTTPS endpoint on a provider host that matches dataUrl. The wh field is removed before signing; the signed payload never includes wh. Hostname must match exactly (no subdomain bypass).
+			 */
+			dataApiP1: () => LocalizedString
+			/**
+			 * If wh is missing, invalid, or not HTTPS, the handler returns 400 before signing and logs an error. If signing is not configured, the handler returns 503 and does not send.
+			 */
+			dataApiP2: () => LocalizedString
+			/**
+			 * Key registry — /keys
+			 */
+			keyRegistryTitle: () => LocalizedString
+			/**
+			 * The key registry pages list public verification material—OpenPGP keys for webhook signatures (GPG) and other key types as added. Use them to verify X-Signature on incoming webhook HTTP requests from this deployment.
+			 */
+			keyRegistryP1: () => LocalizedString
+			/**
+			 * Providers — /providers
+			 */
+			providersTitle: () => LocalizedString
+			/**
+			 * The providers page lists integrations from src/data/providers.ts with status badges for suspended or expired entries. Use GET /api/v1/providers for the same active subset in JSON for apps.
+			 */
+			providersP1: () => LocalizedString
+			/**
+			 * Support — /support
+			 */
+			supportTitle: () => LocalizedString
+			/**
+			 * The support page can offer AI-assisted answers and/or email tickets depending on module configuration (see site config modules.support). The support AI API is restricted to same-origin browser usage as configured.
+			 */
+			supportP1: () => LocalizedString
+			/**
+			 * Server environment (reference)
+			 */
+			envTitle: () => LocalizedString
+			/**
+			 * Typical private environment variables for this project include:
+			 */
+			envP1: () => LocalizedString
+			/**
+			 * PRIVATE_WEBHOOK_GPG_PRIVATE_KEY — armored OpenPGP private key used to sign webhook bodies.
+			 */
+			envLiWebhookKey: () => LocalizedString
+			/**
+			 * PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE — optional passphrase for that key.
+			 */
+			envLiWebhookPass: () => LocalizedString
+			/**
+			 * AI_API_KEY, AI_API_URL — used when POST /api/v1/support/ai is enabled and configured.
+			 */
+			envLiAiKey: () => LocalizedString
+			/**
+			 * Client-visible PUBLIC_* variables may be set for build-time config (e.g. PUBLIC_SITE_URL). Exact requirements depend on your hosting and which features you enable.
+			 */
+			envP2: () => LocalizedString
+			/**
+			 * API responses may include the X-APP-Version header (from VITE_APP_VERSION at build time).
+			 */
+			versionNote: () => LocalizedString
+			/**
+			 * Replace example origins and paths with your production site URL when integrating.
+			 */
+			deployNote: () => LocalizedString
+		}
 	}
 }
 

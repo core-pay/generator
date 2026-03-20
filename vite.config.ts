@@ -14,44 +14,61 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
 // Language configuration: availableLocales as locale codes; names are read from each locale's language.descriptiveName in src/i18n
 const languageConfig = {
-	enabled: false,
+	enabled: true,
 	icon: 'languages',
 	showName: false,
-	availableLocales: ['en'],
+	availableLocales: ['en', 'sk', 'es', 'ja', 'pt-br', 'ru', 'th', 'zh-cn'],
 	defaultLocale: 'en',
-	autoDetect: true
+	autoDetect: true,
+	addIcons: true
 };
 
 const siteUrl = process.env.PUBLIC_SITE_URL || 'http://localhost:5173'; // Site domain
 
 // ─── Client config (no server-only keys; used in define and client bundles) ───
 const siteConfigClient: Config = {
-	title: 'MOTA ĐApp | ₡ore', // Site title: split by "|" → [brand, poweredBy]; e.g. brand "MOTA ĐApp", powered by "₡ore"
+	title: 'CorePay | ₡ore', // Site title: split by "|" → [brand, poweredBy]; e.g. brand "MOTA ĐApp", powered by "₡ore"
 	url: siteUrl,
-	organizationName: 'bchainhub', // Organization name - In most cases it's your GitHub username
-	projectName: 'mota-dapp', // Project name - In most cases it's your repo name
+	organizationName: 'core-pay', // Organization name - In most cases it's your GitHub username
+	projectName: 'generator', // Project name - In most cases it's your repo name
 	favicon: '/img/icons/favicon.png', // Favicon path in static folder
 	language: languageConfig,
 	themeConfig: {
 		navbar: {
 			logo: {
 				src: '/img/logo.svg', // Logo path in static folder
-				srcDark: '/img/logo-dark.svg', // Shown in dark theme / auto when navbar is dark (blur=always; transparent=when dark; auto=when user light)
-				alt: 'MOTA' // Logo alt attribute
+				alt: 'CorePay' // Logo alt attribute
 			},
 			style: 'blur', // Navbar style (auto, blur, transparent)
-			orientation: 'horizontal', // Navbar orientation (horizontal, vertical)
+			orientation: 'vertical', // Navbar orientation (horizontal, vertical)
 			hideOnScroll: false, // Hide navbar on scroll down
 			iconExternal: true, // Icon for external links
 			itemsPosition: 'center', // Items position: side (left) or center
 			// Use `to` for internal links; use string action keys for connect/disconnect (manualConnect, disconnectWallet).
 			items: [
-				// Navbar items
 				{
-					label: 'navbar.home',
-					to: '/',
+					label: 'navbar.generator',
+					to: '/generator',
 					position: 'left',
-					icon: 'home'
+					icon: 'zap'
+				},
+				{
+					label: 'navbar.info',
+					to: '/info',
+					position: 'left',
+					icon: 'newspaper'
+				},
+				{
+					label: 'navbar.providers',
+					to: '/providers',
+					position: 'left',
+					icon: 'landmark'
+				},
+				{
+					label: 'navbar.support',
+					to: '/support',
+					position: 'right',
+					icon: 'message-circle-question-mark'
 				}
 			]
 		},
@@ -59,7 +76,7 @@ const siteConfigClient: Config = {
 			style: 'transparent', // Footer style (transparent, light, dark)
 			logo: {
 				src: '/img/logo-footer.svg', // Logo path in static folder
-				alt: 'MOTA' // Logo alt attribute
+				alt: 'CorePay' // Logo alt attribute
 			},
 			iconExternal: true, // Icon for external links
 			links: [
@@ -67,13 +84,25 @@ const siteConfigClient: Config = {
 				{
 					title: 'footer.ecosystem',
 					items: [
-						{ label: 'footer.repo', href: 'https://github.com/bchainhub/mota-dapp', target: '_blank' },
+						{ label: 'footer.generator', to: '/generator' },
+						{ label: 'footer.info', to: '/info' },
+						{ label: 'footer.providers', to: '/providers' }
+					]
+				},
+				{
+					title: 'footer.developers',
+					items: [
+						{ label: 'footer.keyRegistry', to: '/keys' },
+						{ label: 'footer.github', href: 'https://github.com/core-pay', target: '_blank' },
+						{ label: 'footer.payto', href: 'https://payto.money', target: '_blank' }
 					]
 				},
 				{
 					title: 'footer.contact',
 					items: [
-						{ label: 'footer.emailContact', to: 'mailto:support@mota.mota' }
+						{ label: 'footer.support', to: '/support' },
+						{ label: 'footer.coretalk', href: 'https://coretalk.space/@corepay', target: '_blank' },
+						{ label: 'footer.x', href: 'https://x.com/corepay', target: '_blank' }
 					]
 				}
 			],
@@ -81,21 +110,25 @@ const siteConfigClient: Config = {
 				// Footer liner
 				{
 					label: 'footer.termsOfService',
-					to: '/terms'
+					to: '/terms/service'
 				},
 				{
 					label: 'footer.privacyPolicy',
-					to: '/privacy'
+					to: '/terms/privacy'
 				},
-				{ label: 'footer.keyRegistry', to: '/keys' }
+				{
+					label: 'footer.poweredBy',
+					href: 'https://github.com/bchainhub/dapp-starter',
+					target: '_blank'
+				}
 			],
 			copyright: 'footer.copyright' // Copyright text
 		},
 		metadata: [
 			{ name: 'viewport', content: 'width=device-width, initial-scale=1.0' }, // Viewport meta tag
 			{ name: 'theme-color', content: '#25c19f' }, // Theme color meta tag
-			{ name: 'description', content: 'This is MOTA ĐApp website' }, // Description meta tag
-			{ name: 'keywords', content: 'mota, website, sveltekit, vite' }, // Keywords meta tag
+			{ name: 'description', content: 'CorePay Generator' }, // Description meta tag
+			{ name: 'keywords', content: 'corepay, generator, core, pay, blockchain, payment, system, transfer, currency, crypto' }, // Keywords meta tag
 			{ property: 'og:type', content: 'website' }, // Open Graph type meta tag
 		],
 		colorMode: {
@@ -105,9 +138,24 @@ const siteConfigClient: Config = {
 		}
 	},
 	api: {
-		enabled: false
+		enabled: true,
+		activeVersions: ['v1']
 	},
-	modules: {}
+	modules: {
+	support: {
+		enabled: true,
+		email: process.env.PUBLIC_SUPPORT_EMAIL,
+		requireCoreId: false,
+		ai: {
+			enabled: false,
+			model: "gpt-4o-mini",
+			systemMessage: "You are a helpful support assistant. Provide clear, accurate, and helpful answers.",
+			subjects: ["general", "account", "technical", "providerListing", "other"],
+			temperature: 0.4,
+			maxTokens: 150
+		}
+	}
+}
 };
 
 export default defineConfig({
@@ -130,9 +178,9 @@ export default defineConfig({
 				navigateFallback: null
 			},
 			manifest: {
-				name: 'MOTA',
-				short_name: 'MOTA',
-				description: 'MOTA ĐApp',
+				name: 'CorePay',
+				short_name: 'CPG',
+				description: 'CorePay Generator',
 				theme_color: '#25c19f',
 				icons: [
 					{

@@ -54,6 +54,9 @@ const jaPartial: DeepPartial<Translation> = {
 
 	navbar: {
 		home: "ホーム",
+		generator: "ジェネレーター",
+		info: "情報",
+		providers: "プロバイダー",
 		support: "サポート",
 		register: "登録",
 		login: "ログイン",
@@ -70,14 +73,114 @@ const jaPartial: DeepPartial<Translation> = {
 		applications: "アプリケーション",
 		developers: "開発者",
 		contact: "お問い合わせ",
+		generator: "ジェネレーター",
+		info: "情報",
+		providers: "プロバイダー",
+		github: "GitHub",
+		payto: "PayTo",
+		support: "サポート",
+		coretalk: "CoreTalk",
+		x: "X",
 		termsOfService: "利用規約",
 		privacyPolicy: "プライバシーポリシー",
 		keyRegistry: "キー登録",
-		copyright: "© 2025–{year} MOTA"
+		copyright: "© Copyright 2025–{year} CorePay",
+		poweredBy: "Powered by MOTA"
 	},
 
-	modules: {},
-	content: {}
+	modules: {
+		support: {
+			title: "サポート",
+			supportType: "サポートの種類",
+			askAI: "AIに質問",
+			createTicket: "チケットを作成",
+			subject: "件名",
+			question: "質問",
+			coreId: "Core ID",
+			followUpQuestion: "フォローアップの質問",
+			askYourQuestion: "質問を入力してください…",
+			send: "送信",
+			processing: "処理中…",
+			sendTicketByEmail: "メールでチケットを送る",
+			aiResponse: "AIの回答",
+			errors: {
+				pleaseEnterYourQuestion: "質問を入力してください",
+				aiServiceNotAvailable: "AIサービスは利用できません",
+				supportEmailNotConfigured: "サポート用メールが設定されていません",
+				anErrorOccurredWhileAskingAI: "AIへの問い合わせ中にエラーが発生しました",
+				failedToGetAIResponse: "AIからの応答を取得できませんでした",
+				supportIsNotAvailable: "サポートは利用できません",
+				coreIdError: "有効なCore IDを入力してください"
+			},
+			subjects: {
+				general: "一般的なお問い合わせ",
+				account: "アカウントに関するお問い合わせ",
+				technical: "技術的な質問",
+				providerListing: "プロバイダー掲載",
+				other: "その他"
+			}
+		},
+		keyRegistry: {
+			keyRegistry: "キー登録",
+			welcome: "キー登録へようこそ。当社サービスで使用するすべての種類のキーをこちらでご確認いただけます。",
+			keyTypes: "キーの種類",
+			keyTypeRegistry: "{key} キー登録",
+			welcomeTypeRegistry: "{key} キー用の登録です。当社サービスで使用しているすべてのキーを掲載しています。",
+			keyTypeInfo: "キーの種類",
+			publicKeyFor: "{keyName} の公開鍵",
+			keyId: "キー ID: {keyId}",
+			copyKey: "キーをコピー",
+			downloadKey: "{keyName} をダウンロード",
+			viewOnKeyServer: "キーサーバーで表示",
+			copiedToClipboard: "キーをクリップボードにコピーしました",
+			failedToCopy: "キーのコピーに失敗しました"
+		}
+	},
+
+	content: {
+		providersPage: {
+			metaTitle: 'プロバイダー — CorePay',
+			metaDescription: 'CorePay がサポートするプロバイダーと連携一覧です。',
+			title: 'プロバイダー',
+			lead: 'CorePay がサポートするプロバイダーと連携—決済やサービスへの CorePay 組み込み。',
+			listAriaLabel: 'プロバイダー一覧',
+			ctaTitle: 'CorePayプロバイダーになる',
+			ctaText:
+				'まだ掲載されていませんか？エコシステムは拡大中です。お問い合わせいただければプロバイダー申請を確認します。',
+			ctaButton: 'プロバイダーとして申し込む',
+			badgeSuspended: '停止中',
+			badgeExpired: '期限切れ',
+			providers: {
+				ping: {
+					description:
+						'🇨🇭 暗号資産と従来の決済手段に対応するスイス拠点のハイブリッド取引所。'
+				}
+			}
+		},
+		supportPage: {
+			metaTitle: 'サポート — CorePay',
+			metaDescription:
+				'CorePay のサポート—AI に質問するか、メールでお問い合わせください。'
+		},
+		generatorPage: {
+			paymentVia: '支払い先',
+			buttonPayment: '支払う',
+			buttonDonation: '寄付する',
+			buttonPayWithReceiving: '{currency}で受け取り',
+			fieldAddress: '受取アドレス',
+			fieldAddressHint:
+				'各行で有効なプロバイダーと、そのプロバイダーに登録済みの受取ウォレットまたはクライアント ID を紐づけます。行の並びが埋め込みのデフォルトとドロップダウン順になります。',
+			addressBookPickProvider: 'プロバイダー',
+			addressBookReceiverPlaceholder: 'ウォレットまたはクライアント ID',
+			addressBookReceiverColumn: '受取ウォレット / ID',
+			addressBookProviderColumn: 'プロバイダー',
+			addressBookAdd: '追加',
+			addressBookMoveUp: '上へ',
+			addressBookMoveDown: '下へ',
+			addressBookDelete: '削除',
+			addressBookEmpty: 'まだありません。プロバイダーと受取を入力して追加してください。'
+		}
+	}
 };
 
 const ja: Translation = deepMergeDict(en as any, jaPartial as DeepPartial<Translation>);

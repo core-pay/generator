@@ -54,6 +54,9 @@ const dePartial: DeepPartial<Translation> = {
 
 	navbar: {
 		home: "Startseite",
+		generator: "Generator",
+		info: "Info",
+		providers: "Anbieter",
 		support: "Support",
 		register: "Registrieren",
 		login: "Anmelden",
@@ -70,14 +73,76 @@ const dePartial: DeepPartial<Translation> = {
 		applications: "Anwendungen",
 		developers: "Entwickler",
 		contact: "Kontakt",
+		generator: "Generator",
+		info: "Info",
+		providers: "Anbieter",
+		github: "GitHub",
+		payto: "PayTo",
+		support: "Support",
+		coretalk: "CoreTalk",
+		x: "X",
 		termsOfService: "Nutzungsbedingungen",
 		privacyPolicy: "Datenschutzrichtlinie",
 		keyRegistry: "Schlüsselregister",
-		copyright: "© 2025–{year} MOTA"
+		copyright: "© Copyright 2025–{year} CorePay",
+		poweredBy: "Powered by MOTA"
 	},
 
-	modules: {},
-	content: {}
+	modules: {
+		support: {
+			subjects: {
+				providerListing: "Anbieterliste"
+			}
+		},
+		keyRegistry: {
+			keyRegistry: "Schlüsselregister",
+			welcome: "Willkommen im Schlüsselregister. Hier finden Sie alle Schlüsseltypen für unsere Dienste.",
+			keyTypes: "Schlüsseltypen",
+			keyTypeRegistry: "{key}-Schlüsselregister",
+			welcomeTypeRegistry: "Register für {key}-Schlüssel. Hier finden Sie alle in unseren Diensten verwendeten Schlüssel.",
+			keyTypeInfo: "Schlüsseltypen",
+			publicKeyFor: "Öffentlicher Schlüssel für {keyName}",
+			keyId: "Schlüssel-ID: {keyId}",
+			copyKey: "Schlüssel kopieren",
+			downloadKey: "{keyName} herunterladen",
+			viewOnKeyServer: "Auf Schlüsselserver anzeigen",
+			copiedToClipboard: "Schlüssel in die Zwischenablage kopiert",
+			failedToCopy: "Schlüssel konnte nicht kopiert werden"
+		}
+	},
+
+	content: {
+		providersPage: {
+			metaTitle: 'Anbieter — CorePay',
+			metaDescription: 'Alle unterstützten Anbieter und Integrationen für CorePay.',
+			title: 'Anbieter',
+			lead: 'Alle unterstützten Anbieter und Integrationen für CorePay—Zahlungen und Einbindung von CorePay in Ihre Dienste.',
+			listAriaLabel: 'Anbieterliste',
+			ctaTitle: 'CorePay-Anbieter werden',
+			ctaText:
+				'Noch nicht gelistet? Wir erweitern das Ökosystem ständig. Melden Sie sich—wir prüfen Ihre Anbieteranfrage.',
+			ctaButton: 'Als Anbieter bewerben',
+			badgeSuspended: 'Ausgesetzt',
+			badgeExpired: 'Abgelaufen',
+			providers: {
+				ping: {
+					description:
+						'🇨🇭 Schweizer Hybridbörse für Kryptowährungen und traditionelle Zahlungsmethoden.'
+				}
+			}
+		},
+		supportPage: {
+			metaTitle: 'Support — CorePay',
+			metaDescription:
+				'Hilfe zu CorePay—fragen Sie die KI oder senden Sie eine Support-Anfrage per E-Mail.'
+		},
+		generatorPage: {
+			paymentVia: 'Zahlung über',
+			buttonPayment: 'Zahlen',
+			buttonDonation: 'Spenden',
+			buttonPayWithReceiving: 'mit {currency}'
+		}
+	}
 };
 
 const de: Translation = deepMergeDict(en as any, dePartial as DeepPartial<Translation>);
