@@ -141,13 +141,55 @@ const en: Translation = {
 	},
 
 	content: {
+		homePage: {
+			metaTitle: "CorePay — Payment links, embeds & APIs",
+			metaDescription:
+				"Build /link payment URLs and static HTML embeds, browse providers, verify webhook signatures, and read the CorePay system reference—₡ore and partner integrations.",
+			heroTitle: "CorePay",
+			heroTagline: "Payment links, static embeds, and APIs for ₡ore and partner providers.",
+			heroLead:
+				"Send payers to configured apps with GET /link, copy a no-JS HTML form from the generator, and verify OpenPGP-signed webhooks. One site for integrations, keys, and docs.",
+			ctaBuildEmbed: "Build payment embed",
+			ctaSystemInfo: "System information",
+			ctaProviders: "Providers",
+			ctaSupport: "Support",
+			ctaKeyRegistry: "Key registry",
+			topicsTitle: "What you can do here",
+			topicGatewayTitle: "Payment link gateway",
+			topicGatewayBody:
+				"GET /link checks your query parameters, merges provider referral data, assigns a payment id, and 302-redirects to the right payment URL. Optional webhook URL: we POST canonical JSON with an X-Signature header after success.",
+			topicGeneratorTitle: "Payment embed generator",
+			topicGeneratorBody:
+				"Produce a plain HTML+CSS form (no JavaScript) that posts to this site’s /link—multi-address book, provider selector, and the same optional fields as the gateway.",
+			topicApiTitle: "REST APIs",
+			topicApiBody:
+				"GET /api/v1/providers for active integrations; GET health and ping for ops; POST /api/v1/data to relay signed JSON to HTTPS endpoints on provider dataUrl hosts when enabled.",
+			topicWebhooksTitle: "Signed webhooks",
+			topicWebhooksBody:
+				"Payloads are minified JSON with sorted keys. Verify the detached OpenPGP signature in X-Signature using the public keys published under Key registry—same flow as coreport-style deployments.",
+			topicKeysTitle: "Key registry",
+			topicKeysBody:
+				"OpenPGP public keys and related material for auditors and integrators verifying outbound webhook signatures from this CorePay instance.",
+			topicProvidersTitle: "Provider directory",
+			topicProvidersBody:
+				"Browse supported exchanges and apps, outbound URLs, and status. JSON listing for your own UI comes from the providers API.",
+			multiProviderTitle: "Multi-provider support",
+			multiProviderBody:
+				"Multiple payment providers are supported natively. End users choose where they pay with a drop-down—on shareable /link URLs, in static HTML embeds from the generator, or in your own checkout using the providers API. Each entry ties a provider to a receiver wallet or client id so redirects, referrals, and webhooks stay consistent.",
+			ctaProviderList: "Provider list",
+			ctaBecomeProvider: "Become a new provider",
+			integrationCtaTitle: "Start accepting payments",
+			integrationCtaBody:
+				"Ready to accept payments on your site? Open the embed generator, add your receiving addresses per provider, set currency and options, then copy the static HTML form and start generating your integration.",
+			integrationCtaGenerateNow: "Generate now"
+		},
 		providersPage: {
 			metaTitle: "Providers — CorePay",
 			metaDescription: "All supported providers and integrations for CorePay.",
 			title: "Providers",
 			lead: "All supported providers and integrations for CorePay—payments and integrating CorePay into your services.",
 			listAriaLabel: "Provider list",
-			ctaTitle: "List your integration",
+			ctaTitle: "Become a CorePay provider",
 			ctaText:
 				"Not listed yet? We’re always expanding the ecosystem. Reach out and we’ll review your provider application.",
 			ctaButton: "Apply as provider",

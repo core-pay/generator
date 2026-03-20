@@ -37,7 +37,6 @@
 		{ path: loc('/support'), descKey: 'content.infoPage.descPathSupport' },
 		{ path: loc('/keys'), descKey: 'content.infoPage.descPathKeys' },
 		{ path: loc('/keys/gpg'), descKey: 'content.infoPage.descPathKeysGpg' },
-		{ path: loc('/keys/oric'), descKey: 'content.infoPage.descPathKeysOric' },
 		{ path: '/link', descKey: 'content.infoPage.descPathLink' }
 	] as const;
 </script>
@@ -223,11 +222,6 @@
 					<li>
 						<a href={loc('/keys/gpg')} class="text-blue-600 hover:underline dark:text-blue-400">
 							{loc('/keys/gpg')}
-						</a>
-					</li>
-					<li>
-						<a href={loc('/keys/oric')} class="text-blue-600 hover:underline dark:text-blue-400">
-							{loc('/keys/oric')}
 						</a>
 					</li>
 				</ul>

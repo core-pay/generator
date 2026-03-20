@@ -144,7 +144,7 @@ const esPartial: DeepPartial<Translation> = {
 			title: 'Proveedores',
 			lead: 'Todos los proveedores e integraciones admitidos para CorePay: pagos e integración de CorePay en sus servicios.',
 			listAriaLabel: 'Lista de proveedores',
-			ctaTitle: 'Publique su integración',
+			ctaTitle: 'Conviértase en proveedor de CorePay',
 			ctaText:
 				'¿Aún no aparece? Ampliamos el ecosistema continuamente. Escríbanos y revisaremos su solicitud como proveedor.',
 			ctaButton: 'Solicitar ser proveedor',

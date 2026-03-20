@@ -149,7 +149,7 @@ const skPartial: DeepPartial<Translation> = {
 			title: 'Poskytovatelia',
 			lead: 'Všetci podporovaní poskytovatelia a integrácie pre CorePay—platby a integrácia CorePay do vašich služieb.',
 			listAriaLabel: 'Zoznam poskytovateľov',
-			ctaTitle: 'Uverejnite svoju integráciu',
+			ctaTitle: 'Staňte sa poskytovateľom CorePay',
 			ctaText:
 				'Ešte nie ste v zozname? Ekosystém neustále rozširujeme. Ozvite sa a posúdime vašu žiadosť o zaradenie medzi poskytovateľov.',
 			ctaButton: 'Prihlásiť sa ako poskytovateľ',

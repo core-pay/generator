@@ -118,7 +118,7 @@ const dePartial: DeepPartial<Translation> = {
 			title: 'Anbieter',
 			lead: 'Alle unterstützten Anbieter und Integrationen für CorePay—Zahlungen und Einbindung von CorePay in Ihre Dienste.',
 			listAriaLabel: 'Anbieterliste',
-			ctaTitle: 'Integration eintragen',
+			ctaTitle: 'CorePay-Anbieter werden',
 			ctaText:
 				'Noch nicht gelistet? Wir erweitern das Ökosystem ständig. Melden Sie sich—wir prüfen Ihre Anbieteranfrage.',
 			ctaButton: 'Als Anbieter bewerben',

@@ -103,7 +103,7 @@ const zhCNPartial: DeepPartial<Translation> = {
 			title: '提供商',
 			lead: 'CorePay 支持的全部提供商与集成——支付以及将 CorePay 接入您的服务。',
 			listAriaLabel: '提供商列表',
-			ctaTitle: '上架您的集成',
+			ctaTitle: '成为 CorePay 提供商',
 			ctaText:
 				'尚未收录？我们在持续扩展生态。请联系我们，我们将审核您的提供商申请。',
 			ctaButton: '申请成为提供商',

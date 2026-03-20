@@ -144,7 +144,7 @@ const jaPartial: DeepPartial<Translation> = {
 			title: 'プロバイダー',
 			lead: 'CorePay がサポートするプロバイダーと連携—決済やサービスへの CorePay 組み込み。',
 			listAriaLabel: 'プロバイダー一覧',
-			ctaTitle: '連携を掲載する',
+			ctaTitle: 'CorePayプロバイダーになる',
 			ctaText:
 				'まだ掲載されていませんか？エコシステムは拡大中です。お問い合わせいただければプロバイダー申請を確認します。',
 			ctaButton: 'プロバイダーとして申し込む',

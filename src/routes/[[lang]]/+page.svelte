@@ -1,139 +1,259 @@
 <script lang="ts">
-	import { Brain, Bot, BookSearch, Box, Code, Plug, Scroll } from 'lucide-svelte';
+	import { page } from '$app/state';
+	import {
+		BookOpen,
+		Code,
+		KeyRound,
+		LayersPlus,
+		Landmark,
+		Layers,
+		Link2,
+		MessageCircleQuestionMark,
+		ShieldCheck,
+		Zap
+	} from 'lucide-svelte';
+	import { LL } from '$lib/helpers/i18n';
+	import { t, pathWithLocale } from '$lib/helpers/i18n';
+	import { getSiteConfig } from '$lib/helpers/siteConfig';
+
+	const defaultLocale = getSiteConfig()?.language?.defaultLocale ?? 'en';
+	$: locale = (page.data as { locale?: string }).locale ?? defaultLocale;
+
+	function loc(path: string): string {
+		return pathWithLocale(path, locale, defaultLocale);
+	}
+
+	$: supportProviderApplyHref = `${loc('/support')}?subject=providerListing`;
 </script>
 
-<div class="min-h-[60vh] flex flex-col items-center justify-center text-center px-4 py-16">
-	<h1 class="text-4xl md:text-6xl font-bold tracking-tight text-gray-900 dark:text-white mb-4">
-		MOTA
-	</h1>
-	<p class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 max-w-2xl mb-2">
-		ĐApp framework for the multi-chain web
-	</p>
-	<p class="text-base text-gray-500 dark:text-gray-400 max-w-xl mb-12">
-		Type-safe, extensible SvelteKit apps. Powered by ₡ore, multiple chains supported.
-	</p>
-	<a
-		href="https://github.com/bchainhub/dapp-starter"
-		target="_blank"
-		rel="noopener noreferrer"
-		class="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-2.5 font-medium text-white! no-underline! hover:bg-emerald-700 transition-colors font-zephirum"
-	>
-		Get started 🚀
-	</a>
-</div>
+<svelte:head>
+	<title>{t('content.homePage.metaTitle', $LL)}</title>
+	<meta name="description" content={t('content.homePage.metaDescription', $LL)} />
+</svelte:head>
 
-<section class="max-w-5xl mx-auto px-4 py-12 md:py-20">
-	<h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-8 text-center">
-		Why MOTA
-	</h2>
-	<div class="grid gap-6 md:grid-cols-3">
+<section class="mx-auto max-w-6xl px-4 pb-2 pt-8 md:pt-10">
+	<div
+		class="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-gradient-to-b from-slate-50 to-white shadow-sm dark:border-slate-700/70 dark:from-slate-900/90 dark:to-slate-950"
+	>
 		<div
-			class="rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 p-6 shadow-sm transition-shadow hover:shadow-md"
+			class="pointer-events-none absolute inset-0 rounded-3xl bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(16,185,129,0.12),transparent)] dark:bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(16,185,129,0.08),transparent)]"
+			aria-hidden="true"
+		></div>
+		<div class="relative mx-auto flex max-w-3xl flex-col items-center px-4 py-16 text-center md:py-24">
+			<h1 class="mb-3 text-4xl font-bold tracking-tight text-slate-900 dark:text-white md:text-6xl">
+				{t('content.homePage.heroTitle', $LL)}
+			</h1>
+			<p class="mb-2 text-xl text-slate-600 dark:text-slate-300 md:text-2xl">
+				{t('content.homePage.heroTagline', $LL)}
+			</p>
+			<p class="mb-10 max-w-2xl text-base leading-relaxed text-slate-500 dark:text-slate-400">
+				{t('content.homePage.heroLead', $LL)}
+			</p>
+			<div class="flex w-full max-w-xl flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
+				<a
+					href={loc('/generator')}
+					class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-center font-semibold text-white! no-underline! shadow-sm transition-colors hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+				>
+					<Zap class="h-5 w-5 shrink-0 opacity-95" />
+					{t('content.homePage.ctaBuildEmbed', $LL)}
+				</a>
+				<a
+					href={loc('/info')}
+					class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-center font-medium text-slate-800 no-underline shadow-sm transition-colors hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800/80 dark:text-slate-100 dark:hover:bg-slate-800"
+				>
+					<BookOpen class="h-5 w-5 shrink-0 opacity-80" />
+					{t('content.homePage.ctaSystemInfo', $LL)}
+				</a>
+			</div>
+			<div class="mt-4 flex w-full max-w-xl flex-wrap justify-center gap-2">
+				<a
+					href={loc('/providers')}
+					class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-emerald-700 no-underline hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/40"
+				>
+					<Landmark class="h-4 w-4 shrink-0" />
+					{t('content.homePage.ctaProviders', $LL)}
+				</a>
+				<a
+					href={loc('/support')}
+					class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-emerald-700 no-underline hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/40"
+				>
+					<MessageCircleQuestionMark class="h-4 w-4 shrink-0" />
+					{t('content.homePage.ctaSupport', $LL)}
+				</a>
+				<a
+					href={loc('/keys')}
+					class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-emerald-700 no-underline hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/40"
+				>
+					<KeyRound class="h-4 w-4 shrink-0" />
+					{t('content.homePage.ctaKeyRegistry', $LL)}
+				</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 py-14 md:py-20">
+	<h2 class="mb-10 text-center text-2xl font-semibold text-slate-900 dark:text-white md:text-3xl">
+		{t('content.homePage.topicsTitle', $LL)}
+	</h2>
+	<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+		<div
+			class="rounded-2xl border border-slate-200/90 bg-slate-50/90 p-6 shadow-sm transition-shadow hover:shadow-md dark:border-slate-700/70 dark:bg-slate-800/40"
 		>
 			<div
-				class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400"
+				class="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400"
+			>
+				<Link2 class="h-5 w-5" />
+			</div>
+			<h3 class="mb-2 text-lg font-semibold text-slate-900 dark:text-white">
+				{t('content.homePage.topicGatewayTitle', $LL)}
+			</h3>
+			<p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+				{t('content.homePage.topicGatewayBody', $LL)}
+			</p>
+		</div>
+
+		<div
+			class="rounded-2xl border border-slate-200/90 bg-slate-50/90 p-6 shadow-sm transition-shadow hover:shadow-md dark:border-slate-700/70 dark:bg-slate-800/40"
+		>
+			<div
+				class="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400"
 			>
 				<Code class="h-5 w-5" />
 			</div>
-			<h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">SvelteKit at the core</h3>
-			<p class="text-gray-600 dark:text-gray-400 text-sm">
-				MOTA is a ĐApp framework built on <a href="https://kit.svelte.dev" target="_blank" rel="noopener noreferrer" class="underline">SvelteKit</a>. Fast, SSR-ready, and great DX out of the box.
+			<h3 class="mb-2 text-lg font-semibold text-slate-900 dark:text-white">
+				{t('content.homePage.topicGeneratorTitle', $LL)}
+			</h3>
+			<p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+				{t('content.homePage.topicGeneratorBody', $LL)}
 			</p>
 		</div>
 
 		<div
-			class="rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 p-6 shadow-sm transition-shadow hover:shadow-md"
+			class="rounded-2xl border border-slate-200/90 bg-slate-50/90 p-6 shadow-sm transition-shadow hover:shadow-md dark:border-slate-700/70 dark:bg-slate-800/40"
 		>
 			<div
-				class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400"
+				class="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400"
 			>
-				<Scroll class="h-5 w-5" />
+				<Zap class="h-5 w-5" />
 			</div>
-			<h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Core + multi-chain</h3>
-			<p class="text-gray-600 dark:text-gray-400 text-sm">
-				Runs on <strong>₡ore</strong> by default and supports multiple chains. One codebase, many networks.
+			<h3 class="mb-2 text-lg font-semibold text-slate-900 dark:text-white">
+				{t('content.homePage.topicApiTitle', $LL)}
+			</h3>
+			<p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+				{t('content.homePage.topicApiBody', $LL)}
 			</p>
 		</div>
 
 		<div
-			class="rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 p-6 shadow-sm transition-shadow hover:shadow-md"
+			class="rounded-2xl border border-slate-200/90 bg-slate-50/90 p-6 shadow-sm transition-shadow hover:shadow-md dark:border-slate-700/70 dark:bg-slate-800/40"
 		>
 			<div
-				class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400"
+				class="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400"
 			>
-				<Plug class="h-5 w-5" />
+				<ShieldCheck class="h-5 w-5" />
 			</div>
-			<h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Plugin system</h3>
-			<p class="text-gray-600 dark:text-gray-400 text-sm mb-3">
-				Install addons with <code class="rounded bg-gray-200 text-gray-900 dark:bg-gray-700 dark:text-gray-100 px-1.5 py-0.5 text-sm font-code">npx addon &lt;repo&gt; &lt;generator&gt; &lt;action&gt;</code>. Hygen-based generators add auth, features, or config without forking.
+			<h3 class="mb-2 text-lg font-semibold text-slate-900 dark:text-white">
+				{t('content.homePage.topicWebhooksTitle', $LL)}
+			</h3>
+			<p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+				{t('content.homePage.topicWebhooksBody', $LL)}
 			</p>
-			<a
-				href="https://github.com/topics/mota-addon"
-				target="_blank"
-				rel="noopener noreferrer"
-				class="inline-flex items-center gap-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-200 no-underline hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+		</div>
+
+		<div
+			class="rounded-2xl border border-slate-200/90 bg-slate-50/90 p-6 shadow-sm transition-shadow hover:shadow-md dark:border-slate-700/70 dark:bg-slate-800/40"
+		>
+			<div
+				class="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400"
 			>
-				<Box class="h-4 w-4 shrink-0" />
-				Search for Addons
-			</a>
+				<KeyRound class="h-5 w-5" />
+			</div>
+			<h3 class="mb-2 text-lg font-semibold text-slate-900 dark:text-white">
+				{t('content.homePage.topicKeysTitle', $LL)}
+			</h3>
+			<p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+				{t('content.homePage.topicKeysBody', $LL)}
+			</p>
+		</div>
+
+		<div
+			class="rounded-2xl border border-slate-200/90 bg-slate-50/90 p-6 shadow-sm transition-shadow hover:shadow-md dark:border-slate-700/70 dark:bg-slate-800/40"
+		>
+			<div
+				class="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400"
+			>
+				<Landmark class="h-5 w-5" />
+			</div>
+			<h3 class="mb-2 text-lg font-semibold text-slate-900 dark:text-white">
+				{t('content.homePage.topicProvidersTitle', $LL)}
+			</h3>
+			<p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+				{t('content.homePage.topicProvidersBody', $LL)}
+			</p>
 		</div>
 	</div>
 </section>
 
-<section class="max-w-5xl mx-auto px-4 py-12 md:py-16">
-	<h2 class="text-2xl font-semibold text-gray-900 dark:text-white mb-8 text-center">
-		Skills & AI
-	</h2>
-	<div class="grid gap-6 md:grid-cols-2">
-		<div
-			class="rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 p-6 shadow-sm transition-shadow hover:shadow-md"
-		>
-			<div
-				class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400"
-			>
-				<Brain class="h-5 w-5" />
-			</div>
-			<h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Agent skills</h3>
-			<p class="text-gray-600 dark:text-gray-400 text-sm mb-3">
-				MOTA projects can use <a href="https://skills.sh" target="_blank" rel="noopener noreferrer" class="underline">skills.sh</a>: reusable skill packs that AI agents (Cursor, Copilot, Continue) use to work with your stack. Add MOTA Skills, or any repo.
-			</p>
-			<pre class="overflow-x-auto rounded-lg bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-gray-100 p-3 text-xs"><code>npx skills find   # discover skills · npx skills add owner/repo</code></pre>
+<section class="mx-auto flex max-w-6xl flex-col gap-10 px-4 pb-20 md:gap-12 md:pb-24">
+	<div
+		class="rounded-2xl border border-slate-200/90 bg-gradient-to-br from-slate-50 to-white p-8 shadow-sm dark:border-slate-700/70 dark:from-slate-800/30 dark:to-slate-900/40 md:p-10"
+	>
+		<div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-slate-200/80 text-slate-700 dark:bg-slate-700 dark:text-slate-200">
+			<Layers class="h-5 w-5" />
 		</div>
-		<div
-			class="rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 p-6 shadow-sm transition-shadow hover:shadow-md"
-		>
-			<div
-				class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400"
-			>
-				<Bot class="h-5 w-5" />
-			</div>
-			<h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">AI toolkit</h3>
-			<p class="text-gray-600 dark:text-gray-400 text-sm mb-3">
-				AI support is via <strong>skills</strong>. Pick your agent (Copilot, Cursor, Continue) and add skill packs so assistants know your stack and conventions.
-			</p>
+		<h2 class="mb-3 text-xl font-semibold text-slate-900 dark:text-white md:text-2xl">
+			{t('content.homePage.multiProviderTitle', $LL)}
+		</h2>
+		<p class="mb-6 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+			{t('content.homePage.multiProviderBody', $LL)}
+		</p>
+		<div class="flex flex-wrap gap-3">
 			<a
-				href="https://skills.sh"
-				target="_blank"
-				rel="noopener noreferrer"
-				class="inline-flex items-center gap-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-200 no-underline hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+				href={loc('/providers')}
+				class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 no-underline transition-colors hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
 			>
-				<BookSearch class="h-4 w-4 shrink-0" />
-				Search for skills
+				<Landmark class="h-4 w-4 shrink-0 opacity-80" />
+				{t('content.homePage.ctaProviderList', $LL)}
+			</a>
+			<a
+				href={supportProviderApplyHref}
+				class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 no-underline transition-colors hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+			>
+				<LayersPlus class="h-4 w-4 shrink-0 opacity-80" />
+				{t('content.homePage.ctaBecomeProvider', $LL)}
 			</a>
 		</div>
 	</div>
-</section>
 
-<section class="max-w-3xl mx-auto px-4 py-12 pb-20">
-	<div class="rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 p-6">
-		<h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">Quick start</h3>
-		<p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
-			Use the <a href="https://github.com/bchainhub/sveltekit-starter" target="_blank" rel="noopener noreferrer" class="underline">SvelteKit Starter</a> to create a MOTA project. It sets up SvelteKit, optional i18n, and the addon CLI.
+	<section
+		class="relative overflow-hidden rounded-3xl border-0 bg-gradient-to-br from-emerald-50/95 via-white to-slate-50/95 px-6 pb-14 pt-12 text-center dark:from-emerald-950/30 dark:via-gray-900/95 dark:to-slate-950 md:px-10 md:pb-16 md:pt-14"
+		aria-labelledby="home-integration-cta-heading"
+	>
+		<div
+			class="pointer-events-none absolute -right-20 -top-20 size-56 rounded-full bg-emerald-400/15 blur-[48px] dark:bg-emerald-400/10"
+			aria-hidden="true"
+		></div>
+		<div
+			class="pointer-events-none absolute -bottom-16 -left-16 size-48 rounded-full bg-slate-400/15 blur-[48px] dark:bg-white/5"
+			aria-hidden="true"
+		></div>
+		<h2
+			id="home-integration-cta-heading"
+			class="relative m-0 text-lg font-semibold text-gray-900 md:text-xl dark:text-white"
+		>
+			{t('content.homePage.integrationCtaTitle', $LL)}
+		</h2>
+		<p
+			class="relative mx-auto mt-3 max-w-md text-sm leading-relaxed text-gray-600 md:text-base dark:text-gray-400"
+		>
+			{t('content.homePage.integrationCtaBody', $LL)}
 		</p>
-		<pre class="overflow-x-auto rounded-lg bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-gray-100 p-4 text-sm"><code>npx github:bchainhub/sveltekit-starter</code></pre>
-		<p class="text-gray-600 dark:text-gray-400 text-sm mt-4">
-			Then install addons (e.g. Passkey, Support, Banking, Minting) with:
-		</p>
-		<pre class="overflow-x-auto rounded-lg bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-gray-100 p-4 text-sm mt-2"><code>npx addon bchainhub@mota-addon-support support install</code></pre>
-	</div>
+		<a
+			href={loc('/generator')}
+			class="relative mx-auto mt-9 flex w-fit min-h-12 cursor-pointer items-center justify-center rounded-full border-0 bg-emerald-600 px-10 py-3.5 text-sm font-semibold leading-snug text-white no-underline shadow-lg shadow-emerald-600/30 transition hover:bg-emerald-700 hover:text-white hover:shadow-xl hover:shadow-emerald-600/35 active:scale-[0.98] dark:bg-emerald-500 dark:shadow-emerald-500/25 dark:hover:bg-emerald-400 dark:hover:text-slate-900 dark:hover:shadow-emerald-400/30"
+		>
+			{t('content.homePage.integrationCtaGenerateNow', $LL)}
+		</a>
+	</section>
 </section>
