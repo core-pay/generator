@@ -141,7 +141,7 @@ const skPartial: DeepPartial<Translation> = {
 			badgeSuspended: 'Pozastavené',
 			badgeExpired: 'Platnosť skončila',
 			providers: {
-				ping: {
+				'ping.exchange': {
 					description:
 						'🇨🇭 Švajčiarska hybridná burza pre kryptomeny a tradičné platobné metódy.'
 				}

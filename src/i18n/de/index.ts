@@ -110,7 +110,7 @@ const dePartial: DeepPartial<Translation> = {
 			badgeSuspended: 'Ausgesetzt',
 			badgeExpired: 'Abgelaufen',
 			providers: {
-				ping: {
+				'ping.exchange': {
 					description:
 						'🇨🇭 Schweizer Hybridbörse für Kryptowährungen und traditionelle Zahlungsmethoden.'
 				}

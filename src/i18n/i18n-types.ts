@@ -453,6 +453,12 @@ type RootTranslation = {
 			 */
 			badgeExpired: string
 			providers: {
+				'ping.exchange': {
+					/**
+					 * �​�​�​�​ ​S​w​i​s​s​-​b​a​s​e​d​ ​h​y​b​r​i​d​ ​e​x​c​h​a​n​g​e​ ​f​o​r​ ​c​r​y​p​t​o​c​u​r​r​e​n​c​i​e​s​ ​a​n​d​ ​t​r​a​d​i​t​i​o​n​a​l​ ​p​a​y​m​e​n​t​ ​m​e​t​h​o​d​s​.
+					 */
+					description: string
+				}
 			}
 		}
 		supportPage: {
@@ -900,6 +906,12 @@ export type TranslationFunctions = {
 			 */
 			badgeExpired: () => LocalizedString
 			providers: {
+				'ping.exchange': {
+					/**
+					 * 🇨🇭 Swiss-based hybrid exchange for cryptocurrencies and traditional payment methods.
+					 */
+					description: () => LocalizedString
+				}
 			}
 		}
 		supportPage: {

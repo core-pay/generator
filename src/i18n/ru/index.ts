@@ -141,7 +141,7 @@ const ruPartial: DeepPartial<Translation> = {
 			badgeSuspended: 'Приостановлено',
 			badgeExpired: 'Истекло',
 			providers: {
-				ping: {
+				'ping.exchange': {
 					description:
 						'🇨🇭 Швейцарская гибридная биржа для криптовалют и традиционных способов оплаты.'
 				}

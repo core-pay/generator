@@ -138,7 +138,11 @@ const en: Translation = {
 			ctaButton: "Apply as provider",
 			badgeSuspended: "Suspended",
 			badgeExpired: "Expired",
-			providers: {}
+			providers: {
+				'ping.exchange': {
+					description: "🇨🇭 Swiss-based hybrid exchange for cryptocurrencies and traditional payment methods."
+				}
+			}
 		},
 		supportPage: {
 			metaTitle: "Support — CorePay",

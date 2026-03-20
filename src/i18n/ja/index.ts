@@ -136,7 +136,7 @@ const jaPartial: DeepPartial<Translation> = {
 			badgeSuspended: '停止中',
 			badgeExpired: '期限切れ',
 			providers: {
-				ping: {
+				'ping.exchange': {
 					description:
 						'🇨🇭 暗号資産と従来の決済手段に対応するスイス拠点のハイブリッド取引所。'
 				}

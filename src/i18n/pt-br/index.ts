@@ -115,7 +115,7 @@ const ptBRPartial: DeepPartial<Translation> = {
 			badgeSuspended: 'Suspenso',
 			badgeExpired: 'Expirado',
 			providers: {
-				ping: {
+				'ping.exchange': {
 					description:
 						'🇨🇭 Exchange híbrida suíça para criptomoedas e métodos de pagamento tradicionais.'
 				}

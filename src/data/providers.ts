@@ -19,7 +19,7 @@ export type Provider = {
 
 export const providers: Provider[] = [
 	{
-		id: 'ping',
+		id: 'ping.exchange',
 		title: 'Ping Exchange',
 		description:
 			'🇨🇭 Swiss-based hybrid exchange for cryptocurrencies and traditional payment methods.',
