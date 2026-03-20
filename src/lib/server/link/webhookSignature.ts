@@ -1,8 +1,7 @@
-/// <reference types="node" />
 /**
  * Matches coreport `src/lib/server/webhookSignature.ts`: canonical JSON + OpenPGP detached signature (base64) for X-Signature.
+ * Base64 uses Web APIs so this module runs on Cloudflare Workers (no node:buffer).
  */
-import { Buffer } from 'node:buffer';
 import {
 	createMessage,
 	readPrivateKey as openpgpReadPrivateKey,
@@ -14,7 +13,11 @@ import {
 const keyCache = new Map<string, PrivateKey | null>();
 
 function uint8ToBase64(bytes: Uint8Array): string {
-	return Buffer.from(bytes).toString('base64');
+	let binary = '';
+	for (let i = 0; i < bytes.byteLength; i++) {
+		binary += String.fromCharCode(bytes[i]!);
+	}
+	return btoa(binary);
 }
 
 async function getPrivateKey(
