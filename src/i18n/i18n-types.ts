@@ -793,17 +793,17 @@ type RootTranslation = {
 			 */
 			fieldCurrency: string
 			/**
-			 * N​e​t​w​o​r​k
+			 * C​h​a​i​n
 			 */
-			sectionNetwork: string
+			sectionChain: string
 			/**
-			 * N​e​t​w​o​r​k​ ​I​D
+			 * C​h​a​i​n​ ​I​D
 			 */
-			fieldNetworkId: string
+			fieldChainId: string
 			/**
 			 * O​p​t​i​o​n​a​l​ ​d​e​c​i​m​a​l​ ​c​h​a​i​n​ ​i​d​ ​(​e​.​g​.​ ​1​3​7​ ​f​o​r​ ​P​o​l​y​g​o​n​)​.
 			 */
-			fieldNetworkIdHint: string
+			fieldChainIdHint: string
 			/**
 			 * A​m​o​u​n​t
 			 */
@@ -908,6 +908,114 @@ type RootTranslation = {
 			 * T​h​e​ ​f​o​r​m​ ​s​u​b​m​i​t​s​ ​t​o​ ​t​h​i​s​ ​s​i​t​e​’​s​ ​/​l​i​n​k​ ​U​R​L​ ​(​a​b​s​o​l​u​t​e​ ​U​R​L​ ​f​r​o​m​ ​t​h​e​ ​p​a​g​e​ ​y​o​u​ ​g​e​n​e​r​a​t​e​ ​o​n​)​.​ ​R​e​p​l​a​c​e​ ​t​h​e​ ​o​r​i​g​i​n​ ​w​i​t​h​ ​y​o​u​r​ ​p​r​o​d​u​c​t​i​o​n​ ​d​o​m​a​i​n​ ​w​h​e​n​ ​y​o​u​ ​g​o​ ​l​i​v​e​.
 			 */
 			embedNote: string
+			validation: {
+				/**
+				 * A​d​d​ ​a​t​ ​l​e​a​s​t​ ​o​n​e​ ​p​r​o​v​i​d​e​r​ ​a​n​d​ ​r​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s​.
+				 */
+				addressBookMin: string
+				/**
+				 * P​r​o​v​i​d​e​r​ ​i​s​ ​r​e​q​u​i​r​e​d​.
+				 */
+				providerRequired: string
+				/**
+				 * P​r​o​v​i​d​e​r​ ​i​d​ ​c​a​n​n​o​t​ ​c​o​n​t​a​i​n​ ​“​:​”​.
+				 */
+				providerIdNoColon: string
+				/**
+				 * R​e​c​e​i​v​e​r​ ​w​a​l​l​e​t​ ​o​r​ ​c​l​i​e​n​t​ ​I​D​ ​c​a​n​n​o​t​ ​b​e​ ​e​m​p​t​y​.
+				 */
+				receiverRequired: string
+				/**
+				 * R​e​c​e​i​v​e​r​ ​c​a​n​n​o​t​ ​c​o​n​t​a​i​n​ ​a​ ​c​o​m​m​a​ ​(​u​s​e​ ​o​n​e​ ​r​o​w​ ​p​e​r​ ​p​r​o​v​i​d​e​r​)​.
+				 */
+				receiverNoComma: string
+				/**
+				 * C​u​r​r​e​n​c​y​ ​i​s​ ​r​e​q​u​i​r​e​d​.
+				 */
+				currencyRequired: string
+				/**
+				 * I​n​v​a​l​i​d​ ​c​u​r​r​e​n​c​y​ ​c​o​d​e​.
+				 */
+				currencyInvalid: string
+				/**
+				 * A​m​o​u​n​t​ ​m​u​s​t​ ​b​e​ ​a​ ​d​e​c​i​m​a​l​ ​n​u​m​b​e​r​ ​(​e​.​g​.​ ​3​.​1​4​)​.
+				 */
+				amountInvalid: string
+				/**
+				 * C​h​a​i​n​ ​i​d​ ​m​u​s​t​ ​b​e​ ​d​e​c​i​m​a​l​ ​d​i​g​i​t​s​ ​o​n​l​y​ ​(​e​.​g​.​ ​1​3​7​)​.
+				 */
+				chainInvalid: string
+				/**
+				 * I​n​v​a​l​i​d​ ​r​e​c​u​r​r​i​n​g​ ​p​a​t​t​e​r​n​ ​(​e​.​g​.​ ​y​,​ ​m​,​ ​3​d​,​ ​2​w​)​.
+				 */
+				rcInvalid: string
+				/**
+				 * O​r​g​a​n​i​z​a​t​i​o​n​ ​n​a​m​e​ ​m​u​s​t​ ​b​e​ ​a​t​ ​m​o​s​t​ ​2​5​ ​c​h​a​r​a​c​t​e​r​s​.
+				 */
+				orgTooLong: string
+				/**
+				 * I​t​e​m​ ​m​u​s​t​ ​b​e​ ​a​t​ ​m​o​s​t​ ​4​0​ ​c​h​a​r​a​c​t​e​r​s​.
+				 */
+				itemTooLong: string
+				/**
+				 * I​n​v​a​l​i​d​ ​d​l​ ​(​d​e​a​d​l​i​n​e​)​ ​v​a​l​u​e​.
+				 */
+				dlInvalid: string
+				/**
+				 * T​h​i​s​ ​d​e​a​d​l​i​n​e​ ​(​d​l​)​ ​i​s​ ​a​l​r​e​a​d​y​ ​i​n​ ​t​h​e​ ​p​a​s​t​.
+				 */
+				dlPast: string
+				/**
+				 * A​d​d​i​t​i​o​n​a​l​ ​d​a​t​a​ ​m​u​s​t​ ​b​e​ ​v​a​l​i​d​ ​J​S​O​N​.
+				 */
+				dataJsonInvalid: string
+				/**
+				 * A​d​d​i​t​i​o​n​a​l​ ​d​a​t​a​ ​m​u​s​t​ ​b​e​ ​a​ ​J​S​O​N​ ​o​b​j​e​c​t​ ​(​n​o​t​ ​a​n​ ​a​r​r​a​y​)​.
+				 */
+				dataJsonNotObject: string
+				/**
+				 * A​d​d​i​t​i​o​n​a​l​ ​d​a​t​a​ ​e​x​c​e​e​d​s​ ​{​m​a​x​}​ ​c​h​a​r​a​c​t​e​r​s​ ​a​f​t​e​r​ ​c​a​n​o​n​i​c​a​l​ ​J​S​O​N​.
+				 * @param {unknown} max
+				 */
+				dataJsonTooLong: RequiredParams<'max'>
+				/**
+				 * P​h​o​t​o​ ​U​R​L​ ​m​u​s​t​ ​b​e​ ​h​t​t​p​s​,​ ​i​p​f​s​,​ ​o​r​ ​h​t​t​p​ ​o​n​ ​l​o​c​a​l​h​o​s​t​ ​o​n​l​y​.
+				 */
+				photoUrlScheme: string
+				/**
+				 * I​n​v​a​l​i​d​ ​p​h​o​t​o​ ​U​R​L​.
+				 */
+				photoUrlInvalid: string
+				/**
+				 * I​t​e​m​ ​p​h​o​t​o​ ​U​R​L​ ​m​u​s​t​ ​b​e​ ​h​t​t​p​s​,​ ​i​p​f​s​,​ ​o​r​ ​h​t​t​p​ ​o​n​ ​l​o​c​a​l​h​o​s​t​ ​o​n​l​y​.
+				 */
+				itemPhotoUrlScheme: string
+				/**
+				 * I​n​v​a​l​i​d​ ​i​t​e​m​ ​p​h​o​t​o​ ​U​R​L​.
+				 */
+				itemPhotoUrlInvalid: string
+				/**
+				 * W​e​b​h​o​o​k​ ​U​R​L​ ​m​u​s​t​ ​b​e​ ​h​t​t​p​s​,​ ​i​p​f​s​,​ ​o​r​ ​h​t​t​p​ ​o​n​ ​l​o​c​a​l​h​o​s​t​ ​o​n​l​y​.
+				 */
+				webhookUrlScheme: string
+				/**
+				 * I​n​v​a​l​i​d​ ​w​e​b​h​o​o​k​ ​U​R​L​.
+				 */
+				webhookUrlInvalid: string
+				/**
+				 * R​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s​e​s​ ​s​t​r​i​n​g​ ​e​x​c​e​e​d​s​ ​{​m​a​x​}​ ​c​h​a​r​a​c​t​e​r​s​.
+				 * @param {unknown} max
+				 */
+				addressBookTooLong: RequiredParams<'max'>
+				/**
+				 * U​n​k​n​o​w​n​ ​o​r​ ​i​n​a​c​t​i​v​e​ ​p​r​o​v​i​d​e​r​.
+				 */
+				providerUnknown: string
+				/**
+				 * E​a​c​h​ ​p​r​o​v​i​d​e​r​ ​c​a​n​ ​o​n​l​y​ ​a​p​p​e​a​r​ ​o​n​c​e​.
+				 */
+				providerDuplicate: string
+			}
 		}
 		infoPage: {
 			/**
@@ -1063,7 +1171,7 @@ type RootTranslation = {
 			 */
 			gatewayP1: string
 			/**
-			 * R​e​q​u​i​r​e​d​:​ ​a​d​d​r​e​s​s​ ​(​c​o​m​p​a​c​t​ ​b​o​o​k​)​,​ ​c​u​r​r​e​n​c​y​ ​(​l​o​w​e​r​c​a​s​e​d​)​.​ ​P​o​r​t​a​l​ ​(​p​r​o​v​i​d​e​r​ ​i​d​)​ ​i​s​ ​r​e​q​u​i​r​e​d​ ​w​h​e​n​ ​a​d​d​r​e​s​s​ ​l​i​s​t​s​ ​m​u​l​t​i​p​l​e​ ​p​r​o​v​i​d​e​r​s​;​ ​o​p​t​i​o​n​a​l​ ​w​h​e​n​ ​t​h​e​r​e​ ​i​s​ ​a​ ​s​i​n​g​l​e​ ​p​a​i​r​ ​(​m​u​s​t​ ​m​a​t​c​h​ ​i​f​ ​s​e​n​t​)​.​ ​O​p​t​i​o​n​a​l​:​ ​l​a​n​g​,​ ​a​m​o​u​n​t​,​ ​d​l​,​ ​n​e​t​w​o​r​k​ ​(​d​e​c​i​m​a​l​ ​c​h​a​i​n​ ​i​d​)​,​ ​f​i​a​t​,​ ​d​o​n​a​t​e​,​ ​r​c​,​ ​s​w​a​p​,​ ​o​r​g​ ​(​≤​2​5​ ​c​h​a​r​s​)​,​ ​i​t​e​m​ ​(​≤​4​0​ ​c​h​a​r​s​)​,​ ​w​h​,​ ​d​a​t​a​,​ ​p​h​o​t​o​,​ ​i​t​e​m​-​p​h​o​t​o​.​ ​p​o​r​t​a​l​,​ ​a​d​d​r​e​s​s​,​ ​a​n​d​ ​w​h​ ​a​r​e​ ​n​o​t​ ​f​o​r​w​a​r​d​e​d​ ​t​o​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​.
+			 * R​e​q​u​i​r​e​d​:​ ​a​d​d​r​e​s​s​ ​(​c​o​m​p​a​c​t​ ​b​o​o​k​)​,​ ​c​u​r​r​e​n​c​y​ ​(​l​o​w​e​r​c​a​s​e​d​)​.​ ​P​o​r​t​a​l​ ​(​p​r​o​v​i​d​e​r​ ​i​d​)​ ​i​s​ ​r​e​q​u​i​r​e​d​ ​w​h​e​n​ ​a​d​d​r​e​s​s​ ​l​i​s​t​s​ ​m​u​l​t​i​p​l​e​ ​p​r​o​v​i​d​e​r​s​;​ ​o​p​t​i​o​n​a​l​ ​w​h​e​n​ ​t​h​e​r​e​ ​i​s​ ​a​ ​s​i​n​g​l​e​ ​p​a​i​r​ ​(​m​u​s​t​ ​m​a​t​c​h​ ​i​f​ ​s​e​n​t​)​.​ ​O​p​t​i​o​n​a​l​:​ ​l​a​n​g​,​ ​a​m​o​u​n​t​,​ ​d​l​,​ ​c​h​a​i​n​ ​(​d​e​c​i​m​a​l​ ​c​h​a​i​n​ ​i​d​)​,​ ​f​i​a​t​,​ ​d​o​n​a​t​e​,​ ​r​c​,​ ​s​w​a​p​,​ ​o​r​g​ ​(​≤​2​5​ ​c​h​a​r​s​)​,​ ​i​t​e​m​ ​(​≤​4​0​ ​c​h​a​r​s​)​,​ ​w​h​,​ ​d​a​t​a​,​ ​p​h​o​t​o​,​ ​i​t​e​m​-​p​h​o​t​o​.​ ​p​o​r​t​a​l​,​ ​a​d​d​r​e​s​s​,​ ​a​n​d​ ​w​h​ ​a​r​e​ ​n​o​t​ ​f​o​r​w​a​r​d​e​d​ ​t​o​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​.
 			 */
 			gatewayP2: string
 			/**
@@ -1960,17 +2068,17 @@ export type TranslationFunctions = {
 			 */
 			fieldCurrency: () => LocalizedString
 			/**
-			 * Network
+			 * Chain
 			 */
-			sectionNetwork: () => LocalizedString
+			sectionChain: () => LocalizedString
 			/**
-			 * Network ID
+			 * Chain ID
 			 */
-			fieldNetworkId: () => LocalizedString
+			fieldChainId: () => LocalizedString
 			/**
 			 * Optional decimal chain id (e.g. 137 for Polygon).
 			 */
-			fieldNetworkIdHint: () => LocalizedString
+			fieldChainIdHint: () => LocalizedString
 			/**
 			 * Amount
 			 */
@@ -2075,6 +2183,112 @@ export type TranslationFunctions = {
 			 * The form submits to this site’s /link URL (absolute URL from the page you generate on). Replace the origin with your production domain when you go live.
 			 */
 			embedNote: () => LocalizedString
+			validation: {
+				/**
+				 * Add at least one provider and receiving address.
+				 */
+				addressBookMin: () => LocalizedString
+				/**
+				 * Provider is required.
+				 */
+				providerRequired: () => LocalizedString
+				/**
+				 * Provider id cannot contain “:”.
+				 */
+				providerIdNoColon: () => LocalizedString
+				/**
+				 * Receiver wallet or client ID cannot be empty.
+				 */
+				receiverRequired: () => LocalizedString
+				/**
+				 * Receiver cannot contain a comma (use one row per provider).
+				 */
+				receiverNoComma: () => LocalizedString
+				/**
+				 * Currency is required.
+				 */
+				currencyRequired: () => LocalizedString
+				/**
+				 * Invalid currency code.
+				 */
+				currencyInvalid: () => LocalizedString
+				/**
+				 * Amount must be a decimal number (e.g. 3.14).
+				 */
+				amountInvalid: () => LocalizedString
+				/**
+				 * Chain id must be decimal digits only (e.g. 137).
+				 */
+				chainInvalid: () => LocalizedString
+				/**
+				 * Invalid recurring pattern (e.g. y, m, 3d, 2w).
+				 */
+				rcInvalid: () => LocalizedString
+				/**
+				 * Organization name must be at most 25 characters.
+				 */
+				orgTooLong: () => LocalizedString
+				/**
+				 * Item must be at most 40 characters.
+				 */
+				itemTooLong: () => LocalizedString
+				/**
+				 * Invalid dl (deadline) value.
+				 */
+				dlInvalid: () => LocalizedString
+				/**
+				 * This deadline (dl) is already in the past.
+				 */
+				dlPast: () => LocalizedString
+				/**
+				 * Additional data must be valid JSON.
+				 */
+				dataJsonInvalid: () => LocalizedString
+				/**
+				 * Additional data must be a JSON object (not an array).
+				 */
+				dataJsonNotObject: () => LocalizedString
+				/**
+				 * Additional data exceeds {max} characters after canonical JSON.
+				 */
+				dataJsonTooLong: (arg: { max: unknown }) => LocalizedString
+				/**
+				 * Photo URL must be https, ipfs, or http on localhost only.
+				 */
+				photoUrlScheme: () => LocalizedString
+				/**
+				 * Invalid photo URL.
+				 */
+				photoUrlInvalid: () => LocalizedString
+				/**
+				 * Item photo URL must be https, ipfs, or http on localhost only.
+				 */
+				itemPhotoUrlScheme: () => LocalizedString
+				/**
+				 * Invalid item photo URL.
+				 */
+				itemPhotoUrlInvalid: () => LocalizedString
+				/**
+				 * Webhook URL must be https, ipfs, or http on localhost only.
+				 */
+				webhookUrlScheme: () => LocalizedString
+				/**
+				 * Invalid webhook URL.
+				 */
+				webhookUrlInvalid: () => LocalizedString
+				/**
+				 * Receiving addresses string exceeds {max} characters.
+				 */
+				addressBookTooLong: (arg: { max: unknown }) => LocalizedString
+				/**
+				 * Unknown or inactive provider.
+				 */
+				providerUnknown: () => LocalizedString
+				/**
+				 * Each provider can only appear once.
+				 */
+				providerDuplicate: () => LocalizedString
+			}
 		}
 		infoPage: {
 			/**
@@ -2230,7 +2444,7 @@ export type TranslationFunctions = {
 			 */
 			gatewayP1: () => LocalizedString
 			/**
-			 * Required: address (compact book), currency (lowercased). Portal (provider id) is required when address lists multiple providers; optional when there is a single pair (must match if sent). Optional: lang, amount, dl, network (decimal chain id), fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh, data, photo, item-photo. portal, address, and wh are not forwarded to the payment app.
+			 * Required: address (compact book), currency (lowercased). Portal (provider id) is required when address lists multiple providers; optional when there is a single pair (must match if sent). Optional: lang, amount, dl, chain (decimal chain id), fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh, data, photo, item-photo. portal, address, and wh are not forwarded to the payment app.
 			 */
 			gatewayP2: () => LocalizedString
 			/**

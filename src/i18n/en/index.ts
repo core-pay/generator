@@ -246,9 +246,9 @@ const en: Translation = {
 			addressBookDelete: "Remove",
 			addressBookEmpty: "No addresses yet—pick a provider, enter a receiver, then add.",
 			fieldCurrency: "Currency",
-			sectionNetwork: "Network",
-			fieldNetworkId: "Network ID",
-			fieldNetworkIdHint: "Optional decimal chain id (e.g. 137 for Polygon).",
+			sectionChain: "Chain",
+			fieldChainId: "Chain ID",
+			fieldChainIdHint: "Optional decimal chain id (e.g. 137 for Polygon).",
 			fieldAmount: "Amount",
 			fieldDl: "Deadline",
 			fieldDlHint: "≤400 = minutes from payment; higher = Unix timestamp (seconds if <1e12, else ms).",
@@ -276,7 +276,35 @@ const en: Translation = {
 			requiredNote: "Add at least one provider address. Currency is required.",
 			snippetEmpty: "Run “Generate HTML” to produce embed code.",
 			embedNote:
-				"The form submits to this site’s /link URL (absolute URL from the page you generate on). Replace the origin with your production domain when you go live."
+				"The form submits to this site’s /link URL (absolute URL from the page you generate on). Replace the origin with your production domain when you go live.",
+			validation: {
+				addressBookMin: "Add at least one provider and receiving address.",
+				providerRequired: "Provider is required.",
+				providerIdNoColon: "Provider id cannot contain “:”.",
+				receiverRequired: "Receiver wallet or client ID cannot be empty.",
+				receiverNoComma: "Receiver cannot contain a comma (use one row per provider).",
+				currencyRequired: "Currency is required.",
+				currencyInvalid: "Invalid currency code.",
+				amountInvalid: "Amount must be a decimal number (e.g. 3.14).",
+				chainInvalid: "Chain id must be decimal digits only (e.g. 137).",
+				rcInvalid: "Invalid recurring pattern (e.g. y, m, 3d, 2w).",
+				orgTooLong: "Organization name must be at most 25 characters.",
+				itemTooLong: "Item must be at most 40 characters.",
+				dlInvalid: "Invalid dl (deadline) value.",
+				dlPast: "This deadline (dl) is already in the past.",
+				dataJsonInvalid: "Additional data must be valid JSON.",
+				dataJsonNotObject: "Additional data must be a JSON object (not an array).",
+				dataJsonTooLong: "Additional data exceeds {max} characters after canonical JSON.",
+				photoUrlScheme: "Photo URL must be https, ipfs, or http on localhost only.",
+				photoUrlInvalid: "Invalid photo URL.",
+				itemPhotoUrlScheme: "Item photo URL must be https, ipfs, or http on localhost only.",
+				itemPhotoUrlInvalid: "Invalid item photo URL.",
+				webhookUrlScheme: "Webhook URL must be https, ipfs, or http on localhost only.",
+				webhookUrlInvalid: "Invalid webhook URL.",
+				addressBookTooLong: "Receiving addresses string exceeds {max} characters.",
+				providerUnknown: "Unknown or inactive provider.",
+				providerDuplicate: "Each provider can only appear once."
+			}
 		},
 		infoPage: {
 			metaTitle: "System information — CorePay",
@@ -326,7 +354,7 @@ const en: Translation = {
 			gatewayP1:
 				"Validates query parameters, parses address as providerId:receiver pairs, resolves the wallet for the chosen provider (portal required only if more than one pair), merges the provider refId when configured, appends payment-id, and responds with HTTP 302 to the payment URL with wallet= set to that receiver—not address=.",
 			gatewayP2:
-				"Required: address (compact book), currency (lowercased). Portal (provider id) is required when address lists multiple providers; optional when there is a single pair (must match if sent). Optional: lang, amount, dl, network (decimal chain id), fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh, data, photo, item-photo. portal, address, and wh are not forwarded to the payment app.",
+				"Required: address (compact book), currency (lowercased). Portal (provider id) is required when address lists multiple providers; optional when there is a single pair (must match if sent). Optional: lang, amount, dl, chain (decimal chain id), fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh, data, photo, item-photo. portal, address, and wh are not forwarded to the payment app.",
 			gatewayDl:
 				"dl: values ≤400 are treated as minutes from now; larger values are Unix deadlines (seconds if <1e12, else milliseconds). Expired deadlines are rejected.",
 			generatorTitle: "Payment embed generator",
