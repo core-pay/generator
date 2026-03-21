@@ -238,7 +238,7 @@ const en: Translation = {
 				"Each row ties one active provider to a receiver wallet or client ID. Reorder rows to set dropdown order when you have multiple providers; a single row needs no portal in the embed.",
 			addressBookPickProvider: "Provider",
 			addressBookReceiverPlaceholder: "Wallet or client ID",
-			addressBookReceiverColumn: "Receiver wallet / ID",
+			addressBookReceiverColumn: "Core ID / Receiver wallet / ID",
 			addressBookProviderColumn: "Provider",
 			addressBookAdd: "Add",
 			addressBookMoveUp: "Move up",
@@ -246,6 +246,9 @@ const en: Translation = {
 			addressBookDelete: "Remove",
 			addressBookEmpty: "No addresses yet—pick a provider, enter a receiver, then add.",
 			fieldCurrency: "Currency",
+			sectionNetwork: "Network",
+			fieldNetworkId: "Network ID",
+			fieldNetworkIdHint: "Optional decimal chain id (e.g. 137 for Polygon).",
 			fieldAmount: "Amount",
 			fieldDl: "Deadline",
 			fieldDlHint: "≤400 = minutes from payment; higher = Unix timestamp (seconds if <1e12, else ms).",
@@ -323,7 +326,7 @@ const en: Translation = {
 			gatewayP1:
 				"Validates query parameters, parses address as providerId:receiver pairs, resolves the wallet for the chosen provider (portal required only if more than one pair), merges the provider refId when configured, appends payment-id, and responds with HTTP 302 to the payment URL with wallet= set to that receiver—not address=.",
 			gatewayP2:
-				"Required: address (compact book), currency (lowercased). Portal (provider id) is required when address lists multiple providers; optional when there is a single pair (must match if sent). Optional: lang, amount, dl, fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh, data, photo, item-photo. portal, address, and wh are not forwarded to the payment app.",
+				"Required: address (compact book), currency (lowercased). Portal (provider id) is required when address lists multiple providers; optional when there is a single pair (must match if sent). Optional: lang, amount, dl, network (decimal chain id), fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh, data, photo, item-photo. portal, address, and wh are not forwarded to the payment app.",
 			gatewayDl:
 				"dl: values ≤400 are treated as minutes from now; larger values are Unix deadlines (seconds if <1e12, else milliseconds). Expired deadlines are rejected.",
 			generatorTitle: "Payment embed generator",

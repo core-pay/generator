@@ -150,7 +150,7 @@ const esPartial: DeepPartial<Translation> = {
 			gatewayP1:
 				'Valida los parámetros de consulta, analiza address como pares providerId:receptor, resuelve la cartera del proveedor elegido (portal solo obligatorio si hay más de un par), fusiona el refId del proveedor, añade payment-id y responde con HTTP 302 a la URL de pago con wallet= para ese receptor—no address=.',
 			gatewayP2:
-				'Obligatorios: address (libreta compacta), currency (en minúsculas). portal (id de proveedor) es obligatorio si address lista varios proveedores; opcional con un solo par (si se envía, debe coincidir). Opcionales: lang, amount, dl, fiat, donate, rc, swap, org (≤25 caracteres), item (≤40 caracteres), wh, data, photo, item-photo. portal, address y wh no se reenvían a la app de pago.'
+				'Obligatorios: address (libreta compacta), currency (en minúsculas). portal (id de proveedor) es obligatorio si address lista varios proveedores; opcional con un solo par (si se envía, debe coincidir). Opcionales: lang, amount, dl, network (id de cadena en decimal), fiat, donate, rc, swap, org (≤25 caracteres), item (≤40 caracteres), wh, data, photo, item-photo. portal, address y wh no se reenvían a la app de pago.'
 		},
 		providersPage: {
 			metaTitle: 'Proveedores — CorePay',
@@ -182,10 +182,15 @@ const esPartial: DeepPartial<Translation> = {
 			lead: 'Los mismos parámetros que la pasarela /link. Añada al menos una dirección de recepción por proveedor y genere un fragmento HTML+CSS estático (sin JavaScript). Con varias filas obtiene un desplegable de proveedores en el orden de la lista; con una fila, sin campo portal. Cópielo en su sitio.',
 			fieldAddressHint:
 				'Cada fila enlaza un proveedor activo con una cartera receptora o id de cliente. El orden define el desplegable y el valor por defecto si hay varios proveedores; una sola fila no necesita portal en el embed.',
+			sectionNetwork: 'Red',
+			fieldNetworkId: 'ID de red',
+			fieldNetworkIdHint:
+				'Id. de cadena opcional en decimal (ej. 137 para Polygon).',
 			paymentVia: 'Pago mediante',
 			buttonPayment: 'Pagar',
 			buttonDonation: 'Donar',
-			buttonPayWithReceiving: 'con {currency}'
+			buttonPayWithReceiving: 'con {currency}',
+			addressBookReceiverColumn: 'Core ID / Cartera del receptor / ID'
 		}
 	}
 };

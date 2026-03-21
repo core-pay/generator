@@ -109,7 +109,7 @@ const zhCNPartial: DeepPartial<Translation> = {
 			gatewayP1:
 				'校验查询参数，将 address 解析为 providerId:收款方 对，解析所选提供商对应的钱包（仅当有多对时才必须提供 portal），合并提供商 refId，追加 payment-id，并以 HTTP 302 跳转到支付 URL，且带上 wallet=（该收款方）—而非 address=。',
 			gatewayP2:
-				'必填：address（紧凑地址簿）、currency（小写）。portal（提供商 ID）在 address 列出多个提供商时必填；仅一对时可选（若传入则必须匹配）。可选：lang、amount、dl、fiat、donate、rc、swap、org（≤25 字符）、item（≤40 字符）、wh、data、photo、item-photo。portal、address、wh 不会转发给支付应用。'
+				'必填：address（紧凑地址簿）、currency（小写）。portal（提供商 ID）在 address 列出多个提供商时必填；仅一对时可选（若传入则必须匹配）。可选：lang、amount、dl、network（十进制链 ID）、fiat、donate、rc、swap、org（≤25 字符）、item（≤40 字符）、wh、data、photo、item-photo。portal、address、wh 不会转发给支付应用。'
 		},
 		providersPage: {
 			metaTitle: '提供商 — CorePay',
@@ -139,10 +139,15 @@ const zhCNPartial: DeepPartial<Translation> = {
 			lead: '参数与 /link 网关相同。至少添加一行提供商收款地址，然后生成纯 HTML+CSS 片段（无 JavaScript）。多行时按列表顺序出现提供商下拉框；单行则不含 portal 字段。复制到您的站点即可。',
 			fieldAddressHint:
 				'每一行将活跃提供商与收款钱包或客户 ID 关联。多提供商时行顺序决定下拉顺序与默认值；单行嵌入无需 portal。',
+			sectionNetwork: '网络',
+			fieldNetworkId: '网络 ID',
+			fieldNetworkIdHint:
+				'可选十进制链 ID（如 Polygon 的 137）。',
 			paymentVia: '支付渠道',
 			buttonPayment: '支付',
 			buttonDonation: '捐赠',
-			buttonPayWithReceiving: '以{currency}收款'
+			buttonPayWithReceiving: '以{currency}收款',
+			addressBookReceiverColumn: 'Core ID / 收款钱包 / ID'
 		}
 	}
 };

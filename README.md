@@ -36,9 +36,9 @@ Handler: [`src/routes/link/+server.ts`](src/routes/link/+server.ts) → [`proces
 1. **Read query string** — all parameters come from `event.url.searchParams`.
 2. **Resolve wallet** — parse `address` with `parseAddressBookCompact` ([`linkAddressBookFormat`](src/lib/helpers/linkAddressBookFormat.ts)). If there is **one** `provider:receiver` pair, use that receiver; `portal` is optional but must match that id if sent. If there are **several** pairs, **`portal` is required** and selects which receiver to use.
 3. **Registry** — the provider id must exist in [`providers`](src/data/providers.ts); otherwise the request fails.
-4. **Validate** — `currency` (required) and optional fields (`amount`, `dl`, `fiat`, …) per `processLinkGet`; invalid input returns an **HTML error** (`linkGatewayErrorResponse`), not a redirect.
+4. **Validate** — `currency` (required) and optional fields (`amount`, `dl`, `network`, `fiat`, …) per `processLinkGet`; invalid input returns an **HTML error** (`linkGatewayErrorResponse`), not a redirect.
 5. **Provider status** — suspended or expired listings return an HTML error (no redirect).
-6. **Outbound URL** — base = `paymentUrl` or `url`. Set **`wallet`**, **`currency`**, resolved **`lang`**, optional forwards, then merge **`refId`** query pairs, then set **`payment-id`**.
+6. **Outbound URL** — base = `paymentUrl` or `url`. Set **`wallet`**, **`currency`**, resolved **`lang`**, optional forwards (including **`network`** when set — decimal chain id), then merge **`refId`** query pairs, then set **`payment-id`**.
 7. **Webhook (optional)** — if `wh` is set, build and sign the payload; if signing is misconfigured, return HTML error. Otherwise schedule delivery (**`waitUntil`** on Cloudflare when available) and still return the redirect.
 8. **Response** — **302** with `Location` set to the payment app URL. **`portal`**, **`address`**, and **`wh`** never appear on that URL.
 
@@ -97,7 +97,7 @@ sequenceDiagram
 
 ### Query parameters
 
-(URL-decoded by the server.) **`address`** (required compact book **`providerId:receiver,providerId:receiver,…`** — comma-separated entries, first **`:`** in each entry splits id and receiver). **`portal`** (provider id): **required** when **`address`** lists **more than one** provider; **optional** when there is only one pair (e.g. `ping:wallet`)—if present with a single pair, it must match that provider id. **`currency`** (required, lowercased), optional **`lang`**, **`amount`**, **`dl`**, **`fiat`**, **`donate`**, **`rc`**, **`swap`**, **`org`** (≤25 chars), **`item`** (≤40 chars), **`wh`**, **`data`**, **`photo`**, **`item-photo`**. Internal-only: **`portal`**, **`address`**, and **`wh`** are not forwarded to the payment app.
+(URL-decoded by the server.) **`address`** (required compact book **`providerId:receiver,providerId:receiver,…`** — comma-separated entries, first **`:`** in each entry splits id and receiver). **`portal`** (provider id): **required** when **`address`** lists **more than one** provider; **optional** when there is only one pair (e.g. `ping:wallet`)—if present with a single pair, it must match that provider id. **`currency`** (required, lowercased), optional **`lang`**, **`amount`**, **`dl`**, **`network`** (optional decimal chain id, e.g. `137`), **`fiat`**, **`donate`**, **`rc`**, **`swap`**, **`org`** (≤25 chars), **`item`** (≤40 chars), **`wh`**, **`data`**, **`photo`**, **`item-photo`**. Internal-only: **`portal`**, **`address`**, and **`wh`** are not forwarded to the payment app.
 
 ### `dl` and webhook
 
@@ -112,7 +112,7 @@ The **`/info`** page (locale-aware when i18n is enabled) is the on-site **develo
 
 ## Payment embed generator (`/generator`)
 
-Configure the same parameters as `/link`, validate with **Zod**, and copy a **static HTML+CSS** snippet (no JavaScript). The snippet is a **GET** form whose **`action`** is this site’s **`/link`** URL (absolute, from the origin where you generated it—use your production domain when going live), with **hidden inputs** (compact **`address`** as `provider:receiver,…`, matching `parseAddressBookCompact` / `serializeAddressBookCompact`). If you have **more than one** address row, the snippet includes a visible **`portal`** `<select>` in table order (**first row = default**); with **only one** row, no portal field is emitted (the gateway infers the provider). Hidden **`lang`** is omitted when the embed language is English—`/link` already defaults to **`en`**. Branding uses the CorePay logo from `https://corecdn.info/mark/64/corepay.svg`. **Generate** stays disabled until at least one address row and a valid **currency** are set.
+Configure the same parameters as `/link`, validate with **Zod**, and copy a **static HTML+CSS** snippet (no JavaScript). The snippet is a **GET** form whose **`action`** is this site’s **`/link`** URL (absolute, from the origin where you generated it—use your production domain when going live), with **hidden inputs** (compact **`address`** as `provider:receiver,…`, matching `parseAddressBookCompact` / `serializeAddressBookCompact`). If you have **more than one** address row, the snippet includes a visible **`portal`** `<select>` in table order (**first row = default**); with **only one** row, no portal field is emitted (the gateway infers the provider). Between **Currency** and **Language**, an optional compact **Network** section sets **`network`** (decimal chain id) when filled. Hidden **`lang`** is omitted when the embed language is English—`/link` already defaults to **`en`**. Branding uses the CorePay logo from `https://corecdn.info/mark/64/corepay.svg`. **Generate** stays disabled until at least one address row and a valid **currency** are set.
 
 ## API (`/api/v1/…`)
 

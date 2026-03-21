@@ -761,7 +761,7 @@ type RootTranslation = {
 			 */
 			addressBookReceiverPlaceholder: string
 			/**
-			 * R​e​c​e​i​v​e​r​ ​w​a​l​l​e​t​ ​/​ ​I​D
+			 * C​o​r​e​ ​I​D​ ​/​ ​R​e​c​e​i​v​e​r​ ​w​a​l​l​e​t​ ​/​ ​I​D
 			 */
 			addressBookReceiverColumn: string
 			/**
@@ -792,6 +792,18 @@ type RootTranslation = {
 			 * C​u​r​r​e​n​c​y
 			 */
 			fieldCurrency: string
+			/**
+			 * N​e​t​w​o​r​k
+			 */
+			sectionNetwork: string
+			/**
+			 * N​e​t​w​o​r​k​ ​I​D
+			 */
+			fieldNetworkId: string
+			/**
+			 * O​p​t​i​o​n​a​l​ ​d​e​c​i​m​a​l​ ​c​h​a​i​n​ ​i​d​ ​(​e​.​g​.​ ​1​3​7​ ​f​o​r​ ​P​o​l​y​g​o​n​)​.
+			 */
+			fieldNetworkIdHint: string
 			/**
 			 * A​m​o​u​n​t
 			 */
@@ -1051,7 +1063,7 @@ type RootTranslation = {
 			 */
 			gatewayP1: string
 			/**
-			 * R​e​q​u​i​r​e​d​:​ ​a​d​d​r​e​s​s​ ​(​c​o​m​p​a​c​t​ ​b​o​o​k​)​,​ ​c​u​r​r​e​n​c​y​ ​(​l​o​w​e​r​c​a​s​e​d​)​.​ ​P​o​r​t​a​l​ ​(​p​r​o​v​i​d​e​r​ ​i​d​)​ ​i​s​ ​r​e​q​u​i​r​e​d​ ​w​h​e​n​ ​a​d​d​r​e​s​s​ ​l​i​s​t​s​ ​m​u​l​t​i​p​l​e​ ​p​r​o​v​i​d​e​r​s​;​ ​o​p​t​i​o​n​a​l​ ​w​h​e​n​ ​t​h​e​r​e​ ​i​s​ ​a​ ​s​i​n​g​l​e​ ​p​a​i​r​ ​(​m​u​s​t​ ​m​a​t​c​h​ ​i​f​ ​s​e​n​t​)​.​ ​O​p​t​i​o​n​a​l​:​ ​l​a​n​g​,​ ​a​m​o​u​n​t​,​ ​d​l​,​ ​f​i​a​t​,​ ​d​o​n​a​t​e​,​ ​r​c​,​ ​s​w​a​p​,​ ​o​r​g​ ​(​≤​2​5​ ​c​h​a​r​s​)​,​ ​i​t​e​m​ ​(​≤​4​0​ ​c​h​a​r​s​)​,​ ​w​h​,​ ​d​a​t​a​,​ ​p​h​o​t​o​,​ ​i​t​e​m​-​p​h​o​t​o​.​ ​p​o​r​t​a​l​,​ ​a​d​d​r​e​s​s​,​ ​a​n​d​ ​w​h​ ​a​r​e​ ​n​o​t​ ​f​o​r​w​a​r​d​e​d​ ​t​o​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​.
+			 * R​e​q​u​i​r​e​d​:​ ​a​d​d​r​e​s​s​ ​(​c​o​m​p​a​c​t​ ​b​o​o​k​)​,​ ​c​u​r​r​e​n​c​y​ ​(​l​o​w​e​r​c​a​s​e​d​)​.​ ​P​o​r​t​a​l​ ​(​p​r​o​v​i​d​e​r​ ​i​d​)​ ​i​s​ ​r​e​q​u​i​r​e​d​ ​w​h​e​n​ ​a​d​d​r​e​s​s​ ​l​i​s​t​s​ ​m​u​l​t​i​p​l​e​ ​p​r​o​v​i​d​e​r​s​;​ ​o​p​t​i​o​n​a​l​ ​w​h​e​n​ ​t​h​e​r​e​ ​i​s​ ​a​ ​s​i​n​g​l​e​ ​p​a​i​r​ ​(​m​u​s​t​ ​m​a​t​c​h​ ​i​f​ ​s​e​n​t​)​.​ ​O​p​t​i​o​n​a​l​:​ ​l​a​n​g​,​ ​a​m​o​u​n​t​,​ ​d​l​,​ ​n​e​t​w​o​r​k​ ​(​d​e​c​i​m​a​l​ ​c​h​a​i​n​ ​i​d​)​,​ ​f​i​a​t​,​ ​d​o​n​a​t​e​,​ ​r​c​,​ ​s​w​a​p​,​ ​o​r​g​ ​(​≤​2​5​ ​c​h​a​r​s​)​,​ ​i​t​e​m​ ​(​≤​4​0​ ​c​h​a​r​s​)​,​ ​w​h​,​ ​d​a​t​a​,​ ​p​h​o​t​o​,​ ​i​t​e​m​-​p​h​o​t​o​.​ ​p​o​r​t​a​l​,​ ​a​d​d​r​e​s​s​,​ ​a​n​d​ ​w​h​ ​a​r​e​ ​n​o​t​ ​f​o​r​w​a​r​d​e​d​ ​t​o​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​.
 			 */
 			gatewayP2: string
 			/**
@@ -1916,7 +1928,7 @@ export type TranslationFunctions = {
 			 */
 			addressBookReceiverPlaceholder: () => LocalizedString
 			/**
-			 * Receiver wallet / ID
+			 * Core ID / Receiver wallet / ID
 			 */
 			addressBookReceiverColumn: () => LocalizedString
 			/**
@@ -1947,6 +1959,18 @@ export type TranslationFunctions = {
 			 * Currency
 			 */
 			fieldCurrency: () => LocalizedString
+			/**
+			 * Network
+			 */
+			sectionNetwork: () => LocalizedString
+			/**
+			 * Network ID
+			 */
+			fieldNetworkId: () => LocalizedString
+			/**
+			 * Optional decimal chain id (e.g. 137 for Polygon).
+			 */
+			fieldNetworkIdHint: () => LocalizedString
 			/**
 			 * Amount
 			 */
@@ -2206,7 +2230,7 @@ export type TranslationFunctions = {
 			 */
 			gatewayP1: () => LocalizedString
 			/**
-			 * Required: address (compact book), currency (lowercased). Portal (provider id) is required when address lists multiple providers; optional when there is a single pair (must match if sent). Optional: lang, amount, dl, fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh, data, photo, item-photo. portal, address, and wh are not forwarded to the payment app.
+			 * Required: address (compact book), currency (lowercased). Portal (provider id) is required when address lists multiple providers; optional when there is a single pair (must match if sent). Optional: lang, amount, dl, network (decimal chain id), fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh, data, photo, item-photo. portal, address, and wh are not forwarded to the payment app.
 			 */
 			gatewayP2: () => LocalizedString
 			/**

@@ -155,7 +155,7 @@ const ruPartial: DeepPartial<Translation> = {
 			gatewayP1:
 				'Проверяет query-параметры, парсит address как пары providerId:получатель, определяет кошелёк выбранного провайдера (portal обязателен только если пар больше одного), подмешивает refId провайдера, добавляет payment-id и отвечает HTTP 302 на платёжный URL с wallet= для этого получателя—не address=.',
 			gatewayP2:
-				'Обязательно: address (компактная книга), currency (в нижнем регистре). portal (id провайдера) обязателен, если в address несколько провайдеров; необязателен при одной паре (если передан, должен совпадать). Опционально: lang, amount, dl, fiat, donate, rc, swap, org (≤25 символов), item (≤40 символов), wh, data, photo, item-photo. portal, address и wh не пересылаются в платёжное приложение.'
+				'Обязательно: address (компактная книга), currency (в нижнем регистре). portal (id провайдера) обязателен, если в address несколько провайдеров; необязателен при одной паре (если передан, должен совпадать). Опционально: lang, amount, dl, network (id сети, только десятичные цифры), fiat, donate, rc, swap, org (≤25 символов), item (≤40 символов), wh, data, photo, item-photo. portal, address и wh не пересылаются в платёжное приложение.'
 		},
 		providersPage: {
 			metaTitle: 'Провайдеры — CorePay',
@@ -187,10 +187,15 @@ const ruPartial: DeepPartial<Translation> = {
 			lead: 'Те же параметры, что у шлюза /link. Добавьте хотя бы один адрес получателя по провайдеру и сгенерируйте фрагмент HTML+CSS (без JavaScript). Несколько строк дают выпадающий список провайдеров в порядке таблицы; одна строка — без поля portal. Вставьте на сайт.',
 			fieldAddressHint:
 				'Каждая строка связывает активного провайдера с кошельком получателя или id клиента. Порядок строк задаёт порядок в списке и значение по умолчанию при нескольких провайдерах; одна строка не требует portal во врезке.',
+			sectionNetwork: 'Сеть',
+			fieldNetworkId: 'ID сети',
+			fieldNetworkIdHint:
+				'Необязательный id сети только цифрами (напр. 137 для Polygon).',
 			paymentVia: 'Оплата через',
 			buttonPayment: 'Оплатить',
 			buttonDonation: 'Пожертвовать',
-			buttonPayWithReceiving: 'в {currency}'
+			buttonPayWithReceiving: 'в {currency}',
+			addressBookReceiverColumn: 'Core ID / Кошелёк получателя / ID'
 		}
 	}
 };

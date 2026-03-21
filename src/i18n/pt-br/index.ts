@@ -114,7 +114,7 @@ const ptBRPartial: DeepPartial<Translation> = {
 			gatewayP1:
 				'Valida parâmetros de consulta, analisa address como pares providerId:recebedor, resolve a carteira do provedor escolhido (portal obrigatório só se houver mais de um par), mescla o refId do provedor, acrescenta payment-id e responde com HTTP 302 para a URL de pagamento com wallet= desse recebedor—não address=.',
 			gatewayP2:
-				'Obrigatórios: address (livro compacto), currency (minúsculas). portal (id do provedor) é obrigatório quando address lista vários provedores; opcional com um único par (se enviado, deve coincidir). Opcionais: lang, amount, dl, fiat, donate, rc, swap, org (≤25 caracteres), item (≤40 caracteres), wh, data, photo, item-photo. portal, address e wh não são repassados ao app de pagamento.'
+				'Obrigatórios: address (livro compacto), currency (minúsculas). portal (id do provedor) é obrigatório quando address lista vários provedores; opcional com um único par (se enviado, deve coincidir). Opcionais: lang, amount, dl, network (id da rede em decimal), fiat, donate, rc, swap, org (≤25 caracteres), item (≤40 caracteres), wh, data, photo, item-photo. portal, address e wh não são repassados ao app de pagamento.'
 		},
 		providersPage: {
 			metaTitle: 'Provedores — CorePay',
@@ -153,13 +153,17 @@ const ptBRPartial: DeepPartial<Translation> = {
 				'Cada linha associa um provedor ativo a uma carteira ou ID de cliente. A ordem define o menu e o padrão quando há vários provedores; uma única linha não precisa de portal no embed.',
 			addressBookPickProvider: 'Provedor',
 			addressBookReceiverPlaceholder: 'Carteira ou ID do cliente',
-			addressBookReceiverColumn: 'Carteira / ID do recebedor',
+			addressBookReceiverColumn: 'Core ID / Carteira / ID do recebedor',
 			addressBookProviderColumn: 'Provedor',
 			addressBookAdd: 'Adicionar',
 			addressBookMoveUp: 'Subir',
 			addressBookMoveDown: 'Descer',
 			addressBookDelete: 'Remover',
-			addressBookEmpty: 'Nenhum endereço ainda—escolha o provedor, informe o recebedor e adicione.'
+			addressBookEmpty: 'Nenhum endereço ainda—escolha o provedor, informe o recebedor e adicione.',
+			sectionNetwork: 'Rede',
+			fieldNetworkId: 'ID da rede',
+			fieldNetworkIdHint:
+				'ID de cadeia opcional em decimal (ex. 137 para Polygon).'
 		}
 	}
 };

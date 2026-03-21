@@ -150,7 +150,7 @@ const thPartial: DeepPartial<Translation> = {
 			gatewayP1:
 				'ตรวจพารามิเตอร์ query แยกวิเคราะห์ address เป็นคู่ providerId:ผู้รับ แก้กระเป๋าสำหรับผู้ให้บริการที่เลือก (ต้องมี portal เมื่อมีมากกว่าหนึ่งคู่) ผสาน refId ของผู้ให้บริการ เติม payment-id แล้วตอบ HTTP 302 ไปยัง URL ชำระเงินพร้อม wallet= ของผู้รับนั้น—ไม่ใช่ address=',
 			gatewayP2:
-				'จำเป็น: address (สมุดแบบกระชับ), currency (ตัวพิมพ์เล็ก) portal (รหัสผู้ให้บริการ) จำเป็นเมื่อ address มีหลายผู้ให้บริการ ไม่บังคับเมื่อมีคู่เดียว (ถ้าส่งต้องตรงกัน) ทางเลือก: lang, amount, dl, fiat, donate, rc, swap, org (≤25 ตัวอักษร), item (≤40 ตัวอักษร), wh, data, photo, item-photo portal, address และ wh ไม่ถูกส่งต่อไปยังแอปชำระเงิน'
+				'จำเป็น: address (สมุดแบบกระชับ), currency (ตัวพิมพ์เล็ก) portal (รหัสผู้ให้บริการ) จำเป็นเมื่อ address มีหลายผู้ให้บริการ ไม่บังคับเมื่อมีคู่เดียว (ถ้าส่งต้องตรงกัน) ทางเลือก: lang, amount, dl, network (รหัสเชนเป็นตัวเลขฐานสิบ), fiat, donate, rc, swap, org (≤25 ตัวอักษร), item (≤40 ตัวอักษร), wh, data, photo, item-photo portal, address และ wh ไม่ถูกส่งต่อไปยังแอปชำระเงิน'
 		},
 		providersPage: {
 			metaTitle: 'ผู้ให้บริการ — CorePay',
@@ -182,10 +182,15 @@ const thPartial: DeepPartial<Translation> = {
 			lead: 'พารามิเตอร์เดียวกับเกตเวย์ /link เพิ่มอย่างน้อยหนึ่งที่อยู่รับต่อผู้ให้บริการ แล้วสร้าง snippet HTML+CSS แบบ static (ไม่มี JavaScript) หลายแถวจะได้ดรอปดาวน์ผู้ให้บริการตามลำดับรายการ แถวเดียวไม่มีฟิลด์ portal คัดลอกไปใส่ไซต์ของคุณ',
 			fieldAddressHint:
 				'แต่ละแถวเชื่อมผู้ให้บริการที่ใช้งานกับกระเป๋าผู้รับหรือรหัสลูกค้า ลำดับแถวกำหนดดรอปดาวน์และค่าเริ่มต้นเมื่อมีหลายผู้ให้บริการ แถวเดียวไม่ต้องมี portal ใน embed',
+			sectionNetwork: 'เครือข่าย',
+			fieldNetworkId: 'รหัสเครือข่าย',
+			fieldNetworkIdHint:
+				'รหัสเชนทางเลือกเป็นตัวเลขฐานสิบ (เช่น 137 สำหรับ Polygon)',
 			paymentVia: 'ชำระผ่าน',
 			buttonPayment: 'จ่าย',
 			buttonDonation: 'บริจาค',
-			buttonPayWithReceiving: 'ด้วย {currency}'
+			buttonPayWithReceiving: 'ด้วย {currency}',
+			addressBookReceiverColumn: 'Core ID / กระเป๋าผู้รับ / ID'
 		}
 	}
 };

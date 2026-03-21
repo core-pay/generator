@@ -22,6 +22,8 @@ export type LinkEmbedFieldValues = {
 	lang?: string;
 	amount?: string;
 	dl?: string;
+	/** EVM-style chain id (decimal digits); forwarded to the payment app when set. */
+	network?: string;
 	fiat?: string;
 	donate?: boolean;
 	rc?: string;
@@ -71,6 +73,7 @@ export function buildLinkEmbedFormHtml(opts: {
 	if (fields.lang?.trim()) add('lang', fields.lang.trim());
 	if (fields.amount) add('amount', fields.amount);
 	if (fields.dl) add('dl', fields.dl);
+	if (fields.network) add('network', fields.network);
 	if (fields.fiat) add('fiat', fields.fiat);
 	if (fields.donate) add('donate', '1');
 	if (fields.rc) add('rc', fields.rc);

@@ -150,7 +150,7 @@ const jaPartial: DeepPartial<Translation> = {
 			gatewayP1:
 				'クエリパラメータを検証し、address を providerId:受取人のペアとして解析し、選択したプロバイダーのウォレットを解決します（ペアが複数あるときだけ portal が必須）。プロバイダーの refId をマージし payment-id を付け、HTTP 302 で決済 URL に wallet=（その受取人）を付けて応答します—address= ではありません。',
 			gatewayP2:
-				'必須: address（コンパクトな帳）、currency（小文字）。portal（プロバイダー ID）は address に複数プロバイダーがあるとき必須、1ペアだけのときは任意（送る場合は一致必須）。任意: lang, amount, dl, fiat, donate, rc, swap, org（25文字以下）, item（40文字以下）, wh, data, photo, item-photo。portal・address・wh は決済アプリへ転送されません。'
+				'必須: address（コンパクトな帳）、currency（小文字）。portal（プロバイダー ID）は address に複数プロバイダーがあるとき必須、1ペアだけのときは任意（送る場合は一致必須）。任意: lang, amount, dl, network（10 進のチェーン ID）, fiat, donate, rc, swap, org（25文字以下）, item（40文字以下）, wh, data, photo, item-photo。portal・address・wh は決済アプリへ転送されません。'
 		},
 		providersPage: {
 			metaTitle: 'プロバイダー — CorePay',
@@ -189,13 +189,17 @@ const jaPartial: DeepPartial<Translation> = {
 				'各行で有効なプロバイダーと受取ウォレットまたはクライアント ID を紐づけます。複数プロバイダー時は行の並びがドロップダウン順とデフォルトになります。1行だけのときは埋め込みに portal は不要です。',
 			addressBookPickProvider: 'プロバイダー',
 			addressBookReceiverPlaceholder: 'ウォレットまたはクライアント ID',
-			addressBookReceiverColumn: '受取ウォレット / ID',
+			addressBookReceiverColumn: 'Core ID / 受取ウォレット / ID',
 			addressBookProviderColumn: 'プロバイダー',
 			addressBookAdd: '追加',
 			addressBookMoveUp: '上へ',
 			addressBookMoveDown: '下へ',
 			addressBookDelete: '削除',
-			addressBookEmpty: 'まだありません。プロバイダーと受取を入力して追加してください。'
+			addressBookEmpty: 'まだありません。プロバイダーと受取を入力して追加してください。',
+			sectionNetwork: 'ネットワーク',
+			fieldNetworkId: 'ネットワーク ID',
+			fieldNetworkIdHint:
+				'任意の 10 進チェーン ID（例 Polygon の 137）。'
 		}
 	}
 };
