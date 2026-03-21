@@ -112,6 +112,20 @@ const dePartial: DeepPartial<Translation> = {
 	},
 
 	content: {
+		homePage: {
+			topicGatewayBody:
+				'GET /link verarbeitet das Adressbuch (Paare providerId:Empfänger). Bei nur einem Paar ist portal optional; bei mehreren wählt portal den Anbieter. Die Weiterleitung setzt wallet= auf genau diesen Empfänger plus Währung und weitere Felder—nicht das vollständige Adressbuch.',
+			topicGeneratorBody:
+				'Erzeugt ein statisches HTML+CSS-Formular (ohne JavaScript), das per GET an /link dieser Website sendet—dieselben Felder wie das Gateway. Mehrere Adresszeilen erzeugen eine Anbieterauswahl; eine einzelne Zeile nicht.',
+			multiProviderBody:
+				'Mehrere Zahlungsanbieter sind nativ integriert. Nutzer wählen per Dropdown, wo sie zahlen—bei teilbaren /link-URLs, in statischen HTML-Einbettungen aus dem Generator oder in Ihrem Checkout über die Providers-API. Jeder Eintrag verbindet einen Anbieter mit Empfänger-Wallet oder Kunden-ID, damit Weiterleitungen, Referrals und Webhooks konsistent bleiben.'
+		},
+		infoPage: {
+			gatewayP1:
+				'Prüft Abfrageparameter, parst address als Paare providerId:Empfänger, löst die Wallet für den gewählten Anbieter auf (portal nur nötig bei mehr als einem Paar), führt refId des Anbieters ein, hängt payment-id an und antwortet mit HTTP 302 auf die Zahlungs-URL mit wallet= für diesen Empfänger—nicht address=.',
+			gatewayP2:
+				'Erforderlich: address (kompaktes Buch), currency (kleingeschrieben). portal (Anbieter-ID) ist nötig, wenn address mehrere Anbieter listet; optional bei einem einzelnen Paar (falls gesetzt, muss es passen). Optional: lang, amount, dl, network (Chain-ID, nur Dezimalziffern), fiat, donate, rc, swap, org (≤25 Zeichen), item (≤40 Zeichen), wh, data, photo, item-photo. portal, address und wh werden nicht an die Zahlungs-App weitergegeben.'
+		},
 		providersPage: {
 			metaTitle: 'Anbieter — CorePay',
 			metaDescription: 'Alle unterstützten Anbieter und Integrationen für CorePay.',
@@ -137,10 +151,20 @@ const dePartial: DeepPartial<Translation> = {
 				'Hilfe zu CorePay—fragen Sie die KI oder senden Sie eine Support-Anfrage per E-Mail.'
 		},
 		generatorPage: {
+			metaDescription:
+				'Erzeugen Sie ein statisches HTML-Zahlungsformular für CorePay /link mit empfängerspezifischen Adressen und optionaler Anbieterauswahl, wenn mehr als einer eingetragen ist.',
+			lead: 'Dieselben Parameter wie beim /link-Gateway. Mindestens eine empfängerspezifische Adresse pro Anbieter, dann ein statisches HTML+CSS-Snippet (ohne JavaScript). Bei mehreren Zeilen erscheint ein Anbieter-Dropdown in Listenreihenfolge; bei einer Zeile kein portal-Feld. In Ihre Seite einfügen.',
+			fieldAddressHint:
+				'Jede Zeile verknüpft einen aktiven Anbieter mit einer Empfänger-Wallet oder Kunden-ID. Reihenfolge für Dropdown und Standard bei mehreren Anbietern; eine einzelne Zeile braucht im Embed kein portal.',
+			sectionNetwork: 'Netzwerk',
+			fieldNetworkId: 'Netzwerk-ID',
+			fieldNetworkIdHint:
+				'Optionale Chain-ID nur mit Dezimalziffern (z. B. 137 für Polygon).',
 			paymentVia: 'Zahlung über',
 			buttonPayment: 'Zahlen',
 			buttonDonation: 'Spenden',
-			buttonPayWithReceiving: 'mit {currency}'
+			buttonPayWithReceiving: 'mit {currency}',
+			addressBookReceiverColumn: 'Core ID / Empfänger-Wallet / ID'
 		}
 	}
 };

@@ -157,10 +157,10 @@ const en: Translation = {
 			topicsTitle: "What you can do here",
 			topicGatewayTitle: "Payment link gateway",
 			topicGatewayBody:
-				"GET /link checks your query parameters, merges provider referral data, assigns a payment id, and 302-redirects to the right payment URL. Optional webhook URL: we POST canonical JSON with an X-Signature header after success.",
+				"GET /link parses the address book (providerId:receiver pairs). With one pair, portal is optional; with several, portal selects the provider. The redirect uses wallet= with only that receiver plus currency and other fields—not the raw address book.",
 			topicGeneratorTitle: "Payment embed generator",
 			topicGeneratorBody:
-				"Produce a plain HTML+CSS form (no JavaScript) that posts to this site’s /link—multi-address book, provider selector, and the same optional fields as the gateway.",
+				"Produce a plain HTML+CSS form (no JavaScript) that submits to this site’s /link—same fields as the gateway. Multiple address rows add a provider selector; a single row does not.",
 			topicApiTitle: "REST APIs",
 			topicApiBody:
 				"GET /api/v1/providers for active integrations; GET health and ping for ops; POST /api/v1/data to relay signed JSON to HTTPS endpoints on provider dataUrl hosts when enabled.",
@@ -215,9 +215,9 @@ const en: Translation = {
 		generatorPage: {
 			metaTitle: "Payment embed — CorePay",
 			metaDescription:
-				"Build a static HTML payment form that submits to CorePay /link with provider-specific receiving addresses and a visible provider selector.",
+				"Build a static HTML payment form that submits to CorePay /link with provider-specific receiving addresses and an optional provider selector when you list more than one.",
 			title: "Payment embed generator",
-			lead: "Fill in the same parameters as the /link gateway. Add at least one provider-specific receiving address, then generate a plain HTML+CSS snippet (no JavaScript) with a provider dropdown ordered like your list. Copy it into your site.",
+			lead: "Fill in the same parameters as the /link gateway. Add at least one provider-specific receiving address, then generate a plain HTML+CSS snippet (no JavaScript). With multiple rows you get a provider dropdown in list order; with one row, no portal field. Copy it into your site.",
 			noProviders: "There are no active providers right now. Suspended or expired entries are excluded.",
 			sectionEmbed: "Embed settings",
 			fieldLanguage: "Language",
@@ -235,10 +235,10 @@ const en: Translation = {
 			buttonPayWithReceiving: "with {currency}",
 			fieldAddress: "Receiving addresses",
 			fieldAddressHint:
-				"Each row ties one active provider to a receiver wallet or client ID that must already exist at that provider. Reorder rows to set the default portal and dropdown order in the embed.",
+				"Each row ties one active provider to a receiver wallet or client ID. Reorder rows to set dropdown order when you have multiple providers; a single row needs no portal in the embed.",
 			addressBookPickProvider: "Provider",
 			addressBookReceiverPlaceholder: "Wallet or client ID",
-			addressBookReceiverColumn: "Receiver wallet / ID",
+			addressBookReceiverColumn: "Core ID / Receiver wallet / ID",
 			addressBookProviderColumn: "Provider",
 			addressBookAdd: "Add",
 			addressBookMoveUp: "Move up",
@@ -246,6 +246,9 @@ const en: Translation = {
 			addressBookDelete: "Remove",
 			addressBookEmpty: "No addresses yet—pick a provider, enter a receiver, then add.",
 			fieldCurrency: "Currency",
+			sectionNetwork: "Network",
+			fieldNetworkId: "Network ID",
+			fieldNetworkIdHint: "Optional decimal chain id (e.g. 137 for Polygon).",
 			fieldAmount: "Amount",
 			fieldDl: "Deadline",
 			fieldDlHint: "≤400 = minutes from payment; higher = Unix timestamp (seconds if <1e12, else ms).",
@@ -321,9 +324,9 @@ const en: Translation = {
 				"Server-side payment link gateway (query-string API, 302 redirect). Not locale-prefixed.",
 			gatewayTitle: "Payment link gateway — GET /link",
 			gatewayP1:
-				"Validates query parameters, resolves the address book for the selected portal, merges the provider refId when configured, appends a hyphen-free UUID as payment-id, and responds with HTTP 302 to the provider payment URL (paymentUrl or url).",
+				"Validates query parameters, parses address as providerId:receiver pairs, resolves the wallet for the chosen provider (portal required only if more than one pair), merges the provider refId when configured, appends payment-id, and responds with HTTP 302 to the payment URL with wallet= set to that receiver—not address=.",
 			gatewayP2:
-				"Required query parameters: portal (provider id), address (compact book providerId:receiver,…), currency (lowercased). Common optional fields include lang, amount, dl, fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh (webhook URL), data (JSON object, canonicalized and ≤250 characters), photo, item-photo. The portal and wh parameters are not forwarded to the payment app.",
+				"Required: address (compact book), currency (lowercased). Portal (provider id) is required when address lists multiple providers; optional when there is a single pair (must match if sent). Optional: lang, amount, dl, network (decimal chain id), fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh, data, photo, item-photo. portal, address, and wh are not forwarded to the payment app.",
 			gatewayDl:
 				"dl: values ≤400 are treated as minutes from now; larger values are Unix deadlines (seconds if <1e12, else milliseconds). Expired deadlines are rejected.",
 			generatorTitle: "Payment embed generator",

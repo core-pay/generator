@@ -41,9 +41,11 @@
 	let photo = '';
 	let itemPhoto = '';
 	let wh = '';
+	let networkId = '';
 
 	let fieldErrors: Record<string, string[]> = {};
 	let formError = '';
+	let networkOpen = false;
 	let advancedOpen = false;
 	let snippet = '';
 	let previewPortal = '';
@@ -148,6 +150,7 @@
 			fiat,
 			donate,
 			rc: composeRcValue(rcCount, rcPeriod),
+			network: networkId,
 			swap,
 			org,
 			item,
@@ -207,6 +210,7 @@
 				fiat: d.fiat,
 				donate: d.donate,
 				rc: d.rc,
+				network: d.network,
 				swap: d.swap,
 				org: d.org,
 				item: d.item,
@@ -437,6 +441,59 @@
 						/>
 						{#if err('currency')}
 							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('currency')}</p>
+						{/if}
+					</div>
+					<div>
+						<button
+							type="button"
+							id="gen-network-toggle"
+							class="flex w-full items-center justify-between gap-2 rounded-md px-0.5 py-1 text-left text-xs font-medium text-gray-700 hover:bg-slate-50 dark:text-gray-300 dark:hover:bg-slate-800/60"
+							aria-expanded={networkOpen}
+							aria-controls="gen-network-panel"
+							onclick={() => (networkOpen = !networkOpen)}
+						>
+							<span>{t('content.generatorPage.sectionNetwork', $LL)}</span>
+							{#if networkOpen}
+								<ChevronUp class="size-3.5 shrink-0 opacity-60" aria-hidden="true" />
+							{:else}
+								<ChevronDown class="size-3.5 shrink-0 opacity-60" aria-hidden="true" />
+							{/if}
+						</button>
+						{#if networkOpen}
+							<div
+								id="gen-network-panel"
+								class="mt-1.5 space-y-1"
+								role="region"
+								aria-labelledby="gen-network-toggle"
+							>
+								<label for="gen-network-id" class="block text-xs text-gray-600 dark:text-gray-400"
+									>{t('content.generatorPage.fieldNetworkId', $LL)}</label
+								>
+								<input
+									id="gen-network-id"
+									bind:value={networkId}
+									type="text"
+									inputmode="numeric"
+									pattern="[0-9]*"
+									autocomplete="off"
+									placeholder="137"
+									aria-describedby={err('network')
+										? 'gen-network-id-hint gen-network-id-err'
+										: 'gen-network-id-hint'}
+									class="mt-0.5 w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm text-gray-900 outline-none focus:border-indigo-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+								/>
+								<p
+									id="gen-network-id-hint"
+									class="mt-1 text-[11px] leading-snug text-gray-500 dark:text-gray-500"
+								>
+									{t('content.generatorPage.fieldNetworkIdHint', $LL)}
+								</p>
+								{#if err('network')}
+									<p id="gen-network-id-err" class="mt-0.5 text-xs text-red-600 dark:text-red-400">
+										{err('network')}
+									</p>
+								{/if}
+							</div>
 						{/if}
 					</div>
 					<div>

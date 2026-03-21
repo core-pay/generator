@@ -76,6 +76,11 @@ export const linkEmbedFormSchema = z
 			.string()
 			.trim()
 			.transform((s) => (s === '' ? undefined : s)),
+		network: z
+			.string()
+			.trim()
+			.refine((s) => s === '' || /^[0-9]+$/.test(s), 'Network id must be decimal digits only (e.g. 137).')
+			.transform((s) => (s === '' ? undefined : s)),
 		fiat: z
 			.string()
 			.trim()

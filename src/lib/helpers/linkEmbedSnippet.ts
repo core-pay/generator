@@ -22,6 +22,8 @@ export type LinkEmbedFieldValues = {
 	lang?: string;
 	amount?: string;
 	dl?: string;
+	/** EVM-style chain id (decimal digits); forwarded to the payment app when set. */
+	network?: string;
 	fiat?: string;
 	donate?: boolean;
 	rc?: string;
@@ -43,7 +45,7 @@ export type LinkEmbedSnippetLabels = {
 
 /**
  * Static HTML+CSS embed: **GET** form to `linkAction` (this site’s `/link`). No JavaScript.
- * Visible control: `<select name="portal">` in **`portalOptions` order**; first option is preselected.
+ * Visible control: if more than one **`portalOptions`** entry, a `<select name="portal">` in that order (first preselected, required). With a single provider, no portal control (gateway infers the wallet from `address` alone).
  */
 export function buildLinkEmbedFormHtml(opts: {
 	/** Absolute URL to `GET /link` on the CorePay site (e.g. production origin). */
@@ -57,6 +59,10 @@ export function buildLinkEmbedFormHtml(opts: {
 	const { linkAction, portalOptions: plist, fields, labels, logoUrl = 'https://corecdn.info/mark/64/corepay.svg' } =
 		opts;
 
+	if (plist.length === 0) {
+		throw new Error('buildLinkEmbedFormHtml: portalOptions must not be empty');
+	}
+
 	const hidden: string[] = [];
 	const add = (name: string, value: string) => {
 		hidden.push(`<input type="hidden" name="${escapeHtmlAttr(name)}" value="${escapeHtmlAttr(value)}" />`);
@@ -67,6 +73,7 @@ export function buildLinkEmbedFormHtml(opts: {
 	if (fields.lang?.trim()) add('lang', fields.lang.trim());
 	if (fields.amount) add('amount', fields.amount);
 	if (fields.dl) add('dl', fields.dl);
+	if (fields.network) add('network', fields.network);
 	if (fields.fiat) add('fiat', fields.fiat);
 	if (fields.donate) add('donate', '1');
 	if (fields.rc) add('rc', fields.rc);
@@ -84,6 +91,14 @@ export function buildLinkEmbedFormHtml(opts: {
 				`<option value="${escapeHtmlAttr(p.id)}"${i === 0 ? ' selected' : ''}>${escapeHtmlText(p.title)}</option>`
 		)
 		.join('');
+
+	const payViaInner =
+		plist.length > 1
+			? `<span class="cp-embed-paylabel">${escapeHtmlText(labels.paymentVia)}</span>
+                    <div class="cp-embed-select-wrap">
+                        <select class="cp-embed-select" name="portal" required aria-label="${escapeHtmlAttr(labels.paymentVia)}">${options}</select>
+                    </div>`
+			: `<span class="cp-embed-paylabel">${escapeHtmlText(labels.paymentVia)} ${escapeHtmlText(plist[0]!.title)}</span>`;
 
 	const hiddenBlock = hidden.join('\n    ');
 
@@ -112,10 +127,7 @@ export function buildLinkEmbedFormHtml(opts: {
             <div style="flex:1;min-width:0">
                 <div class="cp-embed-brand">${escapeHtmlText(labels.brandName)}</div>
                 <div class="cp-embed-payline">
-                    <span class="cp-embed-paylabel">${escapeHtmlText(labels.paymentVia)}</span>
-                    <div class="cp-embed-select-wrap">
-                        <select class="cp-embed-select" name="portal" required aria-label="${escapeHtmlAttr(labels.paymentVia)}">${options}</select>
-                    </div>
+                    ${payViaInner}
                 </div>
             </div>
         </div>

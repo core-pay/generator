@@ -31,7 +31,7 @@
 	<meta name="description" content={t('content.homePage.metaDescription', $LL)} />
 </svelte:head>
 
-<section class="mx-auto max-w-6xl px-4 pb-2 pt-8 md:pt-10">
+<section class="mx-auto max-w-6xl px-4 pb-2 pt-8 md:pt-10 lg:pt-8">
 	<div
 		class="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-gradient-to-b from-slate-50 to-white shadow-sm dark:border-slate-700/70 dark:from-slate-900/90 dark:to-slate-950"
 	>

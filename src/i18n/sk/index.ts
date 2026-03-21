@@ -143,6 +143,20 @@ const skPartial: DeepPartial<Translation> = {
 	},
 
 	content: {
+		homePage: {
+			topicGatewayBody:
+				'GET /link spracuje adresár (páry providerId:príjemca). Pri jednom páre je portal voliteľný; pri viacerých vyberá portal poskytovateľa. Presmerovanie používa wallet= len s týmto príjmcom plus mena a ďalšie polia—nie celý adresár.',
+			topicGeneratorBody:
+				'Vytvorí statický formulár HTML+CSS (bez JavaScriptu), ktorý cez GET odošle na /link tejto lokality—rovnaké polia ako brána. Viac riadkov adries pridá výber poskytovateľa; jeden riadok nie.',
+			multiProviderBody:
+				'Podpora viacerých platobných poskytovateľov je zabudovaná. Používatelia si vyberajú rozbaľovacím zoznamom—pri zdieľateľných /link URL, v statických HTML embedoch z generátora alebo vo vašej pokladni cez API poskytovateľov. Každý záznam viaže poskytovateľa na peňaženku alebo ID klienta, aby presmerovania, referály a webhooky zostali konzistentné.'
+		},
+		infoPage: {
+			gatewayP1:
+				'Overí query parametre, rozparsuje address ako páry providerId:príjemca, vyrieši peňaženku pre zvoleného poskytovateľa (portal len ak je viac ako jeden pár), zlúči refId poskytovateľa, doplní payment-id a odpovie HTTP 302 na platobnú URL s wallet= pre toho príjcu—nie address=.',
+			gatewayP2:
+				'Povinné: address (kompaktná kniha), currency (malými písmenami). portal (ID poskytovateľa) je povinný, ak address obsahuje viacerých poskytovateľov; voliteľný pri jedinom páre (ak je uvedený, musí sedieť). Voliteľné: lang, amount, dl, network (ID reťazca, len desiatkové číslice), fiat, donate, rc, swap, org (≤25 znakov), item (≤40 znakov), wh, data, photo, item-photo. portal, address a wh sa neposielajú do platobnej aplikácie.'
+		},
 		providersPage: {
 			metaTitle: 'Poskytovatelia — CorePay',
 			metaDescription: 'Všetci podporovaní poskytovatelia a integrácie pre CorePay.',
@@ -168,10 +182,20 @@ const skPartial: DeepPartial<Translation> = {
 				'Pomoc s CorePay—opýtajte sa AI alebo odošlite žiadosť o podporu e-mailom.'
 		},
 		generatorPage: {
+			metaDescription:
+				'Vytvorte statický HTML platobný formulár pre CorePay /link s adresami príjemcu podľa poskytovateľa a voliteľným výberom poskytovateľa, ak ich je viac.',
+			lead: 'Rovnaké parametre ako brána /link. Pridajte aspoň jednu adresu príjemcu podľa poskytovateľa, potom vygenerujte úryvok HTML+CSS (bez JavaScriptu). Pri viacerých riadkoch je rozbaľovací zoznam poskytovateľov v poradí zoznamu; pri jednom riadku pole portal nie. Skopírujte do svojej stránky.',
+			fieldAddressHint:
+				'Každý riadok spája aktívneho poskytovateľa s peňaženkou alebo ID klienta. Poradie riadkov určí poradie v rozbaľovačke pri viacerých poskytovateľoch; jeden riadok nepotrebuje portal v embede.',
+			sectionNetwork: 'Sieť',
+			fieldNetworkId: 'ID siete',
+			fieldNetworkIdHint:
+				'Voliteľné ID reťazca len ako desiatkové číslice (napr. 137 pre Polygon).',
 			paymentVia: 'Platba cez',
 			buttonPayment: 'Zaplatiť',
 			buttonDonation: 'Darovať',
-			buttonPayWithReceiving: 's {currency}'
+			buttonPayWithReceiving: 's {currency}',
+			addressBookReceiverColumn: 'Core ID / Peňaženka príjemcu / ID'
 		}
 	}
 };

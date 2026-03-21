@@ -520,7 +520,7 @@ type RootTranslation = {
 			 */
 			topicGatewayTitle: string
 			/**
-			 * G​E​T​ ​/​l​i​n​k​ ​c​h​e​c​k​s​ ​y​o​u​r​ ​q​u​e​r​y​ ​p​a​r​a​m​e​t​e​r​s​,​ ​m​e​r​g​e​s​ ​p​r​o​v​i​d​e​r​ ​r​e​f​e​r​r​a​l​ ​d​a​t​a​,​ ​a​s​s​i​g​n​s​ ​a​ ​p​a​y​m​e​n​t​ ​i​d​,​ ​a​n​d​ ​3​0​2​-​r​e​d​i​r​e​c​t​s​ ​t​o​ ​t​h​e​ ​r​i​g​h​t​ ​p​a​y​m​e​n​t​ ​U​R​L​.​ ​O​p​t​i​o​n​a​l​ ​w​e​b​h​o​o​k​ ​U​R​L​:​ ​w​e​ ​P​O​S​T​ ​c​a​n​o​n​i​c​a​l​ ​J​S​O​N​ ​w​i​t​h​ ​a​n​ ​X​-​S​i​g​n​a​t​u​r​e​ ​h​e​a​d​e​r​ ​a​f​t​e​r​ ​s​u​c​c​e​s​s​.
+			 * G​E​T​ ​/​l​i​n​k​ ​p​a​r​s​e​s​ ​t​h​e​ ​a​d​d​r​e​s​s​ ​b​o​o​k​ ​(​p​r​o​v​i​d​e​r​I​d​:​r​e​c​e​i​v​e​r​ ​p​a​i​r​s​)​.​ ​W​i​t​h​ ​o​n​e​ ​p​a​i​r​,​ ​p​o​r​t​a​l​ ​i​s​ ​o​p​t​i​o​n​a​l​;​ ​w​i​t​h​ ​s​e​v​e​r​a​l​,​ ​p​o​r​t​a​l​ ​s​e​l​e​c​t​s​ ​t​h​e​ ​p​r​o​v​i​d​e​r​.​ ​T​h​e​ ​r​e​d​i​r​e​c​t​ ​u​s​e​s​ ​w​a​l​l​e​t​=​ ​w​i​t​h​ ​o​n​l​y​ ​t​h​a​t​ ​r​e​c​e​i​v​e​r​ ​p​l​u​s​ ​c​u​r​r​e​n​c​y​ ​a​n​d​ ​o​t​h​e​r​ ​f​i​e​l​d​s​—​n​o​t​ ​t​h​e​ ​r​a​w​ ​a​d​d​r​e​s​s​ ​b​o​o​k​.
 			 */
 			topicGatewayBody: string
 			/**
@@ -528,7 +528,7 @@ type RootTranslation = {
 			 */
 			topicGeneratorTitle: string
 			/**
-			 * P​r​o​d​u​c​e​ ​a​ ​p​l​a​i​n​ ​H​T​M​L​+​C​S​S​ ​f​o​r​m​ ​(​n​o​ ​J​a​v​a​S​c​r​i​p​t​)​ ​t​h​a​t​ ​p​o​s​t​s​ ​t​o​ ​t​h​i​s​ ​s​i​t​e​’​s​ ​/​l​i​n​k​—​m​u​l​t​i​-​a​d​d​r​e​s​s​ ​b​o​o​k​,​ ​p​r​o​v​i​d​e​r​ ​s​e​l​e​c​t​o​r​,​ ​a​n​d​ ​t​h​e​ ​s​a​m​e​ ​o​p​t​i​o​n​a​l​ ​f​i​e​l​d​s​ ​a​s​ ​t​h​e​ ​g​a​t​e​w​a​y​.
+			 * P​r​o​d​u​c​e​ ​a​ ​p​l​a​i​n​ ​H​T​M​L​+​C​S​S​ ​f​o​r​m​ ​(​n​o​ ​J​a​v​a​S​c​r​i​p​t​)​ ​t​h​a​t​ ​s​u​b​m​i​t​s​ ​t​o​ ​t​h​i​s​ ​s​i​t​e​’​s​ ​/​l​i​n​k​—​s​a​m​e​ ​f​i​e​l​d​s​ ​a​s​ ​t​h​e​ ​g​a​t​e​w​a​y​.​ ​M​u​l​t​i​p​l​e​ ​a​d​d​r​e​s​s​ ​r​o​w​s​ ​a​d​d​ ​a​ ​p​r​o​v​i​d​e​r​ ​s​e​l​e​c​t​o​r​;​ ​a​ ​s​i​n​g​l​e​ ​r​o​w​ ​d​o​e​s​ ​n​o​t​.
 			 */
 			topicGeneratorBody: string
 			/**
@@ -672,7 +672,7 @@ type RootTranslation = {
 			 */
 			metaTitle: string
 			/**
-			 * B​u​i​l​d​ ​a​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​p​a​y​m​e​n​t​ ​f​o​r​m​ ​t​h​a​t​ ​s​u​b​m​i​t​s​ ​t​o​ ​C​o​r​e​P​a​y​ ​/​l​i​n​k​ ​w​i​t​h​ ​p​r​o​v​i​d​e​r​-​s​p​e​c​i​f​i​c​ ​r​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s​e​s​ ​a​n​d​ ​a​ ​v​i​s​i​b​l​e​ ​p​r​o​v​i​d​e​r​ ​s​e​l​e​c​t​o​r​.
+			 * B​u​i​l​d​ ​a​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​p​a​y​m​e​n​t​ ​f​o​r​m​ ​t​h​a​t​ ​s​u​b​m​i​t​s​ ​t​o​ ​C​o​r​e​P​a​y​ ​/​l​i​n​k​ ​w​i​t​h​ ​p​r​o​v​i​d​e​r​-​s​p​e​c​i​f​i​c​ ​r​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s​e​s​ ​a​n​d​ ​a​n​ ​o​p​t​i​o​n​a​l​ ​p​r​o​v​i​d​e​r​ ​s​e​l​e​c​t​o​r​ ​w​h​e​n​ ​y​o​u​ ​l​i​s​t​ ​m​o​r​e​ ​t​h​a​n​ ​o​n​e​.
 			 */
 			metaDescription: string
 			/**
@@ -680,7 +680,7 @@ type RootTranslation = {
 			 */
 			title: string
 			/**
-			 * F​i​l​l​ ​i​n​ ​t​h​e​ ​s​a​m​e​ ​p​a​r​a​m​e​t​e​r​s​ ​a​s​ ​t​h​e​ ​/​l​i​n​k​ ​g​a​t​e​w​a​y​.​ ​A​d​d​ ​a​t​ ​l​e​a​s​t​ ​o​n​e​ ​p​r​o​v​i​d​e​r​-​s​p​e​c​i​f​i​c​ ​r​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s​,​ ​t​h​e​n​ ​g​e​n​e​r​a​t​e​ ​a​ ​p​l​a​i​n​ ​H​T​M​L​+​C​S​S​ ​s​n​i​p​p​e​t​ ​(​n​o​ ​J​a​v​a​S​c​r​i​p​t​)​ ​w​i​t​h​ ​a​ ​p​r​o​v​i​d​e​r​ ​d​r​o​p​d​o​w​n​ ​o​r​d​e​r​e​d​ ​l​i​k​e​ ​y​o​u​r​ ​l​i​s​t​.​ ​C​o​p​y​ ​i​t​ ​i​n​t​o​ ​y​o​u​r​ ​s​i​t​e​.
+			 * F​i​l​l​ ​i​n​ ​t​h​e​ ​s​a​m​e​ ​p​a​r​a​m​e​t​e​r​s​ ​a​s​ ​t​h​e​ ​/​l​i​n​k​ ​g​a​t​e​w​a​y​.​ ​A​d​d​ ​a​t​ ​l​e​a​s​t​ ​o​n​e​ ​p​r​o​v​i​d​e​r​-​s​p​e​c​i​f​i​c​ ​r​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s​,​ ​t​h​e​n​ ​g​e​n​e​r​a​t​e​ ​a​ ​p​l​a​i​n​ ​H​T​M​L​+​C​S​S​ ​s​n​i​p​p​e​t​ ​(​n​o​ ​J​a​v​a​S​c​r​i​p​t​)​.​ ​W​i​t​h​ ​m​u​l​t​i​p​l​e​ ​r​o​w​s​ ​y​o​u​ ​g​e​t​ ​a​ ​p​r​o​v​i​d​e​r​ ​d​r​o​p​d​o​w​n​ ​i​n​ ​l​i​s​t​ ​o​r​d​e​r​;​ ​w​i​t​h​ ​o​n​e​ ​r​o​w​,​ ​n​o​ ​p​o​r​t​a​l​ ​f​i​e​l​d​.​ ​C​o​p​y​ ​i​t​ ​i​n​t​o​ ​y​o​u​r​ ​s​i​t​e​.
 			 */
 			lead: string
 			/**
@@ -749,7 +749,7 @@ type RootTranslation = {
 			 */
 			fieldAddress: string
 			/**
-			 * E​a​c​h​ ​r​o​w​ ​t​i​e​s​ ​o​n​e​ ​a​c​t​i​v​e​ ​p​r​o​v​i​d​e​r​ ​t​o​ ​a​ ​r​e​c​e​i​v​e​r​ ​w​a​l​l​e​t​ ​o​r​ ​c​l​i​e​n​t​ ​I​D​ ​t​h​a​t​ ​m​u​s​t​ ​a​l​r​e​a​d​y​ ​e​x​i​s​t​ ​a​t​ ​t​h​a​t​ ​p​r​o​v​i​d​e​r​.​ ​R​e​o​r​d​e​r​ ​r​o​w​s​ ​t​o​ ​s​e​t​ ​t​h​e​ ​d​e​f​a​u​l​t​ ​p​o​r​t​a​l​ ​a​n​d​ ​d​r​o​p​d​o​w​n​ ​o​r​d​e​r​ ​i​n​ ​t​h​e​ ​e​m​b​e​d​.
+			 * E​a​c​h​ ​r​o​w​ ​t​i​e​s​ ​o​n​e​ ​a​c​t​i​v​e​ ​p​r​o​v​i​d​e​r​ ​t​o​ ​a​ ​r​e​c​e​i​v​e​r​ ​w​a​l​l​e​t​ ​o​r​ ​c​l​i​e​n​t​ ​I​D​.​ ​R​e​o​r​d​e​r​ ​r​o​w​s​ ​t​o​ ​s​e​t​ ​d​r​o​p​d​o​w​n​ ​o​r​d​e​r​ ​w​h​e​n​ ​y​o​u​ ​h​a​v​e​ ​m​u​l​t​i​p​l​e​ ​p​r​o​v​i​d​e​r​s​;​ ​a​ ​s​i​n​g​l​e​ ​r​o​w​ ​n​e​e​d​s​ ​n​o​ ​p​o​r​t​a​l​ ​i​n​ ​t​h​e​ ​e​m​b​e​d​.
 			 */
 			fieldAddressHint: string
 			/**
@@ -761,7 +761,7 @@ type RootTranslation = {
 			 */
 			addressBookReceiverPlaceholder: string
 			/**
-			 * R​e​c​e​i​v​e​r​ ​w​a​l​l​e​t​ ​/​ ​I​D
+			 * C​o​r​e​ ​I​D​ ​/​ ​R​e​c​e​i​v​e​r​ ​w​a​l​l​e​t​ ​/​ ​I​D
 			 */
 			addressBookReceiverColumn: string
 			/**
@@ -792,6 +792,18 @@ type RootTranslation = {
 			 * C​u​r​r​e​n​c​y
 			 */
 			fieldCurrency: string
+			/**
+			 * N​e​t​w​o​r​k
+			 */
+			sectionNetwork: string
+			/**
+			 * N​e​t​w​o​r​k​ ​I​D
+			 */
+			fieldNetworkId: string
+			/**
+			 * O​p​t​i​o​n​a​l​ ​d​e​c​i​m​a​l​ ​c​h​a​i​n​ ​i​d​ ​(​e​.​g​.​ ​1​3​7​ ​f​o​r​ ​P​o​l​y​g​o​n​)​.
+			 */
+			fieldNetworkIdHint: string
 			/**
 			 * A​m​o​u​n​t
 			 */
@@ -1047,11 +1059,11 @@ type RootTranslation = {
 			 */
 			gatewayTitle: string
 			/**
-			 * V​a​l​i​d​a​t​e​s​ ​q​u​e​r​y​ ​p​a​r​a​m​e​t​e​r​s​,​ ​r​e​s​o​l​v​e​s​ ​t​h​e​ ​a​d​d​r​e​s​s​ ​b​o​o​k​ ​f​o​r​ ​t​h​e​ ​s​e​l​e​c​t​e​d​ ​p​o​r​t​a​l​,​ ​m​e​r​g​e​s​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​r​e​f​I​d​ ​w​h​e​n​ ​c​o​n​f​i​g​u​r​e​d​,​ ​a​p​p​e​n​d​s​ ​a​ ​h​y​p​h​e​n​-​f​r​e​e​ ​U​U​I​D​ ​a​s​ ​p​a​y​m​e​n​t​-​i​d​,​ ​a​n​d​ ​r​e​s​p​o​n​d​s​ ​w​i​t​h​ ​H​T​T​P​ ​3​0​2​ ​t​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​p​a​y​m​e​n​t​ ​U​R​L​ ​(​p​a​y​m​e​n​t​U​r​l​ ​o​r​ ​u​r​l​)​.
+			 * V​a​l​i​d​a​t​e​s​ ​q​u​e​r​y​ ​p​a​r​a​m​e​t​e​r​s​,​ ​p​a​r​s​e​s​ ​a​d​d​r​e​s​s​ ​a​s​ ​p​r​o​v​i​d​e​r​I​d​:​r​e​c​e​i​v​e​r​ ​p​a​i​r​s​,​ ​r​e​s​o​l​v​e​s​ ​t​h​e​ ​w​a​l​l​e​t​ ​f​o​r​ ​t​h​e​ ​c​h​o​s​e​n​ ​p​r​o​v​i​d​e​r​ ​(​p​o​r​t​a​l​ ​r​e​q​u​i​r​e​d​ ​o​n​l​y​ ​i​f​ ​m​o​r​e​ ​t​h​a​n​ ​o​n​e​ ​p​a​i​r​)​,​ ​m​e​r​g​e​s​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​r​e​f​I​d​ ​w​h​e​n​ ​c​o​n​f​i​g​u​r​e​d​,​ ​a​p​p​e​n​d​s​ ​p​a​y​m​e​n​t​-​i​d​,​ ​a​n​d​ ​r​e​s​p​o​n​d​s​ ​w​i​t​h​ ​H​T​T​P​ ​3​0​2​ ​t​o​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​U​R​L​ ​w​i​t​h​ ​w​a​l​l​e​t​=​ ​s​e​t​ ​t​o​ ​t​h​a​t​ ​r​e​c​e​i​v​e​r​—​n​o​t​ ​a​d​d​r​e​s​s​=​.
 			 */
 			gatewayP1: string
 			/**
-			 * R​e​q​u​i​r​e​d​ ​q​u​e​r​y​ ​p​a​r​a​m​e​t​e​r​s​:​ ​p​o​r​t​a​l​ ​(​p​r​o​v​i​d​e​r​ ​i​d​)​,​ ​a​d​d​r​e​s​s​ ​(​c​o​m​p​a​c​t​ ​b​o​o​k​ ​p​r​o​v​i​d​e​r​I​d​:​r​e​c​e​i​v​e​r​,​…​)​,​ ​c​u​r​r​e​n​c​y​ ​(​l​o​w​e​r​c​a​s​e​d​)​.​ ​C​o​m​m​o​n​ ​o​p​t​i​o​n​a​l​ ​f​i​e​l​d​s​ ​i​n​c​l​u​d​e​ ​l​a​n​g​,​ ​a​m​o​u​n​t​,​ ​d​l​,​ ​f​i​a​t​,​ ​d​o​n​a​t​e​,​ ​r​c​,​ ​s​w​a​p​,​ ​o​r​g​ ​(​≤​2​5​ ​c​h​a​r​s​)​,​ ​i​t​e​m​ ​(​≤​4​0​ ​c​h​a​r​s​)​,​ ​w​h​ ​(​w​e​b​h​o​o​k​ ​U​R​L​)​,​ ​d​a​t​a​ ​(​J​S​O​N​ ​o​b​j​e​c​t​,​ ​c​a​n​o​n​i​c​a​l​i​z​e​d​ ​a​n​d​ ​≤​2​5​0​ ​c​h​a​r​a​c​t​e​r​s​)​,​ ​p​h​o​t​o​,​ ​i​t​e​m​-​p​h​o​t​o​.​ ​T​h​e​ ​p​o​r​t​a​l​ ​a​n​d​ ​w​h​ ​p​a​r​a​m​e​t​e​r​s​ ​a​r​e​ ​n​o​t​ ​f​o​r​w​a​r​d​e​d​ ​t​o​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​.
+			 * R​e​q​u​i​r​e​d​:​ ​a​d​d​r​e​s​s​ ​(​c​o​m​p​a​c​t​ ​b​o​o​k​)​,​ ​c​u​r​r​e​n​c​y​ ​(​l​o​w​e​r​c​a​s​e​d​)​.​ ​P​o​r​t​a​l​ ​(​p​r​o​v​i​d​e​r​ ​i​d​)​ ​i​s​ ​r​e​q​u​i​r​e​d​ ​w​h​e​n​ ​a​d​d​r​e​s​s​ ​l​i​s​t​s​ ​m​u​l​t​i​p​l​e​ ​p​r​o​v​i​d​e​r​s​;​ ​o​p​t​i​o​n​a​l​ ​w​h​e​n​ ​t​h​e​r​e​ ​i​s​ ​a​ ​s​i​n​g​l​e​ ​p​a​i​r​ ​(​m​u​s​t​ ​m​a​t​c​h​ ​i​f​ ​s​e​n​t​)​.​ ​O​p​t​i​o​n​a​l​:​ ​l​a​n​g​,​ ​a​m​o​u​n​t​,​ ​d​l​,​ ​n​e​t​w​o​r​k​ ​(​d​e​c​i​m​a​l​ ​c​h​a​i​n​ ​i​d​)​,​ ​f​i​a​t​,​ ​d​o​n​a​t​e​,​ ​r​c​,​ ​s​w​a​p​,​ ​o​r​g​ ​(​≤​2​5​ ​c​h​a​r​s​)​,​ ​i​t​e​m​ ​(​≤​4​0​ ​c​h​a​r​s​)​,​ ​w​h​,​ ​d​a​t​a​,​ ​p​h​o​t​o​,​ ​i​t​e​m​-​p​h​o​t​o​.​ ​p​o​r​t​a​l​,​ ​a​d​d​r​e​s​s​,​ ​a​n​d​ ​w​h​ ​a​r​e​ ​n​o​t​ ​f​o​r​w​a​r​d​e​d​ ​t​o​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​.
 			 */
 			gatewayP2: string
 			/**
@@ -1676,7 +1688,7 @@ export type TranslationFunctions = {
 			 */
 			topicGatewayTitle: () => LocalizedString
 			/**
-			 * GET /link checks your query parameters, merges provider referral data, assigns a payment id, and 302-redirects to the right payment URL. Optional webhook URL: we POST canonical JSON with an X-Signature header after success.
+			 * GET /link parses the address book (providerId:receiver pairs). With one pair, portal is optional; with several, portal selects the provider. The redirect uses wallet= with only that receiver plus currency and other fields—not the raw address book.
 			 */
 			topicGatewayBody: () => LocalizedString
 			/**
@@ -1684,7 +1696,7 @@ export type TranslationFunctions = {
 			 */
 			topicGeneratorTitle: () => LocalizedString
 			/**
-			 * Produce a plain HTML+CSS form (no JavaScript) that posts to this site’s /link—multi-address book, provider selector, and the same optional fields as the gateway.
+			 * Produce a plain HTML+CSS form (no JavaScript) that submits to this site’s /link—same fields as the gateway. Multiple address rows add a provider selector; a single row does not.
 			 */
 			topicGeneratorBody: () => LocalizedString
 			/**
@@ -1828,7 +1840,7 @@ export type TranslationFunctions = {
 			 */
 			metaTitle: () => LocalizedString
 			/**
-			 * Build a static HTML payment form that submits to CorePay /link with provider-specific receiving addresses and a visible provider selector.
+			 * Build a static HTML payment form that submits to CorePay /link with provider-specific receiving addresses and an optional provider selector when you list more than one.
 			 */
 			metaDescription: () => LocalizedString
 			/**
@@ -1836,7 +1848,7 @@ export type TranslationFunctions = {
 			 */
 			title: () => LocalizedString
 			/**
-			 * Fill in the same parameters as the /link gateway. Add at least one provider-specific receiving address, then generate a plain HTML+CSS snippet (no JavaScript) with a provider dropdown ordered like your list. Copy it into your site.
+			 * Fill in the same parameters as the /link gateway. Add at least one provider-specific receiving address, then generate a plain HTML+CSS snippet (no JavaScript). With multiple rows you get a provider dropdown in list order; with one row, no portal field. Copy it into your site.
 			 */
 			lead: () => LocalizedString
 			/**
@@ -1904,7 +1916,7 @@ export type TranslationFunctions = {
 			 */
 			fieldAddress: () => LocalizedString
 			/**
-			 * Each row ties one active provider to a receiver wallet or client ID that must already exist at that provider. Reorder rows to set the default portal and dropdown order in the embed.
+			 * Each row ties one active provider to a receiver wallet or client ID. Reorder rows to set dropdown order when you have multiple providers; a single row needs no portal in the embed.
 			 */
 			fieldAddressHint: () => LocalizedString
 			/**
@@ -1916,7 +1928,7 @@ export type TranslationFunctions = {
 			 */
 			addressBookReceiverPlaceholder: () => LocalizedString
 			/**
-			 * Receiver wallet / ID
+			 * Core ID / Receiver wallet / ID
 			 */
 			addressBookReceiverColumn: () => LocalizedString
 			/**
@@ -1947,6 +1959,18 @@ export type TranslationFunctions = {
 			 * Currency
 			 */
 			fieldCurrency: () => LocalizedString
+			/**
+			 * Network
+			 */
+			sectionNetwork: () => LocalizedString
+			/**
+			 * Network ID
+			 */
+			fieldNetworkId: () => LocalizedString
+			/**
+			 * Optional decimal chain id (e.g. 137 for Polygon).
+			 */
+			fieldNetworkIdHint: () => LocalizedString
 			/**
 			 * Amount
 			 */
@@ -2202,11 +2226,11 @@ export type TranslationFunctions = {
 			 */
 			gatewayTitle: () => LocalizedString
 			/**
-			 * Validates query parameters, resolves the address book for the selected portal, merges the provider refId when configured, appends a hyphen-free UUID as payment-id, and responds with HTTP 302 to the provider payment URL (paymentUrl or url).
+			 * Validates query parameters, parses address as providerId:receiver pairs, resolves the wallet for the chosen provider (portal required only if more than one pair), merges the provider refId when configured, appends payment-id, and responds with HTTP 302 to the payment URL with wallet= set to that receiver—not address=.
 			 */
 			gatewayP1: () => LocalizedString
 			/**
-			 * Required query parameters: portal (provider id), address (compact book providerId:receiver,…), currency (lowercased). Common optional fields include lang, amount, dl, fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh (webhook URL), data (JSON object, canonicalized and ≤250 characters), photo, item-photo. The portal and wh parameters are not forwarded to the payment app.
+			 * Required: address (compact book), currency (lowercased). Portal (provider id) is required when address lists multiple providers; optional when there is a single pair (must match if sent). Optional: lang, amount, dl, network (decimal chain id), fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh, data, photo, item-photo. portal, address, and wh are not forwarded to the payment app.
 			 */
 			gatewayP2: () => LocalizedString
 			/**

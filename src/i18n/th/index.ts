@@ -138,6 +138,20 @@ const thPartial: DeepPartial<Translation> = {
 	},
 
 	content: {
+		homePage: {
+			topicGatewayBody:
+				'GET /link แปลงสมุดที่อยู่ (คู่ providerId:ผู้รับ) หากมีคู่เดียว portal ไม่บังคับ หากมีหลายคู่ portal เลือกผู้ให้บริการ การเปลี่ยนเส้นทางใช้ wallet= เฉพาะผู้รับนั้น พร้อมสกุลเงินและฟิลด์อื่น—ไม่ส่งสมุดดิบทั้งเล่ม',
+			topicGeneratorBody:
+				'สร้างแบบฟอร์ม HTML+CSS แบบ static (ไม่มี JavaScript) ส่ง GET ไปที่ /link ของไซต์นี้—ฟิลด์เดียวกับเกตเวย์ หลายแถวที่อยู่จะมีตัวเลือกผู้ให้บริการ แถวเดียวไม่มี',
+			multiProviderBody:
+				'รองรับหลายผู้ให้บริการชำระเงินโดยตรง ผู้ใช้เลือกผ่านดรอปดาวน์ว่าจะจ่ายที่ไหน—บน URL /link ที่แชร์ได้ ใน HTML embed แบบ static จากเจนเนอเรเตอร์ หรือในชำระเงินของคุณผ่าน API ผู้ให้บริการ แต่ละรายการผูกผู้ให้บริการกับกระเป๋าหรือรหัสลูกค้าเพื่อให้การเปลี่ยนเส้นทาง การอ้างอิง และเว็บฮุกสอดคล้องกัน'
+		},
+		infoPage: {
+			gatewayP1:
+				'ตรวจพารามิเตอร์ query แยกวิเคราะห์ address เป็นคู่ providerId:ผู้รับ แก้กระเป๋าสำหรับผู้ให้บริการที่เลือก (ต้องมี portal เมื่อมีมากกว่าหนึ่งคู่) ผสาน refId ของผู้ให้บริการ เติม payment-id แล้วตอบ HTTP 302 ไปยัง URL ชำระเงินพร้อม wallet= ของผู้รับนั้น—ไม่ใช่ address=',
+			gatewayP2:
+				'จำเป็น: address (สมุดแบบกระชับ), currency (ตัวพิมพ์เล็ก) portal (รหัสผู้ให้บริการ) จำเป็นเมื่อ address มีหลายผู้ให้บริการ ไม่บังคับเมื่อมีคู่เดียว (ถ้าส่งต้องตรงกัน) ทางเลือก: lang, amount, dl, network (รหัสเชนเป็นตัวเลขฐานสิบ), fiat, donate, rc, swap, org (≤25 ตัวอักษร), item (≤40 ตัวอักษร), wh, data, photo, item-photo portal, address และ wh ไม่ถูกส่งต่อไปยังแอปชำระเงิน'
+		},
 		providersPage: {
 			metaTitle: 'ผู้ให้บริการ — CorePay',
 			metaDescription: 'ผู้ให้บริการและการเชื่อมต่อทั้งหมดที่ CorePay รองรับ',
@@ -163,10 +177,20 @@ const thPartial: DeepPartial<Translation> = {
 				'ขอความช่วยเหลือเกี่ยวกับ CorePay—ถาม AI หรือส่งคำขอสนับสนุนทางอีเมล'
 		},
 		generatorPage: {
+			metaDescription:
+				'สร้างแบบฟอร์มชำระเงิน HTML แบบ static ที่ส่งไปยัง CorePay /link พร้อมที่อยู่รับเงินตามผู้ให้บริการ และตัวเลือกผู้ให้บริการเมื่อมีมากกว่าหนึ่งราย',
+			lead: 'พารามิเตอร์เดียวกับเกตเวย์ /link เพิ่มอย่างน้อยหนึ่งที่อยู่รับต่อผู้ให้บริการ แล้วสร้าง snippet HTML+CSS แบบ static (ไม่มี JavaScript) หลายแถวจะได้ดรอปดาวน์ผู้ให้บริการตามลำดับรายการ แถวเดียวไม่มีฟิลด์ portal คัดลอกไปใส่ไซต์ของคุณ',
+			fieldAddressHint:
+				'แต่ละแถวเชื่อมผู้ให้บริการที่ใช้งานกับกระเป๋าผู้รับหรือรหัสลูกค้า ลำดับแถวกำหนดดรอปดาวน์และค่าเริ่มต้นเมื่อมีหลายผู้ให้บริการ แถวเดียวไม่ต้องมี portal ใน embed',
+			sectionNetwork: 'เครือข่าย',
+			fieldNetworkId: 'รหัสเครือข่าย',
+			fieldNetworkIdHint:
+				'รหัสเชนทางเลือกเป็นตัวเลขฐานสิบ (เช่น 137 สำหรับ Polygon)',
 			paymentVia: 'ชำระผ่าน',
 			buttonPayment: 'จ่าย',
 			buttonDonation: 'บริจาค',
-			buttonPayWithReceiving: 'ด้วย {currency}'
+			buttonPayWithReceiving: 'ด้วย {currency}',
+			addressBookReceiverColumn: 'Core ID / กระเป๋าผู้รับ / ID'
 		}
 	}
 };
