@@ -109,7 +109,7 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 
 	let provider: Provider;
 	let wallet: string;
-	let currency: string;
+	let currency: string | null = null;
 	let amount: string | null = null;
 	let dlForward: string | null = null;
 	let fiat: string | null = null;
@@ -123,6 +123,7 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 	let itemPhoto: string | null = null;
 	let wh: string | null = null;
 	let chain: string | null = null;
+	let network: string;
 	const langForward = resolveLinkLangParam(sp.get('lang'));
 
 	try {
@@ -133,9 +134,16 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 		wallet = resolved.wallet;
 
 		const cur = sp.get('currency')?.trim();
-		if (!cur) throw new Error('Missing required parameter: currency.');
-		currency = cur.toLowerCase();
-		if (!/^[a-z0-9._-]+$/.test(currency)) throw new Error('Invalid currency.');
+		if (cur) {
+			const c = cur.toLowerCase();
+			if (!/^[a-z0-9._-]+$/.test(c)) throw new Error('Invalid currency.');
+			currency = c;
+		}
+
+		const netRaw = sp.get('network')?.trim();
+		if (!netRaw) throw new Error('Missing required parameter: network.');
+		network = netRaw.toLowerCase();
+		if (!/^[a-z0-9._-]+$/.test(network)) throw new Error('Invalid network.');
 
 		const amountRaw = sp.get('amount')?.trim();
 		if (amountRaw) {
@@ -150,10 +158,10 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 		}
 		dlForward = dlParsed.forward;
 
-		const chainRaw = sp.get('chain')?.trim() || sp.get('network')?.trim();
+		const chainRaw = sp.get('chain')?.trim();
 		if (chainRaw) {
 			if (!/^[0-9]+$/.test(chainRaw)) {
-				throw new Error('Invalid chain id (decimal digits only, e.g. 137).');
+				throw new Error('Invalid chain id (decimal digits only).');
 			}
 			chain = chainRaw;
 		}
@@ -226,11 +234,12 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 	}
 
 	out.searchParams.set('wallet', wallet);
-	out.searchParams.set('currency', currency);
+	if (currency) out.searchParams.set('currency', currency);
 	out.searchParams.set('lang', langForward);
 	if (amount) out.searchParams.set('amount', amount);
 	if (dlForward) out.searchParams.set('dl', dlForward);
 	if (fiat) out.searchParams.set('fiat', fiat);
+	out.searchParams.set('network', network);
 	if (chain) out.searchParams.set('chain', chain);
 	if (donate) out.searchParams.set('donate', donate);
 	if (rc) out.searchParams.set('rc', rc);

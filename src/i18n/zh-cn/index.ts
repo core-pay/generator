@@ -187,12 +187,12 @@ const zhCNPartial: DeepPartial<Translation> = {
 			gatewayP1:
 				'校验查询参数，将 address 解析为 providerId:收款方 对，解析所选提供商对应的钱包（仅当有多对时才必须提供 portal），在已配置时合并提供商 refId，追加 payment-id，并以 HTTP 302 跳转到支付 URL，且 wallet= 设为该收款方—而非 address=。',
 			gatewayP2:
-				'必填：address（紧凑地址簿）、currency（小写）。portal（提供商 ID）在 address 列出多个提供商时必填；仅一对时可选（若传入则必须匹配）。可选：lang、amount、dl、chain（十进制链 ID）、fiat、donate、rc、swap、org（≤25 字符）、item（≤40 字符）、wh、data、photo、item-photo。portal、address、wh 不会转发给支付应用。',
+				'必填：address（紧凑地址簿）、network（小写网络 id）。portal（提供商 ID）在 address 列出多个提供商时必填；仅一对时可选（若传入则必须匹配）。可选：lang、currency（小写；不填则支付应用使用该网络的原生资产）、amount、dl、chain（十进制链 ID）、fiat、donate、rc、swap、org（≤25 字符）、item（≤40 字符）、wh、data、photo、item-photo。portal、address、wh 不会转发给支付应用。',
 			gatewayDl:
 				'dl：值 ≤400 视为自此刻起的分钟数；更大值为 Unix 截止时间（<1e12 为秒，否则为毫秒）。已过期的截止时间将被拒绝。',
 			generatorTitle: '支付嵌入生成器',
 			generatorP1:
-				'/generator 页面生成静态 HTML 表单（无 JavaScript），action 为本站 /link URL。参数与网关一致；上线时请在生产片段中使用生产源站。',
+				'/generator 页面生成静态 HTML 表单（无 JavaScript），action 为本站 /link URL。参数与网关一致：network 必填；currency 与 chain 可选（不填 currency 则使用该网络原生资产）；上线时请在生产片段中使用生产源站。',
 			apiTitle: 'REST API — /api/v1/…',
 			apiP1:
 				'JSON 响应。支持 OPTIONS；响应含 CORS 头（如 Access-Control-Allow-Origin: *）与 X-APP-Version。若部署使用不同 API 路径，请相应调整版本段。',
@@ -304,10 +304,13 @@ const zhCNPartial: DeepPartial<Translation> = {
 			addressBookDelete: '移除',
 			addressBookEmpty: '尚无地址—请选择提供商、填写收款方后添加。',
 			fieldCurrency: '货币',
+			fieldNetwork: '网络',
+			fieldNetworkOtherOption: '其他…',
+			fieldNetworkCustomPlaceholder: '输入币种代码，例如 btc',
+			networkBackToPresets: '返回网络列表',
 			sectionChain: '链',
 			fieldChainId: '链 ID',
-			fieldChainIdHint:
-				'可选十进制链 ID（如 Polygon 的 137）。',
+			fieldChainIdHint: '可选十进制链 ID。',
 			fieldAmount: '金额',
 			fieldDl: '截止时间',
 			fieldDlHint:
@@ -333,7 +336,7 @@ const zhCNPartial: DeepPartial<Translation> = {
 			fieldWhHintAfter: '中的公钥验证负载。',
 			optionalLegend: '可选字段',
 			sectionAdvancedSettings: '高级设置',
-			requiredNote: '至少一行提供商地址。货币必填。',
+			requiredNote: '至少一行提供商地址。网络必填；货币可选（不填则支付应用使用该网络的原生资产）。',
 			snippetEmpty: '运行「生成 HTML」以生成嵌入代码。',
 			embedNote:
 				'表单提交到本站的 /link URL（从您生成时所在页面解析的绝对 URL）。上线时请用生产域名替换源站。',
@@ -345,8 +348,9 @@ const zhCNPartial: DeepPartial<Translation> = {
 				receiverNoComma: '收款方不能包含逗号（每个提供商一行）。',
 				currencyRequired: '必须填写货币。',
 				currencyInvalid: '货币代码无效。',
+				networkRequired: '必须填写网络。',
 				amountInvalid: '金额须为小数（如 3.14）。',
-				chainInvalid: '链 ID 只能为十进制数字（如 137）。',
+				chainInvalid: '链 ID 只能为十进制数字。',
 				rcInvalid: '周期性格式无效（如 y、m、3d、2w）。',
 				orgTooLong: '机构名称最多 25 个字符。',
 				itemTooLong: '商品/用途最多 40 个字符。',

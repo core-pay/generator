@@ -157,7 +157,7 @@ const en: Translation = {
 			topicsTitle: "What you can do here",
 			topicGatewayTitle: "Payment link gateway",
 			topicGatewayBody:
-				"GET /link parses the address book (providerId:receiver pairs). With one pair, portal is optional; with several, portal selects the provider. The redirect uses wallet= with only that receiver plus currency and other fields—not the raw address book.",
+				"GET /link parses the address book (providerId:receiver pairs). With one pair, portal is optional; with several, portal selects the provider. The redirect uses wallet= with that receiver, required network, optional currency, and other fields—not the raw address book.",
 			topicGeneratorTitle: "Payment embed generator",
 			topicGeneratorBody:
 				"Produce a plain HTML+CSS form (no JavaScript) that submits to this site’s /link—same fields as the gateway. Multiple address rows add a provider selector; a single row does not.",
@@ -180,7 +180,7 @@ const en: Translation = {
 			ctaBecomeProvider: "Become a new provider",
 			integrationCtaTitle: "Start accepting payments",
 			integrationCtaBody:
-				"Ready to accept payments on your site? Open the embed generator, add your receiving addresses per provider, set currency and options, then copy the static HTML form and start generating your integration.",
+				"Ready to accept payments on your site? Open the embed generator, add your receiving addresses per provider, set network (and optional currency), then copy the static HTML form and start generating your integration.",
 			integrationCtaGenerateNow: "Generate now"
 		},
 		providersPage: {
@@ -246,9 +246,13 @@ const en: Translation = {
 			addressBookDelete: "Remove",
 			addressBookEmpty: "No addresses yet—pick a provider, enter a receiver, then add.",
 			fieldCurrency: "Currency",
+			fieldNetwork: "Network",
+			fieldNetworkOtherOption: "Other…",
+			fieldNetworkCustomPlaceholder: "Enter ticker, e.g. btc",
+			networkBackToPresets: "Back to network list",
 			sectionChain: "Chain",
 			fieldChainId: "Chain ID",
-			fieldChainIdHint: "Optional decimal chain id (e.g. 137 for Polygon).",
+			fieldChainIdHint: "Optional decimal chain id.",
 			fieldAmount: "Amount",
 			fieldDl: "Deadline",
 			fieldDlHint: "≤400 = minutes from payment; higher = Unix timestamp (seconds if <1e12, else ms).",
@@ -273,7 +277,8 @@ const en: Translation = {
 			fieldWhHintAfter: ".",
 			optionalLegend: "Optional fields",
 			sectionAdvancedSettings: "Advanced settings",
-			requiredNote: "Add at least one provider address. Currency is required.",
+			requiredNote:
+				"Add at least one provider address. Network is required; currency is optional (omit for the payment app’s native asset on that network).",
 			snippetEmpty: "Run “Generate HTML” to produce embed code.",
 			embedNote:
 				"The form submits to this site’s /link URL (absolute URL from the page you generate on). Replace the origin with your production domain when you go live.",
@@ -285,8 +290,10 @@ const en: Translation = {
 				receiverNoComma: "Receiver cannot contain a comma (use one row per provider).",
 				currencyRequired: "Currency is required.",
 				currencyInvalid: "Invalid currency code.",
+				networkRequired: "Network is required.",
+				networkInvalid: "Invalid network id (use lowercase letters, digits, “.”, “_”, or “-”).",
 				amountInvalid: "Amount must be a decimal number (e.g. 3.14).",
-				chainInvalid: "Chain id must be decimal digits only (e.g. 137).",
+				chainInvalid: "Chain id must be decimal digits only.",
 				rcInvalid: "Invalid recurring pattern (e.g. y, m, 3d, 2w).",
 				orgTooLong: "Organization name must be at most 25 characters.",
 				itemTooLong: "Item must be at most 40 characters.",
@@ -352,14 +359,14 @@ const en: Translation = {
 				"Server-side payment link gateway (query-string API, 302 redirect). Not locale-prefixed.",
 			gatewayTitle: "Payment link gateway — GET /link",
 			gatewayP1:
-				"Validates query parameters, parses address as providerId:receiver pairs, resolves the wallet for the chosen provider (portal required only if more than one pair), merges the provider refId when configured, appends payment-id, and responds with HTTP 302 to the payment URL with wallet= set to that receiver—not address=.",
+				"Validates query parameters, parses address as providerId:receiver pairs, resolves the wallet for the chosen provider (portal required only if more than one pair), merges the provider refId when configured, appends payment-id, and responds with HTTP 302 to the payment URL with wallet= set to that receiver, required network, and optional currency—not address=.",
 			gatewayP2:
-				"Required: address (compact book), currency (lowercased). Portal (provider id) is required when address lists multiple providers; optional when there is a single pair (must match if sent). Optional: lang, amount, dl, chain (decimal chain id), fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh, data, photo, item-photo. portal, address, and wh are not forwarded to the payment app.",
+				"Required: address (compact book), network (lowercased network id). Portal (provider id) is required when address lists multiple providers; optional when there is a single pair (must match if sent). Optional: lang, currency (lowercased; omit for the payment app’s native asset on that network), amount, dl, chain (decimal chain id), fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh, data, photo, item-photo. portal, address, and wh are not forwarded to the payment app.",
 			gatewayDl:
 				"dl: values ≤400 are treated as minutes from now; larger values are Unix deadlines (seconds if <1e12, else milliseconds). Expired deadlines are rejected.",
 			generatorTitle: "Payment embed generator",
 			generatorP1:
-				"The /generator page builds a static HTML form (no JavaScript) whose action is this site’s /link URL. Parameters match the gateway; use your production origin in the snippet when going live.",
+				"The /generator page builds a static HTML form (no JavaScript) whose action is this site’s /link URL. Parameters match the gateway: network is required; currency and chain are optional (omit currency for the payment app’s native asset on that network); use your production origin in the snippet when going live.",
 			apiTitle: "REST API — /api/v1/…",
 			apiP1:
 				"JSON responses. OPTIONS is supported; responses include CORS headers (e.g. Access-Control-Allow-Origin: *) and X-APP-Version. Replace the version segment if your deployment uses another API version folder.",

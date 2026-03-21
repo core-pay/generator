@@ -228,12 +228,12 @@ const thPartial: DeepPartial<Translation> = {
 			gatewayP1:
 				'ตรวจพารามิเตอร์ query แยกวิเคราะห์ address เป็นคู่ providerId:ผู้รับ แก้กระเป๋าสำหรับผู้ให้บริการที่เลือก (ต้องมี portal เมื่อมีมากกว่าหนึ่งคู่) ผสาน refId ของผู้ให้บริการเมื่อตั้งค่า เติม payment-id แล้วตอบ HTTP 302 ไปยัง URL ชำระเงินพร้อม wallet= ของผู้รับนั้น—ไม่ใช่ address=',
 			gatewayP2:
-				'จำเป็น: address (สมุดแบบกระชับ), currency (ตัวพิมพ์เล็ก) portal (รหัสผู้ให้บริการ) จำเป็นเมื่อ address มีหลายผู้ให้บริการ ไม่บังคับเมื่อมีคู่เดียว (ถ้าส่งต้องตรงกัน) ทางเลือก: lang, amount, dl, chain (รหัสเชนเป็นทศนิยม), fiat, donate, rc, swap, org (≤25 ตัวอักษร), item (≤40 ตัวอักษร), wh, data, photo, item-photo portal, address และ wh ไม่ถูกส่งต่อไปยังแอปชำระเงิน',
+				'จำเป็น: address (สมุดแบบกระชับ), network (รหัสเครือข่ายเป็นตัวพิมพ์เล็ก) portal (รหัสผู้ให้บริการ) จำเป็นเมื่อ address มีหลายผู้ให้บริการ ไม่บังคับเมื่อมีคู่เดียว (ถ้าส่งต้องตรงกัน) ทางเลือก: lang, currency (ตัวพิมพ์เล็ก ไม่ใส่ = สินทรัพย์ดั้งเดิมของเครือข่ายในแอปชำระเงิน), amount, dl, chain (รหัสเชนเป็นทศนิยม), fiat, donate, rc, swap, org (≤25 ตัวอักษร), item (≤40 ตัวอักษร), wh, data, photo, item-photo portal, address และ wh ไม่ถูกส่งต่อไปยังแอปชำระเงิน',
 			gatewayDl:
 				'dl: ค่า ≤400 ถือเป็นนาทีจากตอนนี้ ค่าที่มากกว่าเป็นกำหนดเวลา Unix (วินาทีถ้า <1e12 ไม่เช่นนั้นมิลลิวินาที) กำหนดเวลาหมดอายุจะถูกปฏิเสธ',
 			generatorTitle: 'ตัวสร้างการฝังชำระเงิน',
 			generatorP1:
-				'หน้า /generator สร้างแบบฟอร์ม HTML แบบ static (ไม่มี JavaScript) โดย action เป็น URL /link ของไซต์นี้ พารามิเตอร์ตรงกับเกตเวย์ ใช้ origin โปรดักชันในสนิปเป็ตเมื่อเปิดใช้งานจริง',
+				'หน้า /generator สร้างแบบฟอร์ม HTML แบบ static (ไม่มี JavaScript) โดย action เป็น URL /link ของไซต์นี้ พารามิเตอร์ตรงกับเกตเวย์: network จำเป็น; currency และ chain ทางเลือก (ไม่ใส่ currency = สินทรัพย์ดั้งเดิมของเครือข่าย) ใช้ origin โปรดักชันในสนิปเป็ตเมื่อเปิดใช้งานจริง',
 			apiTitle: 'REST API — /api/v1/…',
 			apiP1:
 				'การตอบกลับ JSON รองรับ OPTIONS การตอบกลับมีหัวข้อ CORS (เช่น Access-Control-Allow-Origin: *) และ X-APP-Version ปรับเซกเมนต์เวอร์ชันหากการใช้งานใช้พาธ API อื่น',
@@ -347,10 +347,13 @@ const thPartial: DeepPartial<Translation> = {
 			addressBookDelete: 'ลบ',
 			addressBookEmpty: 'ยังไม่มีที่อยู่—เลือกผู้ให้บริการ กรอกผู้รับ แล้วเพิ่ม',
 			fieldCurrency: 'สกุลเงิน',
+			fieldNetwork: 'เครือข่าย',
+			fieldNetworkOtherOption: 'อื่น…',
+			fieldNetworkCustomPlaceholder: 'ใส่ตัวย่อ เช่น btc',
+			networkBackToPresets: 'กลับไปที่รายการเครือข่าย',
 			sectionChain: 'เชน',
 			fieldChainId: 'รหัสเชน',
-			fieldChainIdHint:
-				'รหัสเชนทางเลือกเป็นทศนิยม (เช่น 137 สำหรับ Polygon)',
+			fieldChainIdHint: 'รหัสเชนทางเลือกเป็นทศนิยม (ถ้ามี)',
 			fieldAmount: 'จำนวนเงิน',
 			fieldDl: 'กำหนดเวลา',
 			fieldDlHint:
@@ -376,7 +379,8 @@ const thPartial: DeepPartial<Translation> = {
 			fieldWhHintAfter: '.',
 			optionalLegend: 'ฟิลด์ทางเลือก',
 			sectionAdvancedSettings: 'การตั้งค่าขั้นสูง',
-			requiredNote: 'อย่างน้อยหนึ่งที่อยู่ผู้ให้บริการ สกุลเงินจำเป็น',
+			requiredNote:
+				'อย่างน้อยหนึ่งที่อยู่ผู้ให้บริการ เครือข่ายจำเป็น สกุลเงินทางเลือก (ไม่ใส่ = สินทรัพย์ดั้งเดิมของเครือข่ายในแอปชำระเงิน)',
 			snippetEmpty: 'รัน «สร้าง HTML» เพื่อสร้างโค้ดฝัง',
 			embedNote:
 				'แบบฟอร์มส่งไปที่ URL /link ของไซต์นี้ (URL แบบสัมบูรณ์จากหน้าที่คุณสร้าง) เมื่อเปิดใช้งานจริงให้แทนที่ต้นทางด้วยโดเมนโปรดักชัน',
@@ -389,8 +393,9 @@ const thPartial: DeepPartial<Translation> = {
 					'ผู้รับห้ามมีเครื่องหมายจุลภาค (หนึ่งแถวต่อผู้ให้บริการ)',
 				currencyRequired: 'ต้องระบุสกุลเงิน',
 				currencyInvalid: 'รหัสสกุลเงินไม่ถูกต้อง',
+				networkRequired: 'ต้องระบุเครือข่าย',
 				amountInvalid: 'จำนวนเงินต้องเป็นทศนิยม (เช่น 3.14)',
-				chainInvalid: 'รหัสเชนต้องเป็นตัวเลขฐานสิบเท่านั้น (เช่น 137)',
+				chainInvalid: 'รหัสเชนต้องเป็นตัวเลขฐานสิบเท่านั้น',
 				rcInvalid: 'รูปแบบการเกิดซ้ำไม่ถูกต้อง (เช่น y, m, 3d, 2w)',
 				orgTooLong: 'ชื่อองค์กรต้องไม่เกิน 25 ตัวอักษร',
 				itemTooLong: 'รายการต้องไม่เกิน 40 ตัวอักษร',

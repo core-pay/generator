@@ -228,12 +228,12 @@ const esPartial: DeepPartial<Translation> = {
 			gatewayP1:
 				'Valida los parámetros de consulta, analiza address como pares providerId:receptor, resuelve la cartera del proveedor elegido (portal solo obligatorio si hay más de un par), fusiona el refId del proveedor si está configurado, añade payment-id y responde con HTTP 302 a la URL de pago con wallet= para ese receptor—no address=.',
 			gatewayP2:
-				'Obligatorios: address (libreta compacta), currency (en minúsculas). portal (id de proveedor) es obligatorio si address lista varios proveedores; opcional con un solo par (si se envía, debe coincidir). Opcionales: lang, amount, dl, chain (id de cadena en decimal), fiat, donate, rc, swap, org (≤25 caracteres), item (≤40 caracteres), wh, data, photo, item-photo. portal, address y wh no se reenvían a la app de pago.',
+				'Obligatorios: address (libreta compacta), network (id de red en minúsculas). portal (id de proveedor) es obligatorio si address lista varios proveedores; opcional con un solo par (si se envía, debe coincidir). Opcionales: lang, currency (en minúsculas; omitir = activo nativo de esa red en la app de pago), amount, dl, chain (id de cadena en decimal), fiat, donate, rc, swap, org (≤25 caracteres), item (≤40 caracteres), wh, data, photo, item-photo. portal, address y wh no se reenvían a la app de pago.',
 			gatewayDl:
 				'dl: valores ≤400 se interpretan como minutos desde ahora; valores mayores son plazos Unix (segundos si <1e12, si no milisegundos). Los plazos vencidos se rechazan.',
 			generatorTitle: 'Generador de incrustación de pago',
 			generatorP1:
-				'La página /generator genera un formulario HTML estático (sin JavaScript) cuya acción es la URL /link de este sitio. Los parámetros coinciden con la pasarela; use el origen de producción en el fragmento al publicar.',
+				'La página /generator genera un formulario HTML estático (sin JavaScript) cuya acción es la URL /link de este sitio. Los parámetros coinciden con la pasarela: network obligatorio; currency y chain opcionales (sin currency = activo nativo de esa red); use el origen de producción en el fragmento al publicar.',
 			apiTitle: 'API REST — /api/v1/…',
 			apiP1:
 				'Respuestas JSON. Se admite OPTIONS; las respuestas incluyen cabeceras CORS (p. ej. Access-Control-Allow-Origin: *) y X-APP-Version. Ajuste el segmento de versión si su despliegue usa otra ruta de API.',
@@ -347,10 +347,13 @@ const esPartial: DeepPartial<Translation> = {
 			addressBookDelete: 'Quitar',
 			addressBookEmpty: 'Aún no hay direcciones—elija proveedor, introduzca receptor y añada.',
 			fieldCurrency: 'Divisa',
+			fieldNetwork: 'Red',
+			fieldNetworkOtherOption: 'Otra…',
+			fieldNetworkCustomPlaceholder: 'Introduzca el ticker, p. ej. btc',
+			networkBackToPresets: 'Volver a la lista de redes',
 			sectionChain: 'Cadena',
 			fieldChainId: 'ID de cadena',
-			fieldChainIdHint:
-				'Id. de cadena opcional solo con dígitos decimales (p. ej. 137 para Polygon).',
+			fieldChainIdHint: 'Id. de cadena opcional solo con dígitos decimales.',
 			fieldAmount: 'Importe',
 			fieldDl: 'Plazo',
 			fieldDlHint:
@@ -376,7 +379,8 @@ const esPartial: DeepPartial<Translation> = {
 			fieldWhHintAfter: '.',
 			optionalLegend: 'Campos opcionales',
 			sectionAdvancedSettings: 'Ajustes avanzados',
-			requiredNote: 'Al menos una dirección de proveedor. La divisa es obligatoria.',
+			requiredNote:
+				'Al menos una dirección de proveedor. La red es obligatoria; la divisa es opcional (omítala para el activo nativo de esa red en la app de pago).',
 			snippetEmpty: 'Ejecute «Generar HTML» para obtener el código de incrustación.',
 			embedNote:
 				'El formulario envía a la URL /link de este sitio (URL absoluta desde la página donde genera). Sustituya el origen por su dominio de producción al publicar.',
@@ -389,8 +393,9 @@ const esPartial: DeepPartial<Translation> = {
 					'El receptor no puede contener una coma (una fila por proveedor).',
 				currencyRequired: 'La divisa es obligatoria.',
 				currencyInvalid: 'Código de divisa no válido.',
+				networkRequired: 'La red es obligatoria.',
 				amountInvalid: 'El importe debe ser un número decimal (p. ej. 3,14).',
-				chainInvalid: 'El id de cadena solo puede tener dígitos (p. ej. 137).',
+				chainInvalid: 'El id de cadena solo puede tener dígitos.',
 				rcInvalid: 'Patrón recurrente no válido (p. ej. y, m, 3d, 2w).',
 				orgTooLong: 'El nombre de la organización debe tener como máximo 25 caracteres.',
 				itemTooLong: 'El artículo debe tener como máximo 40 caracteres.',

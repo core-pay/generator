@@ -233,12 +233,12 @@ const skPartial: DeepPartial<Translation> = {
 			gatewayP1:
 				'Overí query parametre, rozparsuje address ako páry providerId:príjemca, vyrieši peňaženku pre zvoleného poskytovateľa (portal len ak je viac ako jeden pár), zlúči refId poskytovateľa ak je nastavené, doplní payment-id a odpovie HTTP 302 na platobnú URL s wallet= pre toho príjcu—nie address=.',
 			gatewayP2:
-				'Povinné: address (kompaktná kniha), currency (malými písmenami). portal (ID poskytovateľa) je povinný, ak address obsahuje viacerých poskytovateľov; voliteľný pri jedinom páre (ak je uvedený, musí sedieť). Voliteľné: lang, amount, dl, chain (ID reťazca v desiatkovej sústave), fiat, donate, rc, swap, org (≤25 znakov), item (≤40 znakov), wh, data, photo, item-photo. portal, address a wh sa neposielajú do platobnej aplikácie.',
+				'Povinné: address (kompaktná kniha), network (ID siete malými písmenami). portal (ID poskytovateľa) je povinný, ak address obsahuje viacerých poskytovateľov; voliteľný pri jedinom páre (ak je uvedený, musí sedieť). Voliteľné: lang, currency (malými písmenami; bez nej = natívne aktívum siete v platobnej aplikácii), amount, dl, chain (ID reťazca v desiatkovej sústave), fiat, donate, rc, swap, org (≤25 znakov), item (≤40 znakov), wh, data, photo, item-photo. portal, address a wh sa neposielajú do platobnej aplikácie.',
 			gatewayDl:
 				'dl: hodnoty ≤400 sa berú ako minúty od teraz; väčšie hodnoty sú Unix termíny (sekundy ak <1e12, inak milisekundy). Po uplynutí termínu sú zamietnuté.',
 			generatorTitle: 'Generátor platobného vloženia',
 			generatorP1:
-				'Stránka /generator vytvorí statický HTML formulár (bez JavaScriptu) s action na /link tejto lokality. Parametre ako pri bráne; pri nasadení do produkcie použite produkčný origin v úryvku.',
+				'Stránka /generator vytvorí statický HTML formulár (bez JavaScriptu) s action na /link tejto lokality. Parametre ako pri bráne: network je povinný; currency a chain sú voliteľné (bez currency = natívne aktívum siete); pri nasadení do produkcie použite produkčný origin v úryvku.',
 			apiTitle: 'REST API — /api/v1/…',
 			apiP1:
 				'JSON odpovede. Podporované OPTIONS; odpovede obsahujú CORS hlavičky (napr. Access-Control-Allow-Origin: *) a X-APP-Version. Upravte segment verzie, ak vaše nasadenie používa inú cestu API.',
@@ -352,10 +352,13 @@ const skPartial: DeepPartial<Translation> = {
 			addressBookDelete: 'Odstrániť',
 			addressBookEmpty: 'Zatiaľ žiadne adresy—vyberte poskytovateľa, zadajte príjemcu a pridajte.',
 			fieldCurrency: 'Mena',
-			sectionChain: 'Reťaz',
+			fieldNetwork: 'Sieť',
+			fieldNetworkOtherOption: 'Iné…',
+			fieldNetworkCustomPlaceholder: 'Zadajte ticker, napr. btc',
+			networkBackToPresets: 'Späť na zoznam sietí',
+			sectionChain: 'Reťazec',
 			fieldChainId: 'ID reťazca',
-			fieldChainIdHint:
-				'Voliteľné desiatkové ID reťazca (napr. 137 pre Polygon).',
+			fieldChainIdHint: 'Voliteľné desiatkové ID reťazca.',
 			fieldAmount: 'Suma',
 			fieldDl: 'Termín',
 			fieldDlHint:
@@ -381,7 +384,8 @@ const skPartial: DeepPartial<Translation> = {
 			fieldWhHintAfter: '.',
 			optionalLegend: 'Voliteľné polia',
 			sectionAdvancedSettings: 'Rozšírené nastavenia',
-			requiredNote: 'Aspoň jedna adresa poskytovateľa. Mena je povinná.',
+			requiredNote:
+				'Aspoň jedna adresa poskytovateľa. Sieť je povinná; mena je voliteľná (bez nej platobná aplikácia použije natívne aktívum siete).',
 			snippetEmpty: 'Spustite „Generovať HTML“ na vytvorenie kódu vloženia.',
 			embedNote:
 				'Formulár odosiela na /link tejto lokality (absolútna URL zo stránky, kde generujete). Pri nasadení nahraďte origin produkčnou doménou.',
@@ -394,8 +398,9 @@ const skPartial: DeepPartial<Translation> = {
 					'Príjemca nesmie obsahovať čiarku (jeden riadok na poskytovateľa).',
 				currencyRequired: 'Mena je povinná.',
 				currencyInvalid: 'Neplatný kód meny.',
+				networkRequired: 'Sieť je povinná.',
 				amountInvalid: 'Suma musí byť desatinné číslo (napr. 3,14).',
-				chainInvalid: 'ID reťazca len číslice (napr. 137).',
+				chainInvalid: 'ID reťazca len číslice.',
 				rcInvalid: 'Neplatný vzor opakovania (napr. y, m, 3d, 2w).',
 				orgTooLong: 'Názov organizácie najviac 25 znakov.',
 				itemTooLong: 'Položka najviac 40 znakov.',

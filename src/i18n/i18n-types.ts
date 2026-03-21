@@ -793,6 +793,22 @@ type RootTranslation = {
 			 */
 			fieldCurrency: string
 			/**
+			 * N​e​t​w​o​r​k
+			 */
+			fieldNetwork: string
+			/**
+			 * O​t​h​e​r​…
+			 */
+			fieldNetworkOtherOption: string
+			/**
+			 * E​n​t​e​r​ ​t​i​c​k​e​r​,​ ​e​.​g​.​ ​b​t​c
+			 */
+			fieldNetworkCustomPlaceholder: string
+			/**
+			 * B​a​c​k​ ​t​o​ ​n​e​t​w​o​r​k​ ​l​i​s​t
+			 */
+			networkBackToPresets: string
+			/**
 			 * C​h​a​i​n
 			 */
 			sectionChain: string
@@ -801,7 +817,7 @@ type RootTranslation = {
 			 */
 			fieldChainId: string
 			/**
-			 * O​p​t​i​o​n​a​l​ ​d​e​c​i​m​a​l​ ​c​h​a​i​n​ ​i​d​ ​(​e​.​g​.​ ​1​3​7​ ​f​o​r​ ​P​o​l​y​g​o​n​)​.
+			 * O​p​t​i​o​n​a​l​ ​d​e​c​i​m​a​l​ ​c​h​a​i​n​ ​i​d​.
 			 */
 			fieldChainIdHint: string
 			/**
@@ -897,7 +913,7 @@ type RootTranslation = {
 			 */
 			sectionAdvancedSettings: string
 			/**
-			 * A​d​d​ ​a​t​ ​l​e​a​s​t​ ​o​n​e​ ​p​r​o​v​i​d​e​r​ ​a​d​d​r​e​s​s​.​ ​C​u​r​r​e​n​c​y​ ​i​s​ ​r​e​q​u​i​r​e​d​.
+			 * A​d​d​ ​a​t​ ​l​e​a​s​t​ ​o​n​e​ ​p​r​o​v​i​d​e​r​ ​a​d​d​r​e​s​s​.​ ​N​e​t​w​o​r​k​ ​i​s​ ​r​e​q​u​i​r​e​d​;​ ​c​u​r​r​e​n​c​y​ ​i​s​ ​o​p​t​i​o​n​a​l​ ​(​o​m​i​t​ ​f​o​r​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​’​s​ ​n​a​t​i​v​e​ ​a​s​s​e​t​ ​o​n​ ​t​h​a​t​ ​n​e​t​w​o​r​k​)​.
 			 */
 			requiredNote: string
 			/**
@@ -938,11 +954,19 @@ type RootTranslation = {
 				 */
 				currencyInvalid: string
 				/**
+				 * N​e​t​w​o​r​k​ ​i​s​ ​r​e​q​u​i​r​e​d​.
+				 */
+				networkRequired: string
+				/**
+				 * I​n​v​a​l​i​d​ ​n​e​t​w​o​r​k​ ​i​d​ ​(​u​s​e​ ​l​o​w​e​r​c​a​s​e​ ​l​e​t​t​e​r​s​,​ ​d​i​g​i​t​s​,​ ​“​.​”​,​ ​“​_​”​,​ ​o​r​ ​“​-​”​)​.
+				 */
+				networkInvalid: string
+				/**
 				 * A​m​o​u​n​t​ ​m​u​s​t​ ​b​e​ ​a​ ​d​e​c​i​m​a​l​ ​n​u​m​b​e​r​ ​(​e​.​g​.​ ​3​.​1​4​)​.
 				 */
 				amountInvalid: string
 				/**
-				 * C​h​a​i​n​ ​i​d​ ​m​u​s​t​ ​b​e​ ​d​e​c​i​m​a​l​ ​d​i​g​i​t​s​ ​o​n​l​y​ ​(​e​.​g​.​ ​1​3​7​)​.
+				 * C​h​a​i​n​ ​i​d​ ​m​u​s​t​ ​b​e​ ​d​e​c​i​m​a​l​ ​d​i​g​i​t​s​ ​o​n​l​y​.
 				 */
 				chainInvalid: string
 				/**
@@ -1171,7 +1195,7 @@ type RootTranslation = {
 			 */
 			gatewayP1: string
 			/**
-			 * R​e​q​u​i​r​e​d​:​ ​a​d​d​r​e​s​s​ ​(​c​o​m​p​a​c​t​ ​b​o​o​k​)​,​ ​c​u​r​r​e​n​c​y​ ​(​l​o​w​e​r​c​a​s​e​d​)​.​ ​P​o​r​t​a​l​ ​(​p​r​o​v​i​d​e​r​ ​i​d​)​ ​i​s​ ​r​e​q​u​i​r​e​d​ ​w​h​e​n​ ​a​d​d​r​e​s​s​ ​l​i​s​t​s​ ​m​u​l​t​i​p​l​e​ ​p​r​o​v​i​d​e​r​s​;​ ​o​p​t​i​o​n​a​l​ ​w​h​e​n​ ​t​h​e​r​e​ ​i​s​ ​a​ ​s​i​n​g​l​e​ ​p​a​i​r​ ​(​m​u​s​t​ ​m​a​t​c​h​ ​i​f​ ​s​e​n​t​)​.​ ​O​p​t​i​o​n​a​l​:​ ​l​a​n​g​,​ ​a​m​o​u​n​t​,​ ​d​l​,​ ​c​h​a​i​n​ ​(​d​e​c​i​m​a​l​ ​c​h​a​i​n​ ​i​d​)​,​ ​f​i​a​t​,​ ​d​o​n​a​t​e​,​ ​r​c​,​ ​s​w​a​p​,​ ​o​r​g​ ​(​≤​2​5​ ​c​h​a​r​s​)​,​ ​i​t​e​m​ ​(​≤​4​0​ ​c​h​a​r​s​)​,​ ​w​h​,​ ​d​a​t​a​,​ ​p​h​o​t​o​,​ ​i​t​e​m​-​p​h​o​t​o​.​ ​p​o​r​t​a​l​,​ ​a​d​d​r​e​s​s​,​ ​a​n​d​ ​w​h​ ​a​r​e​ ​n​o​t​ ​f​o​r​w​a​r​d​e​d​ ​t​o​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​.
+			 * R​e​q​u​i​r​e​d​:​ ​a​d​d​r​e​s​s​ ​(​c​o​m​p​a​c​t​ ​b​o​o​k​)​,​ ​n​e​t​w​o​r​k​ ​(​l​o​w​e​r​c​a​s​e​d​ ​n​e​t​w​o​r​k​ ​i​d​)​.​ ​P​o​r​t​a​l​ ​(​p​r​o​v​i​d​e​r​ ​i​d​)​ ​i​s​ ​r​e​q​u​i​r​e​d​ ​w​h​e​n​ ​a​d​d​r​e​s​s​ ​l​i​s​t​s​ ​m​u​l​t​i​p​l​e​ ​p​r​o​v​i​d​e​r​s​;​ ​o​p​t​i​o​n​a​l​ ​w​h​e​n​ ​t​h​e​r​e​ ​i​s​ ​a​ ​s​i​n​g​l​e​ ​p​a​i​r​ ​(​m​u​s​t​ ​m​a​t​c​h​ ​i​f​ ​s​e​n​t​)​.​ ​O​p​t​i​o​n​a​l​:​ ​l​a​n​g​,​ ​c​u​r​r​e​n​c​y​ ​(​l​o​w​e​r​c​a​s​e​d​;​ ​o​m​i​t​ ​f​o​r​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​’​s​ ​n​a​t​i​v​e​ ​a​s​s​e​t​ ​o​n​ ​t​h​a​t​ ​n​e​t​w​o​r​k​)​,​ ​a​m​o​u​n​t​,​ ​d​l​,​ ​c​h​a​i​n​ ​(​d​e​c​i​m​a​l​ ​c​h​a​i​n​ ​i​d​)​,​ ​f​i​a​t​,​ ​d​o​n​a​t​e​,​ ​r​c​,​ ​s​w​a​p​,​ ​o​r​g​ ​(​≤​2​5​ ​c​h​a​r​s​)​,​ ​i​t​e​m​ ​(​≤​4​0​ ​c​h​a​r​s​)​,​ ​w​h​,​ ​d​a​t​a​,​ ​p​h​o​t​o​,​ ​i​t​e​m​-​p​h​o​t​o​.​ ​p​o​r​t​a​l​,​ ​a​d​d​r​e​s​s​,​ ​a​n​d​ ​w​h​ ​a​r​e​ ​n​o​t​ ​f​o​r​w​a​r​d​e​d​ ​t​o​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​.
 			 */
 			gatewayP2: string
 			/**
@@ -1183,7 +1207,7 @@ type RootTranslation = {
 			 */
 			generatorTitle: string
 			/**
-			 * T​h​e​ ​/​g​e​n​e​r​a​t​o​r​ ​p​a​g​e​ ​b​u​i​l​d​s​ ​a​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​f​o​r​m​ ​(​n​o​ ​J​a​v​a​S​c​r​i​p​t​)​ ​w​h​o​s​e​ ​a​c​t​i​o​n​ ​i​s​ ​t​h​i​s​ ​s​i​t​e​’​s​ ​/​l​i​n​k​ ​U​R​L​.​ ​P​a​r​a​m​e​t​e​r​s​ ​m​a​t​c​h​ ​t​h​e​ ​g​a​t​e​w​a​y​;​ ​u​s​e​ ​y​o​u​r​ ​p​r​o​d​u​c​t​i​o​n​ ​o​r​i​g​i​n​ ​i​n​ ​t​h​e​ ​s​n​i​p​p​e​t​ ​w​h​e​n​ ​g​o​i​n​g​ ​l​i​v​e​.
+			 * T​h​e​ ​/​g​e​n​e​r​a​t​o​r​ ​p​a​g​e​ ​b​u​i​l​d​s​ ​a​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​f​o​r​m​ ​(​n​o​ ​J​a​v​a​S​c​r​i​p​t​)​ ​w​h​o​s​e​ ​a​c​t​i​o​n​ ​i​s​ ​t​h​i​s​ ​s​i​t​e​’​s​ ​/​l​i​n​k​ ​U​R​L​.​ ​P​a​r​a​m​e​t​e​r​s​ ​m​a​t​c​h​ ​t​h​e​ ​g​a​t​e​w​a​y​:​ ​n​e​t​w​o​r​k​ ​i​s​ ​r​e​q​u​i​r​e​d​;​ ​c​u​r​r​e​n​c​y​ ​a​n​d​ ​c​h​a​i​n​ ​a​r​e​ ​o​p​t​i​o​n​a​l​ ​(​o​m​i​t​ ​c​u​r​r​e​n​c​y​ ​f​o​r​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​’​s​ ​n​a​t​i​v​e​ ​a​s​s​e​t​ ​o​n​ ​t​h​a​t​ ​n​e​t​w​o​r​k​)​;​ ​u​s​e​ ​y​o​u​r​ ​p​r​o​d​u​c​t​i​o​n​ ​o​r​i​g​i​n​ ​i​n​ ​t​h​e​ ​s​n​i​p​p​e​t​ ​w​h​e​n​ ​g​o​i​n​g​ ​l​i​v​e​.
 			 */
 			generatorP1: string
 			/**
@@ -2068,6 +2092,22 @@ export type TranslationFunctions = {
 			 */
 			fieldCurrency: () => LocalizedString
 			/**
+			 * Network
+			 */
+			fieldNetwork: () => LocalizedString
+			/**
+			 * Other…
+			 */
+			fieldNetworkOtherOption: () => LocalizedString
+			/**
+			 * Enter ticker, e.g. btc
+			 */
+			fieldNetworkCustomPlaceholder: () => LocalizedString
+			/**
+			 * Back to network list
+			 */
+			networkBackToPresets: () => LocalizedString
+			/**
 			 * Chain
 			 */
 			sectionChain: () => LocalizedString
@@ -2076,7 +2116,7 @@ export type TranslationFunctions = {
 			 */
 			fieldChainId: () => LocalizedString
 			/**
-			 * Optional decimal chain id (e.g. 137 for Polygon).
+			 * Optional decimal chain id.
 			 */
 			fieldChainIdHint: () => LocalizedString
 			/**
@@ -2172,7 +2212,7 @@ export type TranslationFunctions = {
 			 */
 			sectionAdvancedSettings: () => LocalizedString
 			/**
-			 * Add at least one provider address. Currency is required.
+			 * Add at least one provider address. Network is required; currency is optional (omit for the payment app’s native asset on that network).
 			 */
 			requiredNote: () => LocalizedString
 			/**
@@ -2213,11 +2253,19 @@ export type TranslationFunctions = {
 				 */
 				currencyInvalid: () => LocalizedString
 				/**
+				 * Network is required.
+				 */
+				networkRequired: () => LocalizedString
+				/**
+				 * Invalid network id (use lowercase letters, digits, “.”, “_”, or “-”).
+				 */
+				networkInvalid: () => LocalizedString
+				/**
 				 * Amount must be a decimal number (e.g. 3.14).
 				 */
 				amountInvalid: () => LocalizedString
 				/**
-				 * Chain id must be decimal digits only (e.g. 137).
+				 * Chain id must be decimal digits only.
 				 */
 				chainInvalid: () => LocalizedString
 				/**
@@ -2444,7 +2492,7 @@ export type TranslationFunctions = {
 			 */
 			gatewayP1: () => LocalizedString
 			/**
-			 * Required: address (compact book), currency (lowercased). Portal (provider id) is required when address lists multiple providers; optional when there is a single pair (must match if sent). Optional: lang, amount, dl, chain (decimal chain id), fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh, data, photo, item-photo. portal, address, and wh are not forwarded to the payment app.
+			 * Required: address (compact book), network (lowercased network id). Portal (provider id) is required when address lists multiple providers; optional when there is a single pair (must match if sent). Optional: lang, currency (lowercased; omit for the payment app’s native asset on that network), amount, dl, chain (decimal chain id), fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh, data, photo, item-photo. portal, address, and wh are not forwarded to the payment app.
 			 */
 			gatewayP2: () => LocalizedString
 			/**
@@ -2456,7 +2504,7 @@ export type TranslationFunctions = {
 			 */
 			generatorTitle: () => LocalizedString
 			/**
-			 * The /generator page builds a static HTML form (no JavaScript) whose action is this site’s /link URL. Parameters match the gateway; use your production origin in the snippet when going live.
+			 * The /generator page builds a static HTML form (no JavaScript) whose action is this site’s /link URL. Parameters match the gateway: network is required; currency and chain are optional (omit currency for the payment app’s native asset on that network); use your production origin in the snippet when going live.
 			 */
 			generatorP1: () => LocalizedString
 			/**

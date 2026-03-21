@@ -14,7 +14,8 @@ export function escapeHtmlText(s: string): string {
 
 export type LinkEmbedFieldValues = {
 	address: string;
-	currency: string;
+	/** Omitted when unset; payment app uses native asset for the network. */
+	currency?: string;
 	/**
 	 * Optional UI locale for `/link` and the payment app redirect. Omit when English: `/link` defaults to `en`
 	 * (same as `resolveLinkLangParam` when `lang` is missing).
@@ -24,6 +25,8 @@ export type LinkEmbedFieldValues = {
 	dl?: string;
 	/** EVM-style chain id (decimal digits); forwarded to the payment app when set. */
 	chain?: string;
+	/** Network identifier (e.g. xcb, eth); required on `/link`. */
+	network: string;
 	fiat?: string;
 	donate?: boolean;
 	rc?: string;
@@ -65,14 +68,19 @@ export function buildLinkEmbedFormHtml(opts: {
 
 	const hidden: string[] = [];
 	const add = (name: string, value: string) => {
-		hidden.push(`<input type="hidden" name="${escapeHtmlAttr(name)}" value="${escapeHtmlAttr(value)}" />`);
+		const idSlug = name.replace(/[^a-zA-Z0-9_-]/g, '-');
+		hidden.push(
+			`<input type="hidden" id="cp-embed-${escapeHtmlAttr(idSlug)}" name="${escapeHtmlAttr(name)}" value="${escapeHtmlAttr(value)}" />`
+		);
 	};
 
 	add('address', fields.address);
-	add('currency', fields.currency);
+	const cur = fields.currency?.trim();
+	if (cur) add('currency', cur);
 	if (fields.lang?.trim()) add('lang', fields.lang.trim());
 	if (fields.amount) add('amount', fields.amount);
 	if (fields.dl) add('dl', fields.dl);
+	add('network', fields.network);
 	if (fields.chain) add('chain', fields.chain);
 	if (fields.fiat) add('fiat', fields.fiat);
 	if (fields.donate) add('donate', '1');
@@ -96,7 +104,7 @@ export function buildLinkEmbedFormHtml(opts: {
 		plist.length > 1
 			? `<span class="cp-embed-paylabel">${escapeHtmlText(labels.paymentVia)}</span>
                     <div class="cp-embed-select-wrap">
-                        <select class="cp-embed-select" name="portal" required aria-label="${escapeHtmlAttr(labels.paymentVia)}">${options}</select>
+                        <select id="cp-embed-portal" class="cp-embed-select" name="portal" required aria-label="${escapeHtmlAttr(labels.paymentVia)}">${options}</select>
                     </div>`
 			: `<span class="cp-embed-paylabel">${escapeHtmlText(labels.paymentVia)} ${escapeHtmlText(plist[0]!.title)}</span>`;
 
@@ -131,7 +139,7 @@ export function buildLinkEmbedFormHtml(opts: {
                 </div>
             </div>
         </div>
-        <button class="cp-embed-submit" type="submit">${escapeHtmlText(labels.buttonLabel)}</button>
+        <button id="cp-embed-submit" class="cp-embed-submit" type="submit">${escapeHtmlText(labels.buttonLabel)}</button>
     </div>
 </form>
 </div>`;

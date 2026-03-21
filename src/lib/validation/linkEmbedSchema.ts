@@ -77,9 +77,14 @@ export function createLinkEmbedFormSchema(m: LinkEmbedValidationMessages) {
 			currency: z
 				.string()
 				.trim()
-				.min(1, m.currencyRequired)
-				.transform((s) => s.toLowerCase())
-				.refine((s) => /^[a-z0-9._-]+$/.test(s), m.currencyInvalid),
+				.refine((s) => s === '' || /^[a-z0-9._-]+$/i.test(s), m.currencyInvalid)
+				.transform((s) => (s === '' ? undefined : s.toLowerCase())),
+			network: z
+				.string()
+				.trim()
+				.min(1, m.networkRequired)
+				.refine((s) => /^[a-z0-9._-]+$/i.test(s), m.networkInvalid)
+				.transform((s) => s.toLowerCase()),
 			amount: z
 				.string()
 				.trim()
