@@ -10,9 +10,11 @@
 	import { getLLForLocale, LL, pathWithLocale, t, type LLType } from '$lib/helpers/i18n';
 	import { formatPaymentEmbedButtonLabel } from '$lib/helpers/paymentButtonLabel';
 	import { getSiteConfig } from '$lib/helpers/siteConfig';
+	import { LINK_ADDRESS_BOOK_COMPACT_MAX_LENGTH } from '$lib/helpers/linkAddressBookFormat';
 	import {
 		composeRcValue,
-		linkEmbedFormSchema,
+		createLinkEmbedFormSchema,
+		LINK_DATA_JSON_MAX_LENGTH,
 		type RcPeriodKey
 	} from '$lib/validation/linkEmbedSchema';
 
@@ -41,17 +43,54 @@
 	let photo = '';
 	let itemPhoto = '';
 	let wh = '';
-	let networkId = '';
+	let chainId = '';
 
 	let fieldErrors: Record<string, string[]> = {};
 	let formError = '';
-	let networkOpen = false;
+	let chainOpen = false;
 	let advancedOpen = false;
 	let snippet = '';
 	let previewPortal = '';
 	let embedLang = data.defaultEmbedLang;
 	let embedPreviewLL: LLType = get(LL) as LLType;
 	let embedPreviewSeq = 0;
+
+	function buildLinkEmbedValidationMessages(ll: LLType) {
+		return {
+			addressBookMin: t('content.generatorPage.validation.addressBookMin', ll),
+			providerRequired: t('content.generatorPage.validation.providerRequired', ll),
+			providerIdNoColon: t('content.generatorPage.validation.providerIdNoColon', ll),
+			receiverRequired: t('content.generatorPage.validation.receiverRequired', ll),
+			receiverNoComma: t('content.generatorPage.validation.receiverNoComma', ll),
+			currencyRequired: t('content.generatorPage.validation.currencyRequired', ll),
+			currencyInvalid: t('content.generatorPage.validation.currencyInvalid', ll),
+			amountInvalid: t('content.generatorPage.validation.amountInvalid', ll),
+			chainInvalid: t('content.generatorPage.validation.chainInvalid', ll),
+			rcInvalid: t('content.generatorPage.validation.rcInvalid', ll),
+			orgTooLong: t('content.generatorPage.validation.orgTooLong', ll),
+			itemTooLong: t('content.generatorPage.validation.itemTooLong', ll),
+			dlInvalid: t('content.generatorPage.validation.dlInvalid', ll),
+			dlPast: t('content.generatorPage.validation.dlPast', ll),
+			dataJsonInvalid: t('content.generatorPage.validation.dataJsonInvalid', ll),
+			dataJsonNotObject: t('content.generatorPage.validation.dataJsonNotObject', ll),
+			dataJsonTooLong: t('content.generatorPage.validation.dataJsonTooLong', ll, {
+				max: String(LINK_DATA_JSON_MAX_LENGTH)
+			}),
+			photoUrlScheme: t('content.generatorPage.validation.photoUrlScheme', ll),
+			photoUrlInvalid: t('content.generatorPage.validation.photoUrlInvalid', ll),
+			itemPhotoUrlScheme: t('content.generatorPage.validation.itemPhotoUrlScheme', ll),
+			itemPhotoUrlInvalid: t('content.generatorPage.validation.itemPhotoUrlInvalid', ll),
+			webhookUrlScheme: t('content.generatorPage.validation.webhookUrlScheme', ll),
+			webhookUrlInvalid: t('content.generatorPage.validation.webhookUrlInvalid', ll),
+			addressBookTooLong: t('content.generatorPage.validation.addressBookTooLong', ll, {
+				max: String(LINK_ADDRESS_BOOK_COMPACT_MAX_LENGTH)
+			}),
+			providerUnknown: t('content.generatorPage.validation.providerUnknown', ll),
+			providerDuplicate: t('content.generatorPage.validation.providerDuplicate', ll)
+		};
+	}
+
+	$: linkEmbedSchema = createLinkEmbedFormSchema(buildLinkEmbedValidationMessages($LL));
 
 	function resolveEmbedLangCode(): string {
 		const allowedCodes = data.localeOptions.map((o) => o.code);
@@ -150,7 +189,7 @@
 			fiat,
 			donate,
 			rc: composeRcValue(rcCount, rcPeriod),
-			network: networkId,
+			chain: chainId,
 			swap,
 			org,
 			item,
@@ -182,7 +221,7 @@
 			return;
 		}
 
-		const r = linkEmbedFormSchema.safeParse(collectPayload());
+		const r = linkEmbedSchema.safeParse(collectPayload());
 		if (!r.success) {
 			fieldErrors = issuesToFieldErrors(r.error.issues);
 			return;
@@ -210,7 +249,7 @@
 				fiat: d.fiat,
 				donate: d.donate,
 				rc: d.rc,
-				network: d.network,
+				chain: d.chain,
 				swap: d.swap,
 				org: d.org,
 				item: d.item,
@@ -446,51 +485,51 @@
 					<div>
 						<button
 							type="button"
-							id="gen-network-toggle"
+							id="gen-chain-toggle"
 							class="flex w-full items-center justify-between gap-2 rounded-md px-0.5 py-1 text-left text-xs font-medium text-gray-700 hover:bg-slate-50 dark:text-gray-300 dark:hover:bg-slate-800/60"
-							aria-expanded={networkOpen}
-							aria-controls="gen-network-panel"
-							onclick={() => (networkOpen = !networkOpen)}
+							aria-expanded={chainOpen}
+							aria-controls="gen-chain-panel"
+							onclick={() => (chainOpen = !chainOpen)}
 						>
-							<span>{t('content.generatorPage.sectionNetwork', $LL)}</span>
-							{#if networkOpen}
+							<span>{t('content.generatorPage.sectionChain', $LL)}</span>
+							{#if chainOpen}
 								<ChevronUp class="size-3.5 shrink-0 opacity-60" aria-hidden="true" />
 							{:else}
 								<ChevronDown class="size-3.5 shrink-0 opacity-60" aria-hidden="true" />
 							{/if}
 						</button>
-						{#if networkOpen}
+						{#if chainOpen}
 							<div
-								id="gen-network-panel"
+								id="gen-chain-panel"
 								class="mt-1.5 space-y-1"
 								role="region"
-								aria-labelledby="gen-network-toggle"
+								aria-labelledby="gen-chain-toggle"
 							>
-								<label for="gen-network-id" class="block text-xs text-gray-600 dark:text-gray-400"
-									>{t('content.generatorPage.fieldNetworkId', $LL)}</label
+								<label for="gen-chain-id" class="block text-xs text-gray-600 dark:text-gray-400"
+									>{t('content.generatorPage.fieldChainId', $LL)}</label
 								>
 								<input
-									id="gen-network-id"
-									bind:value={networkId}
+									id="gen-chain-id"
+									bind:value={chainId}
 									type="text"
 									inputmode="numeric"
 									pattern="[0-9]*"
 									autocomplete="off"
 									placeholder="137"
-									aria-describedby={err('network')
-										? 'gen-network-id-hint gen-network-id-err'
-										: 'gen-network-id-hint'}
+									aria-describedby={err('chain')
+										? 'gen-chain-id-hint gen-chain-id-err'
+										: 'gen-chain-id-hint'}
 									class="mt-0.5 w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm text-gray-900 outline-none focus:border-indigo-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
 								/>
 								<p
-									id="gen-network-id-hint"
+									id="gen-chain-id-hint"
 									class="mt-1 text-[11px] leading-snug text-gray-500 dark:text-gray-500"
 								>
-									{t('content.generatorPage.fieldNetworkIdHint', $LL)}
+									{t('content.generatorPage.fieldChainIdHint', $LL)}
 								</p>
-								{#if err('network')}
-									<p id="gen-network-id-err" class="mt-0.5 text-xs text-red-600 dark:text-red-400">
-										{err('network')}
+								{#if err('chain')}
+									<p id="gen-chain-id-err" class="mt-0.5 text-xs text-red-600 dark:text-red-400">
+										{err('chain')}
 									</p>
 								{/if}
 							</div>

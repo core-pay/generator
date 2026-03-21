@@ -122,7 +122,7 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 	let photo: string | null = null;
 	let itemPhoto: string | null = null;
 	let wh: string | null = null;
-	let network: string | null = null;
+	let chain: string | null = null;
 	const langForward = resolveLinkLangParam(sp.get('lang'));
 
 	try {
@@ -150,12 +150,12 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 		}
 		dlForward = dlParsed.forward;
 
-		const networkRaw = sp.get('network')?.trim();
-		if (networkRaw) {
-			if (!/^[0-9]+$/.test(networkRaw)) {
-				throw new Error('Invalid network id (decimal digits only, e.g. 137).');
+		const chainRaw = sp.get('chain')?.trim() || sp.get('network')?.trim();
+		if (chainRaw) {
+			if (!/^[0-9]+$/.test(chainRaw)) {
+				throw new Error('Invalid chain id (decimal digits only, e.g. 137).');
 			}
-			network = networkRaw;
+			chain = chainRaw;
 		}
 
 		const fiatRaw = sp.get('fiat')?.trim();
@@ -231,7 +231,7 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 	if (amount) out.searchParams.set('amount', amount);
 	if (dlForward) out.searchParams.set('dl', dlForward);
 	if (fiat) out.searchParams.set('fiat', fiat);
-	if (network) out.searchParams.set('network', network);
+	if (chain) out.searchParams.set('chain', chain);
 	if (donate) out.searchParams.set('donate', donate);
 	if (rc) out.searchParams.set('rc', rc);
 	if (swap) out.searchParams.set('swap', swap);
