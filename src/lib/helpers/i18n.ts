@@ -257,13 +257,15 @@ export const applyLocale = async (localeToApply: string) => {
 	}
 };
 
-// preload a locale dictionary into memory (used by layout load)
+// preload locale + sync $LL (layout load). Needed for SSR so <svelte:head> {t(..., $LL)} resolves for link previews.
 export const loadLocaleAsync = async (localeToLoad: string) => {
 	if (!config?.enabled) return;
 	try {
 		const util = await import('../../i18n/i18n-util');
 		const utilAsync = await import('../../i18n/i18n-util.async');
-		if (util.isLocale(localeToLoad)) await utilAsync.loadLocaleAsync(localeToLoad);
+		if (!util.isLocale(localeToLoad)) return;
+		await utilAsync.loadLocaleAsync(localeToLoad);
+		LL.set(util.i18nObject(localeToLoad) as TranslationFunctions);
 	} catch {
 		// typesafe-i18n or i18n folder not present
 	}
