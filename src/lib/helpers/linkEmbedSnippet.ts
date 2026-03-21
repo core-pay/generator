@@ -43,7 +43,7 @@ export type LinkEmbedSnippetLabels = {
 
 /**
  * Static HTML+CSS embed: **GET** form to `linkAction` (this site’s `/link`). No JavaScript.
- * Visible control: `<select name="portal">` in **`portalOptions` order**; first option is preselected.
+ * Visible control: if more than one **`portalOptions`** entry, a `<select name="portal">` in that order (first preselected, required). With a single provider, no portal control (gateway infers the wallet from `address` alone).
  */
 export function buildLinkEmbedFormHtml(opts: {
 	/** Absolute URL to `GET /link` on the CorePay site (e.g. production origin). */
@@ -56,6 +56,10 @@ export function buildLinkEmbedFormHtml(opts: {
 }): string {
 	const { linkAction, portalOptions: plist, fields, labels, logoUrl = 'https://corecdn.info/mark/64/corepay.svg' } =
 		opts;
+
+	if (plist.length === 0) {
+		throw new Error('buildLinkEmbedFormHtml: portalOptions must not be empty');
+	}
 
 	const hidden: string[] = [];
 	const add = (name: string, value: string) => {
@@ -85,6 +89,14 @@ export function buildLinkEmbedFormHtml(opts: {
 		)
 		.join('');
 
+	const payViaInner =
+		plist.length > 1
+			? `<span class="cp-embed-paylabel">${escapeHtmlText(labels.paymentVia)}</span>
+                    <div class="cp-embed-select-wrap">
+                        <select class="cp-embed-select" name="portal" required aria-label="${escapeHtmlAttr(labels.paymentVia)}">${options}</select>
+                    </div>`
+			: `<span class="cp-embed-paylabel">${escapeHtmlText(labels.paymentVia)} ${escapeHtmlText(plist[0]!.title)}</span>`;
+
 	const hiddenBlock = hidden.join('\n    ');
 
 	return `<div class="cp-embed-root">
@@ -112,10 +124,7 @@ export function buildLinkEmbedFormHtml(opts: {
             <div style="flex:1;min-width:0">
                 <div class="cp-embed-brand">${escapeHtmlText(labels.brandName)}</div>
                 <div class="cp-embed-payline">
-                    <span class="cp-embed-paylabel">${escapeHtmlText(labels.paymentVia)}</span>
-                    <div class="cp-embed-select-wrap">
-                        <select class="cp-embed-select" name="portal" required aria-label="${escapeHtmlAttr(labels.paymentVia)}">${options}</select>
-                    </div>
+                    ${payViaInner}
                 </div>
             </div>
         </div>

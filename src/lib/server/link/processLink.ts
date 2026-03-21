@@ -4,7 +4,7 @@ import { parseAddressBookCompact } from '$lib/helpers/linkAddressBookFormat';
 import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
 import { providerInactiveReason } from '$lib/helpers/providerStatus';
 import { LINK_DATA_JSON_MAX_LENGTH } from '$lib/validation/linkEmbedSchema';
-import { providers } from '$data/providers';
+import { providers, type Provider } from '$data/providers';
 import { linkGatewayErrorResponse } from './htmlError';
 import { buildWebhookBody, signLinkWebhookBody } from './webhookPayload';
 import { deliverWebhookWithRetries } from './webhookDeliver';
@@ -55,14 +55,46 @@ function resolveLinkLangParam(raw: string | null): string {
 	return hit ?? 'en';
 }
 
-/** `address` is `providerId:receiver` entries separated by commas; the segment for `portal` is forwarded. */
-function resolveAddressForPortal(addrRaw: string, portal: string): string {
+/**
+ * `address` is `providerId:receiver` entries separated by commas.
+ * Single entry: that provider’s wallet is used; `portal` may be omitted (if present, it must match).
+ * Multiple entries: `portal` is required to choose which wallet to send.
+ */
+function resolveWalletAndProvider(addrRaw: string, portalParam: string | null): { wallet: string; provider: Provider } {
 	const book = parseAddressBookCompact(addrRaw);
-	const rec = book[portal];
-	if (typeof rec !== 'string' || !rec.trim()) {
+	const ids = Object.keys(book);
+
+	if (ids.length === 1) {
+		const onlyId = ids[0]!;
+		const pTrim = portalParam?.trim();
+		if (pTrim && pTrim !== onlyId) {
+			throw new Error(
+				`This link lists only one provider (“${onlyId}”). Omit the portal parameter or set portal to “${onlyId}”.`
+			);
+		}
+		const wallet = book[onlyId]!.trim();
+		const provider = providers.find((pr) => pr.id === onlyId);
+		if (!provider) {
+			throw new Error(`No provider registered for “${onlyId}”.`);
+		}
+		return { wallet, provider };
+	}
+
+	const portal = portalParam?.trim();
+	if (!portal) {
+		throw new Error(
+			'Missing required parameter: portal (provider id). It is required when the address lists more than one provider.'
+		);
+	}
+	const w = book[portal];
+	if (typeof w !== 'string' || !w.trim()) {
 		throw new Error(`No receiving address is defined for provider “${portal}”.`);
 	}
-	return rec.trim();
+	const provider = providers.find((pr) => pr.id === portal);
+	if (!provider) {
+		throw new Error(`No provider registered for “${portal}”.`);
+	}
+	return { wallet: w.trim(), provider };
 }
 
 function validateRc(rc: string | null): string | null {
@@ -75,25 +107,8 @@ function validateRc(rc: string | null): string | null {
 export async function processLinkGet(event: RequestEvent): Promise<Response> {
 	const sp = event.url.searchParams;
 
-	const portal = sp.get('portal')?.trim();
-	if (!portal) {
-		return linkGatewayErrorResponse('Invalid link', 'Missing required parameter: portal (provider id).');
-	}
-
-	const provider = providers.find((p) => p.id === portal);
-	if (!provider) {
-		return linkGatewayErrorResponse('Unknown provider', `No provider registered for “${portal}”.`);
-	}
-
-	const inactive = providerInactiveReason(provider);
-	if (inactive === 'suspended') {
-		return linkGatewayErrorResponse('Provider unavailable', 'This provider is suspended.');
-	}
-	if (inactive === 'expired') {
-		return linkGatewayErrorResponse('Provider unavailable', 'This provider listing has expired.');
-	}
-
-	let address: string;
+	let provider: Provider;
+	let wallet: string;
 	let currency: string;
 	let amount: string | null = null;
 	let dlForward: string | null = null;
@@ -112,7 +127,9 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 	try {
 		const addrRaw = sp.get('address')?.trim();
 		if (!addrRaw) throw new Error('Missing required parameter: address.');
-		address = resolveAddressForPortal(addrRaw, portal);
+		const resolved = resolveWalletAndProvider(addrRaw, sp.get('portal'));
+		provider = resolved.provider;
+		wallet = resolved.wallet;
 
 		const cur = sp.get('currency')?.trim();
 		if (!cur) throw new Error('Missing required parameter: currency.');
@@ -183,6 +200,14 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 		return linkGatewayErrorResponse('Invalid link', msg);
 	}
 
+	const inactive = providerInactiveReason(provider);
+	if (inactive === 'suspended') {
+		return linkGatewayErrorResponse('Provider unavailable', 'This provider is suspended.');
+	}
+	if (inactive === 'expired') {
+		return linkGatewayErrorResponse('Provider unavailable', 'This provider listing has expired.');
+	}
+
 	const targetBase = provider.paymentUrl?.trim() || provider.url.trim();
 	let out: URL;
 	try {
@@ -191,7 +216,7 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 		return linkGatewayErrorResponse('Configuration error', 'Provider payment URL is invalid.');
 	}
 
-	out.searchParams.set('address', address);
+	out.searchParams.set('wallet', wallet);
 	out.searchParams.set('currency', currency);
 	out.searchParams.set('lang', langForward);
 	if (amount) out.searchParams.set('amount', amount);

@@ -97,6 +97,20 @@ const zhCNPartial: DeepPartial<Translation> = {
 	},
 
 	content: {
+		homePage: {
+			topicGatewayBody:
+				'GET /link 会解析地址簿（providerId:收款方 成对出现）。只有一对时 portal 可选；多对时由 portal 选择提供商。重定向仅通过 wallet= 带上该收款方及货币等字段，不会带上整本原始地址簿。',
+			topicGeneratorBody:
+				'生成向本站 /link 发起 GET 的纯 HTML+CSS 表单（无 JavaScript），字段与网关一致。多行收款地址会带提供商选择器；单行则不带。',
+			multiProviderBody:
+				'原生支持多个支付提供商。用户通过下拉选择支付渠道——在可分享的 /link 链接、生成器输出的静态 HTML 嵌入，或通过提供商 API 在您自己的结账流程中。每一行将提供商与收款钱包或客户 ID 绑定，以保持重定向、引荐与 Webhook 一致。'
+		},
+		infoPage: {
+			gatewayP1:
+				'校验查询参数，将 address 解析为 providerId:收款方 对，解析所选提供商对应的钱包（仅当有多对时才必须提供 portal），合并提供商 refId，追加 payment-id，并以 HTTP 302 跳转到支付 URL，且带上 wallet=（该收款方）—而非 address=。',
+			gatewayP2:
+				'必填：address（紧凑地址簿）、currency（小写）。portal（提供商 ID）在 address 列出多个提供商时必填；仅一对时可选（若传入则必须匹配）。可选：lang、amount、dl、fiat、donate、rc、swap、org（≤25 字符）、item（≤40 字符）、wh、data、photo、item-photo。portal、address、wh 不会转发给支付应用。'
+		},
 		providersPage: {
 			metaTitle: '提供商 — CorePay',
 			metaDescription: 'CorePay 支持的全部提供商与集成。',
@@ -120,6 +134,11 @@ const zhCNPartial: DeepPartial<Translation> = {
 			metaDescription: '获取 CorePay 帮助—向 AI 提问或通过邮件提交支持请求。'
 		},
 		generatorPage: {
+			metaDescription:
+				'构建提交到 CorePay /link 的静态 HTML 支付表单，支持按提供商填写收款地址；列出多个提供商时可带提供商选择器。',
+			lead: '参数与 /link 网关相同。至少添加一行提供商收款地址，然后生成纯 HTML+CSS 片段（无 JavaScript）。多行时按列表顺序出现提供商下拉框；单行则不含 portal 字段。复制到您的站点即可。',
+			fieldAddressHint:
+				'每一行将活跃提供商与收款钱包或客户 ID 关联。多提供商时行顺序决定下拉顺序与默认值；单行嵌入无需 portal。',
 			paymentVia: '支付渠道',
 			buttonPayment: '支付',
 			buttonDonation: '捐赠',

@@ -138,6 +138,20 @@ const jaPartial: DeepPartial<Translation> = {
 	},
 
 	content: {
+		homePage: {
+			topicGatewayBody:
+				'GET /link はアドレス帳（providerId:受取人のペア）を解釈します。ペアが1つなら portal は任意、複数なら portal でプロバイダーを選びます。リダイレクトでは wallet= にその受取人と通貨などだけを付け、生のアドレス帳全体は送りません。',
+			topicGeneratorBody:
+				'当サイトの /link へ GET するプレーンな HTML+CSS フォーム（JavaScript なし）を生成します。ゲートウェイと同じフィールドです。受取アドレス行が複数あるとプロバイダー選択が付き、1行だけなら付きません。',
+			multiProviderBody:
+				'複数の決済プロバイダーをネイティブにサポートします。ユーザーはドロップダウンで支払い先を選べます—共有可能な /link URL、ジェネレーターの静的 HTML 埋め込み、またはプロバイダー API を使った独自チェックアウトで。各行がプロバイダーと受取ウォレットまたはクライアント ID を結び付け、リダイレクト・紹介・ウェブフックの一貫性を保ちます。'
+		},
+		infoPage: {
+			gatewayP1:
+				'クエリパラメータを検証し、address を providerId:受取人のペアとして解析し、選択したプロバイダーのウォレットを解決します（ペアが複数あるときだけ portal が必須）。プロバイダーの refId をマージし payment-id を付け、HTTP 302 で決済 URL に wallet=（その受取人）を付けて応答します—address= ではありません。',
+			gatewayP2:
+				'必須: address（コンパクトな帳）、currency（小文字）。portal（プロバイダー ID）は address に複数プロバイダーがあるとき必須、1ペアだけのときは任意（送る場合は一致必須）。任意: lang, amount, dl, fiat, donate, rc, swap, org（25文字以下）, item（40文字以下）, wh, data, photo, item-photo。portal・address・wh は決済アプリへ転送されません。'
+		},
 		providersPage: {
 			metaTitle: 'プロバイダー — CorePay',
 			metaDescription: 'CorePay がサポートするプロバイダーと連携一覧です。',
@@ -163,13 +177,16 @@ const jaPartial: DeepPartial<Translation> = {
 				'CorePay のサポート—AI に質問するか、メールでお問い合わせください。'
 		},
 		generatorPage: {
+			metaDescription:
+				'プロバイダー別の受取アドレスと、複数登録時のみのプロバイダー選択付きで、CorePay /link に送る静的 HTML 決済フォームを作成します。',
+			lead: '/link ゲートウェイと同じパラメータです。プロバイダーごとの受取を1行以上追加し、プレーンな HTML+CSS スニペット（JavaScript なし）を生成します。複数行では一覧順のプロバイダードロップダウンが付き、1行では portal フィールドは出ません。サイトに貼り付けてください。',
 			paymentVia: '支払い先',
 			buttonPayment: '支払う',
 			buttonDonation: '寄付する',
 			buttonPayWithReceiving: '{currency}で受け取り',
 			fieldAddress: '受取アドレス',
 			fieldAddressHint:
-				'各行で有効なプロバイダーと、そのプロバイダーに登録済みの受取ウォレットまたはクライアント ID を紐づけます。行の並びが埋め込みのデフォルトとドロップダウン順になります。',
+				'各行で有効なプロバイダーと受取ウォレットまたはクライアント ID を紐づけます。複数プロバイダー時は行の並びがドロップダウン順とデフォルトになります。1行だけのときは埋め込みに portal は不要です。',
 			addressBookPickProvider: 'プロバイダー',
 			addressBookReceiverPlaceholder: 'ウォレットまたはクライアント ID',
 			addressBookReceiverColumn: '受取ウォレット / ID',

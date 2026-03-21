@@ -1,11 +1,12 @@
 import { browser } from '$app/environment';
 import { get, writable } from 'svelte/store';
+import type { TranslationFunctions } from '../../i18n/i18n-types';
 import { getStoredLocale, setStoredLocale } from '$lib/helpers/storageKeys';
 import { getSiteConfig } from '$lib/helpers/siteConfig';
 
 const config = getSiteConfig()?.language;
 
-/** Recursive type for LL: nested objects and/or functions returning string. Used when i18n-types (TranslationFunctions) is not available. */
+/** Recursive fallback when typesafe-i18n is off or dict is plain. Prefer {@link TranslationFunctions} for loaded locales. */
 export type LLType = { [key: string]: LLType | ((...args: any[]) => string) };
 
 // -----------------------------
@@ -26,7 +27,7 @@ function createKeyProxy(prefix = ''): unknown {
 }
 
 export const locale = writable<string>('en');
-export const LL = writable<LLType>(createKeyProxy() as LLType);
+export const LL = writable<TranslationFunctions>(createKeyProxy() as unknown as TranslationFunctions);
 
 /** When language enabled: updates locale store. When disabled: no-op. When enabled, LL store is set in applyLocale after loading typesafe-i18n. */
 function setLocaleDefault(l: string): void {
@@ -249,7 +250,7 @@ export const applyLocale = async (localeToApply: string) => {
 		const utilAsync = await import('../../i18n/i18n-util.async');
 		if (util.isLocale(localeToApply)) {
 			await utilAsync.loadLocaleAsync(localeToApply);
-			LL.set(util.i18nObject(localeToApply) as unknown as LLType);
+			LL.set(util.i18nObject(localeToApply) as TranslationFunctions);
 		}
 	} catch {
 		// typesafe-i18n or i18n folder not present; LL stays as proxy, t() returns keys
@@ -274,9 +275,9 @@ export const loadLocaleAsync = async (localeToLoad: string) => {
  * `key in object` traversal in {@link t}, so keys would render literally otherwise.
  * Unknown codes fall back to `baseLocale`. When language is disabled, returns the current `$LL` store value.
  */
-export async function getLLForLocale(localeToApply: string): Promise<LLType> {
+export async function getLLForLocale(localeToApply: string): Promise<TranslationFunctions | LLType> {
 	if (!config?.enabled) {
-		return get(LL) as LLType;
+		return get(LL) as TranslationFunctions;
 	}
 	try {
 		const util = await import('../../i18n/i18n-util');
@@ -285,11 +286,11 @@ export async function getLLForLocale(localeToApply: string): Promise<LLType> {
 		await utilAsync.loadLocaleAsync(loc);
 		const dict = util.loadedLocales[loc];
 		if (dict && typeof dict === 'object' && Object.keys(dict as object).length > 0) {
-			return dict as unknown as LLType;
+			return dict as unknown as TranslationFunctions;
 		}
-		return get(LL) as LLType;
+		return get(LL) as TranslationFunctions;
 	} catch {
-		return get(LL) as LLType;
+		return get(LL) as TranslationFunctions;
 	}
 }
 
