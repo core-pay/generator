@@ -45,6 +45,9 @@ export function formatPaymentEmbedButtonLabel(input: {
 			currency: fiatCode,
 			roundingMode: 'halfFloor'
 		});
+		if (!recv) {
+			return `${input.baseLabel} ${fmt.format(num)}`.replace(/\s+/g, ' ').trim();
+		}
 		const suffix = input.withReceivingCurrency(recv);
 		return `${input.baseLabel} ${fmt.format(num)} ${suffix}`.replace(/\s+/g, ' ').trim();
 	}

@@ -202,12 +202,12 @@ const dePartial: DeepPartial<Translation> = {
 			gatewayP1:
 				'Prüft Abfrageparameter, parst address als Paare providerId:Empfänger, löst die Wallet für den gewählten Anbieter auf (portal nur nötig bei mehr als einem Paar), führt refId des Anbieters ein, hängt payment-id an und antwortet mit HTTP 302 auf die Zahlungs-URL mit wallet= für diesen Empfänger—nicht address=.',
 			gatewayP2:
-				'Erforderlich: address (kompaktes Buch), currency (kleingeschrieben). portal (Anbieter-ID) ist nötig, wenn address mehrere Anbieter listet; optional bei einem einzelnen Paar (falls gesetzt, muss es passen). Optional: lang, amount, dl, chain (Chain-ID, nur Dezimalziffern), fiat, donate, rc, swap, org (≤25 Zeichen), item (≤40 Zeichen), wh, data, photo, item-photo. portal, address und wh werden nicht an die Zahlungs-App weitergegeben.',
+				'Erforderlich: address (kompaktes Buch), network (Netzwerk-/Ticker-ID, kleingeschrieben). portal (Anbieter-ID) ist nötig, wenn address mehrere Anbieter listet; optional bei einem einzelnen Paar (falls gesetzt, muss es passen). Optional: lang, currency (kleingeschrieben; weglassen = natives Asset des Netzes in der Zahlungs-App), amount, dl, chain (Chain-ID, nur Dezimalziffern), fiat, donate, rc, swap, org (≤25 Zeichen), item (≤40 Zeichen), wh, data, photo, item-photo. portal, address und wh werden nicht an die Zahlungs-App weitergegeben.',
 			gatewayDl:
 				'dl: Werte ≤400 werden als Minuten ab jetzt interpretiert; größere Werte sind Unix-Deadlines (Sekunden wenn <1e12, sonst Millisekunden). Abgelaufene Deadlines werden abgelehnt.',
 			generatorTitle: 'Generator für Zahlungseinbettung',
 			generatorP1:
-				'Die Seite /generator erzeugt ein statisches HTML-Formular (ohne JavaScript), dessen Action die /link-URL dieser Site ist. Parameter wie beim Gateway; nutzen Sie bei Livegang Ihre Produktions-Origin im Snippet.',
+				'Die Seite /generator erzeugt ein statisches HTML-Formular (ohne JavaScript), dessen Action die /link-URL dieser Site ist. Parameter wie beim Gateway: network ist Pflicht; currency und chain optional (currency weglassen = natives Asset des Netzes); nutzen Sie bei Livegang Ihre Produktions-Origin im Snippet.',
 			apiTitle: 'REST-API — /api/v1/…',
 			apiP1:
 				'JSON-Antworten. OPTIONS wird unterstützt; Antworten enthalten CORS-Header (z. B. Access-Control-Allow-Origin: *) und X-APP-Version. Passen Sie die Versions-Segmentierung an, wenn Ihr Deployment einen anderen API-Ordner nutzt.',
@@ -321,10 +321,13 @@ const dePartial: DeepPartial<Translation> = {
 			addressBookDelete: 'Entfernen',
 			addressBookEmpty: 'Noch keine Adressen—Anbieter wählen, Empfänger eingeben, dann hinzufügen.',
 			fieldCurrency: 'Währung',
+			fieldNetwork: 'Netzwerk',
+			fieldNetworkOtherOption: 'Andere…',
+			fieldNetworkCustomPlaceholder: 'Ticker eingeben, z. B. btc',
+			networkBackToPresets: 'Zurück zur Netzwerkliste',
 			sectionChain: 'Chain',
 			fieldChainId: 'Chain-ID',
-			fieldChainIdHint:
-				'Optionale Chain-ID nur mit Dezimalziffern (z. B. 137 für Polygon).',
+			fieldChainIdHint: 'Optionale Chain-ID nur mit Dezimalziffern.',
 			fieldAmount: 'Betrag',
 			fieldDl: 'Frist',
 			fieldDlHint:
@@ -350,7 +353,8 @@ const dePartial: DeepPartial<Translation> = {
 			fieldWhHintAfter: '.',
 			optionalLegend: 'Optionale Felder',
 			sectionAdvancedSettings: 'Erweiterte Einstellungen',
-			requiredNote: 'Mindestens eine Anbieteradresse. Währung ist Pflicht.',
+			requiredNote:
+				'Mindestens eine Anbieteradresse. Netzwerk ist Pflicht; Währung optional (weglassen = natives Asset des Netzes in der Zahlungs-App).',
 			snippetEmpty: '„HTML generieren“ ausführen, um Einbettungscode zu erzeugen.',
 			embedNote:
 				'Das Formular sendet an die /link-URL dieser Site (absolute URL von der Seite, auf der Sie generieren). Ersetzen Sie die Origin durch Ihre Produktions-Domain beim Livegang.',
@@ -363,8 +367,9 @@ const dePartial: DeepPartial<Translation> = {
 					'Empfänger darf kein Komma enthalten (eine Zeile pro Anbieter).',
 				currencyRequired: 'Währung ist erforderlich.',
 				currencyInvalid: 'Ungültiger Währungscode.',
+				networkRequired: 'Netzwerk ist erforderlich.',
 				amountInvalid: 'Betrag muss eine Dezimalzahl sein (z. B. 3,14).',
-				chainInvalid: 'Chain-ID nur Ziffern (z. B. 137).',
+				chainInvalid: 'Chain-ID nur Ziffern.',
 				rcInvalid: 'Ungültiges Wiederholungsmuster (z. B. y, m, 3d, 2w).',
 				orgTooLong: 'Organisationsname höchstens 25 Zeichen.',
 				itemTooLong: 'Artikel höchstens 40 Zeichen.',

@@ -233,12 +233,12 @@ const ruPartial: DeepPartial<Translation> = {
 			gatewayP1:
 				'Проверяет query-параметры, парсит address как пары providerId:получатель, определяет кошелёк выбранного провайдера (portal обязателен только если пар больше одного), подмешивает refId провайдера при настройке, добавляет payment-id и отвечает HTTP 302 на платёжный URL с wallet= для этого получателя—не address=.',
 			gatewayP2:
-				'Обязательно: address (компактная книга), currency (в нижнем регистре). portal (id провайдера) обязателен, если в address несколько провайдеров; необязателен при одной паре (если передан, должен совпадать). Опционально: lang, amount, dl, chain (id цепи в десятичном виде), fiat, donate, rc, swap, org (≤25 символов), item (≤40 символов), wh, data, photo, item-photo. portal, address и wh не пересылаются в платёжное приложение.',
+				'Обязательно: address (компактная книга), network (id сети в нижнем регистре). portal (id провайдера) обязателен, если в address несколько провайдеров; необязателен при одной паре (если передан, должен совпадать). Опционально: lang, currency (в нижнем регистре; без параметра — нативный актив сети в платёжном приложении), amount, dl, chain (id цепи в десятичном виде), fiat, donate, rc, swap, org (≤25 символов), item (≤40 символов), wh, data, photo, item-photo. portal, address и wh не пересылаются в платёжное приложение.',
 			gatewayDl:
 				'dl: значения ≤400 трактуются как минуты от текущего момента; большие значения — Unix-дедлайн (секунды если <1e12, иначе миллисекунды). Просроченные дедлайны отклоняются.',
 			generatorTitle: 'Генератор платёжного встраивания',
 			generatorP1:
-				'Страница /generator создаёт статическую HTML-форму (без JavaScript), action указывает на /link этого сайта. Параметры как у шлюза; в продакшене подставьте свой origin в сниппет.',
+				'Страница /generator создаёт статическую HTML-форму (без JavaScript), action указывает на /link этого сайта. Параметры как у шлюза: network обязателен; currency и chain необязательны (без currency — нативный актив сети); в продакшене подставьте свой origin в сниппет.',
 			apiTitle: 'REST API — /api/v1/…',
 			apiP1:
 				'Ответы JSON. Поддерживается OPTIONS; ответы содержат CORS-заголовки (например Access-Control-Allow-Origin: *) и X-APP-Version. Скорректируйте сегмент версии, если у развёртывания другой путь API.',
@@ -347,10 +347,13 @@ const ruPartial: DeepPartial<Translation> = {
 			addressBookEmpty: 'Пока нет адресов—выберите провайдера, введите получателя и добавьте.',
 			fieldAddress: 'Адреса получения',
 			fieldCurrency: 'Валюта',
+			fieldNetwork: 'Сеть',
+			fieldNetworkOtherOption: 'Другое…',
+			fieldNetworkCustomPlaceholder: 'Введите тикер, напр. btc',
+			networkBackToPresets: 'Назад к списку сетей',
 			sectionChain: 'Цепь',
 			fieldChainId: 'ID цепи',
-			fieldChainIdHint:
-				'Необязательный десятичный id цепи (напр. 137 для Polygon).',
+			fieldChainIdHint: 'Необязательный десятичный id цепи.',
 			fieldAmount: 'Сумма',
 			fieldDl: 'Срок',
 			fieldDlHint:
@@ -376,7 +379,8 @@ const ruPartial: DeepPartial<Translation> = {
 			fieldWhHintAfter: '.',
 			optionalLegend: 'Необязательные поля',
 			sectionAdvancedSettings: 'Расширенные настройки',
-			requiredNote: 'Хотя бы один адрес провайдера. Валюта обязательна.',
+			requiredNote:
+				'Хотя бы один адрес провайдера. Сеть обязательна; валюта необязательна (без неё платёжное приложение использует нативный актив сети).',
 			snippetEmpty: 'Нажмите «Сгенерировать HTML», чтобы получить код встраивания.',
 			embedNote:
 				'Форма отправляет на /link этого сайта (абсолютный URL со страницы генерации). При запуске замените origin на продакшен-домен.',
@@ -394,8 +398,9 @@ const ruPartial: DeepPartial<Translation> = {
 					'В получателе не должно быть запятой (одна строка на провайдера).',
 				currencyRequired: 'Укажите валюту.',
 				currencyInvalid: 'Неверный код валюты.',
+				networkRequired: 'Сеть обязательна.',
 				amountInvalid: 'Сумма должна быть десятичным числом (напр. 3.14).',
-				chainInvalid: 'ID цепи — только десятичные цифры (напр. 137).',
+				chainInvalid: 'ID цепи — только десятичные цифры.',
 				rcInvalid: 'Неверный формат периода (напр. y, m, 3d, 2w).',
 				orgTooLong: 'Название организации не более 25 символов.',
 				itemTooLong: 'Товар / назначение не более 40 символов.',

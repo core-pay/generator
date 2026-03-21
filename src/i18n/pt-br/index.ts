@@ -192,12 +192,12 @@ const ptBRPartial: DeepPartial<Translation> = {
 			gatewayP1:
 				'Valida parâmetros de consulta, analisa address como pares providerId:recebedor, resolve a carteira do provedor escolhido (portal obrigatório só se houver mais de um par), mescla o refId do provedor quando configurado, acrescenta payment-id e responde com HTTP 302 para a URL de pagamento com wallet= desse recebedor—não address=.',
 			gatewayP2:
-				'Obrigatórios: address (livro compacto), currency (minúsculas). portal (id do provedor) é obrigatório quando address lista vários provedores; opcional com um único par (se enviado, deve coincidir). Opcionais: lang, amount, dl, chain (id da cadeia em decimal), fiat, donate, rc, swap, org (≤25 caracteres), item (≤40 caracteres), wh, data, photo, item-photo. portal, address e wh não são repassados ao app de pagamento.',
+				'Obrigatórios: address (livro compacto), network (id da rede em minúsculas). portal (id do provedor) é obrigatório quando address lista vários provedores; opcional com um único par (se enviado, deve coincidir). Opcionais: lang, currency (minúsculas; omitir = ativo nativo dessa rede no app de pagamento), amount, dl, chain (id da cadeia em decimal), fiat, donate, rc, swap, org (≤25 caracteres), item (≤40 caracteres), wh, data, photo, item-photo. portal, address e wh não são repassados ao app de pagamento.',
 			gatewayDl:
 				'dl: valores ≤400 são interpretados como minutos a partir de agora; valores maiores são prazos Unix (segundos se <1e12, senão milissegundos). Prazos expirados são rejeitados.',
 			generatorTitle: 'Gerador de incorporação de pagamento',
 			generatorP1:
-				'A página /generator produz um formulário HTML estático (sem JavaScript) cuja action é a URL /link deste site. Os parâmetros coincidem com o gateway; use a origem de produção no trecho ao publicar.',
+				'A página /generator produz um formulário HTML estático (sem JavaScript) cuja action é a URL /link deste site. Os parâmetros coincidem com o gateway: network obrigatória; currency e chain opcionais (sem currency = ativo nativo da rede); use a origem de produção no trecho ao publicar.',
 			apiTitle: 'API REST — /api/v1/…',
 			apiP1:
 				'Respostas JSON. OPTIONS suportado; respostas incluem cabeçalhos CORS (ex. Access-Control-Allow-Origin: *) e X-APP-Version. Ajuste o segmento de versão se sua implantação usar outro caminho de API.',
@@ -311,10 +311,13 @@ const ptBRPartial: DeepPartial<Translation> = {
 			addressBookDelete: 'Remover',
 			addressBookEmpty: 'Nenhum endereço ainda—escolha o provedor, informe o recebedor e adicione.',
 			fieldCurrency: 'Moeda',
+			fieldNetwork: 'Rede',
+			fieldNetworkOtherOption: 'Outra…',
+			fieldNetworkCustomPlaceholder: 'Digite o ticker, ex.: btc',
+			networkBackToPresets: 'Voltar à lista de redes',
 			sectionChain: 'Cadeia',
 			fieldChainId: 'ID da cadeia',
-			fieldChainIdHint:
-				'ID de cadeia opcional apenas com dígitos decimais (ex. 137 para Polygon).',
+			fieldChainIdHint: 'ID de cadeia opcional apenas com dígitos decimais.',
 			fieldAmount: 'Valor',
 			fieldDl: 'Prazo',
 			fieldDlHint:
@@ -340,7 +343,8 @@ const ptBRPartial: DeepPartial<Translation> = {
 			fieldWhHintAfter: '.',
 			optionalLegend: 'Campos opcionais',
 			sectionAdvancedSettings: 'Configurações avançadas',
-			requiredNote: 'Pelo menos um endereço de provedor. Moeda é obrigatória.',
+			requiredNote:
+				'Pelo menos um endereço de provedor. Rede é obrigatória; moeda é opcional (omitir = ativo nativo dessa rede no app de pagamento).',
 			snippetEmpty: 'Execute «Gerar HTML» para produzir o código de incorporação.',
 			embedNote:
 				'O formulário envia para a URL /link deste site (URL absoluta da página onde você gera). Substitua a origem pelo domínio de produção ao publicar.',
@@ -353,8 +357,9 @@ const ptBRPartial: DeepPartial<Translation> = {
 					'O recebedor não pode conter vírgula (uma linha por provedor).',
 				currencyRequired: 'A moeda é obrigatória.',
 				currencyInvalid: 'Código de moeda inválido.',
+				networkRequired: 'A rede é obrigatória.',
 				amountInvalid: 'O valor deve ser um número decimal (ex.: 3,14).',
-				chainInvalid: 'O id da cadeia deve conter apenas dígitos (ex.: 137).',
+				chainInvalid: 'O id da cadeia deve conter apenas dígitos.',
 				rcInvalid: 'Padrão de recorrência inválido (ex.: y, m, 3d, 2w).',
 				orgTooLong: 'O nome da organização deve ter no máximo 25 caracteres.',
 				itemTooLong: 'O item deve ter no máximo 40 caracteres.',

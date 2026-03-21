@@ -228,12 +228,12 @@ const jaPartial: DeepPartial<Translation> = {
 			gatewayP1:
 				'クエリパラメータを検証し、address を providerId:受取人のペアとして解析し、選択したプロバイダーのウォレットを解決します（ペアが複数あるときだけ portal が必須）。設定時はプロバイダー refId をマージし payment-id を付け、HTTP 302 で決済 URL に wallet=（その受取人）を付けて応答します—address= ではありません。',
 			gatewayP2:
-				'必須: address（コンパクトな帳）、currency（小文字）。portal（プロバイダー ID）は address に複数プロバイダーがあるとき必須、1ペアだけのときは任意（送る場合は一致必須）。任意: lang, amount, dl, chain（10 進チェーン ID）, fiat, donate, rc, swap, org（25文字以下）, item（40文字以下）, wh, data, photo, item-photo。portal・address・wh は決済アプリへ転送されません。',
+				'必須: address（コンパクトな帳）、network（小文字のネットワーク ID）。portal（プロバイダー ID）は address に複数プロバイダーがあるとき必須、1ペアだけのときは任意（送る場合は一致必須）。任意: lang, currency（小文字；省略時は決済アプリがそのネットワークのネイティブ資産）, amount, dl, chain（10 進チェーン ID）, fiat, donate, rc, swap, org（25文字以下）, item（40文字以下）, wh, data, photo, item-photo。portal・address・wh は決済アプリへ転送されません。',
 			gatewayDl:
 				'dl: 値 ≤400 は「今からの分数」、それより大きい値は Unix 期限（<1e12 なら秒、それ以外はミリ秒）。期限切れは拒否。',
 			generatorTitle: '決済埋め込みジェネレーター',
 			generatorP1:
-				'/generator は action が当サイト /link の静的 HTML フォーム（JavaScript なし）を生成。パラメータはゲートウェイと同じ。本番ではスニペットのオリジンを本番 URL に。',
+				'/generator は action が当サイト /link の静的 HTML フォーム（JavaScript なし）を生成。パラメータはゲートウェイと同じ：network は必須、currency と chain は任意（currency 省略時はそのネットワークのネイティブ資産）。本番ではスニペットのオリジンを本番 URL に。',
 			apiTitle: 'REST API — /api/v1/…',
 			apiP1:
 				'JSON 応答。OPTIONS 対応。CORS ヘッダー（例 Access-Control-Allow-Origin: *）と X-APP-Version。デプロイで API パスが異なる場合はバージョンセグメントを合わせてください。',
@@ -344,10 +344,13 @@ const jaPartial: DeepPartial<Translation> = {
 			addressBookDelete: '削除',
 			addressBookEmpty: 'まだありません。プロバイダーと受取を入力して追加してください。',
 			fieldCurrency: '通貨',
+			fieldNetwork: 'ネットワーク',
+			fieldNetworkOtherOption: 'その他…',
+			fieldNetworkCustomPlaceholder: 'ティッカーを入力（例: btc）',
+			networkBackToPresets: 'ネットワーク一覧に戻る',
 			sectionChain: 'チェーン',
 			fieldChainId: 'チェーン ID',
-			fieldChainIdHint:
-				'任意の 10 進チェーン ID（例 Polygon の 137）。',
+			fieldChainIdHint: '任意の 10 進チェーン ID。',
 			fieldAmount: '金額',
 			fieldDl: '期限',
 			fieldDlHint:
@@ -373,7 +376,8 @@ const jaPartial: DeepPartial<Translation> = {
 			fieldWhHintAfter: 'を参照してください。',
 			optionalLegend: '任意フィールド',
 			sectionAdvancedSettings: '詳細設定',
-			requiredNote: 'プロバイダーアドレスは1つ以上。通貨は必須。',
+			requiredNote:
+				'プロバイダーアドレスは1つ以上。ネットワークは必須。通貨は任意（省略時は決済アプリがそのネットワークのネイティブ資産を使います）。',
 			snippetEmpty: '「HTML を生成」で埋め込みコードを出力します。',
 			embedNote:
 				'フォームは当サイトの /link（生成したページからの絶対 URL）へ送信します。本番ではオリジンを本番ドメインに置き換えてください。',
@@ -389,8 +393,9 @@ const jaPartial: DeepPartial<Translation> = {
 					'受取にカンマは使えません（プロバイダーごとに1行）。',
 				currencyRequired: '通貨は必須です。',
 				currencyInvalid: '通貨コードが無効です。',
+				networkRequired: 'ネットワークは必須です。',
 				amountInvalid: '金額は小数である必要があります（例 3.14）。',
-				chainInvalid: 'チェーン ID は10進数字のみ（例 137）。',
+				chainInvalid: 'チェーン ID は10進数字のみ。',
 				rcInvalid: '定期の形式が無効です（例 y, m, 3d, 2w）。',
 				orgTooLong: '組織名は25文字以下にしてください。',
 				itemTooLong: '品目は40文字以下にしてください。',
