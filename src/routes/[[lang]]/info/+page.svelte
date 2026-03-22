@@ -17,26 +17,30 @@
 	const tocItems = [
 		{ href: '#overview', labelKey: 'content.infoPage.navOverview' },
 		{ href: '#stack', labelKey: 'content.infoPage.navStack' },
-		{ href: '#public-pages', labelKey: 'content.infoPage.navPublicPages' },
-		{ href: '#link-gateway', labelKey: 'content.infoPage.navLink' },
-		{ href: '#generator', labelKey: 'content.infoPage.navGenerator' },
-		{ href: '#rest-api', labelKey: 'content.infoPage.navApi' },
-		{ href: '#webhooks', labelKey: 'content.infoPage.navWebhooks' },
+		{ href: '#provider-requirements', labelKey: 'content.infoPage.navProviderRequirements' },
 		{ href: '#data-api', labelKey: 'content.infoPage.navDataApi' },
-		{ href: '#key-registry', labelKey: 'content.infoPage.navKeys' },
-		{ href: '#providers', labelKey: 'content.infoPage.navProviders' },
-		{ href: '#support', labelKey: 'content.infoPage.navSupport' }
+		{ href: '#generator', labelKey: 'content.infoPage.navGenerator' },
+		{ href: '#webhooks', labelKey: 'content.infoPage.navWebhooks' },
+		{ href: '#rest-api', labelKey: 'content.infoPage.navApi' }
 	] as const;
 
-	$: publicRoutes = [
-		{ path: loc('/'), descKey: 'content.infoPage.descPathHome' },
-		{ path: loc('/generator'), descKey: 'content.infoPage.descPathGenerator' },
-		{ path: loc('/info'), descKey: 'content.infoPage.descPathInfo' },
-		{ path: loc('/providers'), descKey: 'content.infoPage.descPathProviders' },
-		{ path: loc('/support'), descKey: 'content.infoPage.descPathSupport' },
-		{ path: loc('/keys'), descKey: 'content.infoPage.descPathKeys' },
-		{ path: loc('/keys/gpg'), descKey: 'content.infoPage.descPathKeysGpg' },
-		{ path: '/link', descKey: 'content.infoPage.descPathLink' }
+	const providerRequirementRows = [
+		{
+			reqKey: 'content.infoPage.providerRequirementsReqPaymentLink',
+			descKey: 'content.infoPage.providerRequirementsDescPaymentLink'
+		},
+		{
+			reqKey: 'content.infoPage.providerRequirementsReqPaymentId',
+			descKey: 'content.infoPage.providerRequirementsDescPaymentId'
+		},
+		{
+			reqKey: 'content.infoPage.providerRequirementsReqWebhook',
+			descKey: 'content.infoPage.providerRequirementsDescWebhook'
+		},
+		{
+			reqKey: 'content.infoPage.providerRequirementsReqReferral',
+			descKey: 'content.infoPage.providerRequirementsDescReferral'
+		}
 	] as const;
 </script>
 
@@ -99,19 +103,19 @@
 				</div>
 			</section>
 
-			<section id="public-pages" class="scroll-mt-28">
+			<section id="provider-requirements" class="scroll-mt-28">
 				<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white md:text-2xl">
-					{t('content.infoPage.publicPagesTitle', $LL)}
+					{t('content.infoPage.providerRequirementsTitle', $LL)}
 				</h2>
 				<p class="mb-6 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
-					{t('content.infoPage.publicPagesIntro', $LL)}
+					{t('content.infoPage.providerRequirementsIntro', $LL)}
 				</p>
 				<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-600/60">
 					<table class="w-full min-w-[20rem] border-collapse text-left text-sm">
 						<thead>
 							<tr class="border-b border-slate-200 bg-slate-50/95 dark:border-slate-600/60 dark:bg-slate-800/50">
 								<th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">
-									{t('content.infoPage.tableColPath', $LL)}
+									{t('content.infoPage.tableColRequirement', $LL)}
 								</th>
 								<th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">
 									{t('content.infoPage.tableColDesc', $LL)}
@@ -119,10 +123,10 @@
 							</tr>
 						</thead>
 						<tbody class="divide-y divide-slate-200 dark:divide-slate-600/50">
-							{#each publicRoutes as row}
+							{#each providerRequirementRows as row}
 								<tr class="bg-white/80 dark:bg-slate-900/20">
-									<td class="px-4 py-3 align-top font-mono text-xs text-slate-800 dark:text-slate-200">
-										{row.path}
+									<td class="px-4 py-3 align-top font-medium text-slate-800 dark:text-slate-200">
+										{t(row.reqKey, $LL)}
 									</td>
 									<td class="px-4 py-3 text-slate-600 dark:text-slate-400">
 										{t(row.descKey, $LL)}
@@ -134,16 +138,13 @@
 				</div>
 			</section>
 
-			<section id="link-gateway" class="scroll-mt-28">
+			<section id="data-api" class="scroll-mt-28">
 				<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white md:text-2xl">
-					{t('content.infoPage.gatewayTitle', $LL)}
+					{t('content.infoPage.dataApiTitle', $LL)}
 				</h2>
 				<div class="space-y-4 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
-					<p>{t('content.infoPage.gatewayP1', $LL)}</p>
-					<p>{t('content.infoPage.gatewayP2', $LL)}</p>
-					<p class="rounded-lg border border-amber-200/80 bg-amber-50/80 px-4 py-3 text-[0.9375rem] dark:border-amber-900/40 dark:bg-amber-950/25">
-						{t('content.infoPage.gatewayDl', $LL)}
-					</p>
+					<p>{t('content.infoPage.dataApiP1', $LL)}</p>
+					<p>{t('content.infoPage.dataApiP2', $LL)}</p>
 				</div>
 			</section>
 
@@ -162,25 +163,6 @@
 				</p>
 			</section>
 
-			<section id="rest-api" class="scroll-mt-28">
-				<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white md:text-2xl">
-					{t('content.infoPage.apiTitle', $LL)}
-				</h2>
-				<p class="mb-4 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
-					{t('content.infoPage.apiP1', $LL)}
-				</p>
-				<ul class="list-disc space-y-3 pl-5 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
-					<li>{t('content.infoPage.apiLiProviders', $LL)}</li>
-					<li>{t('content.infoPage.apiLiData', $LL)}</li>
-					<li>{t('content.infoPage.apiLiHealth', $LL)}</li>
-					<li>{t('content.infoPage.apiLiPing', $LL)}</li>
-					<li>{t('content.infoPage.apiLiSupportAi', $LL)}</li>
-				</ul>
-				<p class="mt-4 text-sm text-slate-500 dark:text-slate-500">
-					{t('content.infoPage.versionNote', $LL)}
-				</p>
-			</section>
-
 			<section id="webhooks" class="scroll-mt-28">
 				<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white md:text-2xl">
 					{t('content.infoPage.webhooksTitle', $LL)}
@@ -195,64 +177,21 @@
 				</div>
 			</section>
 
-			<section id="data-api" class="scroll-mt-28">
+			<section id="rest-api" class="scroll-mt-28">
 				<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white md:text-2xl">
-					{t('content.infoPage.dataApiTitle', $LL)}
-				</h2>
-				<div class="space-y-4 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
-					<p>{t('content.infoPage.dataApiP1', $LL)}</p>
-					<p>{t('content.infoPage.dataApiP2', $LL)}</p>
-				</div>
-			</section>
-
-			<section id="key-registry" class="scroll-mt-28">
-				<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white md:text-2xl">
-					{t('content.infoPage.keyRegistryTitle', $LL)}
+					{t('content.infoPage.apiTitle', $LL)}
 				</h2>
 				<p class="mb-4 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
-					{t('content.infoPage.keyRegistryP1', $LL)}
+					{t('content.infoPage.apiP1', $LL)}
 				</p>
-				<ul class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-					<li>
-						<a href={loc('/keys')} class="text-blue-600 hover:underline dark:text-blue-400">
-							{loc('/keys')}
-						</a>
-					</li>
-					<li>
-						<a href={loc('/keys/gpg')} class="text-blue-600 hover:underline dark:text-blue-400">
-							{loc('/keys/gpg')}
-						</a>
-					</li>
+				<ul class="list-disc space-y-3 pl-5 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
+					<li>{t('content.infoPage.apiLiProviders', $LL)}</li>
+					<li>{t('content.infoPage.apiLiData', $LL)}</li>
+					<li>{t('content.infoPage.apiLiHealth', $LL)}</li>
+					<li>{t('content.infoPage.apiLiPing', $LL)}</li>
 				</ul>
-			</section>
-
-			<section id="providers" class="scroll-mt-28">
-				<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white md:text-2xl">
-					{t('content.infoPage.providersTitle', $LL)}
-				</h2>
-				<p class="text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
-					{t('content.infoPage.providersP1', $LL)}
-					<a
-						href={loc('/providers')}
-						class="whitespace-nowrap text-blue-600 hover:underline dark:text-blue-400"
-					>
-						{loc('/providers')}
-					</a>
-				</p>
-			</section>
-
-			<section id="support" class="scroll-mt-28">
-				<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white md:text-2xl">
-					{t('content.infoPage.supportTitle', $LL)}
-				</h2>
-				<p class="text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
-					{t('content.infoPage.supportP1', $LL)}
-					<a
-						href={loc('/support')}
-						class="whitespace-nowrap text-blue-600 hover:underline dark:text-blue-400"
-					>
-						{loc('/support')}
-					</a>
+				<p class="mt-4 text-sm text-slate-500 dark:text-slate-500">
+					{t('content.infoPage.versionNote', $LL)}
 				</p>
 			</section>
 		</div>

@@ -183,21 +183,17 @@ const thPartial: DeepPartial<Translation> = {
 		infoPage: {
 			metaTitle: 'ข้อมูลระบบ — CorePay',
 			metaDescription:
-				'เอกสารอ้างอิงสำหรับนักพัฒนา CorePay: เกตเวย์ลิงก์ชำระเงิน REST API เว็บฮุก ลายเซ็น OpenPGP การส่งต่อข้อมูลผู้ให้บริการ ทะเบียนคีย์ ผู้ให้บริการ และการสนับสนุน',
+				'เอกสารอ้างอิงสำหรับนักพัฒนา CorePay: ข้อกำหนดผู้ให้บริการ การส่งต่อข้อมูล ตัวสร้างการฝัง เว็บฮุกที่ลงชื่อ การตรวจสอบ OpenPGP และ REST API',
 			title: 'ข้อมูลระบบ',
-			lead: 'ภาพรวมทางเทคนิคของการใช้งานนี้—เส้นทางสาธารณะ API HTTP วิธีลงชื่อเว็บฮุก และจะหาคีย์กับการสนับสนุนได้ที่ไหน',
+			lead: 'ภาพรวมทางเทคนิคของการใช้งานนี้—ข้อกำหนดผู้ให้บริการ การส่งต่อข้อมูลระหว่างเซิร์ฟเวอร์ ตัวสร้างการฝัง การลงชื่อเว็บฮุก และ API แบบ JSON',
 			toc: 'ในหน้านี้',
 			navOverview: 'ภาพรวม',
 			navStack: 'สแต็ก',
-			navPublicPages: 'หน้าสาธารณะ',
-			navLink: 'ลิงก์ชำระเงิน (/link)',
 			navGenerator: 'ตัวสร้างการฝัง',
 			navApi: 'REST API',
 			navWebhooks: 'เว็บฮุกและลายเซ็น',
 			navDataApi: 'การส่งต่อข้อมูลผู้ให้บริการ',
-			navKeys: 'ทะเบียนคีย์',
-			navProviders: 'ผู้ให้บริการ',
-			navSupport: 'การสนับสนุน',
+			navProviderRequirements: 'ข้อกำหนดสำหรับผู้ให้บริการ',
 			overviewTitle: 'ภาพรวม',
 			overviewP1:
 				'CorePay เป็นไซต์ SvelteKit ที่ส่งผู้ชำระไปยังผู้ให้บริการที่ตั้งค่า (ตลาดแลกเปลี่ยนและการเชื่อมต่อที่คล้ายกัน) แจ้งเซิร์ฟเวอร์ของคุณด้วยเว็บฮุกที่ลงชื่อได้ตามต้องการ และเปิด API JSON เล็กๆ สำหรับรายการและการส่งต่อเซิร์ฟเวอร์ถึงเซิร์ฟเวอร์',
@@ -208,31 +204,11 @@ const thPartial: DeepPartial<Translation> = {
 				'แอปใช้สแต็ก MOTA ĐApp (SvelteKit) ภาษาและการนำทางมาจากการตั้งค่าไซต์ (เช่น vite-plugin-config) ผู้ให้บริการชำระเงินกำหนดใน src/data/providers.ts (id URL dataUrl ตัวเลือก refId การระงับ การหมดอายุ)',
 			stackP2:
 				'ตัวจัดการลิงก์ชำระเงินอยู่ที่ src/lib/server/link การลงชื่อและส่งเว็บฮุกใช้ร่วมกันระหว่าง /link และ POST /api/v1/data',
-			publicPagesTitle: 'หน้าสาธารณะ',
-			publicPagesIntro:
-				'เส้นทางสำหรับผู้ใช้ใช้คำนำหน้า [[lang]] แบบเลือกได้สำหรับภาษาที่ไม่ใช่ค่าเริ่มต้น (ภาษาเริ่มต้นไม่มีคำนำหน้า) ปลายทางเทคนิคเช่น /link และ /api/v1/… ไม่อยู่ภายใต้เซกเมนต์ภาษา',
-			tableColPath: 'พาธ',
+			tableColRequirement: 'ข้อกำหนด',
 			tableColDesc: 'คำอธิบาย',
-			descPathHome: 'หน้าแรกและทางเข้าไซต์',
-			descPathGenerator: 'ตัวสร้างแบบฟอร์มชำระเงิน HTML แบบ static สำหรับ GET /link',
-			descPathInfo: 'หน้าเอกสารทางเทคนิคนี้',
-			descPathProviders: 'ไดเรกทอรีผู้ให้บริการและการเชื่อมต่อที่อ่านได้',
-			descPathSupport: 'คำขอสนับสนุนและผู้ช่วย AI แบบเลือกได้',
-			descPathKeys: 'ดัชนีคีย์การตรวจสอบที่เผยแพร่',
-			descPathKeysGpg: 'คีย์สาธารณะ OpenPGP สำหรับตรวจสอบลายเซ็นเว็บฮุก',
-			descPathKeysOric: 'รายการประเภทคีย์เพิ่มเติม (เมื่อตั้งค่า)',
-			descPathLink:
-				'เกตเวย์ลิงก์ชำระเงินฝั่งเซิร์ฟเวอร์ (API query string การเปลี่ยนเส้นทาง 302) ไม่มีคำนำหน้าภาษา',
-			gatewayTitle: 'เกตเวย์ลิงก์ชำระเงิน — GET /link',
-			gatewayP1:
-				'ตรวจพารามิเตอร์ query แยกวิเคราะห์ address เป็นคู่ providerId:ผู้รับ แก้กระเป๋าสำหรับผู้ให้บริการที่เลือก (ต้องมี portal เมื่อมีมากกว่าหนึ่งคู่) ผสาน refId ของผู้ให้บริการเมื่อตั้งค่า เติม payment-id แล้วตอบ HTTP 302 ไปยัง URL ชำระเงินพร้อม wallet= ของผู้รับนั้นและสกุลเงิน—ไม่ใช่ address=',
-			gatewayP2:
-				'จำเป็น: address (สมุดแบบกระชับ), currency (ตัวพิมพ์เล็ก) portal (รหัสผู้ให้บริการ) จำเป็นเมื่อ address มีหลายผู้ให้บริการ ไม่บังคับเมื่อมีคู่เดียว (ถ้าส่งต้องตรงกัน) ทางเลือก: lang, amount, dl, fiat, donate, rc, swap, org (≤25 ตัวอักษร), item (≤40 ตัวอักษร), wh, data, photo, item-photo **network** และ **chain** ไม่ถูกอ่านหรือส่งต่อ portal, address และ wh ไม่ถูกส่งต่อไปยังแอปชำระเงิน',
-			gatewayDl:
-				'dl: ค่า ≤400 ถือเป็นนาทีจากตอนนี้ ค่าที่มากกว่าเป็นกำหนดเวลา Unix (วินาทีถ้า <1e12 ไม่เช่นนั้นมิลลิวินาที) กำหนดเวลาหมดอายุจะถูกปฏิเสธ',
 			generatorTitle: 'ตัวสร้างการฝังชำระเงิน',
 			generatorP1:
-				'หน้า /generator สร้างแบบฟอร์ม HTML แบบ static (ไม่มี JavaScript) โดย action เป็น URL /link ของไซต์นี้ พารามิเตอร์ตรงกับเกตเวย์ (สกุลเงินจำเป็น) **network** และ **chain** ไม่อยู่ในฟอร์ม ใช้ origin โปรดักชันในสนิปเป็ตเมื่อเปิดใช้งานจริง',
+				'หน้า /generator สร้างแบบฟอร์ม HTML แบบ static (ไม่มี JavaScript) โดย action เป็น URL /link ของไซต์นี้ ฟิลด์เป็นไปตามกฎเดียวกับลิงก์ชำระเงิน (สกุลเงินจำเป็น) ใช้ origin โปรดักชันในสนิปเป็ตเมื่อเปิดใช้งานจริง',
 			apiTitle: 'REST API — /api/v1/…',
 			apiP1:
 				'การตอบกลับ JSON รองรับ OPTIONS การตอบกลับมีหัวข้อ CORS (เช่น Access-Control-Allow-Origin: *) และ X-APP-Version ปรับเซกเมนต์เวอร์ชันหากการใช้งานใช้พาธ API อื่น',
@@ -244,13 +220,11 @@ const thPartial: DeepPartial<Translation> = {
 				'GET /api/v1/health — JSON พร้อม status timestamp environment และ version สำหรับตรวจสอบ uptime',
 			apiLiPing:
 				'GET /api/v1/ping — JSON ง่ายๆ พร้อม status message และ timestamp',
-			apiLiSupportAi:
-				'POST /api/v1/support/ai — แชทสนับสนุนจากไซต์เท่านั้น: same-origin กับ URL ไซต์ที่ตั้งค่า ต้องมีโมดูล support.ai และ AI_API_KEY / AI_API_URL บนเซิร์ฟเวอร์ เนื้อ JSON: subject question coreId ตัวเลือก (ตรวจสอบเมื่อจำเป็น)',
 			webhooksTitle: 'เว็บฮุกและ X-Signature',
 			webhooksP1:
 				'เมื่อเรียก /link พร้อม wh เซิร์ฟเวอร์จะ POST หลังเปลี่ยนเส้นทางสำเร็จด้วย JSON แบบ canonical ไปที่ URL นั้นพร้อม Content-Type application/json เนื้อมี paymentId provider status ok และประทับเวลา ISO (ดูตัวอย่างด้านล่าง)',
 			webhooksP2:
-				'หัวข้อ X-Signature เป็นลายเซ็น OpenPGP แยกแบบ Base64 ครอบคลุมไบต์ UTF-8 ของเนื้อตรงๆ (กฎ JSON canonical เดียวกัน: เรียงคีย์ในแต่ละระดับ ไม่มี undefined) คีย์ลงชื่อ: PRIVATE_WEBHOOK_GPG_PRIVATE_KEY และตัวเลือก PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE (เหมือน coreport)',
+				'หัวข้อ X-Signature เป็นลายเซ็น OpenPGP แยกแบบ Base64 ครอบคลุมไบต์ UTF-8 ของเนื้อตรงๆ (กฎ JSON canonical เดียวกัน: เรียงคีย์ในแต่ละระดับ ไม่มี undefined) ข้อมูลลงชื่อแบบส่วนตัวอยู่ที่เซิร์ฟเวอร์เท่านั้น ตรวจสอบเพย์โหลดด้วยคีย์สาธารณะที่เผยแพร่',
 			webhooksP3:
 				'ส่งสูงสุดสามครั้ง (ทันที หลัง 10 วินาที หลัง 60 วินาที) ตรวจสอบลายเซ็นด้วยคีย์สาธารณะที่ระบุภายใต้ /keys (GPG)',
 			dataApiTitle: 'การส่งต่อข้อมูลผู้ให้บริการ — POST /api/v1/data',
@@ -258,15 +232,21 @@ const thPartial: DeepPartial<Translation> = {
 				'ให้แบ็กเอนด์ส่ง JSON ใดๆ (เป็นอ็อบเจ็กต์) ไปยังปลายทาง HTTPS บนโฮสต์ผู้ให้บริการที่ตรงกับ dataUrl ฟิลด์ wh ถูกลบก่อนลงชื่อ เพย์โหลดที่ลงชื่อไม่มี wh โฮสต์เนมต้องตรงกันทุกประการ (ไม่หลบผ่านซับโดเมน)',
 			dataApiP2:
 				'หากไม่มี wh ไม่ถูกต้อง หรือไม่ใช่ HTTPS ตัวจัดการตอบ 400 ก่อนลงชื่อและบันทึกข้อผิดพลาด หากไม่มีการตั้งค่าลายเซ็น: 503 โดยไม่ส่ง',
-			keyRegistryTitle: 'ทะเบียนคีย์ — /keys',
-			keyRegistryP1:
-				'หน้าคีย์แสดงวัสดุสาธารณะสำหรับการตรวจสอบ—คีย์ OpenPGP สำหรับลายเซ็นเว็บฮุก (GPG) และประเภทอื่น ใช้ตรวจสอบ X-Signature บนคำขอ HTTP เว็บฮุกขาเข้าของการใช้งานนี้',
-			providersTitle: 'ผู้ให้บริการ — /providers',
-			providersP1:
-				'หน้าผู้ให้บริการแสดงการเชื่อมต่อจาก src/data/providers.ts พร้อมป้ายสถานะสำหรับรายการที่ระงับหรือหมดอายุ GET /api/v1/providers คืนชุดย่อยที่ใช้งานเดียวกันเป็น JSON สำหรับแอป',
-			supportTitle: 'การสนับสนุน — /support',
-			supportP1:
-				'หน้าสนับสนุนอาจมีคำตอบจาก AI และ/หรือตั๋วอีเมลตามการตั้งค่าโมดูล (ดู modules.support ในการตั้งค่าไซต์) API AI สนับสนุนจำกัดการใช้จากเบราว์เซอร์ same-origin ตามที่ตั้งค่า',
+			providerRequirementsTitle: 'ข้อกำหนดสำหรับผู้ให้บริการ',
+			providerRequirementsIntro:
+				'สิ่งที่คาดหวังจากผู้ให้บริการชำระเงินที่เชื่อมกับลิงก์ชำระเงินของ CorePay: มีลิงก์ชำระเงินที่กรอกข้อมูลการโอนล่วงหน้าในพอร์ทัลของคุณ รับรหัสการชำระเงินที่เราส่ง แจ้งการชำระเงินสำเร็จถึงเรา และให้รหัสแนะนำสำหรับผู้ใช้ที่เราส่งไป',
+			providerRequirementsReqPaymentLink: 'ลิงก์ชำระเงิน',
+			providerRequirementsDescPaymentLink:
+				'สร้างลิงก์ชำระเงินที่ทำหน้าที่กรอกข้อมูลการโอนล่วงหน้าเมื่อผู้ชำระเงินเปิดพอร์ทัลของคุณ',
+			providerRequirementsReqPaymentId: 'ตัวแปรรหัสการชำระเงิน',
+			providerRequirementsDescPaymentId:
+				'รวมตัวแปรรหัสการชำระเงินที่เราจะส่งให้คุณ—ใช้ในเวิร์กโฟลว์และรักษาความสอดคล้องตลอดสาย',
+			providerRequirementsReqWebhook: 'Webhook หลังโอนสำเร็จ',
+			providerRequirementsDescWebhook:
+				'หลังโอนสำเร็จ ส่ง webhook ถึงเราพร้อม: จำนวนเงิน สกุลเงิน เวลา และรหัสการชำระเงินเดียวกัน',
+			providerRequirementsReqReferral: 'รหัสแนะนำ',
+			providerRequirementsDescReferral:
+				'สร้างรหัสแนะนำสำหรับเรา เพื่อให้ผู้ใช้ที่เราส่งไปถูกระบุแหล่งที่มาอย่างถูกต้อง',
 			versionNote:
 				'การตอบกลับ API อาจมีหัวข้อ X-APP-Version (จาก VITE_APP_VERSION ตอนบิลด์)'
 		},
@@ -298,7 +278,7 @@ const thPartial: DeepPartial<Translation> = {
 			metaTitle: 'ทะเบียนคีย์ — CorePay',
 			metaDescription:
 				'คีย์สาธารณะ OpenPGP สำหรับตรวจสอบลายเซ็นเว็บฮุก CorePay (X-Signature) และเพย์โหลดที่ลงชื่ออื่น',
-			lead: 'ใช้คีย์เหล่านี้ตรวจสอบลายเซ็น OpenPGP แยกบนคำขอ HTTP เว็บฮุก (หัวข้อ X-Signature) สอดคล้องกับวัสดุลงชื่อที่ตั้งค่าบนการใช้งาน CorePay นี้ (ดู README: PRIVATE_WEBHOOK_GPG_PRIVATE_KEY)'
+			lead: 'ใช้คีย์เหล่านี้ตรวจสอบลายเซ็น OpenPGP แยกบนคำขอ HTTP เว็บฮุก (หัวข้อ X-Signature) ตรงกับตัวตนการลงชื่อของการใช้งาน CorePay นี้'
 		},
 		generatorPage: {
 			metaTitle: 'การฝังชำระเงิน — CorePay',

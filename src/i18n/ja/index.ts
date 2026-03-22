@@ -183,21 +183,17 @@ const jaPartial: DeepPartial<Translation> = {
 		infoPage: {
 			metaTitle: 'システム情報 — CorePay',
 			metaDescription:
-				'CorePay 開発者向けリファレンス：決済リンクゲートウェイ、REST API、Webhook、OpenPGP 署名、プロバイダーデータ中継、キー登録、プロバイダー、サポート。',
+				'CorePay 開発者向けリファレンス：プロバイダー要件、データ中継、埋め込みジェネレーター、署名付き Webhook、OpenPGP 検証、REST API。',
 			title: 'システム情報',
-			lead: '本デプロイの技術概要—公開ルート、HTTP API、Webhook の署名方法、鍵とサポートの場所。',
+			lead: '本デプロイの技術概要—プロバイダー要件、サーバー間データ中継、埋め込みジェネレーター、Webhook の署名、JSON API。',
 			toc: 'このページの内容',
 			navOverview: '概要',
 			navStack: 'スタック',
-			navPublicPages: '公開ページ',
-			navLink: '決済リンク (/link)',
 			navGenerator: '埋め込みジェネレーター',
 			navApi: 'REST API',
 			navWebhooks: 'Webhook と署名',
 			navDataApi: 'プロバイダーデータ中継',
-			navKeys: 'キー登録',
-			navProviders: 'プロバイダー',
-			navSupport: 'サポート',
+			navProviderRequirements: 'プロバイダー要件',
 			overviewTitle: '概要',
 			overviewP1:
 				'CorePay は SvelteKit サイトで、支払者を設定済みプロバイダー（取引所など）へ送り、必要に応じ署名付き Webhook でサーバーへ通知し、一覧用とサーバー間中継用の小さな JSON API を提供します。',
@@ -208,31 +204,11 @@ const jaPartial: DeepPartial<Translation> = {
 				'MOTA ĐApp スタック（SvelteKit）を使用。ロケールとナビはサイト設定（例：vite-plugin-config）由来。決済プロバイダーは src/data/providers.ts（id、URL、任意の dataUrl、refId、停止、期限）。',
 			stackP2:
 				'決済リンク処理は src/lib/server/link。Webhook の署名と配信は /link と POST /api/v1/data で共有。',
-			publicPagesTitle: '公開ページ',
-			publicPagesIntro:
-				'ユーザー向けルートはデフォルト以外の言語で任意の [[lang]] プレフィックスを使用（デフォルトロケールは省略）。/link や /api/v1/… などの技術エンドポイントは言語セグメント下にありません。',
-			tableColPath: 'パス',
+			tableColRequirement: '要件',
 			tableColDesc: '説明',
-			descPathHome: 'ランディングとサイト入口。',
-			descPathGenerator: 'GET /link 向け静的 HTML 決済フォームビルダー。',
-			descPathInfo: '本技術ドキュメントページ。',
-			descPathProviders: '人が読めるプロバイダー・連携ディレクトリ。',
-			descPathSupport: 'サポート依頼と任意の AI アシスタント。',
-			descPathKeys: '公開検証鍵の索引。',
-			descPathKeysGpg: 'Webhook 署名検証用 OpenPGP 公開鍵。',
-			descPathKeysOric: 'その他の鍵タイプ（設定時）。',
-			descPathLink:
-				'サーバー側決済リンクゲートウェイ（クエリ文字列 API、302 リダイレクト）。ロケールプレフィックスなし。',
-			gatewayTitle: '決済リンクゲートウェイ — GET /link',
-			gatewayP1:
-				'クエリパラメータを検証し、address を providerId:受取人のペアとして解析し、選択したプロバイダーのウォレットを解決します（ペアが複数あるときだけ portal が必須）。設定時はプロバイダー refId をマージし payment-id を付け、HTTP 302 で決済 URL に wallet=（その受取人）と通貨を付けて応答します—address= ではありません。',
-			gatewayP2:
-				'必須: address（コンパクトな帳）、currency（小文字）。portal（プロバイダー ID）は address に複数プロバイダーがあるとき必須、1ペアだけのときは任意（送る場合は一致必須）。任意: lang, amount, dl, fiat, donate, rc, swap, org（25文字以下）, item（40文字以下）, wh, data, photo, item-photo。**network** と **chain** は解釈も転送もされません。portal・address・wh は決済アプリへ転送されません。',
-			gatewayDl:
-				'dl: 値 ≤400 は「今からの分数」、それより大きい値は Unix 期限（<1e12 なら秒、それ以外はミリ秒）。期限切れは拒否。',
 			generatorTitle: '決済埋め込みジェネレーター',
 			generatorP1:
-				'/generator は action が当サイト /link の静的 HTML フォーム（JavaScript なし）を生成。パラメータはゲートウェイと同じ（通貨は必須）。**network** と **chain** はフォームに含みません。本番ではスニペットのオリジンを本番 URL に。',
+				'/generator は action が当サイト /link の静的 HTML フォーム（JavaScript なし）を生成。フィールドは決済リンクと同じルールに従います（通貨は必須）。本番ではスニペットのオリジンを本番 URL に。',
 			apiTitle: 'REST API — /api/v1/…',
 			apiP1:
 				'JSON 応答。OPTIONS 対応。CORS ヘッダー（例 Access-Control-Allow-Origin: *）と X-APP-Version。デプロイで API パスが異なる場合はバージョンセグメントを合わせてください。',
@@ -244,13 +220,11 @@ const jaPartial: DeepPartial<Translation> = {
 				'GET /api/v1/health — status, timestamp, environment, version を含む JSON（死活監視用）。',
 			apiLiPing:
 				'GET /api/v1/ping — status, message, timestamp を含む簡易 JSON。',
-			apiLiSupportAi:
-				'POST /api/v1/support/ai — サイトからのみ：設定サイト URL への同一オリジン。support.ai モジュールとサーバーの AI_API_KEY / AI_API_URL が必要。JSON 本文：subject, question、任意 coreId（必要時検証）。',
 			webhooksTitle: 'Webhook と X-Signature',
 			webhooksP1:
 				'/link に wh 付きで呼ぶと、リダイレクト成功後に正規化 JSON を Content-Type application/json で POST。本文に paymentId, provider, status ok、ISO タイムスタンプ（下記例参照）。',
 			webhooksP2:
-				'X-Signature ヘッダーは本文の UTF-8 バイト列に対する Base64 分離 OpenPGP 署名（正規 JSON：各レベルでキー順、undefined 省略）。署名鍵：PRIVATE_WEBHOOK_GPG_PRIVATE_KEY、任意で PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE（coreport と同様）。',
+				'X-Signature ヘッダーは本文の UTF-8 バイト列に対する Base64 分離 OpenPGP 署名（正規 JSON：各レベルでキー順、undefined 省略）。秘密の署名用資格情報はサーバー側のみ；公開鍵でペイロードを検証してください。',
 			webhooksP3:
 				'最大 3 回配信（即時、10 秒後、60 秒後）。/keys（GPG）に掲載の公開鍵で署名を検証。',
 			dataApiTitle: 'プロバイダーデータ中継 — POST /api/v1/data',
@@ -258,15 +232,21 @@ const jaPartial: DeepPartial<Translation> = {
 				'バックエンドが dataUrl に合致するプロバイダーホスト上の HTTPS エンドポイントへ任意 JSON（オブジェクト）を送れます。wh は署名前に除去され、署名ペイロードに wh は含まれません。ホスト名は完全一致（サブドメイン迂回なし）。',
 			dataApiP2:
 				'wh が欠落・無効・非 HTTPS の場合、署名前に 400 でエラーログ。署名未設定なら 503 で送信なし。',
-			keyRegistryTitle: 'キー登録 — /keys',
-			keyRegistryP1:
-				'鍵ページは検証用公開資料（Webhook 用 OpenPGP / GPG など）を一覧。このデプロイへの受信 Webhook HTTP リクエストの X-Signature 検証に使用。',
-			providersTitle: 'プロバイダー — /providers',
-			providersP1:
-				'プロバイダーページは src/data/providers.ts の連携を一覧し、停止・期限切れにバッジ。GET /api/v1/providers は同じ有効部分集合をアプリ向け JSON で返します。',
-			supportTitle: 'サポート — /support',
-			supportP1:
-				'サポートページはモジュール設定により AI 回答やメールチケットを提供（サイト設定の modules.support 参照）。サポート AI API は設定どおり同一オリジンのブラウザ利用に限定。',
+			providerRequirementsTitle: 'プロバイダー要件',
+			providerRequirementsIntro:
+				'CorePay の決済リンクと連携する決済プロバイダーへの期待：ポータルで送金情報を事前入力する決済リンクを用意し、当方の決済 ID を受け入れ、決済完了を当方へ通知し、当方から送る利用者向けの紹介コードを提供する。',
+			providerRequirementsReqPaymentLink: '決済リンク',
+			providerRequirementsDescPaymentLink:
+				'支払者がポータルを開いたときに送金情報を事前入力する役割の決済リンクを作成する。',
+			providerRequirementsReqPaymentId: '決済 ID 変数',
+			providerRequirementsDescPaymentId:
+				'当方から送る決済 ID 変数を組み込み、フロー内で一貫して扱う。',
+			providerRequirementsReqWebhook: '送金成功後の Webhook',
+			providerRequirementsDescWebhook:
+				'送金成功後、金額・通貨・時刻および同じ決済 ID を含む Webhook を当方へ送る。',
+			providerRequirementsReqReferral: '紹介コード',
+			providerRequirementsDescReferral:
+				'当方から送る利用者が正しく紐づくよう、当社向けの紹介コードを作成する。',
 			versionNote:
 				'API 応答に X-APP-Version ヘッダーが付く場合があります（ビルド時 VITE_APP_VERSION）。'
 		},
@@ -298,7 +278,7 @@ const jaPartial: DeepPartial<Translation> = {
 			metaTitle: 'キー登録 — CorePay',
 			metaDescription:
 				'CorePay Webhook 署名（X-Signature）やその他署名ペイロード検証用の公開 OpenPGP 鍵。',
-			lead: 'Webhook HTTP リクエスト（ヘッダー X-Signature）の分離 OpenPGP 署名検証に使用。本 CorePay デプロイに設定された署名素材に対応（README: PRIVATE_WEBHOOK_GPG_PRIVATE_KEY 参照）。'
+			lead: 'Webhook HTTP リクエスト（ヘッダー X-Signature）の分離 OpenPGP 署名検証に使用。本 CorePay デプロイの署名アイデンティティと一致します。'
 		},
 		generatorPage: {
 			metaTitle: '決済埋め込み — CorePay',

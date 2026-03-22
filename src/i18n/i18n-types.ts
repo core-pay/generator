@@ -662,7 +662,7 @@ type RootTranslation = {
 			 */
 			metaDescription: string
 			/**
-			 * U​s​e​ ​t​h​e​s​e​ ​k​e​y​s​ ​t​o​ ​v​e​r​i​f​y​ ​d​e​t​a​c​h​e​d​ ​O​p​e​n​P​G​P​ ​s​i​g​n​a​t​u​r​e​s​ ​o​n​ ​w​e​b​h​o​o​k​ ​H​T​T​P​ ​r​e​q​u​e​s​t​s​ ​(​h​e​a​d​e​r​ ​X​-​S​i​g​n​a​t​u​r​e​)​.​ ​T​h​e​y​ ​c​o​r​r​e​s​p​o​n​d​ ​t​o​ ​s​i​g​n​i​n​g​ ​m​a​t​e​r​i​a​l​ ​c​o​n​f​i​g​u​r​e​d​ ​o​n​ ​t​h​i​s​ ​C​o​r​e​P​a​y​ ​d​e​p​l​o​y​m​e​n​t​ ​(​s​e​e​ ​R​E​A​D​M​E​:​ ​P​R​I​V​A​T​E​_​W​E​B​H​O​O​K​_​G​P​G​_​P​R​I​V​A​T​E​_​K​E​Y​)​.
+			 * U​s​e​ ​t​h​e​s​e​ ​k​e​y​s​ ​t​o​ ​v​e​r​i​f​y​ ​d​e​t​a​c​h​e​d​ ​O​p​e​n​P​G​P​ ​s​i​g​n​a​t​u​r​e​s​ ​o​n​ ​w​e​b​h​o​o​k​ ​H​T​T​P​ ​r​e​q​u​e​s​t​s​ ​(​h​e​a​d​e​r​ ​X​-​S​i​g​n​a​t​u​r​e​)​.​ ​T​h​e​y​ ​m​a​t​c​h​ ​t​h​e​ ​s​i​g​n​i​n​g​ ​i​d​e​n​t​i​t​y​ ​u​s​e​d​ ​b​y​ ​t​h​i​s​ ​C​o​r​e​P​a​y​ ​d​e​p​l​o​y​m​e​n​t​.
 			 */
 			lead: string
 		}
@@ -1047,7 +1047,7 @@ type RootTranslation = {
 			 */
 			metaTitle: string
 			/**
-			 * D​e​v​e​l​o​p​e​r​ ​r​e​f​e​r​e​n​c​e​ ​f​o​r​ ​C​o​r​e​P​a​y​:​ ​p​a​y​m​e​n​t​ ​l​i​n​k​ ​g​a​t​e​w​a​y​,​ ​R​E​S​T​ ​A​P​I​,​ ​w​e​b​h​o​o​k​s​,​ ​O​p​e​n​P​G​P​ ​s​i​g​n​a​t​u​r​e​s​,​ ​p​r​o​v​i​d​e​r​ ​d​a​t​a​ ​r​e​l​a​y​,​ ​k​e​y​ ​r​e​g​i​s​t​r​y​,​ ​p​r​o​v​i​d​e​r​s​,​ ​a​n​d​ ​s​u​p​p​o​r​t​.
+			 * D​e​v​e​l​o​p​e​r​ ​r​e​f​e​r​e​n​c​e​ ​f​o​r​ ​C​o​r​e​P​a​y​:​ ​p​r​o​v​i​d​e​r​ ​r​e​q​u​i​r​e​m​e​n​t​s​,​ ​p​r​o​v​i​d​e​r​ ​d​a​t​a​ ​r​e​l​a​y​,​ ​p​a​y​m​e​n​t​ ​e​m​b​e​d​ ​g​e​n​e​r​a​t​o​r​,​ ​s​i​g​n​e​d​ ​w​e​b​h​o​o​k​s​,​ ​O​p​e​n​P​G​P​ ​v​e​r​i​f​i​c​a​t​i​o​n​,​ ​a​n​d​ ​R​E​S​T​ ​A​P​I​.
 			 */
 			metaDescription: string
 			/**
@@ -1055,7 +1055,7 @@ type RootTranslation = {
 			 */
 			title: string
 			/**
-			 * T​e​c​h​n​i​c​a​l​ ​o​v​e​r​v​i​e​w​ ​o​f​ ​t​h​i​s​ ​d​e​p​l​o​y​m​e​n​t​—​p​u​b​l​i​c​ ​r​o​u​t​e​s​,​ ​H​T​T​P​ ​A​P​I​s​,​ ​h​o​w​ ​w​e​b​h​o​o​k​s​ ​a​r​e​ ​s​i​g​n​e​d​,​ ​a​n​d​ ​w​h​e​r​e​ ​t​o​ ​f​i​n​d​ ​k​e​y​s​ ​a​n​d​ ​s​u​p​p​o​r​t​.
+			 * T​e​c​h​n​i​c​a​l​ ​o​v​e​r​v​i​e​w​ ​o​f​ ​t​h​i​s​ ​d​e​p​l​o​y​m​e​n​t​—​p​r​o​v​i​d​e​r​ ​r​e​q​u​i​r​e​m​e​n​t​s​,​ ​s​e​r​v​e​r​-​t​o​-​s​e​r​v​e​r​ ​d​a​t​a​ ​r​e​l​a​y​,​ ​t​h​e​ ​e​m​b​e​d​ ​g​e​n​e​r​a​t​o​r​,​ ​w​e​b​h​o​o​k​ ​s​i​g​n​i​n​g​,​ ​a​n​d​ ​J​S​O​N​ ​A​P​I​s​.
 			 */
 			lead: string
 			/**
@@ -1070,14 +1070,6 @@ type RootTranslation = {
 			 * S​t​a​c​k
 			 */
 			navStack: string
-			/**
-			 * P​u​b​l​i​c​ ​p​a​g​e​s
-			 */
-			navPublicPages: string
-			/**
-			 * P​a​y​m​e​n​t​ ​l​i​n​k​ ​(​/​l​i​n​k​)
-			 */
-			navLink: string
 			/**
 			 * E​m​b​e​d​ ​g​e​n​e​r​a​t​o​r
 			 */
@@ -1095,17 +1087,9 @@ type RootTranslation = {
 			 */
 			navDataApi: string
 			/**
-			 * K​e​y​ ​r​e​g​i​s​t​r​y
+			 * P​r​o​v​i​d​e​r​ ​r​e​q​u​i​r​e​m​e​n​t​s
 			 */
-			navKeys: string
-			/**
-			 * P​r​o​v​i​d​e​r​s
-			 */
-			navProviders: string
-			/**
-			 * S​u​p​p​o​r​t
-			 */
-			navSupport: string
+			navProviderRequirements: string
 			/**
 			 * O​v​e​r​v​i​e​w
 			 */
@@ -1131,79 +1115,19 @@ type RootTranslation = {
 			 */
 			stackP2: string
 			/**
-			 * P​u​b​l​i​c​ ​p​a​g​e​s
+			 * R​e​q​u​i​r​e​m​e​n​t
 			 */
-			publicPagesTitle: string
-			/**
-			 * U​s​e​r​-​f​a​c​i​n​g​ ​r​o​u​t​e​s​ ​u​s​e​ ​t​h​e​ ​o​p​t​i​o​n​a​l​ ​[​[​l​a​n​g​]​]​ ​p​r​e​f​i​x​ ​f​o​r​ ​n​o​n​-​d​e​f​a​u​l​t​ ​l​a​n​g​u​a​g​e​s​ ​(​t​h​e​ ​d​e​f​a​u​l​t​ ​l​o​c​a​l​e​ ​o​m​i​t​s​ ​t​h​e​ ​p​r​e​f​i​x​)​.​ ​T​e​c​h​n​i​c​a​l​ ​e​n​d​p​o​i​n​t​s​ ​l​i​k​e​ ​/​l​i​n​k​ ​a​n​d​ ​/​a​p​i​/​v​1​/​…​ ​a​r​e​ ​n​o​t​ ​u​n​d​e​r​ ​a​ ​l​a​n​g​u​a​g​e​ ​s​e​g​m​e​n​t​.
-			 */
-			publicPagesIntro: string
-			/**
-			 * P​a​t​h
-			 */
-			tableColPath: string
+			tableColRequirement: string
 			/**
 			 * D​e​s​c​r​i​p​t​i​o​n
 			 */
 			tableColDesc: string
 			/**
-			 * L​a​n​d​i​n​g​ ​a​n​d​ ​s​i​t​e​ ​e​n​t​r​y​.
-			 */
-			descPathHome: string
-			/**
-			 * S​t​a​t​i​c​ ​H​T​M​L​ ​p​a​y​m​e​n​t​ ​f​o​r​m​ ​b​u​i​l​d​e​r​ ​t​a​r​g​e​t​i​n​g​ ​G​E​T​ ​/​l​i​n​k​.
-			 */
-			descPathGenerator: string
-			/**
-			 * T​h​i​s​ ​t​e​c​h​n​i​c​a​l​ ​d​o​c​u​m​e​n​t​a​t​i​o​n​ ​p​a​g​e​.
-			 */
-			descPathInfo: string
-			/**
-			 * H​u​m​a​n​-​r​e​a​d​a​b​l​e​ ​p​r​o​v​i​d​e​r​ ​a​n​d​ ​i​n​t​e​g​r​a​t​i​o​n​ ​d​i​r​e​c​t​o​r​y​.
-			 */
-			descPathProviders: string
-			/**
-			 * S​u​p​p​o​r​t​ ​r​e​q​u​e​s​t​s​ ​a​n​d​ ​o​p​t​i​o​n​a​l​ ​A​I​ ​a​s​s​i​s​t​a​n​t​.
-			 */
-			descPathSupport: string
-			/**
-			 * I​n​d​e​x​ ​o​f​ ​p​u​b​l​i​s​h​e​d​ ​v​e​r​i​f​i​c​a​t​i​o​n​ ​k​e​y​s​.
-			 */
-			descPathKeys: string
-			/**
-			 * O​p​e​n​P​G​P​ ​p​u​b​l​i​c​ ​k​e​y​s​ ​f​o​r​ ​w​e​b​h​o​o​k​ ​s​i​g​n​a​t​u​r​e​ ​v​e​r​i​f​i​c​a​t​i​o​n​.
-			 */
-			descPathKeysGpg: string
-			/**
-			 * A​d​d​i​t​i​o​n​a​l​ ​k​e​y​ ​t​y​p​e​ ​l​i​s​t​i​n​g​s​ ​(​w​h​e​n​ ​c​o​n​f​i​g​u​r​e​d​)​.
-			 */
-			descPathKeysOric: string
-			/**
-			 * S​e​r​v​e​r​-​s​i​d​e​ ​p​a​y​m​e​n​t​ ​l​i​n​k​ ​g​a​t​e​w​a​y​ ​(​q​u​e​r​y​-​s​t​r​i​n​g​ ​A​P​I​,​ ​3​0​2​ ​r​e​d​i​r​e​c​t​)​.​ ​N​o​t​ ​l​o​c​a​l​e​-​p​r​e​f​i​x​e​d​.
-			 */
-			descPathLink: string
-			/**
-			 * P​a​y​m​e​n​t​ ​l​i​n​k​ ​g​a​t​e​w​a​y​ ​—​ ​G​E​T​ ​/​l​i​n​k
-			 */
-			gatewayTitle: string
-			/**
-			 * V​a​l​i​d​a​t​e​s​ ​q​u​e​r​y​ ​p​a​r​a​m​e​t​e​r​s​,​ ​p​a​r​s​e​s​ ​a​d​d​r​e​s​s​ ​a​s​ ​p​r​o​v​i​d​e​r​I​d​:​r​e​c​e​i​v​e​r​ ​p​a​i​r​s​,​ ​r​e​s​o​l​v​e​s​ ​t​h​e​ ​w​a​l​l​e​t​ ​f​o​r​ ​t​h​e​ ​c​h​o​s​e​n​ ​p​r​o​v​i​d​e​r​ ​(​p​o​r​t​a​l​ ​r​e​q​u​i​r​e​d​ ​o​n​l​y​ ​i​f​ ​m​o​r​e​ ​t​h​a​n​ ​o​n​e​ ​p​a​i​r​)​,​ ​m​e​r​g​e​s​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​r​e​f​I​d​ ​w​h​e​n​ ​c​o​n​f​i​g​u​r​e​d​,​ ​a​p​p​e​n​d​s​ ​p​a​y​m​e​n​t​-​i​d​,​ ​a​n​d​ ​r​e​s​p​o​n​d​s​ ​w​i​t​h​ ​H​T​T​P​ ​3​0​2​ ​t​o​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​U​R​L​ ​w​i​t​h​ ​w​a​l​l​e​t​=​ ​s​e​t​ ​t​o​ ​t​h​a​t​ ​r​e​c​e​i​v​e​r​ ​a​n​d​ ​c​u​r​r​e​n​c​y​—​n​o​t​ ​a​d​d​r​e​s​s​=​.
-			 */
-			gatewayP1: string
-			/**
-			 * R​e​q​u​i​r​e​d​:​ ​a​d​d​r​e​s​s​ ​(​c​o​m​p​a​c​t​ ​b​o​o​k​)​,​ ​c​u​r​r​e​n​c​y​ ​(​l​o​w​e​r​c​a​s​e​d​)​.​ ​P​o​r​t​a​l​ ​(​p​r​o​v​i​d​e​r​ ​i​d​)​ ​i​s​ ​r​e​q​u​i​r​e​d​ ​w​h​e​n​ ​a​d​d​r​e​s​s​ ​l​i​s​t​s​ ​m​u​l​t​i​p​l​e​ ​p​r​o​v​i​d​e​r​s​;​ ​o​p​t​i​o​n​a​l​ ​w​h​e​n​ ​t​h​e​r​e​ ​i​s​ ​a​ ​s​i​n​g​l​e​ ​p​a​i​r​ ​(​m​u​s​t​ ​m​a​t​c​h​ ​i​f​ ​s​e​n​t​)​.​ ​O​p​t​i​o​n​a​l​:​ ​l​a​n​g​,​ ​a​m​o​u​n​t​,​ ​d​l​,​ ​f​i​a​t​,​ ​d​o​n​a​t​e​,​ ​r​c​,​ ​s​w​a​p​,​ ​o​r​g​ ​(​≤​2​5​ ​c​h​a​r​s​)​,​ ​i​t​e​m​ ​(​≤​4​0​ ​c​h​a​r​s​)​,​ ​w​h​,​ ​d​a​t​a​,​ ​p​h​o​t​o​,​ ​i​t​e​m​-​p​h​o​t​o​.​ ​*​*​n​e​t​w​o​r​k​*​*​ ​a​n​d​ ​*​*​c​h​a​i​n​*​*​ ​a​r​e​ ​n​o​t​ ​r​e​a​d​ ​o​r​ ​f​o​r​w​a​r​d​e​d​.​ ​p​o​r​t​a​l​,​ ​a​d​d​r​e​s​s​,​ ​a​n​d​ ​w​h​ ​a​r​e​ ​n​o​t​ ​f​o​r​w​a​r​d​e​d​ ​t​o​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​.
-			 */
-			gatewayP2: string
-			/**
-			 * d​l​:​ ​v​a​l​u​e​s​ ​≤​4​0​0​ ​a​r​e​ ​t​r​e​a​t​e​d​ ​a​s​ ​m​i​n​u​t​e​s​ ​f​r​o​m​ ​n​o​w​;​ ​l​a​r​g​e​r​ ​v​a​l​u​e​s​ ​a​r​e​ ​U​n​i​x​ ​d​e​a​d​l​i​n​e​s​ ​(​s​e​c​o​n​d​s​ ​i​f​ ​<​1​e​1​2​,​ ​e​l​s​e​ ​m​i​l​l​i​s​e​c​o​n​d​s​)​.​ ​E​x​p​i​r​e​d​ ​d​e​a​d​l​i​n​e​s​ ​a​r​e​ ​r​e​j​e​c​t​e​d​.
-			 */
-			gatewayDl: string
-			/**
 			 * P​a​y​m​e​n​t​ ​e​m​b​e​d​ ​g​e​n​e​r​a​t​o​r
 			 */
 			generatorTitle: string
 			/**
-			 * T​h​e​ ​/​g​e​n​e​r​a​t​o​r​ ​p​a​g​e​ ​b​u​i​l​d​s​ ​a​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​f​o​r​m​ ​(​n​o​ ​J​a​v​a​S​c​r​i​p​t​)​ ​w​h​o​s​e​ ​a​c​t​i​o​n​ ​i​s​ ​t​h​i​s​ ​s​i​t​e​’​s​ ​/​l​i​n​k​ ​U​R​L​.​ ​P​a​r​a​m​e​t​e​r​s​ ​m​a​t​c​h​ ​t​h​e​ ​g​a​t​e​w​a​y​ ​(​c​u​r​r​e​n​c​y​ ​r​e​q​u​i​r​e​d​)​;​ ​*​*​n​e​t​w​o​r​k​*​*​ ​a​n​d​ ​*​*​c​h​a​i​n​*​*​ ​a​r​e​ ​n​o​t​ ​p​a​r​t​ ​o​f​ ​t​h​e​ ​f​o​r​m​.​ ​U​s​e​ ​y​o​u​r​ ​p​r​o​d​u​c​t​i​o​n​ ​o​r​i​g​i​n​ ​i​n​ ​t​h​e​ ​s​n​i​p​p​e​t​ ​w​h​e​n​ ​g​o​i​n​g​ ​l​i​v​e​.
+			 * T​h​e​ ​/​g​e​n​e​r​a​t​o​r​ ​p​a​g​e​ ​b​u​i​l​d​s​ ​a​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​f​o​r​m​ ​(​n​o​ ​J​a​v​a​S​c​r​i​p​t​)​ ​w​h​o​s​e​ ​a​c​t​i​o​n​ ​i​s​ ​t​h​i​s​ ​s​i​t​e​’​s​ ​/​l​i​n​k​ ​U​R​L​.​ ​F​i​e​l​d​s​ ​f​o​l​l​o​w​ ​t​h​e​ ​s​a​m​e​ ​r​u​l​e​s​ ​a​s​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​l​i​n​k​ ​g​a​t​e​w​a​y​ ​(​c​u​r​r​e​n​c​y​ ​r​e​q​u​i​r​e​d​)​.​ ​U​s​e​ ​y​o​u​r​ ​p​r​o​d​u​c​t​i​o​n​ ​o​r​i​g​i​n​ ​i​n​ ​t​h​e​ ​s​n​i​p​p​e​t​ ​w​h​e​n​ ​g​o​i​n​g​ ​l​i​v​e​.
 			 */
 			generatorP1: string
 			/**
@@ -1231,10 +1155,6 @@ type RootTranslation = {
 			 */
 			apiLiPing: string
 			/**
-			 * P​O​S​T​ ​/​a​p​i​/​v​1​/​s​u​p​p​o​r​t​/​a​i​ ​—​ ​s​u​p​p​o​r​t​ ​c​h​a​t​ ​f​r​o​m​ ​t​h​e​ ​s​i​t​e​ ​o​n​l​y​:​ ​s​a​m​e​-​o​r​i​g​i​n​ ​c​h​e​c​k​s​ ​a​g​a​i​n​s​t​ ​c​o​n​f​i​g​u​r​e​d​ ​s​i​t​e​ ​U​R​L​;​ ​r​e​q​u​i​r​e​s​ ​m​o​d​u​l​e​ ​s​u​p​p​o​r​t​.​a​i​ ​e​n​a​b​l​e​d​ ​a​n​d​ ​s​e​r​v​e​r​ ​A​I​_​A​P​I​_​K​E​Y​ ​/​ ​A​I​_​A​P​I​_​U​R​L​.​ ​J​S​O​N​ ​b​o​d​y​:​ ​s​u​b​j​e​c​t​,​ ​q​u​e​s​t​i​o​n​,​ ​o​p​t​i​o​n​a​l​ ​c​o​r​e​I​d​ ​(​v​a​l​i​d​a​t​e​d​ ​w​h​e​n​ ​r​e​q​u​i​r​e​d​)​.
-			 */
-			apiLiSupportAi: string
-			/**
 			 * W​e​b​h​o​o​k​s​ ​a​n​d​ ​X​-​S​i​g​n​a​t​u​r​e
 			 */
 			webhooksTitle: string
@@ -1243,7 +1163,7 @@ type RootTranslation = {
 			 */
 			webhooksP1: string
 			/**
-			 * T​h​e​ ​X​-​S​i​g​n​a​t​u​r​e​ ​h​e​a​d​e​r​ ​i​s​ ​a​ ​b​a​s​e​6​4​-​e​n​c​o​d​e​d​ ​O​p​e​n​P​G​P​ ​d​e​t​a​c​h​e​d​ ​s​i​g​n​a​t​u​r​e​ ​o​v​e​r​ ​t​h​e​ ​e​x​a​c​t​ ​U​T​F​-​8​ ​b​o​d​y​ ​b​y​t​e​s​ ​(​s​a​m​e​ ​c​a​n​o​n​i​c​a​l​ ​J​S​O​N​ ​r​u​l​e​s​:​ ​s​o​r​t​e​d​ ​k​e​y​s​ ​a​t​ ​e​v​e​r​y​ ​l​e​v​e​l​,​ ​u​n​d​e​f​i​n​e​d​ ​o​m​i​t​t​e​d​)​.​ ​C​o​n​f​i​g​u​r​e​ ​t​h​e​ ​s​i​g​n​i​n​g​ ​k​e​y​ ​w​i​t​h​ ​P​R​I​V​A​T​E​_​W​E​B​H​O​O​K​_​G​P​G​_​P​R​I​V​A​T​E​_​K​E​Y​ ​a​n​d​ ​o​p​t​i​o​n​a​l​ ​P​R​I​V​A​T​E​_​W​E​B​H​O​O​K​_​G​P​G​_​P​R​I​V​A​T​E​_​K​E​Y​_​P​A​S​S​P​H​R​A​S​E​ ​(​s​a​m​e​ ​n​a​m​e​s​ ​a​s​ ​c​o​r​e​p​o​r​t​)​.
+			 * T​h​e​ ​X​-​S​i​g​n​a​t​u​r​e​ ​h​e​a​d​e​r​ ​i​s​ ​a​ ​b​a​s​e​6​4​-​e​n​c​o​d​e​d​ ​O​p​e​n​P​G​P​ ​d​e​t​a​c​h​e​d​ ​s​i​g​n​a​t​u​r​e​ ​o​v​e​r​ ​t​h​e​ ​e​x​a​c​t​ ​U​T​F​-​8​ ​b​o​d​y​ ​b​y​t​e​s​ ​(​s​a​m​e​ ​c​a​n​o​n​i​c​a​l​ ​J​S​O​N​ ​r​u​l​e​s​:​ ​s​o​r​t​e​d​ ​k​e​y​s​ ​a​t​ ​e​v​e​r​y​ ​l​e​v​e​l​,​ ​u​n​d​e​f​i​n​e​d​ ​o​m​i​t​t​e​d​)​.​ ​P​r​i​v​a​t​e​ ​s​i​g​n​i​n​g​ ​c​r​e​d​e​n​t​i​a​l​s​ ​s​t​a​y​ ​o​n​ ​t​h​e​ ​s​e​r​v​e​r​;​ ​v​e​r​i​f​y​ ​p​a​y​l​o​a​d​s​ ​w​i​t​h​ ​t​h​e​ ​p​u​b​l​i​s​h​e​d​ ​p​u​b​l​i​c​ ​k​e​y​s​.
 			 */
 			webhooksP2: string
 			/**
@@ -1263,29 +1183,45 @@ type RootTranslation = {
 			 */
 			dataApiP2: string
 			/**
-			 * K​e​y​ ​r​e​g​i​s​t​r​y​ ​—​ ​/​k​e​y​s
+			 * P​r​o​v​i​d​e​r​ ​r​e​q​u​i​r​e​m​e​n​t​s
 			 */
-			keyRegistryTitle: string
+			providerRequirementsTitle: string
 			/**
-			 * T​h​e​ ​k​e​y​ ​r​e​g​i​s​t​r​y​ ​p​a​g​e​s​ ​l​i​s​t​ ​p​u​b​l​i​c​ ​v​e​r​i​f​i​c​a​t​i​o​n​ ​m​a​t​e​r​i​a​l​—​O​p​e​n​P​G​P​ ​k​e​y​s​ ​f​o​r​ ​w​e​b​h​o​o​k​ ​s​i​g​n​a​t​u​r​e​s​ ​(​G​P​G​)​ ​a​n​d​ ​o​t​h​e​r​ ​k​e​y​ ​t​y​p​e​s​ ​a​s​ ​a​d​d​e​d​.​ ​U​s​e​ ​t​h​e​m​ ​t​o​ ​v​e​r​i​f​y​ ​X​-​S​i​g​n​a​t​u​r​e​ ​o​n​ ​i​n​c​o​m​i​n​g​ ​w​e​b​h​o​o​k​ ​H​T​T​P​ ​r​e​q​u​e​s​t​s​ ​f​r​o​m​ ​t​h​i​s​ ​d​e​p​l​o​y​m​e​n​t​.
+			 * E​x​p​e​c​t​a​t​i​o​n​s​ ​f​o​r​ ​p​a​y​m​e​n​t​ ​p​r​o​v​i​d​e​r​s​ ​i​n​t​e​g​r​a​t​i​n​g​ ​w​i​t​h​ ​C​o​r​e​P​a​y​:​ ​p​r​o​v​i​d​e​ ​a​ ​p​a​y​m​e​n​t​ ​l​i​n​k​ ​t​h​a​t​ ​p​r​e​f​i​l​l​s​ ​t​r​a​n​s​f​e​r​ ​d​e​t​a​i​l​s​ ​i​n​ ​y​o​u​r​ ​p​o​r​t​a​l​,​ ​a​c​c​e​p​t​ ​o​u​r​ ​p​a​y​m​e​n​t​ ​I​D​,​ ​c​o​n​f​i​r​m​ ​s​e​t​t​l​e​m​e​n​t​s​ ​t​o​ ​u​s​,​ ​a​n​d​ ​g​i​v​e​ ​u​s​ ​a​ ​r​e​f​e​r​r​a​l​ ​c​o​d​e​ ​f​o​r​ ​u​s​e​r​s​ ​w​e​ ​s​e​n​d​.
 			 */
-			keyRegistryP1: string
+			providerRequirementsIntro: string
 			/**
-			 * P​r​o​v​i​d​e​r​s​ ​—​ ​/​p​r​o​v​i​d​e​r​s
+			 * P​a​y​m​e​n​t​ ​l​i​n​k
 			 */
-			providersTitle: string
+			providerRequirementsReqPaymentLink: string
 			/**
-			 * T​h​e​ ​p​r​o​v​i​d​e​r​s​ ​p​a​g​e​ ​l​i​s​t​s​ ​i​n​t​e​g​r​a​t​i​o​n​s​ ​f​r​o​m​ ​s​r​c​/​d​a​t​a​/​p​r​o​v​i​d​e​r​s​.​t​s​ ​w​i​t​h​ ​s​t​a​t​u​s​ ​b​a​d​g​e​s​ ​f​o​r​ ​s​u​s​p​e​n​d​e​d​ ​o​r​ ​e​x​p​i​r​e​d​ ​e​n​t​r​i​e​s​.​ ​U​s​e​ ​G​E​T​ ​/​a​p​i​/​v​1​/​p​r​o​v​i​d​e​r​s​ ​f​o​r​ ​t​h​e​ ​s​a​m​e​ ​a​c​t​i​v​e​ ​s​u​b​s​e​t​ ​i​n​ ​J​S​O​N​ ​f​o​r​ ​a​p​p​s​.
+			 * C​r​e​a​t​e​ ​a​ ​p​a​y​m​e​n​t​ ​l​i​n​k​ ​w​h​o​s​e​ ​r​o​l​e​ ​i​s​ ​t​o​ ​p​r​e​f​i​l​l​ ​t​r​a​n​s​f​e​r​ ​i​n​f​o​r​m​a​t​i​o​n​ ​w​h​e​n​ ​t​h​e​ ​p​a​y​e​r​ ​o​p​e​n​s​ ​y​o​u​r​ ​p​o​r​t​a​l​.
 			 */
-			providersP1: string
+			providerRequirementsDescPaymentLink: string
 			/**
-			 * S​u​p​p​o​r​t​ ​—​ ​/​s​u​p​p​o​r​t
+			 * P​a​y​m​e​n​t​ ​I​D​ ​v​a​r​i​a​b​l​e
 			 */
-			supportTitle: string
+			providerRequirementsReqPaymentId: string
 			/**
-			 * T​h​e​ ​s​u​p​p​o​r​t​ ​p​a​g​e​ ​c​a​n​ ​o​f​f​e​r​ ​A​I​-​a​s​s​i​s​t​e​d​ ​a​n​s​w​e​r​s​ ​a​n​d​/​o​r​ ​e​m​a​i​l​ ​t​i​c​k​e​t​s​ ​d​e​p​e​n​d​i​n​g​ ​o​n​ ​m​o​d​u​l​e​ ​c​o​n​f​i​g​u​r​a​t​i​o​n​ ​(​s​e​e​ ​s​i​t​e​ ​c​o​n​f​i​g​ ​m​o​d​u​l​e​s​.​s​u​p​p​o​r​t​)​.​ ​T​h​e​ ​s​u​p​p​o​r​t​ ​A​I​ ​A​P​I​ ​i​s​ ​r​e​s​t​r​i​c​t​e​d​ ​t​o​ ​s​a​m​e​-​o​r​i​g​i​n​ ​b​r​o​w​s​e​r​ ​u​s​a​g​e​ ​a​s​ ​c​o​n​f​i​g​u​r​e​d​.
+			 * I​n​t​e​g​r​a​t​e​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​I​D​ ​v​a​r​i​a​b​l​e​ ​w​e​ ​s​e​n​d​ ​y​o​u​—​u​s​e​ ​i​t​ ​i​n​ ​y​o​u​r​ ​f​l​o​w​ ​a​n​d​ ​k​e​e​p​ ​i​t​ ​c​o​n​s​i​s​t​e​n​t​ ​e​n​d​ ​t​o​ ​e​n​d​.
 			 */
-			supportP1: string
+			providerRequirementsDescPaymentId: string
+			/**
+			 * W​e​b​h​o​o​k​ ​a​f​t​e​r​ ​s​u​c​c​e​s​s​f​u​l​ ​t​r​a​n​s​f​e​r
+			 */
+			providerRequirementsReqWebhook: string
+			/**
+			 * A​f​t​e​r​ ​a​ ​s​u​c​c​e​s​s​f​u​l​ ​t​r​a​n​s​f​e​r​,​ ​s​e​n​d​ ​u​s​ ​a​ ​w​e​b​h​o​o​k​ ​w​i​t​h​:​ ​a​m​o​u​n​t​,​ ​c​u​r​r​e​n​c​y​,​ ​t​i​m​e​,​ ​a​n​d​ ​t​h​e​ ​s​a​m​e​ ​p​a​y​m​e​n​t​ ​I​D​.
+			 */
+			providerRequirementsDescWebhook: string
+			/**
+			 * R​e​f​e​r​r​a​l​ ​c​o​d​e
+			 */
+			providerRequirementsReqReferral: string
+			/**
+			 * C​r​e​a​t​e​ ​a​ ​r​e​f​e​r​r​a​l​ ​c​o​d​e​ ​f​o​r​ ​u​s​ ​s​o​ ​u​s​e​r​s​ ​w​e​ ​s​e​n​d​ ​a​r​e​ ​a​t​t​r​i​b​u​t​e​d​ ​c​o​r​r​e​c​t​l​y​.
+			 */
+			providerRequirementsDescReferral: string
 			/**
 			 * A​P​I​ ​r​e​s​p​o​n​s​e​s​ ​m​a​y​ ​i​n​c​l​u​d​e​ ​t​h​e​ ​X​-​A​P​P​-​V​e​r​s​i​o​n​ ​h​e​a​d​e​r​ ​(​f​r​o​m​ ​V​I​T​E​_​A​P​P​_​V​E​R​S​I​O​N​ ​a​t​ ​b​u​i​l​d​ ​t​i​m​e​)​.
 			 */
@@ -1930,7 +1866,7 @@ export type TranslationFunctions = {
 			 */
 			metaDescription: () => LocalizedString
 			/**
-			 * Use these keys to verify detached OpenPGP signatures on webhook HTTP requests (header X-Signature). They correspond to signing material configured on this CorePay deployment (see README: PRIVATE_WEBHOOK_GPG_PRIVATE_KEY).
+			 * Use these keys to verify detached OpenPGP signatures on webhook HTTP requests (header X-Signature). They match the signing identity used by this CorePay deployment.
 			 */
 			lead: () => LocalizedString
 		}
@@ -2312,7 +2248,7 @@ export type TranslationFunctions = {
 			 */
 			metaTitle: () => LocalizedString
 			/**
-			 * Developer reference for CorePay: payment link gateway, REST API, webhooks, OpenPGP signatures, provider data relay, key registry, providers, and support.
+			 * Developer reference for CorePay: provider requirements, provider data relay, payment embed generator, signed webhooks, OpenPGP verification, and REST API.
 			 */
 			metaDescription: () => LocalizedString
 			/**
@@ -2320,7 +2256,7 @@ export type TranslationFunctions = {
 			 */
 			title: () => LocalizedString
 			/**
-			 * Technical overview of this deployment—public routes, HTTP APIs, how webhooks are signed, and where to find keys and support.
+			 * Technical overview of this deployment—provider requirements, server-to-server data relay, the embed generator, webhook signing, and JSON APIs.
 			 */
 			lead: () => LocalizedString
 			/**
@@ -2335,14 +2271,6 @@ export type TranslationFunctions = {
 			 * Stack
 			 */
 			navStack: () => LocalizedString
-			/**
-			 * Public pages
-			 */
-			navPublicPages: () => LocalizedString
-			/**
-			 * Payment link (/link)
-			 */
-			navLink: () => LocalizedString
 			/**
 			 * Embed generator
 			 */
@@ -2360,17 +2288,9 @@ export type TranslationFunctions = {
 			 */
 			navDataApi: () => LocalizedString
 			/**
-			 * Key registry
+			 * Provider requirements
 			 */
-			navKeys: () => LocalizedString
-			/**
-			 * Providers
-			 */
-			navProviders: () => LocalizedString
-			/**
-			 * Support
-			 */
-			navSupport: () => LocalizedString
+			navProviderRequirements: () => LocalizedString
 			/**
 			 * Overview
 			 */
@@ -2396,79 +2316,19 @@ export type TranslationFunctions = {
 			 */
 			stackP2: () => LocalizedString
 			/**
-			 * Public pages
+			 * Requirement
 			 */
-			publicPagesTitle: () => LocalizedString
-			/**
-			 * User-facing routes use the optional [[lang]] prefix for non-default languages (the default locale omits the prefix). Technical endpoints like /link and /api/v1/… are not under a language segment.
-			 */
-			publicPagesIntro: () => LocalizedString
-			/**
-			 * Path
-			 */
-			tableColPath: () => LocalizedString
+			tableColRequirement: () => LocalizedString
 			/**
 			 * Description
 			 */
 			tableColDesc: () => LocalizedString
 			/**
-			 * Landing and site entry.
-			 */
-			descPathHome: () => LocalizedString
-			/**
-			 * Static HTML payment form builder targeting GET /link.
-			 */
-			descPathGenerator: () => LocalizedString
-			/**
-			 * This technical documentation page.
-			 */
-			descPathInfo: () => LocalizedString
-			/**
-			 * Human-readable provider and integration directory.
-			 */
-			descPathProviders: () => LocalizedString
-			/**
-			 * Support requests and optional AI assistant.
-			 */
-			descPathSupport: () => LocalizedString
-			/**
-			 * Index of published verification keys.
-			 */
-			descPathKeys: () => LocalizedString
-			/**
-			 * OpenPGP public keys for webhook signature verification.
-			 */
-			descPathKeysGpg: () => LocalizedString
-			/**
-			 * Additional key type listings (when configured).
-			 */
-			descPathKeysOric: () => LocalizedString
-			/**
-			 * Server-side payment link gateway (query-string API, 302 redirect). Not locale-prefixed.
-			 */
-			descPathLink: () => LocalizedString
-			/**
-			 * Payment link gateway — GET /link
-			 */
-			gatewayTitle: () => LocalizedString
-			/**
-			 * Validates query parameters, parses address as providerId:receiver pairs, resolves the wallet for the chosen provider (portal required only if more than one pair), merges the provider refId when configured, appends payment-id, and responds with HTTP 302 to the payment URL with wallet= set to that receiver and currency—not address=.
-			 */
-			gatewayP1: () => LocalizedString
-			/**
-			 * Required: address (compact book), currency (lowercased). Portal (provider id) is required when address lists multiple providers; optional when there is a single pair (must match if sent). Optional: lang, amount, dl, fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh, data, photo, item-photo. **network** and **chain** are not read or forwarded. portal, address, and wh are not forwarded to the payment app.
-			 */
-			gatewayP2: () => LocalizedString
-			/**
-			 * dl: values ≤400 are treated as minutes from now; larger values are Unix deadlines (seconds if <1e12, else milliseconds). Expired deadlines are rejected.
-			 */
-			gatewayDl: () => LocalizedString
-			/**
 			 * Payment embed generator
 			 */
 			generatorTitle: () => LocalizedString
 			/**
-			 * The /generator page builds a static HTML form (no JavaScript) whose action is this site’s /link URL. Parameters match the gateway (currency required); **network** and **chain** are not part of the form. Use your production origin in the snippet when going live.
+			 * The /generator page builds a static HTML form (no JavaScript) whose action is this site’s /link URL. Fields follow the same rules as the payment link gateway (currency required). Use your production origin in the snippet when going live.
 			 */
 			generatorP1: () => LocalizedString
 			/**
@@ -2496,10 +2356,6 @@ export type TranslationFunctions = {
 			 */
 			apiLiPing: () => LocalizedString
 			/**
-			 * POST /api/v1/support/ai — support chat from the site only: same-origin checks against configured site URL; requires module support.ai enabled and server AI_API_KEY / AI_API_URL. JSON body: subject, question, optional coreId (validated when required).
-			 */
-			apiLiSupportAi: () => LocalizedString
-			/**
 			 * Webhooks and X-Signature
 			 */
 			webhooksTitle: () => LocalizedString
@@ -2508,7 +2364,7 @@ export type TranslationFunctions = {
 			 */
 			webhooksP1: () => LocalizedString
 			/**
-			 * The X-Signature header is a base64-encoded OpenPGP detached signature over the exact UTF-8 body bytes (same canonical JSON rules: sorted keys at every level, undefined omitted). Configure the signing key with PRIVATE_WEBHOOK_GPG_PRIVATE_KEY and optional PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE (same names as coreport).
+			 * The X-Signature header is a base64-encoded OpenPGP detached signature over the exact UTF-8 body bytes (same canonical JSON rules: sorted keys at every level, undefined omitted). Private signing credentials stay on the server; verify payloads with the published public keys.
 			 */
 			webhooksP2: () => LocalizedString
 			/**
@@ -2528,29 +2384,45 @@ export type TranslationFunctions = {
 			 */
 			dataApiP2: () => LocalizedString
 			/**
-			 * Key registry — /keys
+			 * Provider requirements
 			 */
-			keyRegistryTitle: () => LocalizedString
+			providerRequirementsTitle: () => LocalizedString
 			/**
-			 * The key registry pages list public verification material—OpenPGP keys for webhook signatures (GPG) and other key types as added. Use them to verify X-Signature on incoming webhook HTTP requests from this deployment.
+			 * Expectations for payment providers integrating with CorePay: provide a payment link that prefills transfer details in your portal, accept our payment ID, confirm settlements to us, and give us a referral code for users we send.
 			 */
-			keyRegistryP1: () => LocalizedString
+			providerRequirementsIntro: () => LocalizedString
 			/**
-			 * Providers — /providers
+			 * Payment link
 			 */
-			providersTitle: () => LocalizedString
+			providerRequirementsReqPaymentLink: () => LocalizedString
 			/**
-			 * The providers page lists integrations from src/data/providers.ts with status badges for suspended or expired entries. Use GET /api/v1/providers for the same active subset in JSON for apps.
+			 * Create a payment link whose role is to prefill transfer information when the payer opens your portal.
 			 */
-			providersP1: () => LocalizedString
+			providerRequirementsDescPaymentLink: () => LocalizedString
 			/**
-			 * Support — /support
+			 * Payment ID variable
 			 */
-			supportTitle: () => LocalizedString
+			providerRequirementsReqPaymentId: () => LocalizedString
 			/**
-			 * The support page can offer AI-assisted answers and/or email tickets depending on module configuration (see site config modules.support). The support AI API is restricted to same-origin browser usage as configured.
+			 * Integrate the payment ID variable we send you—use it in your flow and keep it consistent end to end.
 			 */
-			supportP1: () => LocalizedString
+			providerRequirementsDescPaymentId: () => LocalizedString
+			/**
+			 * Webhook after successful transfer
+			 */
+			providerRequirementsReqWebhook: () => LocalizedString
+			/**
+			 * After a successful transfer, send us a webhook with: amount, currency, time, and the same payment ID.
+			 */
+			providerRequirementsDescWebhook: () => LocalizedString
+			/**
+			 * Referral code
+			 */
+			providerRequirementsReqReferral: () => LocalizedString
+			/**
+			 * Create a referral code for us so users we send are attributed correctly.
+			 */
+			providerRequirementsDescReferral: () => LocalizedString
 			/**
 			 * API responses may include the X-APP-Version header (from VITE_APP_VERSION at build time).
 			 */

@@ -142,21 +142,17 @@ const zhCNPartial: DeepPartial<Translation> = {
 		infoPage: {
 			metaTitle: '系统信息 — CorePay',
 			metaDescription:
-				'CorePay 开发者参考：支付链接网关、REST API、Webhook、OpenPGP 签名、提供商数据转发、密钥注册表、提供商与支持。',
+				'CorePay 开发者参考：提供商要求、数据转发、嵌入生成器、签名 Webhook、OpenPGP 校验与 REST API。',
 			title: '系统信息',
-			lead: '本部署的技术概览——公开路由、HTTP API、Webhook 如何签名，以及密钥与支持的入口。',
+			lead: '本部署的技术概览——提供商要求、服务器间数据转发、嵌入生成器、Webhook 签名与 JSON API。',
 			toc: '本页目录',
 			navOverview: '概览',
 			navStack: '技术栈',
-			navPublicPages: '公开页面',
-			navLink: '支付链接 (/link)',
 			navGenerator: '嵌入生成器',
 			navApi: 'REST API',
 			navWebhooks: 'Webhook 与签名',
 			navDataApi: '提供商数据转发',
-			navKeys: '密钥注册表',
-			navProviders: '提供商',
-			navSupport: '支持',
+			navProviderRequirements: '提供商要求',
 			overviewTitle: '概览',
 			overviewP1:
 				'CorePay 是一个 SvelteKit 站点，将付款人导向已配置的提供商（交易所及类似集成），可选通过签名 Webhook 通知您的服务器，并提供用于列表与服务器间转发的小型 JSON API。',
@@ -167,31 +163,11 @@ const zhCNPartial: DeepPartial<Translation> = {
 				'应用使用 MOTA ĐApp 技术栈（SvelteKit）。语言与导航来自站点配置（例如 vite-plugin-config）；支付提供商定义在 src/data/providers.ts（id、URL、可选 dataUrl、refId、暂停、过期）。',
 			stackP2:
 				'支付链接处理位于 src/lib/server/link；Webhook 签名与投递在 /link 与 POST /api/v1/data 之间共享。',
-			publicPagesTitle: '公开页面',
-			publicPagesIntro:
-				'面向用户的路由对非默认语言使用可选的 [[lang]] 前缀（默认语言省略前缀）。/link 与 /api/v1/… 等技术端点不在语言段之下。',
-			tableColPath: '路径',
+			tableColRequirement: '要求',
 			tableColDesc: '说明',
-			descPathHome: '落地页与站点入口。',
-			descPathGenerator: '面向 GET /link 的静态 HTML 支付表单构建器。',
-			descPathInfo: '本技术文档页面。',
-			descPathProviders: '可读的提供商与集成目录。',
-			descPathSupport: '支持请求与可选 AI 助手。',
-			descPathKeys: '已发布验证密钥索引。',
-			descPathKeysGpg: '用于验证 Webhook 签名的 OpenPGP 公钥。',
-			descPathKeysOric: '其他密钥类型列表（若已配置）。',
-			descPathLink:
-				'服务端支付链接网关（查询字符串 API、302 重定向）。无语言前缀。',
-			gatewayTitle: '支付链接网关 — GET /link',
-			gatewayP1:
-				'校验查询参数，将 address 解析为 providerId:收款方 对，解析所选提供商对应的钱包（仅当有多对时才必须提供 portal），在已配置时合并提供商 refId，追加 payment-id，并以 HTTP 302 跳转到支付 URL，且设置 wallet= 为该收款方并带上货币—而非 address=。',
-			gatewayP2:
-				'必填：address（紧凑地址簿）、currency（小写）。portal（提供商 ID）在 address 列出多个提供商时必填；仅一对时可选（若传入则必须匹配）。可选：lang、amount、dl、fiat、donate、rc、swap、org（≤25 字符）、item（≤40 字符）、wh、data、photo、item-photo。**network** 与 **chain** 不会被读取或转发。portal、address、wh 不会转发给支付应用。',
-			gatewayDl:
-				'dl：值 ≤400 视为自此刻起的分钟数；更大值为 Unix 截止时间（<1e12 为秒，否则为毫秒）。已过期的截止时间将被拒绝。',
 			generatorTitle: '支付嵌入生成器',
 			generatorP1:
-				'/generator 页面生成静态 HTML 表单（无 JavaScript），action 为本站 /link URL。参数与网关一致（货币必填）；**network** 与 **chain** 不在表单中。上线时请在生产片段中使用生产源站。',
+				'/generator 页面生成静态 HTML 表单（无 JavaScript），action 为本站 /link URL。字段规则与支付链接网关一致（货币必填）。上线时请在生产片段中使用生产源站。',
 			apiTitle: 'REST API — /api/v1/…',
 			apiP1:
 				'JSON 响应。支持 OPTIONS；响应含 CORS 头（如 Access-Control-Allow-Origin: *）与 X-APP-Version。若部署使用不同 API 路径，请相应调整版本段。',
@@ -203,13 +179,11 @@ const zhCNPartial: DeepPartial<Translation> = {
 				'GET /api/v1/health — 含 status、timestamp、environment、version 的 JSON，用于可用性检查。',
 			apiLiPing:
 				'GET /api/v1/ping — 含 status、message、timestamp 的简单 JSON。',
-			apiLiSupportAi:
-				'POST /api/v1/support/ai — 仅限本站：与配置的站点 URL 同源；需要 support.ai 模块及服务器端 AI_API_KEY / AI_API_URL。JSON 正文：subject、question、可选 coreId（需要时校验）。',
 			webhooksTitle: 'Webhook 与 X-Signature',
 			webhooksP1:
 				'使用 wh 调用 /link 时，服务器在重定向成功后向该 URL POST 规范化 JSON，Content-Type 为 application/json。正文含 paymentId、provider、status ok 与 ISO 时间戳（见下方示例）。',
 			webhooksP2:
-				'X-Signature 头为针对正文精确 UTF-8 字节的 Base64 分离 OpenPGP 签名（规范化 JSON 规则相同：每层键排序、省略 undefined）。签名密钥：PRIVATE_WEBHOOK_GPG_PRIVATE_KEY 及可选 PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE（与 coreport 一致）。',
+				'X-Signature 头为针对正文精确 UTF-8 字节的 Base64 分离 OpenPGP 签名（规范化 JSON 规则相同：每层键排序、省略 undefined）。私钥签名凭据仅保存在服务器端；请用已发布的公钥校验载荷。',
 			webhooksP3:
 				'最多三次投递（立即、10 秒后、60 秒后）。使用 /keys（GPG）下列出的公钥验证签名。',
 			dataApiTitle: '提供商数据转发 — POST /api/v1/data',
@@ -217,15 +191,18 @@ const zhCNPartial: DeepPartial<Translation> = {
 				'允许后端将任意 JSON（对象）发送到与 dataUrl 匹配的提供商主机上的 HTTPS 端点。wh 在签名前移除；签名负载永不包含 wh。主机名须完全匹配（不可通过子域绕过）。',
 			dataApiP2:
 				'若 wh 缺失、无效或非 HTTPS，处理程序在签名前返回 400 并记录错误。未配置签名时：503 且不发送。',
-			keyRegistryTitle: '密钥注册表 — /keys',
-			keyRegistryP1:
-				'密钥页面列出公开验证材料——用于 Webhook 签名的 OpenPGP 密钥（GPG）及其他类型。用于验证本部署收到的 Webhook HTTP 请求上的 X-Signature。',
-			providersTitle: '提供商 — /providers',
-			providersP1:
-				'提供商页面列出 src/data/providers.ts 中的集成，并对暂停或过期条目显示状态徽标。GET /api/v1/providers 以 JSON 返回相同的活跃子集供应用使用。',
-			supportTitle: '支持 — /support',
-			supportP1:
-				'支持页面可根据模块配置提供 AI 回答与/或邮件工单（见站点配置中的 modules.support）。支持 AI API 限制为按配置的同源浏览器使用。',
+			providerRequirementsTitle: '提供商要求',
+			providerRequirementsIntro:
+				'与 CorePay 支付链接集成时我们对支付提供商的期望：提供可在门户中预填转账信息的支付链接、接受我们提供的支付 ID、向我们确认结算，并为我们发送的用户提供推荐码。',
+			providerRequirementsReqPaymentLink: '支付链接',
+			providerRequirementsDescPaymentLink:
+				'创建支付链接，用于在付款方打开您的门户时预填转账信息。',
+			providerRequirementsReqPaymentId: '支付 ID 变量',
+			providerRequirementsDescPaymentId: '接入我们将发送给您的支付 ID 变量——在流程中使用并保持端到端一致。',
+			providerRequirementsReqWebhook: '成功转账后的 Webhook',
+			providerRequirementsDescWebhook: '转账成功后向我们发送 Webhook，包含：金额、币种、时间以及相同的支付 ID。',
+			providerRequirementsReqReferral: '推荐码',
+			providerRequirementsDescReferral: '为我们创建推荐码，以便正确归因我们发送的用户。',
 			versionNote:
 				'API 响应可包含 X-APP-Version 头（来自构建时 VITE_APP_VERSION）。'
 		},
@@ -255,7 +232,7 @@ const zhCNPartial: DeepPartial<Translation> = {
 			metaTitle: '密钥注册表 — CorePay',
 			metaDescription:
 				'用于验证 CorePay Webhook 签名（X-Signature）及其他签名负载的公开 OpenPGP 密钥。',
-			lead: '使用这些密钥验证 Webhook HTTP 请求（X-Signature 头）上的分离 OpenPGP 签名。它们对应该 CorePay 部署上配置的签名材料（见 README：PRIVATE_WEBHOOK_GPG_PRIVATE_KEY）。'
+			lead: '使用这些密钥验证 Webhook HTTP 请求（X-Signature 头）上的分离 OpenPGP 签名。它们与该 CorePay 部署的签名身份一致。'
 		},
 		generatorPage: {
 			metaTitle: '支付嵌入 — CorePay',

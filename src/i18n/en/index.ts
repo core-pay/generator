@@ -210,7 +210,7 @@ const en: Translation = {
 			metaTitle: "Key registry — CorePay",
 			metaDescription:
 				"Public OpenPGP keys for verifying CorePay webhook signatures (X-Signature) and other signed payloads.",
-			lead: "Use these keys to verify detached OpenPGP signatures on webhook HTTP requests (header X-Signature). They correspond to signing material configured on this CorePay deployment (see README: PRIVATE_WEBHOOK_GPG_PRIVATE_KEY)."
+			lead: "Use these keys to verify detached OpenPGP signatures on webhook HTTP requests (header X-Signature). They match the signing identity used by this CorePay deployment."
 		},
 		generatorPage: {
 			metaTitle: "Payment embed — CorePay",
@@ -315,21 +315,17 @@ const en: Translation = {
 		infoPage: {
 			metaTitle: "System information — CorePay",
 			metaDescription:
-				"Developer reference for CorePay: payment link gateway, REST API, webhooks, OpenPGP signatures, provider data relay, key registry, providers, and support.",
+				"Developer reference for CorePay: provider requirements, provider data relay, payment embed generator, signed webhooks, OpenPGP verification, and REST API.",
 			title: "System information",
-			lead: "Technical overview of this deployment—public routes, HTTP APIs, how webhooks are signed, and where to find keys and support.",
+			lead: "Technical overview of this deployment—provider requirements, server-to-server data relay, the embed generator, webhook signing, and JSON APIs.",
 			toc: "On this page",
 			navOverview: "Overview",
 			navStack: "Stack",
-			navPublicPages: "Public pages",
-			navLink: "Payment link (/link)",
 			navGenerator: "Embed generator",
 			navApi: "REST API",
 			navWebhooks: "Webhooks & signatures",
 			navDataApi: "Provider data relay",
-			navKeys: "Key registry",
-			navProviders: "Providers",
-			navSupport: "Support",
+			navProviderRequirements: "Provider requirements",
 			overviewTitle: "Overview",
 			overviewP1:
 				"CorePay is a SvelteKit site that sends payers to configured providers (exchanges and similar integrations), optionally notifies your server via signed webhooks, and exposes small JSON APIs for listings and server-to-server relay.",
@@ -340,31 +336,11 @@ const en: Translation = {
 				"The app uses the MOTA ĐApp stack (SvelteKit). Locales and navigation come from site config (e.g. vite-plugin-config); payment providers are defined in src/data/providers.ts (ids, URLs, optional dataUrl, refId, suspension, expiration).",
 			stackP2:
 				"The payment link handler lives under src/lib/server/link; webhook signing and delivery are shared between /link and POST /api/v1/data.",
-			publicPagesTitle: "Public pages",
-			publicPagesIntro:
-				"User-facing routes use the optional [[lang]] prefix for non-default languages (the default locale omits the prefix). Technical endpoints like /link and /api/v1/… are not under a language segment.",
-			tableColPath: "Path",
+			tableColRequirement: "Requirement",
 			tableColDesc: "Description",
-			descPathHome: "Landing and site entry.",
-			descPathGenerator: "Static HTML payment form builder targeting GET /link.",
-			descPathInfo: "This technical documentation page.",
-			descPathProviders: "Human-readable provider and integration directory.",
-			descPathSupport: "Support requests and optional AI assistant.",
-			descPathKeys: "Index of published verification keys.",
-			descPathKeysGpg: "OpenPGP public keys for webhook signature verification.",
-			descPathKeysOric: "Additional key type listings (when configured).",
-			descPathLink:
-				"Server-side payment link gateway (query-string API, 302 redirect). Not locale-prefixed.",
-			gatewayTitle: "Payment link gateway — GET /link",
-			gatewayP1:
-				"Validates query parameters, parses address as providerId:receiver pairs, resolves the wallet for the chosen provider (portal required only if more than one pair), merges the provider refId when configured, appends payment-id, and responds with HTTP 302 to the payment URL with wallet= set to that receiver and currency—not address=.",
-			gatewayP2:
-				"Required: address (compact book), currency (lowercased). Portal (provider id) is required when address lists multiple providers; optional when there is a single pair (must match if sent). Optional: lang, amount, dl, fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh, data, photo, item-photo. **network** and **chain** are not read or forwarded. portal, address, and wh are not forwarded to the payment app.",
-			gatewayDl:
-				"dl: values ≤400 are treated as minutes from now; larger values are Unix deadlines (seconds if <1e12, else milliseconds). Expired deadlines are rejected.",
 			generatorTitle: "Payment embed generator",
 			generatorP1:
-				"The /generator page builds a static HTML form (no JavaScript) whose action is this site’s /link URL. Parameters match the gateway (currency required); **network** and **chain** are not part of the form. Use your production origin in the snippet when going live.",
+				"The /generator page builds a static HTML form (no JavaScript) whose action is this site’s /link URL. Fields follow the same rules as the payment link gateway (currency required). Use your production origin in the snippet when going live.",
 			apiTitle: "REST API — /api/v1/…",
 			apiP1:
 				"JSON responses. OPTIONS is supported; responses include CORS headers (e.g. Access-Control-Allow-Origin: *) and X-APP-Version. Replace the version segment if your deployment uses another API version folder.",
@@ -376,13 +352,11 @@ const en: Translation = {
 				"GET /api/v1/health — JSON with status, timestamp, environment, and version fields for uptime checks.",
 			apiLiPing:
 				"GET /api/v1/ping — simple JSON with status, message, and timestamp.",
-			apiLiSupportAi:
-				"POST /api/v1/support/ai — support chat from the site only: same-origin checks against configured site URL; requires module support.ai enabled and server AI_API_KEY / AI_API_URL. JSON body: subject, question, optional coreId (validated when required).",
 			webhooksTitle: "Webhooks and X-Signature",
 			webhooksP1:
 				"When /link is called with wh, after a successful redirect the server POSTs canonical JSON to that URL with Content-Type application/json. The body includes paymentId, provider, status set to ok, and an ISO timestamp (see example below).",
 			webhooksP2:
-				"The X-Signature header is a base64-encoded OpenPGP detached signature over the exact UTF-8 body bytes (same canonical JSON rules: sorted keys at every level, undefined omitted). Configure the signing key with PRIVATE_WEBHOOK_GPG_PRIVATE_KEY and optional PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE (same names as coreport).",
+				"The X-Signature header is a base64-encoded OpenPGP detached signature over the exact UTF-8 body bytes (same canonical JSON rules: sorted keys at every level, undefined omitted). Private signing credentials stay on the server; verify payloads with the published public keys.",
 			webhooksP3:
 				"Delivery uses up to three attempts (immediate, then after 10s, then after 60s). Verify signatures using the public keys listed under /keys (GPG).",
 			dataApiTitle: "Provider data relay — POST /api/v1/data",
@@ -390,15 +364,19 @@ const en: Translation = {
 				"Lets a backend send arbitrary JSON (as a single object) to an HTTPS endpoint on a provider host that matches dataUrl. The wh field is removed before signing; the signed payload never includes wh. Hostname must match exactly (no subdomain bypass).",
 			dataApiP2:
 				"If wh is missing, invalid, or not HTTPS, the handler returns 400 before signing and logs an error. If signing is not configured, the handler returns 503 and does not send.",
-			keyRegistryTitle: "Key registry — /keys",
-			keyRegistryP1:
-				"The key registry pages list public verification material—OpenPGP keys for webhook signatures (GPG) and other key types as added. Use them to verify X-Signature on incoming webhook HTTP requests from this deployment.",
-			providersTitle: "Providers — /providers",
-			providersP1:
-				"The providers page lists integrations from src/data/providers.ts with status badges for suspended or expired entries. Use GET /api/v1/providers for the same active subset in JSON for apps.",
-			supportTitle: "Support — /support",
-			supportP1:
-				"The support page can offer AI-assisted answers and/or email tickets depending on module configuration (see site config modules.support). The support AI API is restricted to same-origin browser usage as configured.",
+			providerRequirementsTitle: "Provider requirements",
+			providerRequirementsIntro:
+				"Expectations for payment providers integrating with CorePay: provide a payment link that prefills transfer details in your portal, accept our payment ID, confirm settlements to us, and give us a referral code for users we send.",
+			providerRequirementsReqPaymentLink: "Payment link",
+			providerRequirementsDescPaymentLink:
+				"Create a payment link whose role is to prefill transfer information when the payer opens your portal.",
+			providerRequirementsReqPaymentId: "Payment ID variable",
+			providerRequirementsDescPaymentId: "Integrate the payment ID variable we send you—use it in your flow and keep it consistent end to end.",
+			providerRequirementsReqWebhook: "Webhook after successful transfer",
+			providerRequirementsDescWebhook:
+				"After a successful transfer, send us a webhook with: amount, currency, time, and the same payment ID.",
+			providerRequirementsReqReferral: "Referral code",
+			providerRequirementsDescReferral: "Create a referral code for us so users we send are attributed correctly.",
 			versionNote:
 				"API responses may include the X-APP-Version header (from VITE_APP_VERSION at build time)."
 		}

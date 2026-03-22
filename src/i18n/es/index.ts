@@ -183,21 +183,17 @@ const esPartial: DeepPartial<Translation> = {
 		infoPage: {
 			metaTitle: 'Información del sistema — CorePay',
 			metaDescription:
-				'Referencia para desarrolladores de CorePay: pasarela de enlaces de pago, API REST, webhooks, firmas OpenPGP, reenvío de datos de proveedores, registro de claves, proveedores y soporte.',
+				'Referencia para desarrolladores de CorePay: requisitos para proveedores, reenvío de datos, generador de incrustación, webhooks firmados, verificación OpenPGP y API REST.',
 			title: 'Información del sistema',
-			lead: 'Visión técnica de este despliegue: rutas públicas, APIs HTTP, cómo se firman los webhooks y dónde encontrar claves y soporte.',
+			lead: 'Visión técnica de este despliegue: requisitos para proveedores, reenvío de datos entre servidores, generador de incrustación, firma de webhooks y APIs JSON.',
 			toc: 'En esta página',
 			navOverview: 'Resumen',
 			navStack: 'Stack',
-			navPublicPages: 'Páginas públicas',
-			navLink: 'Enlace de pago (/link)',
 			navGenerator: 'Generador de incrustación',
 			navApi: 'API REST',
 			navWebhooks: 'Webhooks y firmas',
 			navDataApi: 'Reenvío de datos del proveedor',
-			navKeys: 'Registro de claves',
-			navProviders: 'Proveedores',
-			navSupport: 'Soporte',
+			navProviderRequirements: 'Requisitos para proveedores',
 			overviewTitle: 'Resumen',
 			overviewP1:
 				'CorePay es un sitio SvelteKit que envía pagadores a proveedores configurados (exchanges e integraciones similares), notifica opcionalmente a su servidor mediante webhooks firmados y expone pequeñas APIs JSON para listados y reenvío servidor a servidor.',
@@ -208,31 +204,11 @@ const esPartial: DeepPartial<Translation> = {
 				'La aplicación usa el stack MOTA ĐApp (SvelteKit). Idiomas y navegación provienen de la configuración del sitio (p. ej. vite-plugin-config); los proveedores de pago están definidos en src/data/providers.ts (ids, URLs, dataUrl opcional, refId, suspensión, caducidad).',
 			stackP2:
 				'El manejador del enlace de pago está en src/lib/server/link; la firma y entrega de webhooks se comparten entre /link y POST /api/v1/data.',
-			publicPagesTitle: 'Páginas públicas',
-			publicPagesIntro:
-				'Las rutas de usuario usan el prefijo opcional [[lang]] para idiomas no predeterminados (el idioma predeterminado omite el prefijo). Los puntos finales técnicos como /link y /api/v1/… no van bajo un segmento de idioma.',
-			tableColPath: 'Ruta',
+			tableColRequirement: 'Requisito',
 			tableColDesc: 'Descripción',
-			descPathHome: 'Página de inicio y entrada al sitio.',
-			descPathGenerator: 'Constructor de formulario de pago HTML estático dirigido a GET /link.',
-			descPathInfo: 'Esta página de documentación técnica.',
-			descPathProviders: 'Directorio legible de proveedores e integraciones.',
-			descPathSupport: 'Solicitudes de soporte y asistente de IA opcional.',
-			descPathKeys: 'Índice de claves de verificación publicadas.',
-			descPathKeysGpg: 'Claves públicas OpenPGP para verificar firmas de webhooks.',
-			descPathKeysOric: 'Listados de otros tipos de clave (si están configurados).',
-			descPathLink:
-				'Pasarela de enlaces de pago en servidor (API de cadena de consulta, redirección 302). Sin prefijo de idioma.',
-			gatewayTitle: 'Pasarela de enlaces de pago — GET /link',
-			gatewayP1:
-				'Valida los parámetros de consulta, analiza address como pares providerId:receptor, resuelve la cartera del proveedor elegido (portal solo obligatorio si hay más de un par), fusiona el refId del proveedor si está configurado, añade payment-id y responde con HTTP 302 a la URL de pago con wallet= para ese receptor y la divisa—no address=.',
-			gatewayP2:
-				'Obligatorios: address (libreta compacta), currency (en minúsculas). portal (id de proveedor) es obligatorio si address lista varios proveedores; opcional con un solo par (si se envía, debe coincidir). Opcionales: lang, amount, dl, fiat, donate, rc, swap, org (≤25 caracteres), item (≤40 caracteres), wh, data, photo, item-photo. **network** y **chain** no se leen ni se reenvían. portal, address y wh no se reenvían a la app de pago.',
-			gatewayDl:
-				'dl: valores ≤400 se interpretan como minutos desde ahora; valores mayores son plazos Unix (segundos si <1e12, si no milisegundos). Los plazos vencidos se rechazan.',
 			generatorTitle: 'Generador de incrustación de pago',
 			generatorP1:
-				'La página /generator genera un formulario HTML estático (sin JavaScript) cuya acción es la URL /link de este sitio. Los parámetros coinciden con la pasarela (divisa obligatoria); **network** y **chain** no forman parte del formulario. Use el origen de producción en el fragmento al publicar.',
+				'La página /generator genera un formulario HTML estático (sin JavaScript) cuya acción es la URL /link de este sitio. Los campos siguen las mismas reglas que el enlace de pago (divisa obligatoria). Use el origen de producción en el fragmento al publicar.',
 			apiTitle: 'API REST — /api/v1/…',
 			apiP1:
 				'Respuestas JSON. Se admite OPTIONS; las respuestas incluyen cabeceras CORS (p. ej. Access-Control-Allow-Origin: *) y X-APP-Version. Ajuste el segmento de versión si su despliegue usa otra ruta de API.',
@@ -244,13 +220,11 @@ const esPartial: DeepPartial<Translation> = {
 				'GET /api/v1/health — JSON con status, timestamp, environment y version para comprobaciones de disponibilidad.',
 			apiLiPing:
 				'GET /api/v1/ping — JSON simple con status, message y timestamp.',
-			apiLiSupportAi:
-				'POST /api/v1/support/ai — chat de soporte solo desde el sitio: mismo origen frente a la URL del sitio configurada; requiere módulo support.ai y AI_API_KEY / AI_API_URL en el servidor. Cuerpo JSON: subject, question, coreId opcional (validado si aplica).',
 			webhooksTitle: 'Webhooks y X-Signature',
 			webhooksP1:
 				'Si se llama a /link con wh, el servidor hace POST tras la redirección exitosa con JSON canónico a esa URL con Content-Type application/json. El cuerpo incluye paymentId, provider, status ok y una marca de tiempo ISO (véase el ejemplo más abajo).',
 			webhooksP2:
-				'La cabecera X-Signature es una firma OpenPGP separada en Base64 sobre los bytes UTF-8 exactos del cuerpo (mismas reglas de JSON canónico: claves ordenadas en cada nivel, undefined omitido). Clave de firma: PRIVATE_WEBHOOK_GPG_PRIVATE_KEY y opcionalmente PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE (como en coreport).',
+				'La cabecera X-Signature es una firma OpenPGP separada en Base64 sobre los bytes UTF-8 exactos del cuerpo (mismas reglas de JSON canónico: claves ordenadas en cada nivel, undefined omitido). Las credenciales de firma privadas permanecen en el servidor; verifique las cargas útiles con las claves públicas publicadas.',
 			webhooksP3:
 				'Hasta tres intentos de entrega (inmediato, a los 10s, a los 60s). Verifique las firmas con las claves públicas listadas bajo /keys (GPG).',
 			dataApiTitle: 'Reenvío de datos del proveedor — POST /api/v1/data',
@@ -258,15 +232,21 @@ const esPartial: DeepPartial<Translation> = {
 				'Permite que un backend envíe JSON arbitrario (como un objeto) a un punto final HTTPS en un host de proveedor que coincida con dataUrl. El campo wh se elimina antes de firmar; la carga firmada nunca incluye wh. El hostname debe coincidir exactamente (sin saltar subdominios).',
 			dataApiP2:
 				'Si falta wh, es inválida o no es HTTPS, el manejador responde 400 antes de firmar y registra un error. Sin configuración de firma: 503 sin envío.',
-			keyRegistryTitle: 'Registro de claves — /keys',
-			keyRegistryP1:
-				'Las páginas de claves listan material público de verificación—claves OpenPGP para firmas de webhooks (GPG) y otros tipos. Úselas para verificar X-Signature en solicitudes HTTP de webhook entrantes de este despliegue.',
-			providersTitle: 'Proveedores — /providers',
-			providersP1:
-				'La página de proveedores lista integraciones de src/data/providers.ts con insignias de estado para entradas suspendidas o caducadas. GET /api/v1/providers devuelve el mismo subconjunto activo en JSON para aplicaciones.',
-			supportTitle: 'Soporte — /support',
-			supportP1:
-				'La página de soporte puede ofrecer respuestas asistidas por IA y/o tickets por correo según la configuración del módulo (véase modules.support en la configuración del sitio). La API de IA de soporte está limitada al uso desde el navegador con el mismo origen configurado.',
+			providerRequirementsTitle: 'Requisitos para proveedores',
+			providerRequirementsIntro:
+				'Expectativas para proveedores de pago que se integran con CorePay: ofrecer un enlace de pago que rellene los datos de la transferencia en vuestro portal, aceptar nuestro ID de pago, confirmarnos la liquidación y darnos un código de referido para los usuarios que os enviamos.',
+			providerRequirementsReqPaymentLink: 'Enlace de pago',
+			providerRequirementsDescPaymentLink:
+				'Crear un enlace de pago cuya función sea rellenar por adelantado la información de la transferencia cuando el pagador abre vuestro portal.',
+			providerRequirementsReqPaymentId: 'Variable de ID de pago',
+			providerRequirementsDescPaymentId:
+				'Integrar la variable de ID de pago que les enviaremos—úsala en vuestro flujo y mantenedla coherente de extremo a extremo.',
+			providerRequirementsReqWebhook: 'Webhook tras transferencia correcta',
+			providerRequirementsDescWebhook:
+				'Tras una transferencia correcta, enviarnos un webhook con: importe, divisa, hora y el mismo ID de pago.',
+			providerRequirementsReqReferral: 'Código de referido',
+			providerRequirementsDescReferral:
+				'Crear un código de referido para nosotros para que los usuarios que enviamos queden correctamente atribuidos.',
 			versionNote:
 				'Las respuestas de API pueden incluir la cabecera X-APP-Version (desde VITE_APP_VERSION en compilación).'
 		},
@@ -298,7 +278,7 @@ const esPartial: DeepPartial<Translation> = {
 			metaTitle: 'Registro de claves — CorePay',
 			metaDescription:
 				'Claves públicas OpenPGP para verificar firmas de webhooks de CorePay (X-Signature) y otras cargas firmadas.',
-			lead: 'Use estas claves para verificar firmas OpenPGP separadas en solicitudes HTTP de webhook (cabecera X-Signature). Corresponden al material de firma configurado en este despliegue CorePay (véase README: PRIVATE_WEBHOOK_GPG_PRIVATE_KEY).'
+			lead: 'Use estas claves para verificar firmas OpenPGP separadas en solicitudes HTTP de webhook (cabecera X-Signature). Corresponden a la identidad de firma de este despliegue CorePay.'
 		},
 		generatorPage: {
 			metaTitle: 'Incrustación de pago — CorePay',

@@ -188,21 +188,17 @@ const skPartial: DeepPartial<Translation> = {
 		infoPage: {
 			metaTitle: 'Systémové informácie — CorePay',
 			metaDescription:
-				'Referencia pre vývojárov CorePay: brána platobných odkazov, REST API, webhooky, podpisy OpenPGP, presmerovanie dát poskytovateľov, register kľúčov, poskytovatelia a podpora.',
+				'Referencia pre vývojárov CorePay: požiadavky na poskytovateľa, presmerovanie dát, generátor vloženia, podpísané webhooky, overenie OpenPGP a REST API.',
 			title: 'Systémové informácie',
-			lead: 'Technický prehľad tohto nasadenia—verejné trasy, HTTP API, ako sa webhooky podpisujú a kde nájsť kľúče a podporu.',
+			lead: 'Technický prehľad tohto nasadenia—požiadavky na poskytovateľa, presmerovanie dát server-server, generátor vloženia, podpisovanie webhookov a JSON API.',
 			toc: 'Na tejto stránke',
 			navOverview: 'Prehľad',
 			navStack: 'Stack',
-			navPublicPages: 'Verejné stránky',
-			navLink: 'Platobný odkaz (/link)',
 			navGenerator: 'Generátor vloženia',
 			navApi: 'REST API',
 			navWebhooks: 'Webhooky a podpisy',
 			navDataApi: 'Presmerovanie dát poskytovateľa',
-			navKeys: 'Register kľúčov',
-			navProviders: 'Poskytovatelia',
-			navSupport: 'Podpora',
+			navProviderRequirements: 'Požiadavky na poskytovateľa',
 			overviewTitle: 'Prehľad',
 			overviewP1:
 				'CorePay je lokalita SvelteKit, ktorá posiela platiteľov k nakonfigurovaným poskytovateľom (burzy a podobné integrácie), voliteľne upozorňuje váš server podpísanými webhookmi a poskytuje malé JSON API pre zoznamy a presmerovanie server-server.',
@@ -213,31 +209,11 @@ const skPartial: DeepPartial<Translation> = {
 				'Aplikácia používa stack MOTA ĐApp (SvelteKit). Lokalizácie a navigácia pochádzajú z konfigurácie webu (napr. vite-plugin-config); platobní poskytovatelia sú v src/data/providers.ts (id, URL, voliteľné dataUrl, refId, pozastavenie, expirácia).',
 			stackP2:
 				'Spracovateľ platobného odkazu je v src/lib/server/link; podpisovanie a doručovanie webhookov je zdieľané medzi /link a POST /api/v1/data.',
-			publicPagesTitle: 'Verejné stránky',
-			publicPagesIntro:
-				'Používateľské trasy používajú voliteľný prefix [[lang]] pre jazyky iné ako predvolený (predvolená lokalita prefix vynecháva). Technické koncové body ako /link a /api/v1/… nie sú pod jazykovým segmentom.',
-			tableColPath: 'Cesta',
+			tableColRequirement: 'Požiadavka',
 			tableColDesc: 'Popis',
-			descPathHome: 'Úvodná stránka a vstup na web.',
-			descPathGenerator: 'Tvorca statického HTML platobného formulára pre GET /link.',
-			descPathInfo: 'Táto technická dokumentačná stránka.',
-			descPathProviders: 'Čitateľný adresár poskytovateľov a integrácií.',
-			descPathSupport: 'Žiadosti o podporu a voliteľný AI asistent.',
-			descPathKeys: 'Index zverejnených overovacích kľúčov.',
-			descPathKeysGpg: 'Verejné kľúče OpenPGP na overenie podpisov webhookov.',
-			descPathKeysOric: 'Ďalšie typy kľúčov (ak sú nakonfigurované).',
-			descPathLink:
-				'Serverová brána platobných odkazov (API query string, presmerovanie 302). Bez jazykového prefixu.',
-			gatewayTitle: 'Brána platobných odkazov — GET /link',
-			gatewayP1:
-				'Overí query parametre, rozparsuje address ako páry providerId:príjemca, vyrieši peňaženku pre zvoleného poskytovateľa (portal len ak je viac ako jeden pár), zlúči refId poskytovateľa ak je nastavené, doplní payment-id a odpovie HTTP 302 na platobnú URL s wallet= pre toho príjcu a menou—nie address=.',
-			gatewayP2:
-				'Povinné: address (kompaktná kniha), currency (malými písmenami). portal (ID poskytovateľa) je povinný, ak address obsahuje viacerých poskytovateľov; voliteľný pri jedinom páre (ak je uvedený, musí sedieť). Voliteľné: lang, amount, dl, fiat, donate, rc, swap, org (≤25 znakov), item (≤40 znakov), wh, data, photo, item-photo. **network** a **chain** sa nečítajú ani neposielajú. portal, address a wh sa neposielajú do platobnej aplikácie.',
-			gatewayDl:
-				'dl: hodnoty ≤400 sa berú ako minúty od teraz; väčšie hodnoty sú Unix termíny (sekundy ak <1e12, inak milisekundy). Po uplynutí termínu sú zamietnuté.',
 			generatorTitle: 'Generátor platobného vloženia',
 			generatorP1:
-				'Stránka /generator vytvorí statický HTML formulár (bez JavaScriptu) s action na /link tejto lokality. Parametre ako pri bráne (mena povinná); **network** a **chain** nie sú súčasťou formulára. Pri nasadení do produkcie použite produkčný origin v úryvku.',
+				'Stránka /generator vytvorí statický HTML formulár (bez JavaScriptu) s action na /link tejto lokality. Polia zodpovedajú rovnakým pravidlám ako pri platobnom odkaze (mena povinná). Pri nasadení do produkcie použite produkčný origin v úryvku.',
 			apiTitle: 'REST API — /api/v1/…',
 			apiP1:
 				'JSON odpovede. Podporované OPTIONS; odpovede obsahujú CORS hlavičky (napr. Access-Control-Allow-Origin: *) a X-APP-Version. Upravte segment verzie, ak vaše nasadenie používa inú cestu API.',
@@ -249,13 +225,11 @@ const skPartial: DeepPartial<Translation> = {
 				'GET /api/v1/health — JSON so status, timestamp, environment a version pre kontroly dostupnosti.',
 			apiLiPing:
 				'GET /api/v1/ping — jednoduchý JSON so status, message a timestamp.',
-			apiLiSupportAi:
-				'POST /api/v1/support/ai — podpora len z webu: same-origin voči nakonfigurovanej URL webu; vyžaduje modul support.ai a AI_API_KEY / AI_API_URL na serveri. JSON telo: subject, question, voliteľné coreId (validované ak treba).',
 			webhooksTitle: 'Webhooky a X-Signature',
 			webhooksP1:
 				'Pri volaní /link s wh server po úspešnom presmerovaní odošle kanonický JSON na túto URL s Content-Type application/json. Telo obsahuje paymentId, provider, status ok a časovú pečiatku ISO (pozri príklad nižšie).',
 			webhooksP2:
-				'Hlavička X-Signature je Base64 odpojený podpis OpenPGP nad presnými UTF-8 bajtmi tela (rovnaké pravidlá kanonického JSON: zoradené kľúče na každej úrovni, bez undefined). Podpisový kľúč: PRIVATE_WEBHOOK_GPG_PRIVATE_KEY a voliteľne PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE (ako pri coreport).',
+				'Hlavička X-Signature je Base64 odpojený podpis OpenPGP nad presnými UTF-8 bajtmi tela (rovnaké pravidlá kanonického JSON: zoradené kľúče na každej úrovni, bez undefined). Súkromné podpisové údaje zostávajú na serveri; overte payloady pomocou zverejnených verejných kľúčov.',
 			webhooksP3:
 				'Až tri pokusy o doručenie (okamžite, po 10s, po 60s). Podpisy overujte verejnými kľúčmi uvedenými pod /keys (GPG).',
 			dataApiTitle: 'Presmerovanie dát poskytovateľa — POST /api/v1/data',
@@ -263,15 +237,21 @@ const skPartial: DeepPartial<Translation> = {
 				'Umožňuje backendu poslať ľubovoľný JSON (ako objekt) na HTTPS koncový bod na hostiteľovi poskytovateľa zodpovedajúcom dataUrl. Pole wh sa pred podpisom odstráni; podpísaný payload nikdy neobsahuje wh. Hostname musí presne sedieť (bez obchádzania subdomén).',
 			dataApiP2:
 				'Ak chýba wh, je neplatná alebo nie je HTTPS, handler odpovie 400 pred podpisom a zaloguje chybu. Bez konfigurácie podpisu: 503 bez odoslania.',
-			keyRegistryTitle: 'Register kľúčov — /keys',
-			keyRegistryP1:
-				'Stránky kľúčov uvádzajú verejný overovací materiál—kľúče OpenPGP pre podpisy webhookov (GPG) a ďalšie typy. Použite na overenie X-Signature na prichádzajúcich HTTP požiadavkách webhookov tohto nasadenia.',
-			providersTitle: 'Poskytovatelia — /providers',
-			providersP1:
-				'Stránka poskytovateľov zobrazuje integrácie zo src/data/providers.ts so štítkami stavu pre pozastavené alebo expirované záznamy. GET /api/v1/providers vracia rovnakú aktívnu podmnožinu ako JSON pre aplikácie.',
-			supportTitle: 'Podpora — /support',
-			supportP1:
-				'Stránka podpory môže podľa konfigurácie modulu ponúkať odpovede s AI a/alebo e-mailové tikety (pozri modules.support v konfigurácii webu). API AI podpory je obmedzené na použitie z prehliadača so zhodným origin podľa konfigurácie.',
+			providerRequirementsTitle: 'Požiadavky na poskytovateľa',
+			providerRequirementsIntro:
+				'Očakávania voči platobným poskytovateľom pri integrácii s CorePay: poskytnite platobný odkaz, ktorý predvyplní údaje prevodu vo vašom portáli, akceptujte naše platobné ID, potvrďte nám vyrovnanie a dajte nám referenčný kód pre používateľov, ktorých k vám smerujeme.',
+			providerRequirementsReqPaymentLink: 'Platobný odkaz',
+			providerRequirementsDescPaymentLink:
+				'Vytvorte platobný odkaz, ktorého úlohou je predvyplniť informácie o prevode, keď platiteľ otvorí váš portál.',
+			providerRequirementsReqPaymentId: 'Premenná platobného ID',
+			providerRequirementsDescPaymentId:
+				'Integrovať premennú platobného ID, ktorú vám pošleme—používajte ju vo svojom toku a zachovajte ju konzistentne.',
+			providerRequirementsReqWebhook: 'Webhook po úspešnom prevode',
+			providerRequirementsDescWebhook:
+				'Po úspešnom prevode nám poslať webhook s: sumou, menou, časom a rovnakým platobným ID.',
+			providerRequirementsReqReferral: 'Referenčný kód',
+			providerRequirementsDescReferral:
+				'Vytvorte pre nás referenčný kód, aby sa používatelia, ktorých k vám posielame, správne priradili.',
 			versionNote:
 				'API odpovede môžu obsahovať hlavičku X-APP-Version (z VITE_APP_VERSION pri zostavení).'
 		},
@@ -303,7 +283,7 @@ const skPartial: DeepPartial<Translation> = {
 			metaTitle: 'Register kľúčov — CorePay',
 			metaDescription:
 				'Verejné kľúče OpenPGP na overenie podpisov webhookov CorePay (X-Signature) a ďalších podpísaných payloadov.',
-			lead: 'Tieto kľúče slúžia na overenie odpojených podpisov OpenPGP na HTTP požiadavkách webhookov (hlavička X-Signature). Zodpovedajú podpisovému materiálu nakonfigurovanému na tomto nasadení CorePay (pozri README: PRIVATE_WEBHOOK_GPG_PRIVATE_KEY).'
+			lead: 'Tieto kľúče slúžia na overenie odpojených podpisov OpenPGP na HTTP požiadavkách webhookov (hlavička X-Signature). Zodpovedajú podpisovej identite tohto nasadenia CorePay.'
 		},
 		generatorPage: {
 			metaTitle: 'Platobné vloženie — CorePay',
