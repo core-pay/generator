@@ -125,11 +125,12 @@ const siteConfigClient: Config = {
 			copyright: 'footer.copyright' // Copyright text
 		},
 		metadata: [
-			{ name: 'viewport', content: 'width=device-width, initial-scale=1.0' }, // Viewport meta tag
-			{ name: 'theme-color', content: '#25c19f' }, // Theme color meta tag
-			{ name: 'description', content: 'CorePay Generator' }, // Description meta tag
-			{ name: 'keywords', content: 'corepay, generator, core, pay, blockchain, payment, system, transfer, currency, crypto' }, // Keywords meta tag
-			{ property: 'og:type', content: 'website' }, // Open Graph type meta tag
+			// Backup defaults; route-level <svelte:head> is merged after and replaces the same name/property for parsers that use the last matching tag.
+			{ name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
+			{ name: 'theme-color', content: '#25c19f' },
+			{ name: 'keywords', content: 'corepay, generator, core, pay, blockchain, payment, system, transfer, currency, crypto' },
+			{ name: 'description', content: 'CorePay Generator' },
+			{ property: 'og:type', content: 'website' }
 		],
 		colorMode: {
 			defaultMode: 'dark', // Default color mode

@@ -25,8 +25,7 @@
 		{ href: '#data-api', labelKey: 'content.infoPage.navDataApi' },
 		{ href: '#key-registry', labelKey: 'content.infoPage.navKeys' },
 		{ href: '#providers', labelKey: 'content.infoPage.navProviders' },
-		{ href: '#support', labelKey: 'content.infoPage.navSupport' },
-		{ href: '#environment', labelKey: 'content.infoPage.navEnv' }
+		{ href: '#support', labelKey: 'content.infoPage.navSupport' }
 	] as const;
 
 	$: publicRoutes = [
@@ -254,26 +253,6 @@
 					>
 						{loc('/support')}
 					</a>
-				</p>
-			</section>
-
-			<section id="environment" class="scroll-mt-28">
-				<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white md:text-2xl">
-					{t('content.infoPage.envTitle', $LL)}
-				</h2>
-				<p class="mb-4 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
-					{t('content.infoPage.envP1', $LL)}
-				</p>
-				<ul class="mb-4 list-disc space-y-2 pl-5 text-[1.0625rem] text-gray-600 dark:text-gray-400">
-					<li>{t('content.infoPage.envLiWebhookKey', $LL)}</li>
-					<li>{t('content.infoPage.envLiWebhookPass', $LL)}</li>
-					<li>{t('content.infoPage.envLiAiKey', $LL)}</li>
-				</ul>
-				<p class="text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
-					{t('content.infoPage.envP2', $LL)}
-				</p>
-				<p class="mt-6 text-sm text-slate-500 dark:text-slate-500">
-					{t('content.infoPage.deployNote', $LL)}
 				</p>
 			</section>
 		</div>

@@ -198,7 +198,6 @@ const thPartial: DeepPartial<Translation> = {
 			navKeys: 'ทะเบียนคีย์',
 			navProviders: 'ผู้ให้บริการ',
 			navSupport: 'การสนับสนุน',
-			navEnv: 'ตัวแปรสภาพแวดล้อม',
 			overviewTitle: 'ภาพรวม',
 			overviewP1:
 				'CorePay เป็นไซต์ SvelteKit ที่ส่งผู้ชำระไปยังผู้ให้บริการที่ตั้งค่า (ตลาดแลกเปลี่ยนและการเชื่อมต่อที่คล้ายกัน) แจ้งเซิร์ฟเวอร์ของคุณด้วยเว็บฮุกที่ลงชื่อได้ตามต้องการ และเปิด API JSON เล็กๆ สำหรับรายการและการส่งต่อเซิร์ฟเวอร์ถึงเซิร์ฟเวอร์',
@@ -226,14 +225,14 @@ const thPartial: DeepPartial<Translation> = {
 				'เกตเวย์ลิงก์ชำระเงินฝั่งเซิร์ฟเวอร์ (API query string การเปลี่ยนเส้นทาง 302) ไม่มีคำนำหน้าภาษา',
 			gatewayTitle: 'เกตเวย์ลิงก์ชำระเงิน — GET /link',
 			gatewayP1:
-				'ตรวจพารามิเตอร์ query แยกวิเคราะห์ address เป็นคู่ providerId:ผู้รับ แก้กระเป๋าสำหรับผู้ให้บริการที่เลือก (ต้องมี portal เมื่อมีมากกว่าหนึ่งคู่) ผสาน refId ของผู้ให้บริการเมื่อตั้งค่า เติม payment-id แล้วตอบ HTTP 302 ไปยัง URL ชำระเงินพร้อม wallet= ของผู้รับนั้น—ไม่ใช่ address=',
+				'ตรวจพารามิเตอร์ query แยกวิเคราะห์ address เป็นคู่ providerId:ผู้รับ แก้กระเป๋าสำหรับผู้ให้บริการที่เลือก (ต้องมี portal เมื่อมีมากกว่าหนึ่งคู่) ผสาน refId ของผู้ให้บริการเมื่อตั้งค่า เติม payment-id แล้วตอบ HTTP 302 ไปยัง URL ชำระเงินพร้อม wallet= ของผู้รับนั้นและสกุลเงิน—ไม่ใช่ address=',
 			gatewayP2:
-				'จำเป็น: address (สมุดแบบกระชับ), network (รหัสเครือข่ายเป็นตัวพิมพ์เล็ก) portal (รหัสผู้ให้บริการ) จำเป็นเมื่อ address มีหลายผู้ให้บริการ ไม่บังคับเมื่อมีคู่เดียว (ถ้าส่งต้องตรงกัน) ทางเลือก: lang, currency (ตัวพิมพ์เล็ก ไม่ใส่ = สินทรัพย์ดั้งเดิมของเครือข่ายในแอปชำระเงิน), amount, dl, chain (รหัสเชนเป็นทศนิยม), fiat, donate, rc, swap, org (≤25 ตัวอักษร), item (≤40 ตัวอักษร), wh, data, photo, item-photo portal, address และ wh ไม่ถูกส่งต่อไปยังแอปชำระเงิน',
+				'จำเป็น: address (สมุดแบบกระชับ), currency (ตัวพิมพ์เล็ก) portal (รหัสผู้ให้บริการ) จำเป็นเมื่อ address มีหลายผู้ให้บริการ ไม่บังคับเมื่อมีคู่เดียว (ถ้าส่งต้องตรงกัน) ทางเลือก: lang, amount, dl, fiat, donate, rc, swap, org (≤25 ตัวอักษร), item (≤40 ตัวอักษร), wh, data, photo, item-photo **network** และ **chain** ไม่ถูกอ่านหรือส่งต่อ portal, address และ wh ไม่ถูกส่งต่อไปยังแอปชำระเงิน',
 			gatewayDl:
 				'dl: ค่า ≤400 ถือเป็นนาทีจากตอนนี้ ค่าที่มากกว่าเป็นกำหนดเวลา Unix (วินาทีถ้า <1e12 ไม่เช่นนั้นมิลลิวินาที) กำหนดเวลาหมดอายุจะถูกปฏิเสธ',
 			generatorTitle: 'ตัวสร้างการฝังชำระเงิน',
 			generatorP1:
-				'หน้า /generator สร้างแบบฟอร์ม HTML แบบ static (ไม่มี JavaScript) โดย action เป็น URL /link ของไซต์นี้ พารามิเตอร์ตรงกับเกตเวย์: network จำเป็น; currency และ chain ทางเลือก (ไม่ใส่ currency = สินทรัพย์ดั้งเดิมของเครือข่าย) ใช้ origin โปรดักชันในสนิปเป็ตเมื่อเปิดใช้งานจริง',
+				'หน้า /generator สร้างแบบฟอร์ม HTML แบบ static (ไม่มี JavaScript) โดย action เป็น URL /link ของไซต์นี้ พารามิเตอร์ตรงกับเกตเวย์ (สกุลเงินจำเป็น) **network** และ **chain** ไม่อยู่ในฟอร์ม ใช้ origin โปรดักชันในสนิปเป็ตเมื่อเปิดใช้งานจริง',
 			apiTitle: 'REST API — /api/v1/…',
 			apiP1:
 				'การตอบกลับ JSON รองรับ OPTIONS การตอบกลับมีหัวข้อ CORS (เช่น Access-Control-Allow-Origin: *) และ X-APP-Version ปรับเซกเมนต์เวอร์ชันหากการใช้งานใช้พาธ API อื่น',
@@ -268,20 +267,8 @@ const thPartial: DeepPartial<Translation> = {
 			supportTitle: 'การสนับสนุน — /support',
 			supportP1:
 				'หน้าสนับสนุนอาจมีคำตอบจาก AI และ/หรือตั๋วอีเมลตามการตั้งค่าโมดูล (ดู modules.support ในการตั้งค่าไซต์) API AI สนับสนุนจำกัดการใช้จากเบราว์เซอร์ same-origin ตามที่ตั้งค่า',
-			envTitle: 'สภาพแวดล้อมเซิร์ฟเวอร์ (อ้างอิง)',
-			envP1:
-				'ตัวแปรสภาพแวดล้อมส่วนตัวทั่วไปของโปรเจ็กต์นี้:',
-			envLiWebhookKey:
-				'PRIVATE_WEBHOOK_GPG_PRIVATE_KEY — คีย์ส่วนตัว OpenPGP (armored) สำหรับลงชื่อเนื้อเว็บฮุก',
-			envLiWebhookPass:
-				'PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE — รหัสผ่านตัวเลือกสำหรับคีย์นั้น',
-			envLiAiKey: 'AI_API_KEY, AI_API_URL — เมื่อเปิดใช้และตั้งค่า POST /api/v1/support/ai',
-			envP2:
-				'ตัวแปรสาธารณะ PUBLIC_* สามารถตั้งสำหรับการตั้งค่าตอนบิลด์ (เช่น PUBLIC_SITE_URL) การตั้งค่าที่แน่นอนขึ้นกับโฮสติงและฟีเจอร์ที่เปิด',
 			versionNote:
-				'การตอบกลับ API อาจมีหัวข้อ X-APP-Version (จาก VITE_APP_VERSION ตอนบิลด์)',
-			deployNote:
-				'เมื่อผสานให้แทนที่ต้นทางและพาธตัวอย่างด้วย URL โปรดักชันของคุณ'
+				'การตอบกลับ API อาจมีหัวข้อ X-APP-Version (จาก VITE_APP_VERSION ตอนบิลด์)'
 		},
 		providersPage: {
 			metaTitle: 'ผู้ให้บริการ — CorePay',
@@ -379,8 +366,7 @@ const thPartial: DeepPartial<Translation> = {
 			fieldWhHintAfter: '.',
 			optionalLegend: 'ฟิลด์ทางเลือก',
 			sectionAdvancedSettings: 'การตั้งค่าขั้นสูง',
-			requiredNote:
-				'อย่างน้อยหนึ่งที่อยู่ผู้ให้บริการ เครือข่ายจำเป็น สกุลเงินทางเลือก (ไม่ใส่ = สินทรัพย์ดั้งเดิมของเครือข่ายในแอปชำระเงิน)',
+			requiredNote: 'อย่างน้อยหนึ่งที่อยู่ผู้ให้บริการ สกุลเงินจำเป็น',
 			snippetEmpty: 'รัน «สร้าง HTML» เพื่อสร้างโค้ดฝัง',
 			embedNote:
 				'แบบฟอร์มส่งไปที่ URL /link ของไซต์นี้ (URL แบบสัมบูรณ์จากหน้าที่คุณสร้าง) เมื่อเปิดใช้งานจริงให้แทนที่ต้นทางด้วยโดเมนโปรดักชัน',

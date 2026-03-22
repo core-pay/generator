@@ -14,8 +14,7 @@ export function escapeHtmlText(s: string): string {
 
 export type LinkEmbedFieldValues = {
 	address: string;
-	/** Omitted when unset; payment app uses native asset for the network. */
-	currency?: string;
+	currency: string;
 	/**
 	 * Optional UI locale for `/link` and the payment app redirect. Omit when English: `/link` defaults to `en`
 	 * (same as `resolveLinkLangParam` when `lang` is missing).
@@ -23,10 +22,6 @@ export type LinkEmbedFieldValues = {
 	lang?: string;
 	amount?: string;
 	dl?: string;
-	/** EVM-style chain id (decimal digits); forwarded to the payment app when set. */
-	chain?: string;
-	/** Network identifier (e.g. xcb, eth); required on `/link`. */
-	network: string;
 	fiat?: string;
 	donate?: boolean;
 	rc?: string;
@@ -75,13 +70,10 @@ export function buildLinkEmbedFormHtml(opts: {
 	};
 
 	add('address', fields.address);
-	const cur = fields.currency?.trim();
-	if (cur) add('currency', cur);
+	add('currency', fields.currency);
 	if (fields.lang?.trim()) add('lang', fields.lang.trim());
 	if (fields.amount) add('amount', fields.amount);
 	if (fields.dl) add('dl', fields.dl);
-	add('network', fields.network);
-	if (fields.chain) add('chain', fields.chain);
 	if (fields.fiat) add('fiat', fields.fiat);
 	if (fields.donate) add('donate', '1');
 	if (fields.rc) add('rc', fields.rc);

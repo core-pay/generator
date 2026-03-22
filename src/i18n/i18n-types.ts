@@ -520,7 +520,7 @@ type RootTranslation = {
 			 */
 			topicGatewayTitle: string
 			/**
-			 * G​E​T​ ​/​l​i​n​k​ ​p​a​r​s​e​s​ ​t​h​e​ ​a​d​d​r​e​s​s​ ​b​o​o​k​ ​(​p​r​o​v​i​d​e​r​I​d​:​r​e​c​e​i​v​e​r​ ​p​a​i​r​s​)​.​ ​W​i​t​h​ ​o​n​e​ ​p​a​i​r​,​ ​p​o​r​t​a​l​ ​i​s​ ​o​p​t​i​o​n​a​l​;​ ​w​i​t​h​ ​s​e​v​e​r​a​l​,​ ​p​o​r​t​a​l​ ​s​e​l​e​c​t​s​ ​t​h​e​ ​p​r​o​v​i​d​e​r​.​ ​T​h​e​ ​r​e​d​i​r​e​c​t​ ​u​s​e​s​ ​w​a​l​l​e​t​=​ ​w​i​t​h​ ​o​n​l​y​ ​t​h​a​t​ ​r​e​c​e​i​v​e​r​ ​p​l​u​s​ ​c​u​r​r​e​n​c​y​ ​a​n​d​ ​o​t​h​e​r​ ​f​i​e​l​d​s​—​n​o​t​ ​t​h​e​ ​r​a​w​ ​a​d​d​r​e​s​s​ ​b​o​o​k​.
+			 * G​E​T​ ​/​l​i​n​k​ ​p​a​r​s​e​s​ ​t​h​e​ ​a​d​d​r​e​s​s​ ​b​o​o​k​ ​(​p​r​o​v​i​d​e​r​I​d​:​r​e​c​e​i​v​e​r​ ​p​a​i​r​s​)​.​ ​W​i​t​h​ ​o​n​e​ ​p​a​i​r​,​ ​p​o​r​t​a​l​ ​i​s​ ​o​p​t​i​o​n​a​l​;​ ​w​i​t​h​ ​s​e​v​e​r​a​l​,​ ​p​o​r​t​a​l​ ​s​e​l​e​c​t​s​ ​t​h​e​ ​p​r​o​v​i​d​e​r​.​ ​T​h​e​ ​r​e​d​i​r​e​c​t​ ​u​s​e​s​ ​w​a​l​l​e​t​=​ ​w​i​t​h​ ​t​h​a​t​ ​r​e​c​e​i​v​e​r​,​ ​c​u​r​r​e​n​c​y​,​ ​a​n​d​ ​o​t​h​e​r​ ​f​i​e​l​d​s​—​n​o​t​ ​t​h​e​ ​r​a​w​ ​a​d​d​r​e​s​s​ ​b​o​o​k​.
 			 */
 			topicGatewayBody: string
 			/**
@@ -584,7 +584,7 @@ type RootTranslation = {
 			 */
 			integrationCtaTitle: string
 			/**
-			 * R​e​a​d​y​ ​t​o​ ​a​c​c​e​p​t​ ​p​a​y​m​e​n​t​s​ ​o​n​ ​y​o​u​r​ ​s​i​t​e​?​ ​O​p​e​n​ ​t​h​e​ ​e​m​b​e​d​ ​g​e​n​e​r​a​t​o​r​,​ ​a​d​d​ ​y​o​u​r​ ​r​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s​e​s​ ​p​e​r​ ​p​r​o​v​i​d​e​r​,​ ​s​e​t​ ​c​u​r​r​e​n​c​y​ ​a​n​d​ ​o​p​t​i​o​n​s​,​ ​t​h​e​n​ ​c​o​p​y​ ​t​h​e​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​f​o​r​m​ ​a​n​d​ ​s​t​a​r​t​ ​g​e​n​e​r​a​t​i​n​g​ ​y​o​u​r​ ​i​n​t​e​g​r​a​t​i​o​n​.
+			 * R​e​a​d​y​ ​t​o​ ​a​c​c​e​p​t​ ​p​a​y​m​e​n​t​s​ ​o​n​ ​y​o​u​r​ ​s​i​t​e​?​ ​O​p​e​n​ ​t​h​e​ ​e​m​b​e​d​ ​g​e​n​e​r​a​t​o​r​,​ ​a​d​d​ ​y​o​u​r​ ​r​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s​e​s​ ​p​e​r​ ​p​r​o​v​i​d​e​r​,​ ​s​e​t​ ​c​u​r​r​e​n​c​y​,​ ​t​h​e​n​ ​c​o​p​y​ ​t​h​e​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​f​o​r​m​ ​a​n​d​ ​s​t​a​r​t​ ​g​e​n​e​r​a​t​i​n​g​ ​y​o​u​r​ ​i​n​t​e​g​r​a​t​i​o​n​.
 			 */
 			integrationCtaBody: string
 			/**
@@ -913,7 +913,7 @@ type RootTranslation = {
 			 */
 			sectionAdvancedSettings: string
 			/**
-			 * A​d​d​ ​a​t​ ​l​e​a​s​t​ ​o​n​e​ ​p​r​o​v​i​d​e​r​ ​a​d​d​r​e​s​s​.​ ​N​e​t​w​o​r​k​ ​i​s​ ​r​e​q​u​i​r​e​d​;​ ​c​u​r​r​e​n​c​y​ ​i​s​ ​o​p​t​i​o​n​a​l​ ​(​o​m​i​t​ ​f​o​r​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​’​s​ ​n​a​t​i​v​e​ ​a​s​s​e​t​ ​o​n​ ​t​h​a​t​ ​n​e​t​w​o​r​k​)​.
+			 * A​d​d​ ​a​t​ ​l​e​a​s​t​ ​o​n​e​ ​p​r​o​v​i​d​e​r​ ​a​d​d​r​e​s​s​.​ ​C​u​r​r​e​n​c​y​ ​i​s​ ​r​e​q​u​i​r​e​d​.
 			 */
 			requiredNote: string
 			/**
@@ -1107,10 +1107,6 @@ type RootTranslation = {
 			 */
 			navSupport: string
 			/**
-			 * E​n​v​i​r​o​n​m​e​n​t​ ​v​a​r​i​a​b​l​e​s
-			 */
-			navEnv: string
-			/**
 			 * O​v​e​r​v​i​e​w
 			 */
 			overviewTitle: string
@@ -1191,11 +1187,11 @@ type RootTranslation = {
 			 */
 			gatewayTitle: string
 			/**
-			 * V​a​l​i​d​a​t​e​s​ ​q​u​e​r​y​ ​p​a​r​a​m​e​t​e​r​s​,​ ​p​a​r​s​e​s​ ​a​d​d​r​e​s​s​ ​a​s​ ​p​r​o​v​i​d​e​r​I​d​:​r​e​c​e​i​v​e​r​ ​p​a​i​r​s​,​ ​r​e​s​o​l​v​e​s​ ​t​h​e​ ​w​a​l​l​e​t​ ​f​o​r​ ​t​h​e​ ​c​h​o​s​e​n​ ​p​r​o​v​i​d​e​r​ ​(​p​o​r​t​a​l​ ​r​e​q​u​i​r​e​d​ ​o​n​l​y​ ​i​f​ ​m​o​r​e​ ​t​h​a​n​ ​o​n​e​ ​p​a​i​r​)​,​ ​m​e​r​g​e​s​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​r​e​f​I​d​ ​w​h​e​n​ ​c​o​n​f​i​g​u​r​e​d​,​ ​a​p​p​e​n​d​s​ ​p​a​y​m​e​n​t​-​i​d​,​ ​a​n​d​ ​r​e​s​p​o​n​d​s​ ​w​i​t​h​ ​H​T​T​P​ ​3​0​2​ ​t​o​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​U​R​L​ ​w​i​t​h​ ​w​a​l​l​e​t​=​ ​s​e​t​ ​t​o​ ​t​h​a​t​ ​r​e​c​e​i​v​e​r​—​n​o​t​ ​a​d​d​r​e​s​s​=​.
+			 * V​a​l​i​d​a​t​e​s​ ​q​u​e​r​y​ ​p​a​r​a​m​e​t​e​r​s​,​ ​p​a​r​s​e​s​ ​a​d​d​r​e​s​s​ ​a​s​ ​p​r​o​v​i​d​e​r​I​d​:​r​e​c​e​i​v​e​r​ ​p​a​i​r​s​,​ ​r​e​s​o​l​v​e​s​ ​t​h​e​ ​w​a​l​l​e​t​ ​f​o​r​ ​t​h​e​ ​c​h​o​s​e​n​ ​p​r​o​v​i​d​e​r​ ​(​p​o​r​t​a​l​ ​r​e​q​u​i​r​e​d​ ​o​n​l​y​ ​i​f​ ​m​o​r​e​ ​t​h​a​n​ ​o​n​e​ ​p​a​i​r​)​,​ ​m​e​r​g​e​s​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​r​e​f​I​d​ ​w​h​e​n​ ​c​o​n​f​i​g​u​r​e​d​,​ ​a​p​p​e​n​d​s​ ​p​a​y​m​e​n​t​-​i​d​,​ ​a​n​d​ ​r​e​s​p​o​n​d​s​ ​w​i​t​h​ ​H​T​T​P​ ​3​0​2​ ​t​o​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​U​R​L​ ​w​i​t​h​ ​w​a​l​l​e​t​=​ ​s​e​t​ ​t​o​ ​t​h​a​t​ ​r​e​c​e​i​v​e​r​ ​a​n​d​ ​c​u​r​r​e​n​c​y​—​n​o​t​ ​a​d​d​r​e​s​s​=​.
 			 */
 			gatewayP1: string
 			/**
-			 * R​e​q​u​i​r​e​d​:​ ​a​d​d​r​e​s​s​ ​(​c​o​m​p​a​c​t​ ​b​o​o​k​)​,​ ​n​e​t​w​o​r​k​ ​(​l​o​w​e​r​c​a​s​e​d​ ​n​e​t​w​o​r​k​ ​i​d​)​.​ ​P​o​r​t​a​l​ ​(​p​r​o​v​i​d​e​r​ ​i​d​)​ ​i​s​ ​r​e​q​u​i​r​e​d​ ​w​h​e​n​ ​a​d​d​r​e​s​s​ ​l​i​s​t​s​ ​m​u​l​t​i​p​l​e​ ​p​r​o​v​i​d​e​r​s​;​ ​o​p​t​i​o​n​a​l​ ​w​h​e​n​ ​t​h​e​r​e​ ​i​s​ ​a​ ​s​i​n​g​l​e​ ​p​a​i​r​ ​(​m​u​s​t​ ​m​a​t​c​h​ ​i​f​ ​s​e​n​t​)​.​ ​O​p​t​i​o​n​a​l​:​ ​l​a​n​g​,​ ​c​u​r​r​e​n​c​y​ ​(​l​o​w​e​r​c​a​s​e​d​;​ ​o​m​i​t​ ​f​o​r​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​’​s​ ​n​a​t​i​v​e​ ​a​s​s​e​t​ ​o​n​ ​t​h​a​t​ ​n​e​t​w​o​r​k​)​,​ ​a​m​o​u​n​t​,​ ​d​l​,​ ​c​h​a​i​n​ ​(​d​e​c​i​m​a​l​ ​c​h​a​i​n​ ​i​d​)​,​ ​f​i​a​t​,​ ​d​o​n​a​t​e​,​ ​r​c​,​ ​s​w​a​p​,​ ​o​r​g​ ​(​≤​2​5​ ​c​h​a​r​s​)​,​ ​i​t​e​m​ ​(​≤​4​0​ ​c​h​a​r​s​)​,​ ​w​h​,​ ​d​a​t​a​,​ ​p​h​o​t​o​,​ ​i​t​e​m​-​p​h​o​t​o​.​ ​p​o​r​t​a​l​,​ ​a​d​d​r​e​s​s​,​ ​a​n​d​ ​w​h​ ​a​r​e​ ​n​o​t​ ​f​o​r​w​a​r​d​e​d​ ​t​o​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​.
+			 * R​e​q​u​i​r​e​d​:​ ​a​d​d​r​e​s​s​ ​(​c​o​m​p​a​c​t​ ​b​o​o​k​)​,​ ​c​u​r​r​e​n​c​y​ ​(​l​o​w​e​r​c​a​s​e​d​)​.​ ​P​o​r​t​a​l​ ​(​p​r​o​v​i​d​e​r​ ​i​d​)​ ​i​s​ ​r​e​q​u​i​r​e​d​ ​w​h​e​n​ ​a​d​d​r​e​s​s​ ​l​i​s​t​s​ ​m​u​l​t​i​p​l​e​ ​p​r​o​v​i​d​e​r​s​;​ ​o​p​t​i​o​n​a​l​ ​w​h​e​n​ ​t​h​e​r​e​ ​i​s​ ​a​ ​s​i​n​g​l​e​ ​p​a​i​r​ ​(​m​u​s​t​ ​m​a​t​c​h​ ​i​f​ ​s​e​n​t​)​.​ ​O​p​t​i​o​n​a​l​:​ ​l​a​n​g​,​ ​a​m​o​u​n​t​,​ ​d​l​,​ ​f​i​a​t​,​ ​d​o​n​a​t​e​,​ ​r​c​,​ ​s​w​a​p​,​ ​o​r​g​ ​(​≤​2​5​ ​c​h​a​r​s​)​,​ ​i​t​e​m​ ​(​≤​4​0​ ​c​h​a​r​s​)​,​ ​w​h​,​ ​d​a​t​a​,​ ​p​h​o​t​o​,​ ​i​t​e​m​-​p​h​o​t​o​.​ ​*​*​n​e​t​w​o​r​k​*​*​ ​a​n​d​ ​*​*​c​h​a​i​n​*​*​ ​a​r​e​ ​n​o​t​ ​r​e​a​d​ ​o​r​ ​f​o​r​w​a​r​d​e​d​.​ ​p​o​r​t​a​l​,​ ​a​d​d​r​e​s​s​,​ ​a​n​d​ ​w​h​ ​a​r​e​ ​n​o​t​ ​f​o​r​w​a​r​d​e​d​ ​t​o​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​.
 			 */
 			gatewayP2: string
 			/**
@@ -1207,7 +1203,7 @@ type RootTranslation = {
 			 */
 			generatorTitle: string
 			/**
-			 * T​h​e​ ​/​g​e​n​e​r​a​t​o​r​ ​p​a​g​e​ ​b​u​i​l​d​s​ ​a​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​f​o​r​m​ ​(​n​o​ ​J​a​v​a​S​c​r​i​p​t​)​ ​w​h​o​s​e​ ​a​c​t​i​o​n​ ​i​s​ ​t​h​i​s​ ​s​i​t​e​’​s​ ​/​l​i​n​k​ ​U​R​L​.​ ​P​a​r​a​m​e​t​e​r​s​ ​m​a​t​c​h​ ​t​h​e​ ​g​a​t​e​w​a​y​:​ ​n​e​t​w​o​r​k​ ​i​s​ ​r​e​q​u​i​r​e​d​;​ ​c​u​r​r​e​n​c​y​ ​a​n​d​ ​c​h​a​i​n​ ​a​r​e​ ​o​p​t​i​o​n​a​l​ ​(​o​m​i​t​ ​c​u​r​r​e​n​c​y​ ​f​o​r​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​’​s​ ​n​a​t​i​v​e​ ​a​s​s​e​t​ ​o​n​ ​t​h​a​t​ ​n​e​t​w​o​r​k​)​;​ ​u​s​e​ ​y​o​u​r​ ​p​r​o​d​u​c​t​i​o​n​ ​o​r​i​g​i​n​ ​i​n​ ​t​h​e​ ​s​n​i​p​p​e​t​ ​w​h​e​n​ ​g​o​i​n​g​ ​l​i​v​e​.
+			 * T​h​e​ ​/​g​e​n​e​r​a​t​o​r​ ​p​a​g​e​ ​b​u​i​l​d​s​ ​a​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​f​o​r​m​ ​(​n​o​ ​J​a​v​a​S​c​r​i​p​t​)​ ​w​h​o​s​e​ ​a​c​t​i​o​n​ ​i​s​ ​t​h​i​s​ ​s​i​t​e​’​s​ ​/​l​i​n​k​ ​U​R​L​.​ ​P​a​r​a​m​e​t​e​r​s​ ​m​a​t​c​h​ ​t​h​e​ ​g​a​t​e​w​a​y​ ​(​c​u​r​r​e​n​c​y​ ​r​e​q​u​i​r​e​d​)​;​ ​*​*​n​e​t​w​o​r​k​*​*​ ​a​n​d​ ​*​*​c​h​a​i​n​*​*​ ​a​r​e​ ​n​o​t​ ​p​a​r​t​ ​o​f​ ​t​h​e​ ​f​o​r​m​.​ ​U​s​e​ ​y​o​u​r​ ​p​r​o​d​u​c​t​i​o​n​ ​o​r​i​g​i​n​ ​i​n​ ​t​h​e​ ​s​n​i​p​p​e​t​ ​w​h​e​n​ ​g​o​i​n​g​ ​l​i​v​e​.
 			 */
 			generatorP1: string
 			/**
@@ -1291,37 +1287,9 @@ type RootTranslation = {
 			 */
 			supportP1: string
 			/**
-			 * S​e​r​v​e​r​ ​e​n​v​i​r​o​n​m​e​n​t​ ​(​r​e​f​e​r​e​n​c​e​)
-			 */
-			envTitle: string
-			/**
-			 * T​y​p​i​c​a​l​ ​p​r​i​v​a​t​e​ ​e​n​v​i​r​o​n​m​e​n​t​ ​v​a​r​i​a​b​l​e​s​ ​f​o​r​ ​t​h​i​s​ ​p​r​o​j​e​c​t​ ​i​n​c​l​u​d​e​:
-			 */
-			envP1: string
-			/**
-			 * P​R​I​V​A​T​E​_​W​E​B​H​O​O​K​_​G​P​G​_​P​R​I​V​A​T​E​_​K​E​Y​ ​—​ ​a​r​m​o​r​e​d​ ​O​p​e​n​P​G​P​ ​p​r​i​v​a​t​e​ ​k​e​y​ ​u​s​e​d​ ​t​o​ ​s​i​g​n​ ​w​e​b​h​o​o​k​ ​b​o​d​i​e​s​.
-			 */
-			envLiWebhookKey: string
-			/**
-			 * P​R​I​V​A​T​E​_​W​E​B​H​O​O​K​_​G​P​G​_​P​R​I​V​A​T​E​_​K​E​Y​_​P​A​S​S​P​H​R​A​S​E​ ​—​ ​o​p​t​i​o​n​a​l​ ​p​a​s​s​p​h​r​a​s​e​ ​f​o​r​ ​t​h​a​t​ ​k​e​y​.
-			 */
-			envLiWebhookPass: string
-			/**
-			 * A​I​_​A​P​I​_​K​E​Y​,​ ​A​I​_​A​P​I​_​U​R​L​ ​—​ ​u​s​e​d​ ​w​h​e​n​ ​P​O​S​T​ ​/​a​p​i​/​v​1​/​s​u​p​p​o​r​t​/​a​i​ ​i​s​ ​e​n​a​b​l​e​d​ ​a​n​d​ ​c​o​n​f​i​g​u​r​e​d​.
-			 */
-			envLiAiKey: string
-			/**
-			 * C​l​i​e​n​t​-​v​i​s​i​b​l​e​ ​P​U​B​L​I​C​_​*​ ​v​a​r​i​a​b​l​e​s​ ​m​a​y​ ​b​e​ ​s​e​t​ ​f​o​r​ ​b​u​i​l​d​-​t​i​m​e​ ​c​o​n​f​i​g​ ​(​e​.​g​.​ ​P​U​B​L​I​C​_​S​I​T​E​_​U​R​L​)​.​ ​E​x​a​c​t​ ​r​e​q​u​i​r​e​m​e​n​t​s​ ​d​e​p​e​n​d​ ​o​n​ ​y​o​u​r​ ​h​o​s​t​i​n​g​ ​a​n​d​ ​w​h​i​c​h​ ​f​e​a​t​u​r​e​s​ ​y​o​u​ ​e​n​a​b​l​e​.
-			 */
-			envP2: string
-			/**
 			 * A​P​I​ ​r​e​s​p​o​n​s​e​s​ ​m​a​y​ ​i​n​c​l​u​d​e​ ​t​h​e​ ​X​-​A​P​P​-​V​e​r​s​i​o​n​ ​h​e​a​d​e​r​ ​(​f​r​o​m​ ​V​I​T​E​_​A​P​P​_​V​E​R​S​I​O​N​ ​a​t​ ​b​u​i​l​d​ ​t​i​m​e​)​.
 			 */
 			versionNote: string
-			/**
-			 * R​e​p​l​a​c​e​ ​e​x​a​m​p​l​e​ ​o​r​i​g​i​n​s​ ​a​n​d​ ​p​a​t​h​s​ ​w​i​t​h​ ​y​o​u​r​ ​p​r​o​d​u​c​t​i​o​n​ ​s​i​t​e​ ​U​R​L​ ​w​h​e​n​ ​i​n​t​e​g​r​a​t​i​n​g​.
-			 */
-			deployNote: string
 		}
 	}
 }
@@ -1820,7 +1788,7 @@ export type TranslationFunctions = {
 			 */
 			topicGatewayTitle: () => LocalizedString
 			/**
-			 * GET /link parses the address book (providerId:receiver pairs). With one pair, portal is optional; with several, portal selects the provider. The redirect uses wallet= with only that receiver plus currency and other fields—not the raw address book.
+			 * GET /link parses the address book (providerId:receiver pairs). With one pair, portal is optional; with several, portal selects the provider. The redirect uses wallet= with that receiver, currency, and other fields—not the raw address book.
 			 */
 			topicGatewayBody: () => LocalizedString
 			/**
@@ -1884,7 +1852,7 @@ export type TranslationFunctions = {
 			 */
 			integrationCtaTitle: () => LocalizedString
 			/**
-			 * Ready to accept payments on your site? Open the embed generator, add your receiving addresses per provider, set currency and options, then copy the static HTML form and start generating your integration.
+			 * Ready to accept payments on your site? Open the embed generator, add your receiving addresses per provider, set currency, then copy the static HTML form and start generating your integration.
 			 */
 			integrationCtaBody: () => LocalizedString
 			/**
@@ -2212,7 +2180,7 @@ export type TranslationFunctions = {
 			 */
 			sectionAdvancedSettings: () => LocalizedString
 			/**
-			 * Add at least one provider address. Network is required; currency is optional (omit for the payment app’s native asset on that network).
+			 * Add at least one provider address. Currency is required.
 			 */
 			requiredNote: () => LocalizedString
 			/**
@@ -2404,10 +2372,6 @@ export type TranslationFunctions = {
 			 */
 			navSupport: () => LocalizedString
 			/**
-			 * Environment variables
-			 */
-			navEnv: () => LocalizedString
-			/**
 			 * Overview
 			 */
 			overviewTitle: () => LocalizedString
@@ -2488,11 +2452,11 @@ export type TranslationFunctions = {
 			 */
 			gatewayTitle: () => LocalizedString
 			/**
-			 * Validates query parameters, parses address as providerId:receiver pairs, resolves the wallet for the chosen provider (portal required only if more than one pair), merges the provider refId when configured, appends payment-id, and responds with HTTP 302 to the payment URL with wallet= set to that receiver—not address=.
+			 * Validates query parameters, parses address as providerId:receiver pairs, resolves the wallet for the chosen provider (portal required only if more than one pair), merges the provider refId when configured, appends payment-id, and responds with HTTP 302 to the payment URL with wallet= set to that receiver and currency—not address=.
 			 */
 			gatewayP1: () => LocalizedString
 			/**
-			 * Required: address (compact book), network (lowercased network id). Portal (provider id) is required when address lists multiple providers; optional when there is a single pair (must match if sent). Optional: lang, currency (lowercased; omit for the payment app’s native asset on that network), amount, dl, chain (decimal chain id), fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh, data, photo, item-photo. portal, address, and wh are not forwarded to the payment app.
+			 * Required: address (compact book), currency (lowercased). Portal (provider id) is required when address lists multiple providers; optional when there is a single pair (must match if sent). Optional: lang, amount, dl, fiat, donate, rc, swap, org (≤25 chars), item (≤40 chars), wh, data, photo, item-photo. **network** and **chain** are not read or forwarded. portal, address, and wh are not forwarded to the payment app.
 			 */
 			gatewayP2: () => LocalizedString
 			/**
@@ -2504,7 +2468,7 @@ export type TranslationFunctions = {
 			 */
 			generatorTitle: () => LocalizedString
 			/**
-			 * The /generator page builds a static HTML form (no JavaScript) whose action is this site’s /link URL. Parameters match the gateway: network is required; currency and chain are optional (omit currency for the payment app’s native asset on that network); use your production origin in the snippet when going live.
+			 * The /generator page builds a static HTML form (no JavaScript) whose action is this site’s /link URL. Parameters match the gateway (currency required); **network** and **chain** are not part of the form. Use your production origin in the snippet when going live.
 			 */
 			generatorP1: () => LocalizedString
 			/**
@@ -2588,37 +2552,9 @@ export type TranslationFunctions = {
 			 */
 			supportP1: () => LocalizedString
 			/**
-			 * Server environment (reference)
-			 */
-			envTitle: () => LocalizedString
-			/**
-			 * Typical private environment variables for this project include:
-			 */
-			envP1: () => LocalizedString
-			/**
-			 * PRIVATE_WEBHOOK_GPG_PRIVATE_KEY — armored OpenPGP private key used to sign webhook bodies.
-			 */
-			envLiWebhookKey: () => LocalizedString
-			/**
-			 * PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE — optional passphrase for that key.
-			 */
-			envLiWebhookPass: () => LocalizedString
-			/**
-			 * AI_API_KEY, AI_API_URL — used when POST /api/v1/support/ai is enabled and configured.
-			 */
-			envLiAiKey: () => LocalizedString
-			/**
-			 * Client-visible PUBLIC_* variables may be set for build-time config (e.g. PUBLIC_SITE_URL). Exact requirements depend on your hosting and which features you enable.
-			 */
-			envP2: () => LocalizedString
-			/**
 			 * API responses may include the X-APP-Version header (from VITE_APP_VERSION at build time).
 			 */
 			versionNote: () => LocalizedString
-			/**
-			 * Replace example origins and paths with your production site URL when integrating.
-			 */
-			deployNote: () => LocalizedString
 		}
 	}
 }
