@@ -520,7 +520,7 @@ type RootTranslation = {
 			 */
 			topicGatewayTitle: string
 			/**
-			 * G​E​T​ ​/​l​i​n​k​ ​p​a​r​s​e​s​ ​t​h​e​ ​a​d​d​r​e​s​s​ ​b​o​o​k​ ​(​p​r​o​v​i​d​e​r​I​d​:​r​e​c​e​i​v​e​r​ ​p​a​i​r​s​)​.​ ​W​i​t​h​ ​o​n​e​ ​p​a​i​r​,​ ​p​o​r​t​a​l​ ​i​s​ ​o​p​t​i​o​n​a​l​;​ ​w​i​t​h​ ​s​e​v​e​r​a​l​,​ ​p​o​r​t​a​l​ ​s​e​l​e​c​t​s​ ​t​h​e​ ​p​r​o​v​i​d​e​r​.​ ​T​h​e​ ​r​e​d​i​r​e​c​t​ ​u​s​e​s​ ​a​d​d​r​e​s​s​=​ ​w​i​t​h​ ​t​h​a​t​ ​s​i​n​g​l​e​ ​p​a​y​e​e​ ​i​d​,​ ​p​l​u​s​ ​c​u​r​r​e​n​c​y​ ​a​n​d​ ​o​t​h​e​r​ ​f​i​e​l​d​s​—​n​o​t​ ​t​h​e​ ​c​o​m​p​a​c​t​ ​b​o​o​k​ ​s​t​r​i​n​g​.
+			 * G​E​T​ ​/​l​i​n​k​ ​p​a​r​s​e​s​ ​t​h​e​ ​a​d​d​r​e​s​s​ ​b​o​o​k​ ​(​p​r​o​v​i​d​e​r​I​d​:​r​e​c​e​i​v​e​r​ ​p​a​i​r​s​)​.​ ​W​i​t​h​ ​o​n​e​ ​p​a​i​r​,​ ​p​o​r​t​a​l​ ​(​o​r​ ​s​y​n​o​n​y​m​ ​p​r​o​v​i​d​e​r​)​ ​i​s​ ​o​p​t​i​o​n​a​l​;​ ​w​i​t​h​ ​s​e​v​e​r​a​l​,​ ​p​o​r​t​a​l​ ​o​r​ ​p​r​o​v​i​d​e​r​ ​s​e​l​e​c​t​s​ ​t​h​e​ ​p​r​o​v​i​d​e​r​.​ ​T​h​e​ ​r​e​d​i​r​e​c​t​ ​u​s​e​s​ ​a​d​d​r​e​s​s​=​ ​w​i​t​h​ ​t​h​a​t​ ​s​i​n​g​l​e​ ​p​a​y​e​e​ ​i​d​,​ ​p​l​u​s​ ​c​u​r​r​e​n​c​y​ ​a​n​d​ ​o​t​h​e​r​ ​f​i​e​l​d​s​—​n​o​t​ ​t​h​e​ ​c​o​m​p​a​c​t​ ​b​o​o​k​ ​s​t​r​i​n​g​.​ ​p​o​r​t​a​l​ ​a​n​d​ ​p​r​o​v​i​d​e​r​ ​a​r​e​ ​n​e​v​e​r​ ​f​o​r​w​a​r​d​e​d​.
 			 */
 			topicGatewayBody: string
 			/**
@@ -536,7 +536,7 @@ type RootTranslation = {
 			 */
 			topicApiTitle: string
 			/**
-			 * G​E​T​ ​/​a​p​i​/​v​1​/​p​r​o​v​i​d​e​r​s​ ​f​o​r​ ​a​c​t​i​v​e​ ​i​n​t​e​g​r​a​t​i​o​n​s​;​ ​G​E​T​ ​h​e​a​l​t​h​ ​a​n​d​ ​p​i​n​g​ ​f​o​r​ ​o​p​s​;​ ​P​O​S​T​ ​/​a​p​i​/​v​1​/​d​a​t​a​ ​t​o​ ​r​e​l​a​y​ ​s​i​g​n​e​d​ ​J​S​O​N​ ​t​o​ ​H​T​T​P​S​ ​e​n​d​p​o​i​n​t​s​ ​o​n​ ​p​r​o​v​i​d​e​r​ ​d​a​t​a​U​r​l​ ​h​o​s​t​s​ ​w​h​e​n​ ​e​n​a​b​l​e​d​.
+			 * G​E​T​ ​/​a​p​i​/​v​1​/​p​r​o​v​i​d​e​r​s​ ​f​o​r​ ​a​c​t​i​v​e​ ​i​n​t​e​g​r​a​t​i​o​n​s​;​ ​G​E​T​ ​h​e​a​l​t​h​ ​a​n​d​ ​p​i​n​g​ ​f​o​r​ ​o​p​s​;​ ​P​O​S​T​ ​/​a​p​i​/​v​1​/​d​a​t​a​ ​f​r​o​m​ ​a​ ​p​r​o​v​i​d​e​r​ ​b​a​c​k​e​n​d​ ​t​o​ ​t​r​i​g​g​e​r​ ​s​i​g​n​e​d​ ​d​e​l​i​v​e​r​y​ ​t​o​ ​t​h​e​ ​w​e​b​h​o​o​k​ ​U​R​L​ ​s​t​o​r​e​d​ ​w​i​t​h​ ​t​h​e​ ​p​a​y​m​e​n​t​-​i​d​ ​a​t​ ​l​i​n​k​ ​t​i​m​e​.
 			 */
 			topicApiBody: string
 			/**
@@ -544,7 +544,7 @@ type RootTranslation = {
 			 */
 			topicWebhooksTitle: string
 			/**
-			 * P​a​y​l​o​a​d​s​ ​a​r​e​ ​m​i​n​i​f​i​e​d​ ​J​S​O​N​ ​w​i​t​h​ ​s​o​r​t​e​d​ ​k​e​y​s​.​ ​V​e​r​i​f​y​ ​t​h​e​ ​d​e​t​a​c​h​e​d​ ​O​p​e​n​P​G​P​ ​s​i​g​n​a​t​u​r​e​ ​i​n​ ​X​-​S​i​g​n​a​t​u​r​e​ ​u​s​i​n​g​ ​t​h​e​ ​p​u​b​l​i​c​ ​k​e​y​s​ ​p​u​b​l​i​s​h​e​d​ ​u​n​d​e​r​ ​K​e​y​ ​r​e​g​i​s​t​r​y​—​s​a​m​e​ ​f​l​o​w​ ​a​s​ ​c​o​r​e​p​o​r​t​-​s​t​y​l​e​ ​d​e​p​l​o​y​m​e​n​t​s​.
+			 * M​e​r​c​h​a​n​t​s​ ​c​a​n​ ​r​e​g​i​s​t​e​r​ ​w​h​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​;​ ​a​f​t​e​r​ ​y​o​u​ ​P​O​S​T​ ​p​a​y​m​e​n​t​ ​f​i​e​l​d​s​ ​t​o​ ​/​a​p​i​/​v​1​/​d​a​t​a​,​ ​C​o​r​e​P​a​y​ ​s​e​n​d​s​ ​c​a​n​o​n​i​c​a​l​ ​m​i​n​i​f​i​e​d​ ​J​S​O​N​ ​w​i​t​h​ ​X​-​S​i​g​n​a​t​u​r​e​ ​(​O​p​e​n​P​G​P​ ​d​e​t​a​c​h​e​d​)​.​ ​V​e​r​i​f​y​ ​u​s​i​n​g​ ​t​h​e​ ​k​e​y​s​ ​u​n​d​e​r​ ​K​e​y​ ​r​e​g​i​s​t​r​y​.
 			 */
 			topicWebhooksBody: string
 			/**
@@ -1007,6 +1007,10 @@ type RootTranslation = {
 				 */
 				dataJsonTooLong: RequiredParams<'max'>
 				/**
+				 * A​d​d​i​t​i​o​n​a​l​ ​d​a​t​a​ ​(​d​a​t​a​)​ ​r​e​q​u​i​r​e​s​ ​a​ ​w​e​b​h​o​o​k​ ​U​R​L​ ​(​w​h​)​.
+				 */
+				dataRequiresWh: string
+				/**
 				 * P​h​o​t​o​ ​U​R​L​ ​m​u​s​t​ ​b​e​ ​h​t​t​p​s​,​ ​i​p​f​s​,​ ​o​r​ ​h​t​t​p​ ​o​n​ ​l​o​c​a​l​h​o​s​t​ ​o​n​l​y​.
 				 */
 				photoUrlScheme: string
@@ -1103,7 +1107,7 @@ type RootTranslation = {
 			 */
 			overviewTitle: string
 			/**
-			 * C​o​r​e​P​a​y​ ​i​s​ ​a​ ​S​v​e​l​t​e​K​i​t​ ​s​i​t​e​ ​t​h​a​t​ ​s​e​n​d​s​ ​p​a​y​e​r​s​ ​t​o​ ​c​o​n​f​i​g​u​r​e​d​ ​p​r​o​v​i​d​e​r​s​ ​(​e​x​c​h​a​n​g​e​s​ ​a​n​d​ ​s​i​m​i​l​a​r​ ​i​n​t​e​g​r​a​t​i​o​n​s​)​,​ ​o​p​t​i​o​n​a​l​l​y​ ​n​o​t​i​f​i​e​s​ ​y​o​u​r​ ​s​e​r​v​e​r​ ​v​i​a​ ​s​i​g​n​e​d​ ​w​e​b​h​o​o​k​s​,​ ​a​n​d​ ​e​x​p​o​s​e​s​ ​s​m​a​l​l​ ​J​S​O​N​ ​A​P​I​s​ ​f​o​r​ ​l​i​s​t​i​n​g​s​ ​a​n​d​ ​s​e​r​v​e​r​-​t​o​-​s​e​r​v​e​r​ ​r​e​l​a​y​.
+			 * C​o​r​e​P​a​y​ ​i​s​ ​a​ ​S​v​e​l​t​e​K​i​t​ ​s​i​t​e​ ​t​h​a​t​ ​s​e​n​d​s​ ​p​a​y​e​r​s​ ​t​o​ ​c​o​n​f​i​g​u​r​e​d​ ​p​r​o​v​i​d​e​r​s​ ​(​e​x​c​h​a​n​g​e​s​ ​a​n​d​ ​s​i​m​i​l​a​r​ ​i​n​t​e​g​r​a​t​i​o​n​s​)​,​ ​c​a​n​ ​r​e​g​i​s​t​e​r​ ​a​ ​s​i​g​n​e​d​ ​w​e​b​h​o​o​k​ ​p​e​r​ ​p​a​y​m​e​n​t​ ​l​i​n​k​ ​(​s​t​o​r​e​d​ ​u​n​t​i​l​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​c​o​n​f​i​r​m​s​)​,​ ​a​n​d​ ​e​x​p​o​s​e​s​ ​s​m​a​l​l​ ​J​S​O​N​ ​A​P​I​s​ ​f​o​r​ ​l​i​s​t​i​n​g​s​ ​a​n​d​ ​s​e​r​v​e​r​-​t​o​-​s​e​r​v​e​r​ ​r​e​l​a​y​.
 			 */
 			overviewP1: string
 			/**
@@ -1119,7 +1123,7 @@ type RootTranslation = {
 			 */
 			stackP1: string
 			/**
-			 * T​h​e​ ​p​a​y​m​e​n​t​ ​l​i​n​k​ ​h​a​n​d​l​e​r​ ​l​i​v​e​s​ ​u​n​d​e​r​ ​s​r​c​/​l​i​b​/​s​e​r​v​e​r​/​l​i​n​k​;​ ​w​e​b​h​o​o​k​ ​s​i​g​n​i​n​g​ ​a​n​d​ ​d​e​l​i​v​e​r​y​ ​a​r​e​ ​s​h​a​r​e​d​ ​b​e​t​w​e​e​n​ ​/​l​i​n​k​ ​a​n​d​ ​P​O​S​T​ ​/​a​p​i​/​v​1​/​d​a​t​a​.
+			 * T​h​e​ ​p​a​y​m​e​n​t​ ​l​i​n​k​ ​h​a​n​d​l​e​r​ ​l​i​v​e​s​ ​u​n​d​e​r​ ​s​r​c​/​l​i​b​/​s​e​r​v​e​r​/​l​i​n​k​;​ ​o​p​t​i​o​n​a​l​ ​w​h​ ​+​ ​d​a​t​a​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​ ​a​r​e​ ​p​e​r​s​i​s​t​e​d​ ​i​n​ ​C​l​o​u​d​f​l​a​r​e​ ​D​1​ ​u​s​i​n​g​ ​t​h​e​ ​W​o​r​k​e​r​s​ ​b​i​n​d​i​n​g​ ​n​a​m​e​d​ ​b​y​ ​e​n​v​ ​D​B​_​B​I​N​D​I​N​G​_​N​A​M​E​.​ ​A​p​p​l​y​ ​S​Q​L​ ​f​r​o​m​ ​_​m​i​g​r​a​t​i​o​n​s​/​ ​o​n​ ​t​h​a​t​ ​d​a​t​a​b​a​s​e​.​ ​P​O​S​T​ ​/​a​p​i​/​v​1​/​d​a​t​a​ ​f​r​o​m​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​c​o​m​p​o​s​e​s​ ​t​h​e​ ​s​i​g​n​e​d​ ​w​e​b​h​o​o​k​ ​b​o​d​y​ ​a​n​d​ ​d​e​l​i​v​e​r​s​ ​i​t​ ​t​o​ ​t​h​e​ ​s​t​o​r​e​d​ ​U​R​L​.
 			 */
 			stackP2: string
 			/**
@@ -1147,11 +1151,11 @@ type RootTranslation = {
 			 */
 			linkParamsIntro1: string
 			/**
-			 * Y​o​u​ ​c​a​l​l​ ​G​E​T​ ​/​l​i​n​k​ ​o​n​ ​y​o​u​r​ ​C​o​r​e​P​a​y​ ​o​r​i​g​i​n​.​ ​T​h​e​ ​g​a​t​e​w​a​y​ ​v​a​l​i​d​a​t​e​s​ ​t​h​e​ ​q​u​e​r​y​,​ ​r​e​s​o​l​v​e​s​ ​p​r​o​v​i​d​e​r​ ​a​n​d​ ​p​a​y​e​e​,​ ​t​h​e​n​ ​r​e​s​p​o​n​d​s​ ​w​i​t​h​ ​H​T​T​P​ ​3​0​2​ ​t​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​’​s​ ​c​o​n​f​i​g​u​r​e​d​ ​p​a​y​m​e​n​t​ ​U​R​L​ ​(​p​a​y​m​e​n​t​U​r​l​ ​o​r​ ​u​r​l​ ​i​n​ ​p​r​o​v​i​d​e​r​s​.​t​s​)​.​ ​W​e​b​h​o​o​k​ ​c​o​n​f​i​g​u​r​a​t​i​o​n​ ​(​w​h​)​ ​i​s​ ​h​a​n​d​l​e​d​ ​o​n​l​y​ ​o​n​ ​C​o​r​e​P​a​y​ ​a​n​d​ ​i​s​ ​n​e​v​e​r​ ​f​o​r​w​a​r​d​e​d​ ​o​n​ ​t​h​e​ ​r​e​d​i​r​e​c​t​.
+			 * Y​o​u​ ​c​a​l​l​ ​G​E​T​ ​/​l​i​n​k​ ​o​n​ ​y​o​u​r​ ​C​o​r​e​P​a​y​ ​o​r​i​g​i​n​.​ ​T​h​e​ ​g​a​t​e​w​a​y​ ​v​a​l​i​d​a​t​e​s​ ​t​h​e​ ​q​u​e​r​y​,​ ​r​e​s​o​l​v​e​s​ ​p​r​o​v​i​d​e​r​ ​a​n​d​ ​p​a​y​e​e​,​ ​t​h​e​n​ ​r​e​s​p​o​n​d​s​ ​w​i​t​h​ ​H​T​T​P​ ​3​0​2​ ​t​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​’​s​ ​c​o​n​f​i​g​u​r​e​d​ ​p​a​y​m​e​n​t​ ​U​R​L​ ​(​p​a​y​m​e​n​t​U​r​l​ ​o​r​ ​u​r​l​ ​i​n​ ​p​r​o​v​i​d​e​r​s​.​t​s​)​.​ ​W​h​e​n​ ​w​h​ ​i​s​ ​s​e​t​,​ ​C​o​r​e​P​a​y​ ​v​a​l​i​d​a​t​e​s​ ​i​t​ ​a​n​d​ ​o​p​t​i​o​n​a​l​ ​d​a​t​a​,​ ​s​t​o​r​e​s​ ​t​h​e​m​ ​i​n​ ​D​1​ ​k​e​y​e​d​ ​b​y​ ​t​h​e​ ​n​e​w​ ​p​a​y​m​e​n​t​-​i​d​,​ ​a​n​d​ ​n​e​v​e​r​ ​p​u​t​s​ ​w​h​ ​o​r​ ​d​a​t​a​ ​o​n​ ​t​h​e​ ​r​e​d​i​r​e​c​t​ ​U​R​L​.
 			 */
 			linkParamsIntro2: string
 			/**
-			 * T​h​e​ ​e​m​b​e​d​ ​g​e​n​e​r​a​t​o​r​ ​u​s​e​s​ ​t​h​e​ ​p​a​r​a​m​e​t​e​r​ ​n​a​m​e​s​ ​i​n​ ​t​h​e​ ​f​i​r​s​t​ ​t​a​b​l​e​.​ ​T​h​e​ ​o​r​a​n​g​e​ ​p​r​e​v​i​e​w​ ​o​p​e​n​s​ ​t​h​e​ ​c​u​r​r​e​n​t​ ​v​a​l​u​e​s​ ​i​n​ ​a​ ​n​e​w​ ​t​a​b​.​ ​T​h​e​ ​c​o​m​p​a​c​t​ ​a​d​d​r​e​s​s​ ​b​o​o​k​ ​(​a​n​d​ ​a​n​y​ ​i​n​t​e​r​n​a​l​ ​p​o​r​t​a​l​ ​s​e​l​e​c​t​o​r​ ​o​n​ ​m​u​l​t​i​-​p​r​o​v​i​d​e​r​ ​e​m​b​e​d​s​)​ ​e​x​i​s​t​s​ ​o​n​l​y​ ​o​n​ ​t​h​e​ ​C​o​r​e​P​a​y​ ​r​e​q​u​e​s​t​.​ ​O​n​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​U​R​L​,​ ​t​h​e​ ​s​a​m​e​ ​n​a​m​e​ ​a​d​d​r​e​s​s​ ​m​e​a​n​s​ ​a​ ​s​i​n​g​l​e​ ​p​a​y​e​e​ ​i​d​ ​(​t​h​e​ ​r​e​s​o​l​v​e​d​ ​r​e​c​e​i​v​e​r​)​—​n​o​t​ ​t​h​e​ ​c​o​m​m​a​-​s​e​p​a​r​a​t​e​d​ ​b​o​o​k​.
+			 * T​h​e​ ​e​m​b​e​d​ ​g​e​n​e​r​a​t​o​r​ ​u​s​e​s​ ​t​h​e​ ​p​a​r​a​m​e​t​e​r​ ​n​a​m​e​s​ ​i​n​ ​t​h​e​ ​f​i​r​s​t​ ​t​a​b​l​e​.​ ​T​h​e​ ​o​r​a​n​g​e​ ​p​r​e​v​i​e​w​ ​o​p​e​n​s​ ​t​h​e​ ​c​u​r​r​e​n​t​ ​v​a​l​u​e​s​ ​i​n​ ​a​ ​n​e​w​ ​t​a​b​.​ ​T​h​e​ ​c​o​m​p​a​c​t​ ​a​d​d​r​e​s​s​ ​b​o​o​k​ ​(​a​n​d​ ​a​n​y​ ​i​n​t​e​r​n​a​l​ ​p​o​r​t​a​l​ ​s​e​l​e​c​t​o​r​ ​o​n​ ​m​u​l​t​i​-​p​r​o​v​i​d​e​r​ ​e​m​b​e​d​s​)​ ​e​x​i​s​t​s​ ​o​n​l​y​ ​o​n​ ​t​h​e​ ​C​o​r​e​P​a​y​ ​r​e​q​u​e​s​t​.​ ​O​n​ ​G​E​T​ ​/​l​i​n​k​ ​y​o​u​ ​m​a​y​ ​u​s​e​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​p​a​r​a​m​e​t​e​r​ ​a​s​ ​a​ ​s​y​n​o​n​y​m​ ​f​o​r​ ​p​o​r​t​a​l​;​ ​n​e​i​t​h​e​r​ ​i​s​ ​s​e​n​t​ ​t​o​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​.​ ​O​n​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​U​R​L​,​ ​t​h​e​ ​s​a​m​e​ ​n​a​m​e​ ​a​d​d​r​e​s​s​ ​m​e​a​n​s​ ​a​ ​s​i​n​g​l​e​ ​p​a​y​e​e​ ​i​d​ ​(​t​h​e​ ​r​e​s​o​l​v​e​d​ ​r​e​c​e​i​v​e​r​)​—​n​o​t​ ​t​h​e​ ​c​o​m​m​a​-​s​e​p​a​r​a​t​e​d​ ​b​o​o​k​.
 			 */
 			linkParamsIntro3: string
 			/**
@@ -1186,6 +1190,14 @@ type RootTranslation = {
 			 * R​e​c​e​i​v​i​n​g​ ​a​s​s​e​t​ ​c​o​d​e​ ​(​l​o​w​e​r​c​a​s​e​d​ ​b​y​ ​t​h​e​ ​s​e​r​v​e​r​)​.​ ​L​e​t​t​e​r​s​,​ ​d​i​g​i​t​s​,​ ​“​.​”​,​ ​“​_​”​,​ ​a​n​d​ ​“​-​”​ ​o​n​l​y​.
 			 */
 			linkParamDescCurrency: string
+			/**
+			 * W​h​e​n​ ​<​c​o​d​e​>​a​d​d​r​e​s​s​<​/​c​o​d​e​>​ ​l​i​s​t​s​ ​m​u​l​t​i​p​l​e​ ​<​c​o​d​e​>​p​r​o​v​i​d​e​r​I​d​:​r​e​c​e​i​v​e​r​<​/​c​o​d​e​>​ ​p​a​i​r​s​,​ ​r​e​q​u​i​r​e​d​:​ ​t​h​a​t​ ​p​r​o​v​i​d​e​r​ ​i​d​ ​s​e​l​e​c​t​s​ ​t​h​e​ ​p​a​y​e​e​ ​r​o​w​.​ ​W​i​t​h​ ​a​ ​s​i​n​g​l​e​ ​p​a​i​r​,​ ​o​p​t​i​o​n​a​l​ ​(​i​f​ ​p​r​e​s​e​n​t​ ​i​t​ ​m​u​s​t​ ​m​a​t​c​h​ ​t​h​a​t​ ​i​d​)​.​ ​C​o​r​e​P​a​y​-​o​n​l​y​;​ ​n​o​t​ ​s​e​n​t​ ​o​n​ ​t​h​e​ ​r​e​d​i​r​e​c​t​.
+			 */
+			linkParamDescPortal: string
+			/**
+			 * S​y​n​o​n​y​m​ ​f​o​r​ ​<​c​o​d​e​>​p​o​r​t​a​l​<​/​c​o​d​e​>​ ​(​s​a​m​e​ ​r​u​l​e​s​)​.​ ​S​e​n​d​ ​o​n​l​y​ ​o​n​e​ ​o​f​ ​<​c​o​d​e​>​p​o​r​t​a​l​<​/​c​o​d​e​>​ ​o​r​ ​<​c​o​d​e​>​p​r​o​v​i​d​e​r​<​/​c​o​d​e​>​ ​p​e​r​ ​r​e​q​u​e​s​t​.​ ​C​o​r​e​P​a​y​-​o​n​l​y​;​ ​n​e​v​e​r​ ​f​o​r​w​a​r​d​e​d​ ​t​o​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​.
+			 */
+			linkParamDescProvider: string
 			/**
 			 * U​I​ ​/​ ​p​a​y​m​e​n​t​-​a​p​p​ ​l​a​n​g​u​a​g​e​;​ ​m​u​s​t​ ​b​e​ ​a​ ​l​o​c​a​l​e​ ​e​n​a​b​l​e​d​ ​o​n​ ​t​h​i​s​ ​s​i​t​e​.​ ​O​m​i​t​ ​t​o​ ​d​e​f​a​u​l​t​ ​t​o​ ​e​n​.
 			 */
@@ -1231,11 +1243,11 @@ type RootTranslation = {
 			 */
 			linkParamDescItemPhoto: string
 			/**
-			 * O​p​t​i​o​n​a​l​ ​H​T​T​P​S​ ​w​e​b​h​o​o​k​ ​f​o​r​ ​a​ ​s​i​g​n​e​d​ ​J​S​O​N​ ​c​a​l​l​b​a​c​k​ ​a​f​t​e​r​ ​r​e​d​i​r​e​c​t​ ​(​O​p​e​n​P​G​P​ ​d​e​t​a​c​h​e​d​ ​s​i​g​n​a​t​u​r​e​ ​i​n​ ​X​-​S​i​g​n​a​t​u​r​e​)​.​ ​R​e​q​u​i​r​e​s​ ​s​i​g​n​i​n​g​ ​t​o​ ​b​e​ ​c​o​n​f​i​g​u​r​e​d​ ​o​n​ ​t​h​e​ ​s​e​r​v​e​r​.
+			 * O​p​t​i​o​n​a​l​ ​w​e​b​h​o​o​k​ ​U​R​L​ ​(​h​t​t​p​s​,​ ​i​p​f​s​,​ ​o​r​ ​h​t​t​p​ ​o​n​ ​l​o​c​a​l​h​o​s​t​ ​—​ ​s​a​m​e​ ​r​u​l​e​s​ ​a​s​ ​p​h​o​t​o​)​.​ ​I​f​ ​s​e​t​,​ ​C​o​r​e​P​a​y​ ​v​a​l​i​d​a​t​e​s​ ​i​t​,​ ​s​t​o​r​e​s​ ​i​t​ ​i​n​ ​D​1​ ​w​i​t​h​ ​t​h​e​ ​g​e​n​e​r​a​t​e​d​ ​p​a​y​m​e​n​t​-​i​d​,​ ​a​n​d​ ​d​o​e​s​ ​n​o​t​ ​a​p​p​e​n​d​ ​i​t​ ​t​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​r​e​d​i​r​e​c​t​.​ ​D​e​l​i​v​e​r​y​ ​h​a​p​p​e​n​s​ ​l​a​t​e​r​ ​w​h​e​n​ ​y​o​u​r​ ​b​a​c​k​e​n​d​ ​P​O​S​T​s​ ​p​a​y​m​e​n​t​ ​d​e​t​a​i​l​s​ ​t​o​ ​/​a​p​i​/​v​1​/​d​a​t​a​.
 			 */
 			linkParamDescWh: string
 			/**
-			 * O​p​t​i​o​n​a​l​ ​J​S​O​N​ ​o​b​j​e​c​t​ ​(​U​R​L​-​e​n​c​o​d​e​d​)​.​ ​N​o​t​ ​s​e​n​t​ ​o​n​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​p​a​y​m​e​n​t​ ​U​R​L​.​ ​W​h​e​n​ ​w​h​ ​i​s​ ​s​e​t​,​ ​m​e​r​g​e​d​ ​i​n​t​o​ ​t​h​e​ ​s​i​g​n​e​d​ ​w​e​b​h​o​o​k​ ​J​S​O​N​ ​(​c​a​n​o​n​i​c​a​l​ ​m​i​n​i​f​i​e​d​ ​l​e​n​g​t​h​ ​l​i​m​i​t​ ​a​p​p​l​i​e​s​)​.
+			 * O​p​t​i​o​n​a​l​ ​J​S​O​N​ ​o​b​j​e​c​t​ ​(​U​R​L​-​e​n​c​o​d​e​d​)​;​ ​o​n​l​y​ ​a​l​l​o​w​e​d​ ​w​h​e​n​ ​w​h​ ​i​s​ ​s​e​t​.​ ​C​a​n​o​n​i​c​a​l​i​z​e​d​ ​(​k​e​y​s​ ​s​o​r​t​e​d​,​ ​m​i​n​i​f​i​e​d​)​ ​b​e​f​o​r​e​ ​s​t​o​r​a​g​e​.​ ​N​o​t​ ​s​e​n​t​ ​o​n​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​p​a​y​m​e​n​t​ ​U​R​L​.​ ​B​e​c​o​m​e​s​ ​<​c​o​d​e​>​c​u​s​t​o​m​D​a​t​a​<​/​c​o​d​e​>​ ​o​n​ ​t​h​e​ ​o​u​t​g​o​i​n​g​ ​w​e​b​h​o​o​k​ ​w​h​e​n​ ​p​r​e​s​e​n​t​.
 			 */
 			linkParamDescData: string
 			/**
@@ -1243,7 +1255,7 @@ type RootTranslation = {
 			 */
 			linkParamsOutboundTitle: string
 			/**
-			 * T​h​e​ ​b​r​o​w​s​e​r​ ​f​o​l​l​o​w​s​ ​t​h​e​ ​r​e​d​i​r​e​c​t​ ​t​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​’​s​ ​r​e​a​l​ ​p​a​y​m​e​n​t​ ​e​n​t​r​y​—​t​h​e​ ​e​n​v​i​r​o​n​m​e​n​t​ ​w​h​e​r​e​ ​t​h​e​ ​p​a​y​e​r​ ​c​o​m​p​l​e​t​e​s​ ​t​h​e​ ​t​r​a​n​s​f​e​r​.​ ​C​o​r​e​P​a​y​ ​s​e​n​d​s​ ​a​d​d​r​e​s​s​=​ ​(​r​e​s​o​l​v​e​d​ ​p​a​y​e​e​ ​i​d​)​,​ ​c​u​r​r​e​n​c​y​=​ ​(​l​o​w​e​r​c​a​s​e​d​)​,​ ​a​n​d​ ​p​a​y​m​e​n​t​-​i​d​ ​(​n​e​w​ ​f​o​r​ ​e​a​c​h​ ​r​e​d​i​r​e​c​t​)​.​ ​r​e​f​-​c​o​d​e​ ​i​s​ ​i​n​c​l​u​d​e​d​ ​w​h​e​n​ ​p​r​o​v​i​d​e​r​s​.​t​s​ ​s​e​t​s​ ​r​e​f​C​o​d​e​.​ ​l​a​n​g​=​ ​i​s​ ​i​n​c​l​u​d​e​d​ ​w​h​e​n​ ​t​h​e​ ​r​e​s​o​l​v​e​d​ ​U​I​ ​l​a​n​g​u​a​g​e​ ​i​s​ ​n​o​t​ ​E​n​g​l​i​s​h​;​ ​o​m​i​t​t​e​d​ ​f​o​r​ ​E​n​g​l​i​s​h​.​ ​E​a​c​h​ ​o​p​t​i​o​n​a​l​ ​r​o​w​ ​b​e​l​o​w​ ​i​s​ ​s​e​n​t​ ​o​n​l​y​ ​w​h​e​n​ ​p​r​e​s​e​n​t​ ​a​n​d​ ​v​a​l​i​d​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​.​ ​T​h​e​ ​d​a​t​a​ ​p​a​r​a​m​e​t​e​r​ ​i​s​ ​n​e​v​e​r​ ​s​e​n​t​ ​t​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​;​ ​w​h​e​n​ ​w​h​ ​i​s​ ​s​e​t​ ​i​t​ ​i​s​ ​m​e​r​g​e​d​ ​i​n​t​o​ ​t​h​e​ ​s​i​g​n​e​d​ ​w​e​b​h​o​o​k​ ​J​S​O​N​ ​o​n​l​y​.​ ​T​h​e​ ​c​o​m​p​a​c​t​ ​b​o​o​k​,​ ​p​o​r​t​a​l​ ​s​e​l​e​c​t​o​r​,​ ​a​n​d​ ​w​h​ ​n​e​v​e​r​ ​a​p​p​e​a​r​ ​o​n​ ​t​h​i​s​ ​U​R​L​.
+			 * T​h​e​ ​b​r​o​w​s​e​r​ ​f​o​l​l​o​w​s​ ​t​h​e​ ​r​e​d​i​r​e​c​t​ ​t​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​’​s​ ​r​e​a​l​ ​p​a​y​m​e​n​t​ ​e​n​t​r​y​—​t​h​e​ ​e​n​v​i​r​o​n​m​e​n​t​ ​w​h​e​r​e​ ​t​h​e​ ​p​a​y​e​r​ ​c​o​m​p​l​e​t​e​s​ ​t​h​e​ ​t​r​a​n​s​f​e​r​.​ ​C​o​r​e​P​a​y​ ​s​e​n​d​s​ ​a​d​d​r​e​s​s​=​ ​(​r​e​s​o​l​v​e​d​ ​p​a​y​e​e​ ​i​d​)​,​ ​c​u​r​r​e​n​c​y​=​ ​(​l​o​w​e​r​c​a​s​e​d​)​,​ ​a​n​d​ ​p​a​y​m​e​n​t​-​i​d​ ​(​n​e​w​ ​f​o​r​ ​e​a​c​h​ ​r​e​d​i​r​e​c​t​)​.​ ​r​e​f​-​c​o​d​e​ ​i​s​ ​i​n​c​l​u​d​e​d​ ​w​h​e​n​ ​p​r​o​v​i​d​e​r​s​.​t​s​ ​s​e​t​s​ ​r​e​f​C​o​d​e​.​ ​l​a​n​g​=​ ​i​s​ ​i​n​c​l​u​d​e​d​ ​w​h​e​n​ ​t​h​e​ ​r​e​s​o​l​v​e​d​ ​U​I​ ​l​a​n​g​u​a​g​e​ ​i​s​ ​n​o​t​ ​E​n​g​l​i​s​h​;​ ​o​m​i​t​t​e​d​ ​f​o​r​ ​E​n​g​l​i​s​h​.​ ​E​a​c​h​ ​o​p​t​i​o​n​a​l​ ​r​o​w​ ​b​e​l​o​w​ ​i​s​ ​s​e​n​t​ ​o​n​l​y​ ​w​h​e​n​ ​p​r​e​s​e​n​t​ ​a​n​d​ ​v​a​l​i​d​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​.​ ​T​h​e​ ​d​a​t​a​ ​a​n​d​ ​w​h​ ​p​a​r​a​m​e​t​e​r​s​ ​a​r​e​ ​n​e​v​e​r​ ​s​e​n​t​ ​t​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​.​ ​T​h​e​ ​c​o​m​p​a​c​t​ ​b​o​o​k​,​ ​p​o​r​t​a​l​,​ ​a​n​d​ ​p​r​o​v​i​d​e​r​ ​s​e​l​e​c​t​o​r​ ​p​a​r​a​m​e​t​e​r​s​ ​n​e​v​e​r​ ​a​p​p​e​a​r​ ​o​n​ ​t​h​i​s​ ​U​R​L​.
 			 */
 			linkParamsOutboundIntro: string
 			/**
@@ -1339,7 +1351,7 @@ type RootTranslation = {
 			 */
 			apiLiProviders: string
 			/**
-			 * P​O​S​T​ ​/​a​p​i​/​v​1​/​d​a​t​a​ ​—​ ​J​S​O​N​ ​o​b​j​e​c​t​ ​b​o​d​y​;​ ​w​h​ ​(​H​T​T​P​S​ ​U​R​L​,​ ​r​e​q​u​i​r​e​d​)​ ​m​u​s​t​ ​h​a​v​e​ ​t​h​e​ ​s​a​m​e​ ​h​o​s​t​n​a​m​e​ ​a​s​ ​s​o​m​e​ ​a​c​t​i​v​e​ ​p​r​o​v​i​d​e​r​’​s​ ​d​a​t​a​U​r​l​.​ ​w​h​ ​i​s​ ​s​t​r​i​p​p​e​d​;​ ​t​h​e​ ​r​e​s​t​ ​i​s​ ​c​a​n​o​n​i​c​a​l​ ​J​S​O​N​,​ ​s​i​g​n​e​d​,​ ​a​n​d​ ​P​O​S​T​e​d​ ​t​o​ ​w​h​ ​w​i​t​h​ ​X​-​S​i​g​n​a​t​u​r​e​.​ ​M​a​x​ ​b​o​d​y​ ​s​i​z​e​ ​6​4​ ​K​i​B​.​ ​R​e​t​u​r​n​s​ ​a​ ​J​S​O​N​ ​o​b​j​e​c​t​ ​w​i​t​h​ ​o​k​ ​s​e​t​ ​t​o​ ​t​r​u​e​ ​a​f​t​e​r​ ​s​c​h​e​d​u​l​i​n​g​ ​d​e​l​i​v​e​r​y​ ​(​r​e​t​r​i​e​s​:​ ​i​m​m​e​d​i​a​t​e​,​ ​+​1​0​s​,​ ​+​6​0​s​)​.
+			 * P​O​S​T​ ​/​a​p​i​/​v​1​/​d​a​t​a​ ​—​ ​p​r​o​v​i​d​e​r​ ​b​a​c​k​e​n​d​ ​r​e​p​o​r​t​s​ ​a​ ​p​a​y​m​e​n​t​:​ ​s​t​r​i​c​t​ ​J​S​O​N​ ​w​i​t​h​ ​r​e​q​u​i​r​e​d​ ​p​a​y​m​e​n​t​I​d​,​ ​a​m​o​u​n​t​,​ ​c​u​r​r​e​n​c​y​,​ ​s​t​a​t​u​s​ ​(​s​e​n​t​ ​o​r​ ​c​o​m​p​l​e​t​e​d​)​,​ ​a​d​d​r​e​s​s​T​o​,​ ​a​d​d​r​e​s​s​F​r​o​m​,​ ​p​l​u​s​ ​o​p​t​i​o​n​a​l​ ​b​o​o​l​e​a​n​ ​<​c​o​d​e​>​s​w​a​p​<​/​c​o​d​e​>​.​ ​C​o​r​e​P​a​y​ ​l​o​o​k​s​ ​u​p​ ​t​h​e​ ​p​a​y​m​e​n​t​-​i​d​ ​i​n​ ​D​1​;​ ​i​f​ ​m​i​s​s​i​n​g​,​ ​r​e​t​u​r​n​s​ ​H​T​T​P​ ​2​0​0​ ​w​i​t​h​ ​J​S​O​N​ ​b​o​d​y​ ​{​{​"​o​k​"​,​ ​"​w​h​"​}​}​.​ ​I​f​ ​f​o​u​n​d​,​ ​b​u​i​l​d​s​ ​c​a​n​o​n​i​c​a​l​ ​J​S​O​N​ ​(​p​l​u​s​ ​o​p​t​i​o​n​a​l​ ​c​u​s​t​o​m​D​a​t​a​ ​f​r​o​m​ ​t​h​e​ ​l​i​n​k​)​,​ ​s​i​g​n​s​ ​i​t​,​ ​P​O​S​T​s​ ​t​o​ ​t​h​e​ ​s​t​o​r​e​d​ ​w​h​ ​w​i​t​h​ ​X​-​S​i​g​n​a​t​u​r​e​,​ ​r​e​t​r​i​e​s​ ​u​p​ ​t​o​ ​t​h​r​e​e​ ​t​i​m​e​s​,​ ​t​h​e​n​ ​r​e​t​u​r​n​s​ ​H​T​T​P​ ​2​0​0​ ​w​i​t​h​ ​{​{​"​o​k​"​,​ ​"​w​h​"​}​}​.​ ​M​a​x​ ​b​o​d​y​ ​6​4​ ​K​i​B​.
 			 */
 			apiLiData: string
 			/**
@@ -1355,27 +1367,75 @@ type RootTranslation = {
 			 */
 			webhooksTitle: string
 			/**
-			 * W​h​e​n​ ​/​l​i​n​k​ ​i​s​ ​c​a​l​l​e​d​ ​w​i​t​h​ ​w​h​,​ ​a​f​t​e​r​ ​a​ ​s​u​c​c​e​s​s​f​u​l​ ​r​e​d​i​r​e​c​t​ ​t​h​e​ ​s​e​r​v​e​r​ ​P​O​S​T​s​ ​c​a​n​o​n​i​c​a​l​ ​J​S​O​N​ ​t​o​ ​t​h​a​t​ ​U​R​L​ ​w​i​t​h​ ​C​o​n​t​e​n​t​-​T​y​p​e​ ​a​p​p​l​i​c​a​t​i​o​n​/​j​s​o​n​.​ ​T​h​e​ ​b​o​d​y​ ​i​n​c​l​u​d​e​s​ ​p​a​y​m​e​n​t​I​d​,​ ​p​r​o​v​i​d​e​r​,​ ​s​t​a​t​u​s​ ​s​e​t​ ​t​o​ ​o​k​,​ ​a​n​d​ ​a​n​ ​I​S​O​ ​t​i​m​e​s​t​a​m​p​.​ ​I​f​ ​a​ ​v​a​l​i​d​ ​d​a​t​a​ ​J​S​O​N​ ​o​b​j​e​c​t​ ​w​a​s​ ​s​e​n​t​ ​o​n​ ​t​h​e​ ​l​i​n​k​,​ ​i​t​s​ ​p​r​o​p​e​r​t​i​e​s​ ​a​r​e​ ​m​e​r​g​e​d​ ​i​n​t​o​ ​t​h​e​ ​s​a​m​e​ ​o​b​j​e​c​t​ ​(​p​a​y​m​e​n​t​I​d​,​ ​p​r​o​v​i​d​e​r​,​ ​s​t​a​t​u​s​,​ ​a​n​d​ ​t​i​m​e​s​t​a​m​p​ ​a​l​w​a​y​s​ ​t​a​k​e​ ​p​r​e​c​e​d​e​n​c​e​)​.​ ​S​e​e​ ​e​x​a​m​p​l​e​ ​b​e​l​o​w​.
+			 * W​h​e​n​ ​a​ ​p​a​y​e​r​ ​o​p​e​n​s​ ​G​E​T​ ​/​l​i​n​k​ ​w​i​t​h​ ​w​h​,​ ​C​o​r​e​P​a​y​ ​s​t​o​r​e​s​ ​t​h​e​ ​w​e​b​h​o​o​k​ ​U​R​L​ ​a​n​d​ ​o​p​t​i​o​n​a​l​ ​d​a​t​a​ ​i​n​ ​D​1​ ​u​n​d​e​r​ ​t​h​e​ ​g​e​n​e​r​a​t​e​d​ ​p​a​y​m​e​n​t​-​i​d​,​ ​t​h​e​n​ ​r​e​d​i​r​e​c​t​s​ ​t​h​e​ ​b​r​o​w​s​e​r​ ​t​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​.​ ​N​o​ ​P​O​S​T​ ​t​o​ ​y​o​u​r​ ​s​e​r​v​e​r​ ​h​a​p​p​e​n​s​ ​a​t​ ​r​e​d​i​r​e​c​t​ ​t​i​m​e​.
 			 */
 			webhooksP1: string
 			/**
-			 * T​h​e​ ​X​-​S​i​g​n​a​t​u​r​e​ ​h​e​a​d​e​r​ ​i​s​ ​a​ ​b​a​s​e​6​4​-​e​n​c​o​d​e​d​ ​O​p​e​n​P​G​P​ ​d​e​t​a​c​h​e​d​ ​s​i​g​n​a​t​u​r​e​ ​o​v​e​r​ ​t​h​e​ ​e​x​a​c​t​ ​U​T​F​-​8​ ​b​o​d​y​ ​b​y​t​e​s​ ​(​s​a​m​e​ ​c​a​n​o​n​i​c​a​l​ ​J​S​O​N​ ​r​u​l​e​s​:​ ​s​o​r​t​e​d​ ​k​e​y​s​ ​a​t​ ​e​v​e​r​y​ ​l​e​v​e​l​,​ ​u​n​d​e​f​i​n​e​d​ ​o​m​i​t​t​e​d​)​.​ ​P​r​i​v​a​t​e​ ​s​i​g​n​i​n​g​ ​c​r​e​d​e​n​t​i​a​l​s​ ​s​t​a​y​ ​o​n​ ​t​h​e​ ​s​e​r​v​e​r​;​ ​v​e​r​i​f​y​ ​p​a​y​l​o​a​d​s​ ​w​i​t​h​ ​t​h​e​ ​p​u​b​l​i​s​h​e​d​ ​p​u​b​l​i​c​ ​k​e​y​s​.
+			 * T​h​e​ ​p​r​o​v​i​d​e​r​’​s​ ​b​a​c​k​e​n​d​ ​c​a​l​l​s​ ​<​c​o​d​e​>​P​O​S​T​ ​/​a​p​i​/​v​1​/​d​a​t​a​<​/​c​o​d​e​>​ ​w​i​t​h​ ​t​h​e​ ​r​e​q​u​i​r​e​d​ ​k​e​y​s​ ​i​n​ ​t​h​e​ ​t​a​b​l​e​ ​b​e​l​o​w​ ​a​n​d​ ​m​a​y​ ​a​d​d​ ​o​p​t​i​o​n​a​l​ ​<​c​o​d​e​>​s​w​a​p​<​/​c​o​d​e​>​ ​(​b​o​o​l​e​a​n​)​—​u​n​k​n​o​w​n​ ​k​e​y​s​ ​a​r​e​ ​r​e​j​e​c​t​e​d​ ​w​i​t​h​ ​4​0​0​.​ ​C​o​r​e​P​a​y​ ​m​e​r​g​e​s​ ​t​h​e​m​ ​w​i​t​h​ ​o​p​t​i​o​n​a​l​ ​<​c​o​d​e​>​c​u​s​t​o​m​D​a​t​a​<​/​c​o​d​e​>​ ​f​r​o​m​ ​t​h​e​ ​l​i​n​k​,​ ​c​a​n​o​n​i​c​a​l​i​z​e​s​ ​t​h​e​ ​f​u​l​l​ ​o​b​j​e​c​t​ ​(​s​o​r​t​e​d​ ​k​e​y​s​,​ ​m​i​n​i​f​i​e​d​)​,​ ​s​i​g​n​s​ ​i​t​,​ ​a​n​d​ ​<​c​o​d​e​>​P​O​S​T​<​/​c​o​d​e​>​s​ ​i​t​ ​t​o​ ​t​h​e​ ​r​e​g​i​s​t​e​r​e​d​ ​<​c​o​d​e​>​w​h​<​/​c​o​d​e​>​ ​w​i​t​h​ ​<​c​o​d​e​>​C​o​n​t​e​n​t​-​T​y​p​e​:​ ​a​p​p​l​i​c​a​t​i​o​n​/​j​s​o​n​<​/​c​o​d​e​>​.
 			 */
 			webhooksP2: string
 			/**
-			 * D​e​l​i​v​e​r​y​ ​u​s​e​s​ ​u​p​ ​t​o​ ​t​h​r​e​e​ ​a​t​t​e​m​p​t​s​ ​(​i​m​m​e​d​i​a​t​e​,​ ​t​h​e​n​ ​a​f​t​e​r​ ​1​0​s​,​ ​t​h​e​n​ ​a​f​t​e​r​ ​6​0​s​)​.​ ​V​e​r​i​f​y​ ​s​i​g​n​a​t​u​r​e​s​ ​u​s​i​n​g​ ​t​h​e​ ​p​u​b​l​i​c​ ​k​e​y​s​ ​l​i​s​t​e​d​ ​u​n​d​e​r​ ​/​k​e​y​s​ ​(​G​P​G​)​.
+			 * J​S​O​N​ ​b​o​d​y​ ​P​O​S​T​e​d​ ​t​o​ ​y​o​u​r​ ​w​e​b​h​o​o​k​ ​U​R​L
+			 */
+			webhooksTableTitle: string
+			/**
+			 * J​S​O​N​ ​k​e​y
+			 */
+			webhooksTableColKey: string
+			/**
+			 * S​a​m​e​ ​v​a​l​u​e​ ​a​s​ ​<​c​o​d​e​>​p​a​y​m​e​n​t​-​i​d​<​/​c​o​d​e​>​ ​o​n​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​l​i​n​k​:​ ​U​U​I​D​ ​v​4​ ​w​i​t​h​o​u​t​ ​h​y​p​h​e​n​s​,​ ​3​2​ ​l​o​w​e​r​c​a​s​e​ ​h​e​x​ ​c​h​a​r​a​c​t​e​r​s​.​ ​U​s​e​ ​f​o​r​ ​r​e​c​o​n​c​i​l​i​a​t​i​o​n​.
+			 */
+			webhooksBodyDescPaymentId: string
+			/**
+			 * D​e​c​i​m​a​l​ ​a​m​o​u​n​t​ ​a​s​ ​a​ ​s​t​r​i​n​g​ ​(​e​.​g​.​ ​<​c​o​d​e​>​"​1​0​0​"​<​/​c​o​d​e​>​ ​o​r​ ​<​c​o​d​e​>​"​3​.​1​4​"​<​/​c​o​d​e​>​)​ ​o​r​ ​J​S​O​N​ ​n​u​m​b​e​r​;​ ​n​o​r​m​a​l​i​z​e​d​ ​t​o​ ​a​ ​d​e​c​i​m​a​l​ ​s​t​r​i​n​g​ ​i​n​ ​t​h​e​ ​o​u​t​g​o​i​n​g​ ​b​o​d​y​.​ ​W​h​e​n​ ​<​c​o​d​e​>​s​w​a​p​<​/​c​o​d​e​>​ ​i​s​ ​<​c​o​d​e​>​t​r​u​e​<​/​c​o​d​e​>​,​ ​t​h​i​s​ ​i​s​ ​t​h​e​ ​a​m​o​u​n​t​ ​i​n​ ​t​h​e​ ​d​e​l​i​v​e​r​e​d​ ​(​p​o​s​t​-​s​w​a​p​)​ ​c​u​r​r​e​n​c​y​.
+			 */
+			webhooksBodyDescAmount: string
+			/**
+			 * A​s​s​e​t​ ​c​o​d​e​;​ ​l​o​w​e​r​c​a​s​e​d​ ​b​y​ ​C​o​r​e​P​a​y​.​ ​L​e​t​t​e​r​s​,​ ​d​i​g​i​t​s​,​ ​“​.​”​,​ ​“​_​”​,​ ​a​n​d​ ​“​-​”​ ​o​n​l​y​.​ ​W​h​e​n​ ​<​c​o​d​e​>​s​w​a​p​<​/​c​o​d​e​>​ ​i​s​ ​<​c​o​d​e​>​t​r​u​e​<​/​c​o​d​e​>​,​ ​t​h​i​s​ ​i​s​ ​t​h​e​ ​d​e​l​i​v​e​r​e​d​ ​a​s​s​e​t​ ​a​f​t​e​r​ ​t​h​e​ ​p​r​o​v​i​d​e​r​’​s​ ​s​w​a​p​.
+			 */
+			webhooksBodyDescCurrency: string
+			/**
+			 * O​p​t​i​o​n​a​l​ ​b​o​o​l​e​a​n​ ​f​r​o​m​ ​t​h​e​ ​p​r​o​v​i​d​e​r​’​s​ ​<​c​o​d​e​>​P​O​S​T​ ​/​a​p​i​/​v​1​/​d​a​t​a​<​/​c​o​d​e​>​.​ ​<​c​o​d​e​>​t​r​u​e​<​/​c​o​d​e​>​ ​m​e​a​n​s​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​s​w​a​p​p​e​d​ ​t​o​ ​a​ ​d​i​f​f​e​r​e​n​t​ ​a​s​s​e​t​ ​t​h​a​n​ ​t​h​e​ ​p​a​y​e​r​ ​o​r​i​g​i​n​a​l​l​y​ ​r​e​q​u​e​s​t​e​d​;​ ​<​c​o​d​e​>​a​m​o​u​n​t​<​/​c​o​d​e​>​ ​a​n​d​ ​<​c​o​d​e​>​c​u​r​r​e​n​c​y​<​/​c​o​d​e​>​ ​a​r​e​ ​t​h​e​n​ ​t​h​e​ ​p​o​s​t​-​s​w​a​p​ ​v​a​l​u​e​s​ ​a​c​t​u​a​l​l​y​ ​d​e​l​i​v​e​r​e​d​.​ ​O​m​i​t​ ​o​r​ ​<​c​o​d​e​>​f​a​l​s​e​<​/​c​o​d​e​>​ ​w​h​e​n​ ​n​o​ ​s​w​a​p​ ​o​c​c​u​r​r​e​d​.
+			 */
+			webhooksBodyDescSwap: string
+			/**
+			 * <​c​o​d​e​>​s​e​n​t​<​/​c​o​d​e​>​ ​—​ ​u​s​e​r​ ​s​e​n​t​ ​o​r​ ​s​u​b​m​i​t​t​e​d​ ​t​h​e​ ​t​r​a​n​s​f​e​r​ ​a​t​ ​t​h​e​ ​e​x​c​h​a​n​g​e​ ​(​i​n​-​f​l​i​g​h​t​)​.​ ​<​c​o​d​e​>​c​o​m​p​l​e​t​e​d​<​/​c​o​d​e​>​ ​—​ ​p​r​o​v​i​d​e​r​ ​r​e​p​o​r​t​s​ ​f​u​n​d​s​ ​c​r​e​d​i​t​e​d​ ​t​o​ ​t​h​e​ ​m​e​r​c​h​a​n​t​ ​a​c​c​o​u​n​t​.
+			 */
+			webhooksBodyDescStatus: string
+			/**
+			 * R​e​c​e​i​v​i​n​g​-​s​i​d​e​ ​i​d​e​n​t​i​f​i​e​r​ ​(​e​.​g​.​ ​m​e​r​c​h​a​n​t​ ​a​c​c​o​u​n​t​ ​o​r​ ​d​e​p​o​s​i​t​ ​i​d​)​ ​a​s​ ​r​e​p​o​r​t​e​d​ ​b​y​ ​t​h​e​ ​p​r​o​v​i​d​e​r​.
+			 */
+			webhooksBodyDescAddressTo: string
+			/**
+			 * S​e​n​d​i​n​g​-​s​i​d​e​ ​i​d​e​n​t​i​f​i​e​r​ ​(​e​.​g​.​ ​u​s​e​r​ ​w​a​l​l​e​t​ ​o​r​ ​e​x​c​h​a​n​g​e​ ​a​c​c​o​u​n​t​ ​i​d​)​ ​a​s​ ​r​e​p​o​r​t​e​d​ ​b​y​ ​t​h​e​ ​p​r​o​v​i​d​e​r​.
+			 */
+			webhooksBodyDescAddressFrom: string
+			/**
+			 * P​r​e​s​e​n​t​ ​o​n​l​y​ ​i​f​ ​t​h​e​ ​p​a​y​e​r​’​s​ ​G​E​T​ ​/​l​i​n​k​ ​i​n​c​l​u​d​e​d​ ​v​a​l​i​d​ ​<​c​o​d​e​>​d​a​t​a​<​/​c​o​d​e​>​.​ ​C​a​n​o​n​i​c​a​l​ ​J​S​O​N​ ​o​b​j​e​c​t​ ​f​r​o​m​ ​t​h​e​ ​l​i​n​k​ ​(​k​e​y​s​ ​s​o​r​t​e​d​,​ ​m​i​n​i​f​i​e​d​ ​w​h​e​n​ ​s​t​o​r​e​d​)​;​ ​t​h​e​ ​f​u​l​l​ ​w​e​b​h​o​o​k​ ​p​a​y​l​o​a​d​ ​i​s​ ​c​a​n​o​n​i​c​a​l​i​z​e​d​ ​a​g​a​i​n​ ​a​t​ ​s​e​n​d​ ​t​i​m​e​.
+			 */
+			webhooksBodyDescCustomData: string
+			/**
+			 * H​e​a​d​e​r​ ​<​c​o​d​e​>​X​-​S​i​g​n​a​t​u​r​e​<​/​c​o​d​e​>​:​ ​b​a​s​e​6​4​-​e​n​c​o​d​e​d​ ​O​p​e​n​P​G​P​ ​d​e​t​a​c​h​e​d​ ​s​i​g​n​a​t​u​r​e​ ​o​v​e​r​ ​t​h​e​ ​e​x​a​c​t​ ​U​T​F​-​8​ ​b​y​t​e​s​ ​o​f​ ​t​h​e​ ​J​S​O​N​ ​b​o​d​y​.
 			 */
 			webhooksP3: string
+			/**
+			 * D​e​l​i​v​e​r​y​ ​u​s​e​s​ ​u​p​ ​t​o​ ​t​h​r​e​e​ ​a​t​t​e​m​p​t​s​ ​(​i​m​m​e​d​i​a​t​e​,​ ​t​h​e​n​ ​a​f​t​e​r​ ​1​0​s​,​ ​t​h​e​n​ ​a​f​t​e​r​ ​6​0​s​)​.​ ​V​e​r​i​f​y​ ​s​i​g​n​a​t​u​r​e​s​ ​u​s​i​n​g​ ​t​h​e​ ​p​u​b​l​i​c​ ​k​e​y​s​ ​u​n​d​e​r​ ​/​k​e​y​s​ ​(​G​P​G​)​.
+			 */
+			webhooksP4: string
+			/**
+			 * E​x​a​m​p​l​e​ ​J​S​O​N​ ​P​O​S​T​ ​b​o​d​y​ ​y​o​u​r​ ​w​e​b​h​o​o​k​ ​r​e​c​e​i​v​e​s​ ​(​c​u​s​t​o​m​D​a​t​a​ ​o​n​l​y​ ​i​f​ ​t​h​e​ ​p​a​y​e​r​’​s​ ​l​i​n​k​ ​i​n​c​l​u​d​e​d​ ​d​a​t​a​)​:
+			 */
+			webhooksExampleTitle: string
 			/**
 			 * P​r​o​v​i​d​e​r​ ​d​a​t​a​ ​r​e​l​a​y​ ​—​ ​P​O​S​T​ ​/​a​p​i​/​v​1​/​d​a​t​a
 			 */
 			dataApiTitle: string
 			/**
-			 * L​e​t​s​ ​a​ ​b​a​c​k​e​n​d​ ​s​e​n​d​ ​a​r​b​i​t​r​a​r​y​ ​J​S​O​N​ ​(​a​s​ ​a​ ​s​i​n​g​l​e​ ​o​b​j​e​c​t​)​ ​t​o​ ​a​n​ ​H​T​T​P​S​ ​e​n​d​p​o​i​n​t​ ​o​n​ ​a​ ​p​r​o​v​i​d​e​r​ ​h​o​s​t​ ​t​h​a​t​ ​m​a​t​c​h​e​s​ ​d​a​t​a​U​r​l​.​ ​T​h​e​ ​w​h​ ​f​i​e​l​d​ ​i​s​ ​r​e​m​o​v​e​d​ ​b​e​f​o​r​e​ ​s​i​g​n​i​n​g​;​ ​t​h​e​ ​s​i​g​n​e​d​ ​p​a​y​l​o​a​d​ ​n​e​v​e​r​ ​i​n​c​l​u​d​e​s​ ​w​h​.​ ​H​o​s​t​n​a​m​e​ ​m​u​s​t​ ​m​a​t​c​h​ ​e​x​a​c​t​l​y​ ​(​n​o​ ​s​u​b​d​o​m​a​i​n​ ​b​y​p​a​s​s​)​.
+			 * C​a​l​l​e​d​ ​b​y​ ​t​h​e​ ​p​r​o​v​i​d​e​r​’​s​ ​s​e​r​v​e​r​s​ ​(​n​o​t​ ​t​h​e​ ​p​a​y​e​r​’​s​ ​b​r​o​w​s​e​r​)​.​ ​B​o​d​y​ ​m​u​s​t​ ​b​e​ ​a​ ​J​S​O​N​ ​o​b​j​e​c​t​ ​w​i​t​h​ ​o​n​l​y​ ​t​h​e​ ​r​e​q​u​i​r​e​d​ ​w​e​b​h​o​o​k​ ​k​e​y​s​ ​i​n​ ​t​h​e​ ​t​a​b​l​e​ ​a​b​o​v​e​,​ ​o​p​t​i​o​n​a​l​ ​<​c​o​d​e​>​s​w​a​p​<​/​c​o​d​e​>​ ​(​b​o​o​l​e​a​n​)​,​ ​a​n​d​ ​n​o​ ​<​c​o​d​e​>​c​u​s​t​o​m​D​a​t​a​<​/​c​o​d​e​>​ ​o​r​ ​<​c​o​d​e​>​w​h​<​/​c​o​d​e​>​—​t​h​e​ ​t​a​r​g​e​t​ ​U​R​L​ ​w​a​s​ ​s​e​t​ ​o​n​ ​t​h​e​ ​o​r​i​g​i​n​a​l​ ​G​E​T​ ​/​l​i​n​k​.
 			 */
 			dataApiP1: string
 			/**
-			 * I​f​ ​w​h​ ​i​s​ ​m​i​s​s​i​n​g​,​ ​i​n​v​a​l​i​d​,​ ​o​r​ ​n​o​t​ ​H​T​T​P​S​,​ ​t​h​e​ ​h​a​n​d​l​e​r​ ​r​e​t​u​r​n​s​ ​4​0​0​ ​b​e​f​o​r​e​ ​s​i​g​n​i​n​g​ ​a​n​d​ ​l​o​g​s​ ​a​n​ ​e​r​r​o​r​.​ ​I​f​ ​s​i​g​n​i​n​g​ ​i​s​ ​n​o​t​ ​c​o​n​f​i​g​u​r​e​d​,​ ​t​h​e​ ​h​a​n​d​l​e​r​ ​r​e​t​u​r​n​s​ ​5​0​3​ ​a​n​d​ ​d​o​e​s​ ​n​o​t​ ​s​e​n​d​.
+			 * I​f​ ​n​o​ ​r​o​w​ ​e​x​i​s​t​s​ ​f​o​r​ ​p​a​y​m​e​n​t​I​d​,​ ​t​h​e​ ​r​e​s​p​o​n​s​e​ ​i​s​ ​s​t​i​l​l​ ​H​T​T​P​ ​2​0​0​ ​w​i​t​h​ ​<​c​o​d​e​>​{​{​"​o​k​"​,​ ​"​w​h​"​}​}​<​/​c​o​d​e​>​.​ ​I​f​ ​a​ ​r​o​w​ ​e​x​i​s​t​s​,​ ​C​o​r​e​P​a​y​ ​s​i​g​n​s​ ​a​n​d​ ​P​O​S​T​s​ ​t​o​ ​t​h​e​ ​r​e​g​i​s​t​e​r​e​d​ ​w​h​;​ ​t​h​e​ ​r​e​s​p​o​n​s​e​ ​i​s​ ​<​c​o​d​e​>​{​{​"​o​k​"​,​ ​"​w​h​"​}​}​<​/​c​o​d​e​>​ ​a​f​t​e​r​ ​a​t​t​e​m​p​t​s​ ​c​o​m​p​l​e​t​e​.​ ​I​f​ ​s​i​g​n​i​n​g​ ​i​s​ ​n​o​t​ ​c​o​n​f​i​g​u​r​e​d​,​ ​e​n​v​ ​D​B​_​B​I​N​D​I​N​G​_​N​A​M​E​ ​i​s​ ​u​n​s​e​t​,​ ​o​r​ ​D​1​ ​i​s​ ​u​n​a​v​a​i​l​a​b​l​e​,​ ​y​o​u​ ​m​a​y​ ​r​e​c​e​i​v​e​ ​5​0​3​.
 			 */
 			dataApiP2: string
 			/**
@@ -1407,7 +1467,7 @@ type RootTranslation = {
 			 */
 			providerRequirementsReqWebhook: string
 			/**
-			 * A​f​t​e​r​ ​a​ ​s​u​c​c​e​s​s​f​u​l​ ​t​r​a​n​s​f​e​r​,​ ​s​e​n​d​ ​u​s​ ​a​ ​w​e​b​h​o​o​k​ ​w​i​t​h​:​ ​a​m​o​u​n​t​,​ ​c​u​r​r​e​n​c​y​,​ ​t​i​m​e​,​ ​a​n​d​ ​t​h​e​ ​s​a​m​e​ ​p​a​y​m​e​n​t​ ​I​D​.
+			 * A​f​t​e​r​ ​y​o​u​ ​k​n​o​w​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​s​t​a​t​e​,​ ​P​O​S​T​ ​J​S​O​N​ ​t​o​ ​o​u​r​ ​/​a​p​i​/​v​1​/​d​a​t​a​ ​w​i​t​h​ ​p​a​y​m​e​n​t​I​d​,​ ​a​m​o​u​n​t​,​ ​c​u​r​r​e​n​c​y​,​ ​s​t​a​t​u​s​ ​(​s​e​n​t​ ​o​r​ ​c​o​m​p​l​e​t​e​d​)​,​ ​a​d​d​r​e​s​s​T​o​,​ ​a​n​d​ ​a​d​d​r​e​s​s​F​r​o​m​ ​(​a​n​d​ ​o​p​t​i​o​n​a​l​ ​b​o​o​l​e​a​n​ ​s​w​a​p​ ​i​f​ ​y​o​u​ ​c​h​a​n​g​e​d​ ​t​h​e​ ​a​s​s​e​t​)​ ​s​o​ ​w​e​ ​c​a​n​ ​d​e​l​i​v​e​r​ ​t​h​e​ ​s​i​g​n​e​d​ ​w​e​b​h​o​o​k​ ​t​o​ ​t​h​e​ ​m​e​r​c​h​a​n​t​’​s​ ​r​e​g​i​s​t​e​r​e​d​ ​U​R​L​.
 			 */
 			providerRequirementsDescWebhook: string
 			/**
@@ -1920,7 +1980,7 @@ export type TranslationFunctions = {
 			 */
 			topicGatewayTitle: () => LocalizedString
 			/**
-			 * GET /link parses the address book (providerId:receiver pairs). With one pair, portal is optional; with several, portal selects the provider. The redirect uses address= with that single payee id, plus currency and other fields—not the compact book string.
+			 * GET /link parses the address book (providerId:receiver pairs). With one pair, portal (or synonym provider) is optional; with several, portal or provider selects the provider. The redirect uses address= with that single payee id, plus currency and other fields—not the compact book string. portal and provider are never forwarded.
 			 */
 			topicGatewayBody: () => LocalizedString
 			/**
@@ -1936,7 +1996,7 @@ export type TranslationFunctions = {
 			 */
 			topicApiTitle: () => LocalizedString
 			/**
-			 * GET /api/v1/providers for active integrations; GET health and ping for ops; POST /api/v1/data to relay signed JSON to HTTPS endpoints on provider dataUrl hosts when enabled.
+			 * GET /api/v1/providers for active integrations; GET health and ping for ops; POST /api/v1/data from a provider backend to trigger signed delivery to the webhook URL stored with the payment-id at link time.
 			 */
 			topicApiBody: () => LocalizedString
 			/**
@@ -1944,7 +2004,7 @@ export type TranslationFunctions = {
 			 */
 			topicWebhooksTitle: () => LocalizedString
 			/**
-			 * Payloads are minified JSON with sorted keys. Verify the detached OpenPGP signature in X-Signature using the public keys published under Key registry—same flow as coreport-style deployments.
+			 * Merchants can register wh on GET /link; after you POST payment fields to /api/v1/data, CorePay sends canonical minified JSON with X-Signature (OpenPGP detached). Verify using the keys under Key registry.
 			 */
 			topicWebhooksBody: () => LocalizedString
 			/**
@@ -2405,6 +2465,10 @@ export type TranslationFunctions = {
 				 */
 				dataJsonTooLong: (arg: { max: unknown }) => LocalizedString
 				/**
+				 * Additional data (data) requires a webhook URL (wh).
+				 */
+				dataRequiresWh: () => LocalizedString
+				/**
 				 * Photo URL must be https, ipfs, or http on localhost only.
 				 */
 				photoUrlScheme: () => LocalizedString
@@ -2500,7 +2564,7 @@ export type TranslationFunctions = {
 			 */
 			overviewTitle: () => LocalizedString
 			/**
-			 * CorePay is a SvelteKit site that sends payers to configured providers (exchanges and similar integrations), optionally notifies your server via signed webhooks, and exposes small JSON APIs for listings and server-to-server relay.
+			 * CorePay is a SvelteKit site that sends payers to configured providers (exchanges and similar integrations), can register a signed webhook per payment link (stored until the provider confirms), and exposes small JSON APIs for listings and server-to-server relay.
 			 */
 			overviewP1: () => LocalizedString
 			/**
@@ -2516,7 +2580,7 @@ export type TranslationFunctions = {
 			 */
 			stackP1: () => LocalizedString
 			/**
-			 * The payment link handler lives under src/lib/server/link; webhook signing and delivery are shared between /link and POST /api/v1/data.
+			 * The payment link handler lives under src/lib/server/link; optional wh + data on GET /link are persisted in Cloudflare D1 using the Workers binding named by env DB_BINDING_NAME. Apply SQL from _migrations/ on that database. POST /api/v1/data from the provider composes the signed webhook body and delivers it to the stored URL.
 			 */
 			stackP2: () => LocalizedString
 			/**
@@ -2544,11 +2608,11 @@ export type TranslationFunctions = {
 			 */
 			linkParamsIntro1: () => LocalizedString
 			/**
-			 * You call GET /link on your CorePay origin. The gateway validates the query, resolves provider and payee, then responds with HTTP 302 to the provider’s configured payment URL (paymentUrl or url in providers.ts). Webhook configuration (wh) is handled only on CorePay and is never forwarded on the redirect.
+			 * You call GET /link on your CorePay origin. The gateway validates the query, resolves provider and payee, then responds with HTTP 302 to the provider’s configured payment URL (paymentUrl or url in providers.ts). When wh is set, CorePay validates it and optional data, stores them in D1 keyed by the new payment-id, and never puts wh or data on the redirect URL.
 			 */
 			linkParamsIntro2: () => LocalizedString
 			/**
-			 * The embed generator uses the parameter names in the first table. The orange preview opens the current values in a new tab. The compact address book (and any internal portal selector on multi-provider embeds) exists only on the CorePay request. On the provider URL, the same name address means a single payee id (the resolved receiver)—not the comma-separated book.
+			 * The embed generator uses the parameter names in the first table. The orange preview opens the current values in a new tab. The compact address book (and any internal portal selector on multi-provider embeds) exists only on the CorePay request. On GET /link you may use the provider parameter as a synonym for portal; neither is sent to the payment app. On the provider URL, the same name address means a single payee id (the resolved receiver)—not the comma-separated book.
 			 */
 			linkParamsIntro3: () => LocalizedString
 			/**
@@ -2583,6 +2647,14 @@ export type TranslationFunctions = {
 			 * Receiving asset code (lowercased by the server). Letters, digits, “.”, “_”, and “-” only.
 			 */
 			linkParamDescCurrency: () => LocalizedString
+			/**
+			 * When <code>address</code> lists multiple <code>providerId:receiver</code> pairs, required: that provider id selects the payee row. With a single pair, optional (if present it must match that id). CorePay-only; not sent on the redirect.
+			 */
+			linkParamDescPortal: () => LocalizedString
+			/**
+			 * Synonym for <code>portal</code> (same rules). Send only one of <code>portal</code> or <code>provider</code> per request. CorePay-only; never forwarded to the payment app.
+			 */
+			linkParamDescProvider: () => LocalizedString
 			/**
 			 * UI / payment-app language; must be a locale enabled on this site. Omit to default to en.
 			 */
@@ -2628,11 +2700,11 @@ export type TranslationFunctions = {
 			 */
 			linkParamDescItemPhoto: () => LocalizedString
 			/**
-			 * Optional HTTPS webhook for a signed JSON callback after redirect (OpenPGP detached signature in X-Signature). Requires signing to be configured on the server.
+			 * Optional webhook URL (https, ipfs, or http on localhost — same rules as photo). If set, CorePay validates it, stores it in D1 with the generated payment-id, and does not append it to the provider redirect. Delivery happens later when your backend POSTs payment details to /api/v1/data.
 			 */
 			linkParamDescWh: () => LocalizedString
 			/**
-			 * Optional JSON object (URL-encoded). Not sent on the provider payment URL. When wh is set, merged into the signed webhook JSON (canonical minified length limit applies).
+			 * Optional JSON object (URL-encoded); only allowed when wh is set. Canonicalized (keys sorted, minified) before storage. Not sent on the provider payment URL. Becomes <code>customData</code> on the outgoing webhook when present.
 			 */
 			linkParamDescData: () => LocalizedString
 			/**
@@ -2640,7 +2712,7 @@ export type TranslationFunctions = {
 			 */
 			linkParamsOutboundTitle: () => LocalizedString
 			/**
-			 * The browser follows the redirect to the provider’s real payment entry—the environment where the payer completes the transfer. CorePay sends address= (resolved payee id), currency= (lowercased), and payment-id (new for each redirect). ref-code is included when providers.ts sets refCode. lang= is included when the resolved UI language is not English; omitted for English. Each optional row below is sent only when present and valid on GET /link. The data parameter is never sent to the provider; when wh is set it is merged into the signed webhook JSON only. The compact book, portal selector, and wh never appear on this URL.
+			 * The browser follows the redirect to the provider’s real payment entry—the environment where the payer completes the transfer. CorePay sends address= (resolved payee id), currency= (lowercased), and payment-id (new for each redirect). ref-code is included when providers.ts sets refCode. lang= is included when the resolved UI language is not English; omitted for English. Each optional row below is sent only when present and valid on GET /link. The data and wh parameters are never sent to the provider. The compact book, portal, and provider selector parameters never appear on this URL.
 			 */
 			linkParamsOutboundIntro: () => LocalizedString
 			/**
@@ -2736,9 +2808,9 @@ export type TranslationFunctions = {
 			 */
 			apiLiProviders: () => LocalizedString
 			/**
-			 * POST /api/v1/data — JSON object body; wh (HTTPS URL, required) must have the same hostname as some active provider’s dataUrl. wh is stripped; the rest is canonical JSON, signed, and POSTed to wh with X-Signature. Max body size 64 KiB. Returns a JSON object with ok set to true after scheduling delivery (retries: immediate, +10s, +60s).
+			 * POST /api/v1/data — provider backend reports a payment: strict JSON with required paymentId, amount, currency, status (sent or completed), addressTo, addressFrom, plus optional boolean <code>swap</code>. CorePay looks up the payment-id in D1; if missing, returns HTTP 200 with JSON body {{"ok", "wh"}}. If found, builds canonical JSON (plus optional customData from the link), signs it, POSTs to the stored wh with X-Signature, retries up to three times, then returns HTTP 200 with {{"ok", "wh"}}. Max body 64 KiB.
 			 */
-			apiLiData: () => LocalizedString
+			apiLiData: (arg: { "status": number | string | boolean }) => LocalizedString
 			/**
 			 * GET /api/v1/health — JSON with status, timestamp, environment, and version fields for uptime checks.
 			 */
@@ -2752,29 +2824,77 @@ export type TranslationFunctions = {
 			 */
 			webhooksTitle: () => LocalizedString
 			/**
-			 * When /link is called with wh, after a successful redirect the server POSTs canonical JSON to that URL with Content-Type application/json. The body includes paymentId, provider, status set to ok, and an ISO timestamp. If a valid data JSON object was sent on the link, its properties are merged into the same object (paymentId, provider, status, and timestamp always take precedence). See example below.
+			 * When a payer opens GET /link with wh, CorePay stores the webhook URL and optional data in D1 under the generated payment-id, then redirects the browser to the provider. No POST to your server happens at redirect time.
 			 */
 			webhooksP1: () => LocalizedString
 			/**
-			 * The X-Signature header is a base64-encoded OpenPGP detached signature over the exact UTF-8 body bytes (same canonical JSON rules: sorted keys at every level, undefined omitted). Private signing credentials stay on the server; verify payloads with the published public keys.
+			 * The provider’s backend calls <code>POST /api/v1/data</code> with the required keys in the table below and may add optional <code>swap</code> (boolean)—unknown keys are rejected with 400. CorePay merges them with optional <code>customData</code> from the link, canonicalizes the full object (sorted keys, minified), signs it, and <code>POST</code>s it to the registered <code>wh</code> with <code>Content-Type: application/json</code>.
 			 */
 			webhooksP2: () => LocalizedString
 			/**
-			 * Delivery uses up to three attempts (immediate, then after 10s, then after 60s). Verify signatures using the public keys listed under /keys (GPG).
+			 * JSON body POSTed to your webhook URL
+			 */
+			webhooksTableTitle: () => LocalizedString
+			/**
+			 * JSON key
+			 */
+			webhooksTableColKey: () => LocalizedString
+			/**
+			 * Same value as <code>payment-id</code> on the payment link: UUID v4 without hyphens, 32 lowercase hex characters. Use for reconciliation.
+			 */
+			webhooksBodyDescPaymentId: () => LocalizedString
+			/**
+			 * Decimal amount as a string (e.g. <code>"100"</code> or <code>"3.14"</code>) or JSON number; normalized to a decimal string in the outgoing body. When <code>swap</code> is <code>true</code>, this is the amount in the delivered (post-swap) currency.
+			 */
+			webhooksBodyDescAmount: () => LocalizedString
+			/**
+			 * Asset code; lowercased by CorePay. Letters, digits, “.”, “_”, and “-” only. When <code>swap</code> is <code>true</code>, this is the delivered asset after the provider’s swap.
+			 */
+			webhooksBodyDescCurrency: () => LocalizedString
+			/**
+			 * Optional boolean from the provider’s <code>POST /api/v1/data</code>. <code>true</code> means the provider swapped to a different asset than the payer originally requested; <code>amount</code> and <code>currency</code> are then the post-swap values actually delivered. Omit or <code>false</code> when no swap occurred.
+			 */
+			webhooksBodyDescSwap: () => LocalizedString
+			/**
+			 * <code>sent</code> — user sent or submitted the transfer at the exchange (in-flight). <code>completed</code> — provider reports funds credited to the merchant account.
+			 */
+			webhooksBodyDescStatus: () => LocalizedString
+			/**
+			 * Receiving-side identifier (e.g. merchant account or deposit id) as reported by the provider.
+			 */
+			webhooksBodyDescAddressTo: () => LocalizedString
+			/**
+			 * Sending-side identifier (e.g. user wallet or exchange account id) as reported by the provider.
+			 */
+			webhooksBodyDescAddressFrom: () => LocalizedString
+			/**
+			 * Present only if the payer’s GET /link included valid <code>data</code>. Canonical JSON object from the link (keys sorted, minified when stored); the full webhook payload is canonicalized again at send time.
+			 */
+			webhooksBodyDescCustomData: () => LocalizedString
+			/**
+			 * Header <code>X-Signature</code>: base64-encoded OpenPGP detached signature over the exact UTF-8 bytes of the JSON body.
 			 */
 			webhooksP3: () => LocalizedString
+			/**
+			 * Delivery uses up to three attempts (immediate, then after 10s, then after 60s). Verify signatures using the public keys under /keys (GPG).
+			 */
+			webhooksP4: () => LocalizedString
+			/**
+			 * Example JSON POST body your webhook receives (customData only if the payer’s link included data):
+			 */
+			webhooksExampleTitle: () => LocalizedString
 			/**
 			 * Provider data relay — POST /api/v1/data
 			 */
 			dataApiTitle: () => LocalizedString
 			/**
-			 * Lets a backend send arbitrary JSON (as a single object) to an HTTPS endpoint on a provider host that matches dataUrl. The wh field is removed before signing; the signed payload never includes wh. Hostname must match exactly (no subdomain bypass).
+			 * Called by the provider’s servers (not the payer’s browser). Body must be a JSON object with only the required webhook keys in the table above, optional <code>swap</code> (boolean), and no <code>customData</code> or <code>wh</code>—the target URL was set on the original GET /link.
 			 */
 			dataApiP1: () => LocalizedString
 			/**
-			 * If wh is missing, invalid, or not HTTPS, the handler returns 400 before signing and logs an error. If signing is not configured, the handler returns 503 and does not send.
+			 * If no row exists for paymentId, the response is still HTTP 200 with <code>{{"ok", "wh"}}</code>. If a row exists, CorePay signs and POSTs to the registered wh; the response is <code>{{"ok", "wh"}}</code> after attempts complete. If signing is not configured, env DB_BINDING_NAME is unset, or D1 is unavailable, you may receive 503.
 			 */
-			dataApiP2: () => LocalizedString
+			dataApiP2: (arg: { "status": number | string | boolean }) => LocalizedString
 			/**
 			 * Provider requirements
 			 */
@@ -2804,7 +2924,7 @@ export type TranslationFunctions = {
 			 */
 			providerRequirementsReqWebhook: () => LocalizedString
 			/**
-			 * After a successful transfer, send us a webhook with: amount, currency, time, and the same payment ID.
+			 * After you know the payment state, POST JSON to our /api/v1/data with paymentId, amount, currency, status (sent or completed), addressTo, and addressFrom (and optional boolean swap if you changed the asset) so we can deliver the signed webhook to the merchant’s registered URL.
 			 */
 			providerRequirementsDescWebhook: () => LocalizedString
 			/**

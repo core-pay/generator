@@ -33,9 +33,19 @@ export async function deliverWebhookWithRetries(
 	signature: string | null,
 	fetchImpl: typeof fetch
 ): Promise<void> {
-	if (await postOnce(webhookUrl, body, signature, fetchImpl)) return;
+	await deliverWebhookWithRetriesSuccess(webhookUrl, body, signature, fetchImpl);
+}
+
+/** @returns whether any attempt returned a successful HTTP response (r.ok). */
+export async function deliverWebhookWithRetriesSuccess(
+	webhookUrl: string,
+	body: string,
+	signature: string | null,
+	fetchImpl: typeof fetch
+): Promise<boolean> {
+	if (await postOnce(webhookUrl, body, signature, fetchImpl)) return true;
 	await delay(10_000);
-	if (await postOnce(webhookUrl, body, signature, fetchImpl)) return;
+	if (await postOnce(webhookUrl, body, signature, fetchImpl)) return true;
 	await delay(60_000);
-	await postOnce(webhookUrl, body, signature, fetchImpl);
+	return postOnce(webhookUrl, body, signature, fetchImpl);
 }

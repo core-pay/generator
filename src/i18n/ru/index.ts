@@ -186,40 +186,40 @@ const ruPartial: DeepPartial<Translation> = {
 			integrationCtaGenerateNow: 'Сгенерировать сейчас'
 		},
 		infoPage: {
-			metaTitle: 'Системная информация — CorePay',
+			metaTitle: "System information — CorePay",
 			metaDescription:
-				'Справка для разработчиков CorePay: требования к провайдерам, пересылка данных, генератор встраивания, подписанные вебхуки, проверка OpenPGP и REST API.',
-			title: 'Системная информация',
-			lead: 'Технический обзор этого развёртывания—требования к провайдерам, пересылка данных между серверами, генератор встраивания, подпись вебхуков и JSON API.',
-			toc: 'На этой странице',
-			navOverview: 'Обзор',
-			navStack: 'Стек',
-			navGenerator: 'Генератор встраивания',
-			navLinkParams: 'Параметры платёжной ссылки',
-			navApi: 'REST API',
-			navWebhooks: 'Вебхуки и подписи',
-			navDataApi: 'Пересылка данных провайдера',
-			navProviderRequirements: 'Требования к провайдерам',
-			overviewTitle: 'Обзор',
+				"Developer reference for CorePay: provider requirements, provider data relay, payment embed generator, signed webhooks, OpenPGP verification, and REST API.",
+			title: "System information",
+			lead: "Technical overview of this deployment—provider requirements, server-to-server data relay, the embed generator, webhook signing, and JSON APIs.",
+			toc: "On this page",
+			navOverview: "Overview",
+			navStack: "Stack",
+			navGenerator: "Embed generator",
+			navLinkParams: "Payment link parameters",
+			navApi: "REST API",
+			navWebhooks: "Webhooks & signatures",
+			navDataApi: "Provider data relay",
+			navProviderRequirements: "Provider requirements",
+			overviewTitle: "Overview",
 			overviewP1:
-				'CorePay — сайт на SvelteKit, который направляет плательщиков к настроенным провайдерам (биржи и подобные интеграции), при необходимости уведомляет ваш сервер подписанными вебхуками и предоставляет небольшие JSON API для списков и пересылки сервер—сервер.',
+				"CorePay is a SvelteKit site that sends payers to configured providers (exchanges and similar integrations), can register a signed webhook per payment link (stored until the provider confirms), and exposes small JSON APIs for listings and server-to-server relay.",
 			overviewP2:
-				'Интеграторы обычно создают ссылки или формы на GET /link, используют GET /api/v1/providers для списков в UI и проверяют тела вебхуков по опубликованным публичным ключам OpenPGP.',
-			stackTitle: 'Стек и конфигурация',
+				"Integrators typically build links or forms that hit GET /link, use GET /api/v1/providers for UI lists, and verify webhook bodies using the published OpenPGP public keys.",
+			stackTitle: "Stack and configuration",
 			stackP1:
-				'Приложение использует стек MOTA ĐApp (SvelteKit). Локали и навигация задаются конфигурацией сайта (например vite-plugin-config); платёжные провайдеры описаны в src/data/providers.ts (id, URL, опциональный dataUrl, refCode, опциональный remapKeys, блокировка, срок действия).',
+				"The app uses the MOTA ĐApp stack (SvelteKit). Locales and navigation come from site config (e.g. vite-plugin-config); payment providers are defined in src/data/providers.ts (ids, URLs, optional dataUrl, optional refCode, optional remapKeys, suspension, expiration).",
 			stackP2:
-				'Обработчик платёжной ссылки находится в src/lib/server/link; подпись и доставка вебхуков общие для /link и POST /api/v1/data.',
-			tableColRequirement: 'Требование',
-			tableColDesc: 'Описание',
-			generatorTitle: 'Генератор платёжного встраивания',
+				"The payment link handler lives under src/lib/server/link; optional wh + data on GET /link are persisted in Cloudflare D1 using the Workers binding named by env DB_BINDING_NAME. Apply SQL from _migrations/ on that database. POST /api/v1/data from the provider composes the signed webhook body and delivers it to the stored URL.",
+			tableColRequirement: "Requirement",
+			tableColDesc: "Description",
+			generatorTitle: "Payment embed generator",
 			generatorP1:
-				'Страница /generator создаёт статическую HTML-форму (без JavaScript), action указывает на /link этого сайта. Поля следуют тем же правилам, что и платёжная ссылка (валюта обязательна). В продакшене подставьте свой origin в сниппет.',
+				"The /generator page builds a static HTML form (no JavaScript) whose action is this site’s /link URL. Fields follow the same rules as the payment link gateway (currency required). Use your production origin in the snippet when going live.",
 			linkParamsTitle: "Payment link composition (GET /link)",
 			linkParamsIntro1:
 				"This flow is a cleaned payment link: CorePay normalizes your parameters and forwards the payer straight to the provider’s payment app. It is not the same as that provider’s own merchant or marketing link—those are separate products.",
 			linkParamsIntro2:
-				"You call GET /link on your CorePay origin. The gateway validates the query, resolves provider and payee, then responds with HTTP 302 to the provider’s configured payment URL (paymentUrl or url in providers.ts). Webhook configuration (wh) is handled only on CorePay and is never forwarded on the redirect.",
+				"You call GET /link on your CorePay origin. The gateway validates the query, resolves provider and payee, then responds with HTTP 302 to the provider’s configured payment URL (paymentUrl or url in providers.ts). When wh is set, CorePay validates it and optional data, stores them in D1 keyed by the new payment-id, and never puts wh or data on the redirect URL.",
 			linkParamsIntro3:
 				"The embed generator uses the parameter names in the first table. The orange preview opens the current values in a new tab. The compact address book (and any internal portal selector on multi-provider embeds) exists only on the CorePay request. On the provider URL, the same name address means a single payee id (the resolved receiver)—not the comma-separated book.",
 			linkParamsInboundTitle: "Parameters on the CorePay /link request",
@@ -232,6 +232,10 @@ const ruPartial: DeepPartial<Translation> = {
 				"Required on GET /link only: comma-separated providerId:receiver compact book. CorePay resolves it to one provider and one payee id. On the redirect, that id is sent as a single address= query value (not the whole book string). Every provider id must be registered and active here.",
 			linkParamDescCurrency:
 				"Receiving asset code (lowercased by the server). Letters, digits, “.”, “_”, and “-” only.",
+			linkParamDescPortal:
+				"When <code>address</code> lists multiple <code>providerId:receiver</code> pairs, required: that provider id selects the payee row. With a single pair, optional (if present it must match that id). CorePay-only; not sent on the redirect.",
+			linkParamDescProvider:
+				"Synonym for <code>portal</code> (same rules). Send only one of <code>portal</code> or <code>provider</code> per request. CorePay-only; never forwarded to the payment app.",
 			linkParamDescLang:
 				"UI / payment-app language; must be a locale enabled on this site. Omit to default to en.",
 			linkParamDescAmount:
@@ -255,12 +259,12 @@ const ruPartial: DeepPartial<Translation> = {
 			linkParamDescItemPhoto:
 				"Optional item image URL (same URL rules as photo), including rewriting <code>ipfs://</code> to <code>https://ipf.sk/</code> when you need https.",
 			linkParamDescWh:
-				"Optional HTTPS webhook for a signed JSON callback after redirect (OpenPGP detached signature in X-Signature). Requires signing to be configured on the server.",
+				"Optional webhook URL (https, ipfs, or http on localhost — same rules as photo). If set, CorePay validates it, stores it in D1 with the generated payment-id, and does not append it to the provider redirect. Delivery happens later when your backend POSTs payment details to /api/v1/data.",
 			linkParamDescData:
-				"Optional JSON object (URL-encoded). Not sent on the provider payment URL. When wh is set, merged into the signed webhook JSON (canonical minified length limit applies).",
+				"Optional JSON object (URL-encoded); only allowed when wh is set. Canonicalized (keys sorted, minified) before storage. Not sent on the provider payment URL. Becomes <code>customData</code> on the outgoing webhook when present.",
 			linkParamsOutboundTitle: "What the end provider’s payment URL receives",
 			linkParamsOutboundIntro:
-				"The browser follows the redirect to the provider’s real payment entry—the environment where the payer completes the transfer. CorePay sends address= (resolved payee id), currency= (lowercased), and payment-id (new for each redirect). ref-code is included when providers.ts sets refCode. lang= is included when the resolved UI language is not English; omitted for English. Each optional row below is sent only when present and valid on GET /link. The data parameter is never sent to the provider; when wh is set it is merged into the signed webhook JSON only. The compact book, portal selector, and wh never appear on this URL.",
+				"The browser follows the redirect to the provider’s real payment entry—the environment where the payer completes the transfer. CorePay sends address= (resolved payee id), currency= (lowercased), and payment-id (new for each redirect). ref-code is included when providers.ts sets refCode. lang= is included when the resolved UI language is not English; omitted for English. Each optional row below is sent only when present and valid on GET /link. The data and wh parameters are never sent to the provider. The compact book and portal selector never appear on this URL.",
 			linkParamsOutboundRemapNote:
 				"Optional per-provider remapKeys in providers.ts renames any default query key (e.g. ref-code → affiliate, payment-id → txn, amount → amt) for that provider’s payment app. Keys in the map are CorePay’s canonical names; omitted keys keep the default. The same applies to every optional forwarded parameter in the table.",
 			linkOutDescAddress:
@@ -298,46 +302,66 @@ const ruPartial: DeepPartial<Translation> = {
 			linkExampleOutboundTitle: "Example URL at the provider (illustrative)",
 			linkParamsProviderCustomizationNote:
 				"The payer’s browser loads this URL at the end provider. If you already depend on a different payment-link layout or the provider only documents a fixed link format, contact us for customization.",
-			apiTitle: 'REST API — /api/v1/…',
+			apiTitle: "REST API — /api/v1/…",
 			apiP1:
-				'Ответы JSON. Поддерживается OPTIONS; ответы содержат CORS-заголовки (например Access-Control-Allow-Origin: *) и X-APP-Version. Скорректируйте сегмент версии, если у развёртывания другой путь API.',
+				"JSON responses. OPTIONS is supported; responses include CORS headers (e.g. Access-Control-Allow-Origin: *) and X-APP-Version. Replace the version segment if your deployment uses another API version folder.",
 			apiLiProviders:
-				'GET /api/v1/providers — JSON-объект с массивом providers (id, title, url, icon) по каждому активному провайдеру (не заблокирован, не истёк).',
+				"GET /api/v1/providers — JSON object with a providers array of entries (id, title, url, icon) for each active provider (not suspended, not past expiration).",
 			apiLiData:
-				'POST /api/v1/data — JSON-объект в теле; wh (HTTPS URL, обязательно) должен иметь тот же hostname, что dataUrl активного провайдера. wh удаляется; остальное — канонический JSON, подпись и POST на wh с X-Signature. Макс. тело 64 KiB. Ответ: JSON с ok true после планирования доставки (повторы: сразу, +10 с, +60 с).',
+				'POST /api/v1/data — provider backend reports a payment: strict JSON with required paymentId, amount, currency, status (sent or completed), addressTo, addressFrom, plus optional boolean <code>swap</code>. CorePay looks up the payment-id in D1; if missing, returns HTTP 200 with JSON body {{ "status": "ok", "wh": "notFound" }}. If found, builds canonical JSON (plus optional customData from the link), signs it, POSTs to the stored wh with X-Signature, retries up to three times, then returns HTTP 200 with {{ "status": "ok", "wh": "found", "delivered": &lt;boolean&gt; }}. Max body 64 KiB.',
 			apiLiHealth:
-				'GET /api/v1/health — JSON со status, timestamp, environment и version для проверок доступности.',
+				"GET /api/v1/health — JSON with status, timestamp, environment, and version fields for uptime checks.",
 			apiLiPing:
-				'GET /api/v1/ping — простой JSON со status, message и timestamp.',
-			webhooksTitle: 'Вебхуки и X-Signature',
+				"GET /api/v1/ping — simple JSON with status, message, and timestamp.",
+			webhooksTitle: "Webhooks and X-Signature",
 			webhooksP1:
-				'При вызове /link с wh сервер после успешного редиректа отправляет канонический JSON на этот URL с Content-Type application/json. Тело содержит paymentId, provider, status ok и метку времени ISO (см. пример ниже).',
+				"When a payer opens GET /link with wh, CorePay stores the webhook URL and optional data in D1 under the generated payment-id, then redirects the browser to the provider. No POST to your server happens at redirect time.",
 			webhooksP2:
-				'Заголовок X-Signature — отсоединённая подпись OpenPGP в Base64 по точным UTF-8 байтам тела (те же правила канонического JSON: отсортированные ключи на каждом уровне, без undefined). Секретные данные подписи остаются на сервере; проверяйте полезную нагрузку по опубликованным открытым ключам.',
+				"The provider’s backend calls <code>POST /api/v1/data</code> with the required keys in the table below and may add optional <code>swap</code> (boolean)—unknown keys are rejected with 400. CorePay merges them with optional <code>customData</code> from the link, canonicalizes the full object (sorted keys, minified), signs it, and <code>POST</code>s it to the registered <code>wh</code> with <code>Content-Type: application/json</code>.",
+			webhooksTableTitle: "JSON body POSTed to your webhook URL",
+			webhooksTableColKey: "JSON key",
+			webhooksBodyDescPaymentId:
+				"Same value as <code>payment-id</code> on the payment link: UUID v4 without hyphens, 32 lowercase hex characters. Use for reconciliation.",
+			webhooksBodyDescAmount:
+				"Decimal amount as a string (e.g. <code>\"100\"</code> or <code>\"3.14\"</code>) or JSON number; normalized to a decimal string in the outgoing body. When <code>swap</code> is <code>true</code>, this is the amount in the delivered (post-swap) currency.",
+			webhooksBodyDescCurrency:
+				"Asset code; lowercased by CorePay. Letters, digits, “.”, “_”, and “-” only. When <code>swap</code> is <code>true</code>, this is the delivered asset after the provider’s swap.",
+			webhooksBodyDescSwap:
+				"Optional boolean from the provider’s <code>POST /api/v1/data</code>. <code>true</code> means the provider swapped to a different asset than the payer originally requested; <code>amount</code> and <code>currency</code> are then the post-swap values actually delivered. Omit or <code>false</code> when no swap occurred.",
+			webhooksBodyDescStatus:
+				"<code>sent</code> — user sent or submitted the transfer at the exchange (in-flight). <code>completed</code> — provider reports funds credited to the merchant account.",
+			webhooksBodyDescAddressTo:
+				"Receiving-side identifier (e.g. merchant account or deposit id) as reported by the provider.",
+			webhooksBodyDescAddressFrom:
+				"Sending-side identifier (e.g. user wallet or exchange account id) as reported by the provider.",
+			webhooksBodyDescCustomData:
+				"Present only if the payer’s GET /link included valid <code>data</code>. Canonical JSON object from the link (keys sorted, minified when stored); the full webhook payload is canonicalized again at send time.",
 			webhooksP3:
-				'До трёх попыток доставки (сразу, через 10 с, через 60 с). Проверяйте подписи по публичным ключам из /keys (GPG).',
-			dataApiTitle: 'Пересылка данных провайдера — POST /api/v1/data',
+				"Header <code>X-Signature</code>: base64-encoded OpenPGP detached signature over the exact UTF-8 bytes of the JSON body.",
+			webhooksP4:
+				"Delivery uses up to three attempts (immediate, then after 10s, then after 60s). Verify signatures using the public keys under /keys (GPG).",
+			webhooksExampleTitle:
+				"Example JSON POST body your webhook receives (customData only if the payer’s link included data):",
+			dataApiTitle: "Provider data relay — POST /api/v1/data",
 			dataApiP1:
-				'Позволяет бэкенду отправить произвольный JSON (как объект) на HTTPS-эндпоинт на хосте провайдера, совпадающем с dataUrl. Поле wh удаляется до подписи; в подписанной нагрузке wh никогда нет. Hostname должен совпадать точно (без обхода через поддомены).',
+				"Called by the provider’s servers (not the payer’s browser). Body must be a JSON object with only the required webhook keys in the table above, optional <code>swap</code> (boolean), and no <code>customData</code> or <code>wh</code>—the target URL was set on the original GET /link.",
 			dataApiP2:
-				'Если wh отсутствует, невалиден или не HTTPS, обработчик отвечает 400 до подписи и пишет ошибку. Без настройки подписи: 503 без отправки.',
-			providerRequirementsTitle: 'Требования к провайдерам',
+				'If no row exists for paymentId, the response is still HTTP 200 with <code>{{ "status": "ok", "wh": "notFound" }}</code>. If a row exists, CorePay signs and POSTs to the registered wh; the response is <code>{{ "status": "ok", "wh": "found", "delivered": &lt;boolean&gt; }}</code> after attempts complete. If signing or D1 is not configured, you may receive 503.',
+			providerRequirementsTitle: "Provider requirements",
 			providerRequirementsIntro:
-				'Ожидания к платёжным провайдерам при интеграции с CorePay: дать платёжную ссылку, которая предзаполняет данные перевода в вашем портале, принимать наш идентификатор платежа, подтверждать нам проведение операции и выдать реферальный код для пользователей, которых мы вам направляем.',
-			providerRequirementsReqPaymentLink: 'Платёжная ссылка',
+				"Expectations for payment providers integrating with CorePay: provide a payment link that prefills transfer details in your portal, accept our payment ID, confirm settlements to us, and give us a referral code for users we send.",
+			providerRequirementsReqPaymentLink: "Payment link",
 			providerRequirementsDescPaymentLink:
-				'Создать платёжную ссылку, которая при открытии плательщиком вашего портала предзаполняет данные перевода.',
-			providerRequirementsReqPaymentId: 'Переменная идентификатора платежа',
-			providerRequirementsDescPaymentId:
-				'Интегрировать переменную идентификатора платежа, которую мы вам передаём—используйте её в своём потоке и сохраняйте сквозную согласованность.',
-			providerRequirementsReqWebhook: 'Вебхук после успешного перевода',
+				"Create a payment link whose role is to prefill transfer information when the payer opens your portal.",
+			providerRequirementsReqPaymentId: "Payment ID variable",
+			providerRequirementsDescPaymentId: "Integrate the payment ID variable we send you—use it in your flow and keep it consistent end to end.",
+			providerRequirementsReqWebhook: "Webhook after successful transfer",
 			providerRequirementsDescWebhook:
-				'После успешного перевода отправить нам вебхук с: суммой, валютой, временем и тем же идентификатором платежа.',
-			providerRequirementsReqReferral: 'Реферальный код',
-			providerRequirementsDescReferral:
-				'Создать для нас реферальный код, чтобы пользователи, которых мы отправляем, корректно учитывались.',
+				"After you know the payment state, POST JSON to our /api/v1/data with paymentId, amount, currency, status (sent or completed), addressTo, and addressFrom (and optional boolean swap if you changed the asset) so we can deliver the signed webhook to the merchant’s registered URL.",
+			providerRequirementsReqReferral: "Referral code",
+			providerRequirementsDescReferral: "Create a referral code for us so users we send are attributed correctly.",
 			versionNote:
-				'Ответы API могут содержать заголовок X-APP-Version (из VITE_APP_VERSION при сборке).'
+				"API responses may include the X-APP-Version header (from VITE_APP_VERSION at build time)."
 		},
 		providersPage: {
 			metaTitle: 'Провайдеры — CorePay',
@@ -461,6 +485,7 @@ const ruPartial: DeepPartial<Translation> = {
 				dataJsonNotObject: 'Доп. данные должны быть JSON-объектом (не массивом).',
 				dataJsonTooLong:
 					'После канонического JSON доп. данные длиннее {max} символов.',
+				dataRequiresWh: 'Additional data (data) requires a webhook URL (wh).',
 				photoUrlScheme:
 					'URL фото — только https, ipfs или http на localhost.',
 				photoUrlInvalid: 'Неверный URL фото.',

@@ -83,6 +83,7 @@
 			dataJsonTooLong: t('content.generatorPage.validation.dataJsonTooLong', ll, {
 				max: String(LINK_DATA_JSON_MAX_LENGTH)
 			}),
+			dataRequiresWh: t('content.generatorPage.validation.dataRequiresWh', ll),
 			photoUrlScheme: t('content.generatorPage.validation.photoUrlScheme', ll),
 			photoUrlInvalid: t('content.generatorPage.validation.photoUrlInvalid', ll),
 			itemPhotoUrlScheme: t('content.generatorPage.validation.itemPhotoUrlScheme', ll),

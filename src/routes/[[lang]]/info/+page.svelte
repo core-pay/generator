@@ -11,8 +11,8 @@
 		return pathWithLocale(path, locale, defaultLocale);
 	}
 
-	const linkWebhookExample =
-		'{"paymentId":"…","provider":"…","status":"ok","timestamp":"…"}';
+	const merchantWebhookExample =
+		'{"addressFrom":"user_wallet_or_id","addressTo":"merchant_recv_id","amount":"100","currency":"xcb","customData":{"orderId":"42"},"paymentId":"a1b2c3d4e5f6789012345678abcdef","status":"completed","swap":false}';
 
 	/** Illustrative URLs (labels are translated; paths are technical). */
 	const linkExampleInbound =
@@ -25,6 +25,8 @@
 	const linkInboundRows: { param: string; req: LinkReqKind; descKey: string }[] = [
 		{ param: 'address', req: 'required', descKey: 'content.infoPage.linkParamDescAddress' },
 		{ param: 'currency', req: 'required', descKey: 'content.infoPage.linkParamDescCurrency' },
+		{ param: 'portal', req: 'optional', descKey: 'content.infoPage.linkParamDescPortal' },
+		{ param: 'provider', req: 'optional', descKey: 'content.infoPage.linkParamDescProvider' },
 		{ param: 'lang', req: 'optional', descKey: 'content.infoPage.linkParamDescLang' },
 		{ param: 'amount', req: 'optional', descKey: 'content.infoPage.linkParamDescAmount' },
 		{ param: 'donate', req: 'optional', descKey: 'content.infoPage.linkParamDescDonate' },
@@ -38,6 +40,17 @@
 		{ param: 'item-photo', req: 'optional', descKey: 'content.infoPage.linkParamDescItemPhoto' },
 		{ param: 'wh', req: 'optional', descKey: 'content.infoPage.linkParamDescWh' },
 		{ param: 'data', req: 'optional', descKey: 'content.infoPage.linkParamDescData' }
+	];
+
+	const webhookBodyRows: { key: string; req: LinkReqKind; descKey: string }[] = [
+		{ key: 'paymentId', req: 'required', descKey: 'content.infoPage.webhooksBodyDescPaymentId' },
+		{ key: 'amount', req: 'required', descKey: 'content.infoPage.webhooksBodyDescAmount' },
+		{ key: 'currency', req: 'required', descKey: 'content.infoPage.webhooksBodyDescCurrency' },
+		{ key: 'swap', req: 'optional', descKey: 'content.infoPage.webhooksBodyDescSwap' },
+		{ key: 'status', req: 'required', descKey: 'content.infoPage.webhooksBodyDescStatus' },
+		{ key: 'addressTo', req: 'required', descKey: 'content.infoPage.webhooksBodyDescAddressTo' },
+		{ key: 'addressFrom', req: 'required', descKey: 'content.infoPage.webhooksBodyDescAddressFrom' },
+		{ key: 'customData', req: 'optional', descKey: 'content.infoPage.webhooksBodyDescCustomData' }
 	];
 
 	const linkOutboundRows: { param: string; req: LinkReqKind; descKey: string }[] = [
@@ -110,7 +123,7 @@
 		<h1 class="mb-4 text-3xl font-bold tracking-tight text-gray-900 dark:text-white md:text-4xl">
 			{t('content.infoPage.title', $LL)}
 		</h1>
-		<p class="text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
+		<p class="leading-relaxed text-gray-600 dark:text-gray-400">
 			{t('content.infoPage.lead', $LL)}
 		</p>
 	</header>
@@ -141,7 +154,7 @@
 				<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white md:text-2xl">
 					{t('content.infoPage.overviewTitle', $LL)}
 				</h2>
-				<div class="space-y-4 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
+				<div class="space-y-4 leading-relaxed text-gray-600 dark:text-gray-400">
 					<p>{t('content.infoPage.overviewP1', $LL)}</p>
 					<p>{t('content.infoPage.overviewP2', $LL)}</p>
 				</div>
@@ -151,7 +164,7 @@
 				<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white md:text-2xl">
 					{t('content.infoPage.stackTitle', $LL)}
 				</h2>
-				<div class="space-y-4 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
+				<div class="space-y-4 leading-relaxed text-gray-600 dark:text-gray-400">
 					<p>{t('content.infoPage.stackP1', $LL)}</p>
 					<p>{t('content.infoPage.stackP2', $LL)}</p>
 				</div>
@@ -161,7 +174,7 @@
 				<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white md:text-2xl">
 					{t('content.infoPage.providerRequirementsTitle', $LL)}
 				</h2>
-				<p class="mb-6 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
+				<p class="mb-6 leading-relaxed text-gray-600 dark:text-gray-400">
 					{t('content.infoPage.providerRequirementsIntro', $LL)}
 				</p>
 				<div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-600/60">
@@ -196,9 +209,13 @@
 				<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white md:text-2xl">
 					{t('content.infoPage.dataApiTitle', $LL)}
 				</h2>
-				<div class="space-y-4 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
-					<p>{t('content.infoPage.dataApiP1', $LL)}</p>
-					<p>{t('content.infoPage.dataApiP2', $LL)}</p>
+				<div
+					class="space-y-4 leading-relaxed text-gray-600 dark:text-gray-400 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono dark:[&_code]:bg-slate-800 dark:[&_code]:text-slate-200"
+				>
+					<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted i18n copy only -->
+					<p>{@html t('content.infoPage.dataApiP1', $LL)}</p>
+					<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted i18n copy only -->
+					<p>{@html t('content.infoPage.dataApiP2', $LL)}</p>
 				</div>
 			</section>
 
@@ -206,7 +223,7 @@
 				<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white md:text-2xl">
 					{t('content.infoPage.generatorTitle', $LL)}
 				</h2>
-				<p class="text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
+				<p class="leading-relaxed text-gray-600 dark:text-gray-400">
 					{t('content.infoPage.generatorP1', $LL)}
 					<a
 						href={loc('/generator')}
@@ -221,7 +238,7 @@
 				<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white md:text-2xl">
 					{t('content.infoPage.linkParamsTitle', $LL)}
 				</h2>
-				<div class="mb-8 space-y-4 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
+				<div class="mb-8 space-y-4 leading-relaxed text-gray-600 dark:text-gray-400">
 					<p>{t('content.infoPage.linkParamsIntro1', $LL)}</p>
 					<p>{t('content.infoPage.linkParamsIntro2', $LL)}</p>
 					<p>{t('content.infoPage.linkParamsIntro3', $LL)}</p>
@@ -254,7 +271,7 @@
 									<td class="whitespace-nowrap px-4 py-3 align-top text-slate-700 dark:text-slate-300">
 										{linkReqBadge(row.req, $LL)}
 									</td>
-									<td class="px-4 py-3 text-slate-600 dark:text-slate-400 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.8125rem] dark:[&_code]:bg-slate-800 dark:[&_code]:text-slate-200">
+									<td class="px-4 py-3 text-slate-600 dark:text-slate-400 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono dark:[&_code]:bg-slate-800 dark:[&_code]:text-slate-200">
 										<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted i18n copy only -->
 										{@html t(row.descKey, $LL)}
 									</td>
@@ -277,10 +294,10 @@
 				<h3 class="mb-3 text-lg font-semibold text-gray-900 dark:text-white">
 					{t('content.infoPage.linkParamsOutboundTitle', $LL)}
 				</h3>
-				<p class="mb-4 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
+				<p class="mb-4 leading-relaxed text-gray-600 dark:text-gray-400">
 					{t('content.infoPage.linkParamsOutboundIntro', $LL)}
 				</p>
-				<p class="mb-4 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
+				<p class="mb-4 leading-relaxed text-gray-600 dark:text-gray-400">
 					{t('content.infoPage.linkParamsOutboundRemapNote', $LL)}
 				</p>
 				<div class="mb-6 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-600/60">
@@ -307,7 +324,7 @@
 									<td class="whitespace-nowrap px-4 py-3 align-top text-slate-700 dark:text-slate-300">
 										{linkReqBadge(row.req, $LL)}
 									</td>
-									<td class="px-4 py-3 text-slate-600 dark:text-slate-400 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.8125rem] dark:[&_code]:bg-slate-800 dark:[&_code]:text-slate-200">
+									<td class="px-4 py-3 text-slate-600 dark:text-slate-400 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono dark:[&_code]:bg-slate-800 dark:[&_code]:text-slate-200">
 										<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted i18n copy only -->
 										{@html t(row.descKey, $LL)}
 									</td>
@@ -323,7 +340,7 @@
 				<pre
 					class="mb-2 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-800 dark:border-slate-600/60 dark:bg-slate-900/60 dark:text-slate-200"
 				><code>{linkExampleOutbound}</code></pre>
-				<p class="text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
+				<p class="leading-relaxed text-gray-600 dark:text-gray-400">
 					{t('content.infoPage.linkParamsProviderCustomizationNote', $LL)}
 				</p>
 			</section>
@@ -332,26 +349,78 @@
 				<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white md:text-2xl">
 					{t('content.infoPage.webhooksTitle', $LL)}
 				</h2>
-				<div class="space-y-4 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
+				<div class="space-y-4 leading-relaxed text-gray-600 dark:text-gray-400">
 					<p>{t('content.infoPage.webhooksP1', $LL)}</p>
+					<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted i18n copy only -->
+					<p>{@html t('content.infoPage.webhooksP2', $LL)}</p>
+				</div>
+
+				<h3 class="mb-3 mt-8 text-lg font-semibold text-gray-900 dark:text-white">
+					{t('content.infoPage.webhooksTableTitle', $LL)}
+				</h3>
+				<div class="mb-6 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-600/60">
+					<table class="w-full min-w-[22rem] border-collapse text-left text-sm">
+						<thead>
+							<tr class="border-b border-slate-200 bg-slate-50/95 dark:border-slate-600/60 dark:bg-slate-800/50">
+								<th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">
+									{t('content.infoPage.webhooksTableColKey', $LL)}
+								</th>
+								<th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">
+									{t('content.infoPage.linkTableColReq', $LL)}
+								</th>
+								<th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">
+									{t('content.infoPage.linkTableColDesc', $LL)}
+								</th>
+							</tr>
+						</thead>
+						<tbody class="divide-y divide-slate-200 dark:divide-slate-600/50">
+							{#each webhookBodyRows as row}
+								<tr class="bg-white/80 dark:bg-slate-900/20">
+									<td class="px-4 py-3 align-top font-mono text-xs text-slate-900 dark:text-slate-100">
+										{row.key}
+									</td>
+									<td class="whitespace-nowrap px-4 py-3 align-top text-slate-700 dark:text-slate-300">
+										{linkReqBadge(row.req, $LL)}
+									</td>
+									<td class="px-4 py-3 text-slate-600 dark:text-slate-400 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono dark:[&_code]:bg-slate-800 dark:[&_code]:text-slate-200">
+										<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted i18n copy only -->
+										{@html t(row.descKey, $LL)}
+									</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+
+				<div
+					class="space-y-4 leading-relaxed text-gray-600 dark:text-gray-400 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono dark:[&_code]:bg-slate-800 dark:[&_code]:text-slate-200"
+				>
+					<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted i18n copy only -->
+					<p>{@html t('content.infoPage.webhooksP3', $LL)}</p>
+					<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted i18n copy only -->
+					<p>{@html t('content.infoPage.webhooksP4', $LL)}</p>
+					<p class="text-sm font-medium text-slate-700 dark:text-slate-300">
+						{t('content.infoPage.webhooksExampleTitle', $LL)}
+					</p>
 					<pre
 						class="overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-800 dark:border-slate-600/60 dark:bg-slate-900/60 dark:text-slate-200"
-					><code>{linkWebhookExample}</code></pre>
-					<p>{t('content.infoPage.webhooksP2', $LL)}</p>
-					<p>{t('content.infoPage.webhooksP3', $LL)}</p>
-				</div>
+					><code>{merchantWebhookExample}</code></pre>
+			</div>
 			</section>
 
 			<section id="rest-api" class="scroll-mt-28">
 				<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white md:text-2xl">
 					{t('content.infoPage.apiTitle', $LL)}
 				</h2>
-				<p class="mb-4 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
+				<p class="mb-4 leading-relaxed text-gray-600 dark:text-gray-400">
 					{t('content.infoPage.apiP1', $LL)}
 				</p>
-				<ul class="list-disc space-y-3 pl-5 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
+				<ul
+					class="list-disc space-y-3 pl-5 leading-relaxed text-gray-600 dark:text-gray-400 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono dark:[&_code]:bg-slate-800 dark:[&_code]:text-slate-200"
+				>
 					<li>{t('content.infoPage.apiLiProviders', $LL)}</li>
-					<li>{t('content.infoPage.apiLiData', $LL)}</li>
+					<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted i18n copy only -->
+					<li>{@html t('content.infoPage.apiLiData', $LL)}</li>
 					<li>{t('content.infoPage.apiLiHealth', $LL)}</li>
 					<li>{t('content.infoPage.apiLiPing', $LL)}</li>
 				</ul>

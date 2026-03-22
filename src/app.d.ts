@@ -838,4 +838,9 @@ declare module '$env/dynamic/private' {
 	 * @description Passphrase for the GPG key when encrypted.
 	 */
 	export const PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE: string | undefined;
+	/**
+	 * DB_BINDING_NAME
+	 * @description Workers D1 binding **property name** on `event.platform.env` (e.g. `COREPAY_DB`). Apply SQL from `_migrations/` to that database.
+	 */
+	export const DB_BINDING_NAME: string | undefined;
 }
