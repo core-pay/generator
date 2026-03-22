@@ -180,184 +180,192 @@ const thPartial: DeepPartial<Translation> = {
 				'พร้อมรับชำระเงินบนไซต์ของคุณหรือไม่? เปิดตัวสร้างการฝัง เพิ่มที่อยู่รับตามผู้ให้บริการ ตั้งสกุลเงินและตัวเลือก แล้วคัดลอกแบบฟอร์ม HTML แบบ static เพื่อเริ่มการผสาน',
 			integrationCtaGenerateNow: 'สร้างตอนนี้'
 		},
+
 		infoPage: {
-			metaTitle: "System information — CorePay",
+			metaTitle: 'ข้อมูลระบบ — CorePay',
 			metaDescription:
-				"Developer reference for CorePay: provider requirements, provider data relay, payment embed generator, signed webhooks, OpenPGP verification, and REST API.",
-			title: "System information",
-			lead: "Technical overview of this deployment—provider requirements, server-to-server data relay, the embed generator, webhook signing, and JSON APIs.",
-			toc: "On this page",
-			navOverview: "Overview",
-			navStack: "Stack",
-			navGenerator: "Embed generator",
-			navLinkParams: "Payment link parameters",
-			navApi: "REST API",
-			navWebhooks: "Webhooks & signatures",
-			navDataApi: "Provider data relay",
-			navProviderRequirements: "Provider requirements",
-			overviewTitle: "Overview",
+				'เอกสารอ้างอิงสำหรับนักพัฒนา CorePay: ข้อกำหนดผู้ให้บริการ การส่งต่อข้อมูล ตัวสร้างการฝัง เว็บฮุกที่ลงชื่อ การตรวจสอบ OpenPGP และ REST API',
+			title: 'ข้อมูลระบบ',
+			lead: 'ภาพรวมทางเทคนิคของการใช้งานนี้—ข้อกำหนดผู้ให้บริการ การส่งต่อข้อมูลระหว่างเซิร์ฟเวอร์ ตัวสร้างการฝัง การลงชื่อเว็บฮุก และ API แบบ JSON',
+			toc: 'ในหน้านี้',
+			navOverview: 'ภาพรวม',
+			navStack: 'สแต็ก',
+			navGenerator: 'ตัวสร้างการฝัง',
+			navLinkParams: 'พารามิเตอร์ลิงก์ชำระเงิน',
+			navApi: 'REST API',
+			navWebhooks: 'เว็บฮุกและลายเซ็น',
+			navDataApi: 'การส่งต่อข้อมูลผู้ให้บริการ',
+			navProviderRequirements: 'ข้อกำหนดสำหรับผู้ให้บริการ',
+			overviewTitle: 'ภาพรวม',
 			overviewP1:
-				"CorePay is a SvelteKit site that sends payers to configured providers (exchanges and similar integrations), can register a signed webhook per payment link (stored until the provider confirms), and exposes small JSON APIs for listings and server-to-server relay.",
+				'CorePay เป็นไซต์ SvelteKit ที่ส่งผู้ชำระไปยังผู้ให้บริการที่ตั้งค่า (ตลาดแลกเปลี่ยนและการเชื่อมต่อที่คล้ายกัน) แจ้งเซิร์ฟเวอร์ของคุณด้วยเว็บฮุกที่ลงชื่อได้ตามต้องการ และเปิด API JSON เล็กๆ สำหรับรายการและการส่งต่อเซิร์ฟเวอร์ถึงเซิร์ฟเวอร์',
 			overviewP2:
-				"Integrators typically build links or forms that hit GET /link, use GET /api/v1/providers for UI lists, and verify webhook bodies using the published OpenPGP public keys.",
-			stackTitle: "Stack and configuration",
+				'ผู้ผสานมักสร้างลิงก์หรือแบบฟอร์มไปที่ GET /link ใช้ GET /api/v1/providers สำหรับรายการใน UI และตรวจสอบเนื้อเว็บฮุกด้วยคีย์สาธารณะ OpenPGP ที่เผยแพร่',
+			stackTitle: 'สแต็กและการตั้งค่า',
 			stackP1:
-				"The app uses the MOTA ĐApp stack (SvelteKit). Locales and navigation come from site config (e.g. vite-plugin-config); payment providers are defined in src/data/providers.ts (ids, URLs, optional dataUrl, optional refCode, optional remapKeys, suspension, expiration).",
+				'แอปใช้สแต็ก MOTA ĐApp (SvelteKit) ภาษาและการนำทางมาจากการตั้งค่าไซต์ (เช่น vite-plugin-config) ผู้ให้บริการชำระเงินกำหนดใน src/data/providers.ts (id URL dataUrl ตัวเลือก refCode remapKeys ตัวเลือก การระงับ การหมดอายุ)',
 			stackP2:
-				"The payment link handler lives under src/lib/server/link; optional wh + data on GET /link are persisted in Cloudflare D1 using the Workers binding named by env DB_BINDING_NAME. Apply SQL from _migrations/ on that database. POST /api/v1/data from the provider composes the signed webhook body and delivers it to the stored URL.",
-			tableColRequirement: "Requirement",
-			tableColDesc: "Description",
-			generatorTitle: "Payment embed generator",
+				'ตัวจัดการลิงก์ชำระเงินอยู่ที่ src/lib/server/link การลงชื่อและส่งเว็บฮุกใช้ร่วมกันระหว่าง /link และ POST /api/v1/data',
+			tableColRequirement: 'ข้อกำหนด',
+			tableColDesc: 'คำอธิบาย',
+			generatorTitle: 'ตัวสร้างการฝังชำระเงิน',
 			generatorP1:
-				"The /generator page builds a static HTML form (no JavaScript) whose action is this site’s /link URL. Fields follow the same rules as the payment link gateway (currency required). Use your production origin in the snippet when going live.",
-			linkParamsTitle: "Payment link composition (GET /link)",
+				'หน้า /generator สร้างแบบฟอร์ม HTML แบบ static (ไม่มี JavaScript) โดย action เป็น URL /link ของไซต์นี้ ฟิลด์เป็นไปตามกฎเดียวกับลิงก์ชำระเงิน (สกุลเงินจำเป็น) ใช้ origin โปรดักชันในสนิปเป็ตเมื่อเปิดใช้งานจริง',
+			linkParamsTitle: 'การประกอบลิงก์ชำระเงิน (GET /link)',
 			linkParamsIntro1:
-				"This flow is a cleaned payment link: CorePay normalizes your parameters and forwards the payer straight to the provider’s payment app. It is not the same as that provider’s own merchant or marketing link—those are separate products.",
+				'เส้นทางนี้คือลิงก์ชำระเงินที่ CorePay จัดรูปแบบให้: CorePay ทำให้พารามิเตอร์ของคุณเป็นมาตรฐานแล้วส่งผู้ชำระเงินไปยังแอปชำระเงินของผู้ให้บริการโดยตรง ไม่ใช่ลิงก์ค้าปลีกหรือการตลาดของผู้ให้บริการเอง—เป็นคนละผลิตภัณฑ์',
 			linkParamsIntro2:
-				"You call GET /link on your CorePay origin. The gateway validates the query, resolves provider and payee, then responds with HTTP 302 to the provider’s configured payment URL (paymentUrl or url in providers.ts). When wh is set, CorePay validates it and optional data, stores them in D1 keyed by the new payment-id, and never puts wh or data on the redirect URL.",
+				'เรียก GET /link ที่ origin ของ CorePay เกตเวย์ตรวจสอบ query แก้ provider กับผู้รับเงิน แล้วตอบ HTTP 302 ไปยัง URL ชำระเงินที่ตั้งค่าไว้ (paymentUrl หรือ url ใน providers.ts) หากมี wh CorePay จะตรวจ wh และ data ตัวเลือก เก็บใน D1 ภายใต้ payment-id ใหม่ และไม่ใส่ wh หรือ data บน URL เปลี่ยนเส้นทาง',
 			linkParamsIntro3:
-				"The embed generator uses the parameter names in the first table. The orange preview opens the current values in a new tab. The compact address book (and any internal portal selector on multi-provider embeds) exists only on the CorePay request. On the provider URL, the same name address means a single payee id (the resolved receiver)—not the comma-separated book.",
-			linkParamsInboundTitle: "Parameters on the CorePay /link request",
-			linkTableColParameter: "Parameter",
-			linkTableColReq: "Required / optional",
-			linkTableColDesc: "Description",
-			linkReqBadgeRequired: "Required",
-			linkReqBadgeOptional: "Optional",
+				'ตัวสร้างการฝังใช้ชื่อพารามิเตอร์จากตารางแรก ตัวอย่างสีส้มเปิดค่าปัจจุบันในแท็บใหม่ สมุดที่อยู่แบบกะทัดรัด (และตัวเลือก portal ภายในสำหรับการฝังหลายผู้ให้บริการ) มีเฉพาะในคำขอไป CorePay เท่านั้น ใน GET /link ใช้ provider เป็นคำพ้องของ portal ได้ ทั้งคู่ไม่ถูกส่งไปแอปชำระเงิน บน URL ของผู้ให้บริการ address หมายถึง id ผู้รับเดียว (ที่แก้แล้ว)—ไม่ใช่สมุดคั่นด้วยจุลภาค',
+			linkParamsInboundTitle: 'พารามิเตอร์ในคำขอ GET /link ของ CorePay',
+			linkTableColParameter: 'พารามิเตอร์',
+			linkTableColReq: 'จำเป็น / ตัวเลือก',
+			linkTableColDesc: 'คำอธิบาย',
+			linkReqBadgeRequired: 'จำเป็น',
+			linkReqBadgeOptional: 'ตัวเลือก',
 			linkParamDescAddress:
-				"Required on GET /link only: comma-separated providerId:receiver compact book. CorePay resolves it to one provider and one payee id. On the redirect, that id is sent as a single address= query value (not the whole book string). Every provider id must be registered and active here.",
+				'จำเป็นเฉพาะใน GET /link: สมุดแบบกะทัดรัดคั่นด้วยจุลภาคเป็น providerId:receiver CorePay แก้เป็นหนึ่ง provider และหนึ่ง id ผู้รับ เมื่อเปลี่ยนเส้นทาง id นั้นส่งเป็น address= เดียว (ไม่ใช่ทั้งสตริงสมุด) ทุก id ผู้ให้บริการต้องลงทะเบียนและใช้งานที่นี่',
 			linkParamDescCurrency:
-				"Receiving asset code (lowercased by the server). Letters, digits, “.”, “_”, and “-” only.",
+				'รหัสสินทรัพย์ที่รับ (เซิร์ฟเวอร์แปลงเป็นตัวพิมพ์เล็ก) ใช้ได้เฉพาะตัวอักษร ตัวเลข «.» «_» และ «-»',
 			linkParamDescPortal:
-				"When <code>address</code> lists multiple <code>providerId:receiver</code> pairs, required: that provider id selects the payee row. With a single pair, optional (if present it must match that id). CorePay-only; not sent on the redirect.",
+				'เมื่อ <code>address</code> มีหลายคู่ <code>providerId:receiver</code> จำเป็น: id ผู้ให้บริการนั้นเลือกแถวผู้รับ หากมีคู่เดียวเป็นตัวเลือก (ถ้ามีต้องตรงกับ id นั้น) เฉพาะ CorePay ไม่ส่งตอนเปลี่ยนเส้นทาง',
 			linkParamDescProvider:
-				"Synonym for <code>portal</code> (same rules). Send only one of <code>portal</code> or <code>provider</code> per request. CorePay-only; never forwarded to the payment app.",
+				'คำพ้องของ <code>portal</code> (กฎเดียวกัน) ส่งเพียงอย่างใดอย่างหนึ่งระหว่าง <code>portal</code> กับ <code>provider</code> ต่อคำขอ เฉพาะ CorePay ไม่ส่งต่อไปแอปชำระเงิน',
 			linkParamDescLang:
-				"UI / payment-app language; must be a locale enabled on this site. Omit to default to en.",
+				'ภาษาของ UI / แอปชำระเงิน ต้องเป็น locale ที่เปิดใช้บนไซต์นี้ ละเว้นเพื่อค่าเริ่มต้น en',
 			linkParamDescAmount:
-				"Optional positive decimal amount forwarded to the payment app.",
+				'จำนวนเงินทศนิยมบวกตัวเลือก ส่งต่อไปแอปชำระเงิน',
+			linkParamDescDigitize:
+				'ตัวเลือก เมื่อ <code>true</code> <code>1</code> หรือ <code>yes</code> ส่งต่อเป็น <code>digitize=true</code> เพื่อให้ผู้ให้บริการเสนอทางเลือกดิจิทัล (USDX USDC RUBX …) เมื่อ fiat ที่ตรงกันไม่มี ลำดับความสำคัญตั้งโดยแลกเปลี่ยนหรือการตั้งค่าของคุณ เมื่อ <code>false</code> <code>0</code> <code>no</code> หรือไม่ส่ง จะไม่ส่งพารามิเตอร์—ผู้ให้บริการถือว่าไม่ส่งคือ false',
 			linkParamDescDonate:
-				"Send donate=1 to mark a donation flow when the provider supports it.",
+				'ส่ง donate=1 เพื่อทำเครื่องหมายโฟลว์บริจาคเมื่อผู้ให้บริการรองรับ',
 			linkParamDescRc:
-				"Optional recurring pattern (e.g. d, m, 3d, 2w) validated by the gateway.",
+				'รูปแบบเกิดซ้ำตัวเลือก (เช่น d m 3d 2w) เกตเวย์ตรวจสอบ',
 			linkParamDescFiat:
-				"Optional fiat quote ticker (lowercased when forwarded).",
+				'ตัวบ่งชี้ราคา fiat ตัวเลือก (ส่งต่อเป็นตัวพิมพ์เล็ก)',
 			linkParamDescDl:
-				"Optional deadline: values ≤400 are treated as minutes from now; larger values as Unix time (seconds if &lt;1e12, else ms). Past deadlines are rejected.",
+				'กำหนดเวลาตัวเลือก: ค่า ≤400 นับเป็นนาทีจากตอนนี้ มากกว่าเป็น Unix (วินาทีถ้า &lt;1e12 ไม่เช่นนั้น ms) เกินกำหนดถูกปฏิเสธ',
 			linkParamDescSwap:
-				"Optional delivered-currency hint for the payment app.",
+				'คำใบ้สกุลเงินที่ส่งมอบตัวเลือกสำหรับแอปชำระเงิน',
 			linkParamDescOrg:
-				"Optional organization label, at most 25 Unicode characters.",
+				'ป้ายองค์กรตัวเลือก สูงสุด 25 ตัวอักษร Unicode',
 			linkParamDescItem:
-				"Optional item or purpose label, at most 40 Unicode characters.",
+				'ป้ายรายการหรือวัตถุประสงค์ตัวเลือก สูงสุด 40 ตัวอักษร Unicode',
 			linkParamDescPhoto:
-				"Optional merchant image URL (https, ipfs, or http on localhost). If the payment app only accepts https, replace <code>ipfs://</code> with the gateway <code>https://ipf.sk/</code> in the same path layout (e.g. <code>ipfs://bafy…/file</code> → <code>https://ipf.sk/ipfs/bafy…/file</code>).",
+				'URL รูปร้านค้าตัวเลือก (https ipfs หรือ http บน localhost) หากแอปรับเฉพาะ https ให้แทน <code>ipfs://</code> ด้วยเกตเวย์ <code>https://ipf.sk/</code> ในเลย์เอาต์พาธเดียวกัน (เช่น <code>ipfs://bafy…/file</code> → <code>https://ipf.sk/ipfs/bafy…/file</code>)',
 			linkParamDescItemPhoto:
-				"Optional item image URL (same URL rules as photo), including rewriting <code>ipfs://</code> to <code>https://ipf.sk/</code> when you need https.",
+				'URL รูปรายการตัวเลือก (กฎ URL เดียวกับ photo) รวมการเขียน <code>ipfs://</code> เป็น <code>https://ipf.sk/</code> เมื่อต้องการ https',
 			linkParamDescWh:
-				"Optional webhook URL (https, ipfs, or http on localhost — same rules as photo). If set, CorePay validates it, stores it in D1 with the generated payment-id, and does not append it to the provider redirect. Delivery happens later when your backend POSTs payment details to /api/v1/data.",
+				'URL webhook ตัวเลือก (https ipfs หรือ http บน localhost—กฎเดียวกับ photo) หากตั้ง CorePay ตรวจ เก็บใน D1 กับ payment-id ที่สร้าง และไม่แนบกับการเปลี่ยนเส้นทางไปผู้ให้บริการ การส่งเกิดเมื่อแบ็กเอนด์ของคุณ POST รายละเอียดการชำระไป /api/v1/data',
 			linkParamDescData:
-				"Optional JSON object (URL-encoded); only allowed when wh is set. Canonicalized (keys sorted, minified) before storage. Not sent on the provider payment URL. Becomes <code>customData</code> on the outgoing webhook when present.",
-			linkParamsOutboundTitle: "What the end provider’s payment URL receives",
+				'อ็อบเจ็กต์ JSON ตัวเลือก (เข้ารหัส URL) อนุญาตเฉพาะเมื่อมี wh ก่อนเก็บจะทำให้เป็นมาตรฐาน (เรียงคีย์ ย่อ) ไม่ส่งบน URL ชำระเงินของผู้ให้บริการ หากมีจะกลายเป็น <code>customData</code> ใน webhook ขาออก',
+			linkParamsOutboundTitle: 'สิ่งที่ URL ชำระเงินของผู้ให้บริการปลายทางได้รับ',
 			linkParamsOutboundIntro:
-				"The browser follows the redirect to the provider’s real payment entry—the environment where the payer completes the transfer. CorePay sends address= (resolved payee id), currency= (lowercased), and payment-id (new for each redirect). ref-code is included when providers.ts sets refCode. lang= is included when the resolved UI language is not English; omitted for English. Each optional row below is sent only when present and valid on GET /link. The data and wh parameters are never sent to the provider. The compact book and portal selector never appear on this URL.",
+				'เบราว์เซอร์ตามการเปลี่ยนเส้นทางไปจุดเข้าชำระเงินจริงของผู้ให้บริการ—ที่ผู้ชำระเงินทำการโอนให้เสร็จ CorePay ส่ง address= (id ผู้รับที่แก้แล้ว) currency= (ตัวพิมพ์เล็ก) และ payment-id (ใหม่ทุกครั้งที่เปลี่ยนเส้นทาง) มี ref-code เมื่อ providers.ts ตั้ง refCode มี lang= เมื่อภาษา UI ที่แก้แล้วไม่ใช่อังกฤษ ข้ามสำหรับอังกฤษ แต่ละแถวตัวเลือกด้านล่างส่งเฉพาะเมื่อมีและถูกต้องบน GET /link พารามิเตอร์ data และ wh ไม่ส่งไปผู้ให้บริการ สมุดแบบกะทัดรัด portal และ provider ไม่ปรากฏบน URL นี้',
 			linkParamsOutboundRemapNote:
-				"Optional per-provider remapKeys in providers.ts renames any default query key (e.g. ref-code → affiliate, payment-id → txn, amount → amt) for that provider’s payment app. Keys in the map are CorePay’s canonical names; omitted keys keep the default. The same applies to every optional forwarded parameter in the table.",
+				'remapKeys ต่อผู้ให้บริการใน providers.ts เปลี่ยนชื่อคีย์ query เริ่มต้น (เช่น ref-code → affiliate payment-id → txn amount → amt) สำหรับแอปชำระเงินของผู้ให้บริการนั้น คีย์ในแผนที่เป็นชื่อมาตรฐานของ CorePay คีย์ที่ไม่ระบุคงค่าเริ่มต้น ใช้กับพารามิเตอร์ตัวเลือกทุกตัวในตาราง',
 			linkOutDescAddress:
-				"Single payee id: the receiver from your book for the selected provider (the value after providerId: in that row). The name address matches GET /link, but here it is one id, not the comma-separated book. The payment app reads it from the address query parameter.",
-			linkOutDescCurrency: "Lowercased currency from the request.",
+				'id ผู้รับเดียว: ผู้รับจากสมุดของคุณสำหรับผู้ให้บริการที่เลือก (ค่าหลัง providerId: ในแถวนั้น) ชื่อ address ตรงกับ GET /link แต่ที่นี่เป็น id เดียว ไม่ใช่สมุดคั่นด้วยจุลภาค แอปชำระเงินอ่านจากพารามิเตอร์ query address',
+			linkOutDescCurrency: 'สกุลเงินจากคำขอเป็นตัวพิมพ์เล็ก',
 			linkOutDescLang:
-				"Omitted when the payment language is English (the default). Present as lang= when the request resolves to a non-English locale enabled on this site.",
+				'ข้ามเมื่อภาษาการชำระเป็นอังกฤษ (ค่าเริ่มต้น) ส่งเป็น lang= เมื่อคำขอแก้เป็น locale ที่ไม่ใช่อังกฤษและเปิดใช้บนไซต์นี้',
 			linkOutDescRefCode:
-				"Optional when refCode is set in providers.ts for this provider; sent as ref-code unless remapKeys renames it.",
+				'ตัวเลือกเมื่อ providers.ts ตั้ง refCode สำหรับผู้ให้บริการนี้ ส่งเป็น ref-code เว้นแต่ remapKeys เปลี่ยนชื่อ',
 			linkOutDescPaymentId:
-				"Required. Generated by CorePay for this redirect: UUID v4 with hyphens removed, lowercase hexadecimal (e.g. a1b2c3d4e5f6789012345678abcdef). Use it in webhooks and reconciliation; remapKeys may rename the query key.",
+				'จำเป็น CorePay สร้างสำหรับการเปลี่ยนเส้นทางนี้: UUID v4 ไม่มีขีด เลขฐานสิบหกตัวพิมพ์เล็ก (เช่น a1b2c3d4e5f6789012345678abcdef) ใช้ใน webhook และการกระทบยอด remapKeys อาจเปลี่ยนชื่อคีย์ query',
 			linkOutDescAmount:
-				"Optional. Included when sent on GET /link and valid: positive decimal amount. remapKeys may rename the query key.",
+				'ตัวเลือก รวมเมื่อส่งบน GET /link และถูกต้อง: จำนวนทศนิยมบวก remapKeys อาจเปลี่ยนชื่อคีย์ query',
+			linkOutDescDigitize:
+				'ตัวเลือก รวมเฉพาะเมื่อ GET /link ส่ง <code>digitize</code> เป็นจริง (<code>true</code> <code>1</code> หรือ <code>yes</code>) ค่าเป็น <code>true</code> ข้ามเมื่อ false หรือไม่มีบนเกตเวย์ remapKeys อาจเปลี่ยนชื่อคีย์ query',
 			linkOutDescDl:
-				"Optional. Included when sent on GET /link and valid: deadline (≤400 = minutes from now; larger = Unix time in seconds if &lt;1e12, else ms). Past deadlines are rejected on the gateway.",
+				'ตัวเลือก รวมเมื่อส่งบน GET /link และถูกต้อง: กำหนดเวลา (≤400 = นาทีจากตอนนี้ มากกว่า = Unix เป็นวินาทีถ้า &lt;1e12 ไม่เช่นนั้น ms) เกินกำหนดเกตเวย์ปฏิเสธ',
 			linkOutDescFiat:
-				"Optional. Included when sent on GET /link; value is lowercased on the outbound URL.",
+				'ตัวเลือก รวมเมื่อส่งบน GET /link ค่าบน URL ขาออกเป็นตัวพิมพ์เล็ก',
 			linkOutDescDonate:
-				"Optional. Included when donate=1 or true on GET /link.",
+				'ตัวเลือก รวมเมื่อ donate=1 หรือ true บน GET /link',
 			linkOutDescRc:
-				"Optional. Included when sent on GET /link and valid recurring pattern (e.g. d, m, 3d, 2w), lowercased.",
+				'ตัวเลือก รวมเมื่อส่งบน GET /link และรูปแบบเกิดซ้ำถูกต้อง (เช่น d m 3d 2w) ตัวพิมพ์เล็ก',
 			linkOutDescSwap:
-				"Optional. Included when sent on GET /link (delivered-currency hint for the payment app).",
+				'ตัวเลือก รวมเมื่อส่งบน GET /link (คำใบ้สกุลเงินที่ส่งมอบ)',
 			linkOutDescOrg:
-				"Optional. Included when sent on GET /link and valid: organization label, at most 25 Unicode characters.",
+				'ตัวเลือก รวมเมื่อส่งบน GET /link และถูกต้อง: ป้ายองค์กรสูงสุด 25 ตัวอักษร Unicode',
 			linkOutDescItem:
-				"Optional. Included when sent on GET /link and valid: item or purpose label, at most 40 Unicode characters.",
+				'ตัวเลือก รวมเมื่อส่งบน GET /link และถูกต้อง: ป้ายรายการหรือวัตถุประสงค์สูงสุด 40 ตัวอักษร Unicode',
 			linkOutDescPhoto:
-				"Optional. Included when sent on GET /link and valid: merchant image URL (https, ipfs, or http on localhost). For https-only UIs, rewrite <code>ipfs://</code> to <code>https://ipf.sk/</code> keeping the equivalent path (e.g. via <code>/ipfs/…</code>).",
+				'ตัวเลือก รวมเมื่อส่งบน GET /link และถูกต้อง: URL รูปร้านค้า (https ipfs หรือ http บน localhost) สำหรับ UI เฉพาะ https ให้เขียน <code>ipfs://</code> เป็น <code>https://ipf.sk/</code> คงพาธเทียบเท่า (เช่นผ่าน <code>/ipfs/…</code>)',
 			linkOutDescItemPhoto:
-				"Optional. Included when sent on GET /link and valid: item image URL (same rules as photo), including <code>ipfs://</code> → <code>https://ipf.sk/</code> when required.",
-			linkExampleInboundTitle: "Example GET /link (CorePay gateway)",
+				'ตัวเลือก รวมเมื่อส่งบน GET /link และถูกต้อง: URL รูปรายการ (กฎเดียวกับ photo) รวม <code>ipfs://</code> → <code>https://ipf.sk/</code> เมื่อจำเป็น',
+			linkExampleInboundTitle: 'ตัวอย่าง GET /link (เกตเวย์ CorePay)',
 			linkExampleInboundNote:
-				"This hits your CorePay deployment first. The payer is then redirected to the provider’s own host and path.",
-			linkExampleOutboundTitle: "Example URL at the provider (illustrative)",
+				'คำขอไปที่การใช้งาน CorePay ของคุณก่อน จากนั้นผู้ชำระเงินถูกเปลี่ยนเส้นทางไปโฮสต์และพาธของผู้ให้บริการ',
+			linkExampleOutboundTitle: 'ตัวอย่าง URL ที่ผู้ให้บริการ (อธิบาย)',
 			linkParamsProviderCustomizationNote:
-				"The payer’s browser loads this URL at the end provider. If you already depend on a different payment-link layout or the provider only documents a fixed link format, contact us for customization.",
-			apiTitle: "REST API — /api/v1/…",
+				'เบราว์เซอร์ของผู้ชำระเงินโหลด URL นี้ที่ผู้ให้บริการปลายทาง หากคุณพึ่งพาเลย์เอาต์ลิงก์ชำระเงินแบบอื่น หรือผู้ให้บริการมีเฉพาะรูปแบบคงที่ในเอกสาร ติดต่อเราเพื่อปรับแต่ง',
+			apiTitle: 'REST API — /api/v1/…',
 			apiP1:
-				"JSON responses. OPTIONS is supported; responses include CORS headers (e.g. Access-Control-Allow-Origin: *) and X-APP-Version. Replace the version segment if your deployment uses another API version folder.",
+				'การตอบกลับ JSON รองรับ OPTIONS การตอบกลับมีหัวข้อ CORS (เช่น Access-Control-Allow-Origin: *) และ X-APP-Version ปรับเซกเมนต์เวอร์ชันหากการใช้งานใช้พาธ API อื่น',
 			apiLiProviders:
-				"GET /api/v1/providers — JSON object with a providers array of entries (id, title, url, icon) for each active provider (not suspended, not past expiration).",
+				'GET /api/v1/providers — อ็อบเจ็กต์ JSON พร้อมอาร์เรย์ providers (id, title, url, icon) ต่อผู้ให้บริการที่ใช้งาน (ไม่ถูกระงับ ไม่หมดอายุ)',
 			apiLiData:
-				'POST /api/v1/data — provider backend reports a payment: strict JSON with required paymentId, amount, currency, status (sent or completed), addressTo, addressFrom, plus optional boolean <code>swap</code>. CorePay looks up the payment-id in D1; if missing, returns HTTP 200 with JSON body {{ "status": "ok", "wh": "notFound" }}. If found, builds canonical JSON (plus optional customData from the link), signs it, POSTs to the stored wh with X-Signature, retries up to three times, then returns HTTP 200 with {{ "status": "ok", "wh": "found", "delivered": &lt;boolean&gt; }}. Max body 64 KiB.',
+				'POST /api/v1/data — แบ็กเอนด์ผู้ให้บริการรายงานการชำระ: JSON เข้มงวดพร้อม paymentId amount currency status (sent หรือ completed) addressTo addressFrom บังคับ และ boolean ตัวเลือก <code>swap</code> CorePay ค้น payment-id ใน D1 หากไม่มีแถว HTTP 200 พร้อมเนื้อ JSON {{ "status": "ok", "wh": "notFound" }} หากมีสร้าง JSON มาตรฐาน (บวก <code>customData</code> ตัวเลือกจากลิงก์) ลงชื่อ POST ไปยัง wh ที่เก็บพร้อม X-Signature ลองใหม่สูงสุดสามครั้ง แล้ว HTTP 200 พร้อม {{ "status": "ok", "wh": "found", "delivered": &lt;boolean&gt; }} เนื้อสูงสุด 64 KiB',
 			apiLiHealth:
-				"GET /api/v1/health — JSON with status, timestamp, environment, and version fields for uptime checks.",
+				'GET /api/v1/health — JSON พร้อม status timestamp environment และ version สำหรับตรวจสอบ uptime',
 			apiLiPing:
-				"GET /api/v1/ping — simple JSON with status, message, and timestamp.",
-			webhooksTitle: "Webhooks and X-Signature",
+				'GET /api/v1/ping — JSON ง่ายๆ พร้อม status message และ timestamp',
+			webhooksTitle: 'เว็บฮุกและ X-Signature',
 			webhooksP1:
-				"When a payer opens GET /link with wh, CorePay stores the webhook URL and optional data in D1 under the generated payment-id, then redirects the browser to the provider. No POST to your server happens at redirect time.",
+				'เมื่อผู้ชำระเงินเปิด GET /link พร้อม wh CorePay เก็บ URL webhook และข้อมูลตัวเลือกใน D1 ภายใต้ payment-id ที่สร้าง แล้วเปลี่ยนเส้นทางเบราว์เซอร์ไปผู้ให้บริการ ไม่มี POST ไปเซิร์ฟเวอร์ของคุณในจังหวะเปลี่ยนเส้นทาง',
 			webhooksP2:
-				"The provider’s backend calls <code>POST /api/v1/data</code> with the required keys in the table below and may add optional <code>swap</code> (boolean)—unknown keys are rejected with 400. CorePay merges them with optional <code>customData</code> from the link, canonicalizes the full object (sorted keys, minified), signs it, and <code>POST</code>s it to the registered <code>wh</code> with <code>Content-Type: application/json</code>.",
-			webhooksTableTitle: "JSON body POSTed to your webhook URL",
-			webhooksTableColKey: "JSON key",
+				'แบ็กเอนด์ผู้ให้บริการเรียก <code>POST /api/v1/data</code> พร้อมคีย์บังคับในตารางด้านล่าง และอาจเพิ่ม <code>swap</code> (boolean) ตัวเลือก—คีย์ที่ไม่รู้จักได้ 400 CorePay รวมกับ <code>customData</code> ตัวเลือกจากลิงก์ ทำให้อ็อบเจ็กต์ทั้งก้อนเป็นมาตรฐาน (เรียงคีย์ ย่อ) ลงชื่อ แล้ว <code>POST</code> ไปยัง <code>wh</code> ที่ลงทะเบียนด้วย <code>Content-Type: application/json</code>',
+			webhooksTableTitle: 'เนื้อ JSON ที่ POST ไปยัง URL webhook ของคุณ',
+			webhooksTableColKey: 'คีย์ JSON',
 			webhooksBodyDescPaymentId:
-				"Same value as <code>payment-id</code> on the payment link: UUID v4 without hyphens, 32 lowercase hex characters. Use for reconciliation.",
+				'ค่าเดียวกับ <code>payment-id</code> บนลิงก์ชำระเงิน: UUID v4 ไม่มีขีด อักขระ hex ตัวพิมพ์เล็ก 32 ตัว ใช้กระทบยอด',
 			webhooksBodyDescAmount:
-				"Decimal amount as a string (e.g. <code>\"100\"</code> or <code>\"3.14\"</code>) or JSON number; normalized to a decimal string in the outgoing body. When <code>swap</code> is <code>true</code>, this is the amount in the delivered (post-swap) currency.",
+				'จำนวนทศนิยมเป็นสตริง (เช่น <code>\"100\"</code> หรือ <code>\"3.14\"</code>) หรือตัวเลข JSON ปรับเป็นสตริงทศนิยมในเนื้อขาออก เมื่อ <code>swap</code> เป็น <code>true</code> นี่คือจำนวนในสกุลเงินที่ส่งมอบ (หลังสวอป)',
 			webhooksBodyDescCurrency:
-				"Asset code; lowercased by CorePay. Letters, digits, “.”, “_”, and “-” only. When <code>swap</code> is <code>true</code>, this is the delivered asset after the provider’s swap.",
+				'รหัสสินทรัพย์ CorePay แปลงเป็นตัวพิมพ์เล็ก ใช้ได้เฉพาะตัวอักษร ตัวเลข «.» «_» และ «-» เมื่อ <code>swap</code> เป็น <code>true</code> นี่คือสินทรัพย์หลังสวอปของผู้ให้บริการ',
 			webhooksBodyDescSwap:
-				"Optional boolean from the provider’s <code>POST /api/v1/data</code>. <code>true</code> means the provider swapped to a different asset than the payer originally requested; <code>amount</code> and <code>currency</code> are then the post-swap values actually delivered. Omit or <code>false</code> when no swap occurred.",
+				'boolean ตัวเลือกจาก <code>POST /api/v1/data</code> ของผู้ให้บริการ <code>true</code> หมายถึงสวอปเป็นสินทรัพย์อื่นจากที่ผู้ชำระเงินขอไว้ <code>amount</code> และ <code>currency</code> จึงเป็นค่าหลังสวอปที่ส่งมอบจริง ละเว้นหรือ <code>false</code> เมื่อไม่มีสวอป',
 			webhooksBodyDescStatus:
-				"<code>sent</code> — user sent or submitted the transfer at the exchange (in-flight). <code>completed</code> — provider reports funds credited to the merchant account.",
+				'<code>sent</code> — ผู้ใช้ส่งหรือส่งมอบการโอนที่แลกเปลี่ยน (ระหว่างทาง) <code>completed</code> — ผู้ให้บริการรายงานว่าเงินเข้าบัญชีร้านค้าแล้ว',
 			webhooksBodyDescAddressTo:
-				"Receiving-side identifier (e.g. merchant account or deposit id) as reported by the provider.",
+				'ตัวระบุฝั่งรับ (เช่น บัญชีร้านค้าหรือ id การฝาก) ตามที่ผู้ให้บริการรายงาน',
 			webhooksBodyDescAddressFrom:
-				"Sending-side identifier (e.g. user wallet or exchange account id) as reported by the provider.",
+				'ตัวระบุฝั่งส่ง (เช่น กระเป๋าผู้ใช้หรือ id บัญชีแลกเปลี่ยน) ตามที่ผู้ให้บริการรายงาน',
 			webhooksBodyDescCustomData:
-				"Present only if the payer’s GET /link included valid <code>data</code>. Canonical JSON object from the link (keys sorted, minified when stored); the full webhook payload is canonicalized again at send time.",
+				'มีเฉพาะเมื่อ GET /link ของผู้ชำระเงินมี <code>data</code> ที่ถูกต้อง อ็อบเจ็กต์ JSON มาตรฐานจากลิงก์ (เรียงคีย์ ย่อเมื่อเก็บ) เพย์โหลด webhook ทั้งก้อนถูกทำมาตรฐานอีกครั้งตอนส่ง',
 			webhooksP3:
-				"Header <code>X-Signature</code>: base64-encoded OpenPGP detached signature over the exact UTF-8 bytes of the JSON body.",
+				'หัวข้อ <code>X-Signature</code>: ลายเซ็น OpenPGP แยกแบบ Base64 ครอบคลุมไบต์ UTF-8 ที่ตรงกันของเนื้อ JSON',
 			webhooksP4:
-				"Delivery uses up to three attempts (immediate, then after 10s, then after 60s). Verify signatures using the public keys under /keys (GPG).",
+				'การส่งใช้สูงสุดสามครั้ง (ทันที แล้วหลัง 10 วินาที แล้วหลัง 60 วินาที) ตรวจลายเซ็นด้วยคีย์สาธารณะภายใต้ /keys (GPG)',
 			webhooksExampleTitle:
-				"Example JSON POST body your webhook receives (customData only if the payer’s link included data):",
-			dataApiTitle: "Provider data relay — POST /api/v1/data",
+				'ตัวอย่างเนื้อ JSON POST ที่ webhook ของคุณรับ (customData เฉพาะเมื่อลิงก์ของผู้ชำระเงินมี data):',
+			dataApiTitle: 'การส่งต่อข้อมูลผู้ให้บริการ — POST /api/v1/data',
 			dataApiP1:
-				"Called by the provider’s servers (not the payer’s browser). Body must be a JSON object with only the required webhook keys in the table above, optional <code>swap</code> (boolean), and no <code>customData</code> or <code>wh</code>—the target URL was set on the original GET /link.",
+				'เรียกจากเซิร์ฟเวอร์ผู้ให้บริการ (ไม่ใช่เบราว์เซอร์ผู้ชำระเงิน) เนื้อต้องเป็นอ็อบเจ็กต์ JSON ที่มีเฉพาะคีย์ webhook บังคับจากตารางด้านบน boolean ตัวเลือก <code>swap</code> และไม่มี <code>customData</code> หรือ <code>wh</code>—URL ปลายทางตั้งตอน GET /link เดิม',
 			dataApiP2:
-				'If no row exists for paymentId, the response is still HTTP 200 with <code>{{ "status": "ok", "wh": "notFound" }}</code>. If a row exists, CorePay signs and POSTs to the registered wh; the response is <code>{{ "status": "ok", "wh": "found", "delivered": &lt;boolean&gt; }}</code> after attempts complete. If signing or D1 is not configured, you may receive 503.',
-			providerRequirementsTitle: "Provider requirements",
+				'หากไม่มีแถวสำหรับ paymentId การตอบกลับยังคง HTTP 200 พร้อม <code>{{ "status": "ok", "wh": "notFound" }}</code> หากมีแถว CorePay ลงชื่อและ POST ไปยัง wh ที่ลงทะเบียน การตอบกลับคือ <code>{{ "status": "ok", "wh": "found", "delivered": &lt;boolean&gt; }}</code> หลังครบการลอง หากไม่ได้ตั้งค่าลายเซ็น env DB_BINDING_NAME ไม่ตั้ง หรือ D1 ไม่พร้อม อาจได้ 503',
+			providerRequirementsTitle: 'ข้อกำหนดสำหรับผู้ให้บริการ',
 			providerRequirementsIntro:
-				"Expectations for payment providers integrating with CorePay: provide a payment link that prefills transfer details in your portal, accept our payment ID, confirm settlements to us, and give us a referral code for users we send.",
-			providerRequirementsReqPaymentLink: "Payment link",
+				'สิ่งที่คาดหวังจากผู้ให้บริการชำระเงินที่เชื่อมกับลิงก์ชำระเงินของ CorePay: มีลิงก์ชำระเงินที่กรอกข้อมูลการโอนล่วงหน้าในพอร์ทัลของคุณ รับรหัสการชำระเงินที่เราส่ง แจ้งการชำระเงินสำเร็จถึงเรา และให้รหัสแนะนำสำหรับผู้ใช้ที่เราส่งไป',
+			providerRequirementsReqPaymentLink: 'ลิงก์ชำระเงิน',
 			providerRequirementsDescPaymentLink:
-				"Create a payment link whose role is to prefill transfer information when the payer opens your portal.",
-			providerRequirementsReqPaymentId: "Payment ID variable",
-			providerRequirementsDescPaymentId: "Integrate the payment ID variable we send you—use it in your flow and keep it consistent end to end.",
-			providerRequirementsReqWebhook: "Webhook after successful transfer",
+				'สร้างลิงก์ชำระเงินที่ทำหน้าที่กรอกข้อมูลการโอนล่วงหน้าเมื่อผู้ชำระเงินเปิดพอร์ทัลของคุณ',
+			providerRequirementsReqPaymentId: 'ตัวแปรรหัสการชำระเงิน',
+			providerRequirementsDescPaymentId:
+				'รวมตัวแปรรหัสการชำระเงินที่เราจะส่งให้คุณ—ใช้ในเวิร์กโฟลว์และรักษาความสอดคล้องตลอดสาย',
+			providerRequirementsReqWebhook: 'Webhook หลังโอนสำเร็จ',
 			providerRequirementsDescWebhook:
-				"After you know the payment state, POST JSON to our /api/v1/data with paymentId, amount, currency, status (sent or completed), addressTo, and addressFrom (and optional boolean swap if you changed the asset) so we can deliver the signed webhook to the merchant’s registered URL.",
-			providerRequirementsReqReferral: "Referral code",
-			providerRequirementsDescReferral: "Create a referral code for us so users we send are attributed correctly.",
+				'เมื่อทราบสถานะการชำระ ให้ส่ง JSON มาที่ /api/v1/data ของเราพร้อม paymentId amount currency status (sent หรือ completed) addressTo และ addressFrom (และ boolean ตัวเลือก swap หากเปลี่ยนสินทรัพย์) เพื่อให้เราส่ง webhook ที่ลงชื่อไปยัง URL ที่ร้านค้าลงทะเบียน',
+			providerRequirementsReqReferral: 'รหัสแนะนำ',
+			providerRequirementsDescReferral:
+				'สร้างรหัสแนะนำสำหรับเรา เพื่อให้ผู้ใช้ที่เราส่งไปถูกระบุแหล่งที่มาอย่างถูกต้อง',
 			versionNote:
-				"API responses may include the X-APP-Version header (from VITE_APP_VERSION at build time)."
+				'การตอบกลับ API อาจมีหัวข้อ X-APP-Version (จาก VITE_APP_VERSION ตอนบิลด์)'
 		},
+
 		providersPage: {
 			metaTitle: 'ผู้ให้บริการ — CorePay',
 			metaDescription: 'ผู้ให้บริการและการเชื่อมต่อทั้งหมดที่ CorePay รองรับ',
@@ -431,6 +439,9 @@ const thPartial: DeepPartial<Translation> = {
 			fieldChainId: 'รหัสเชน',
 			fieldChainIdHint: 'รหัสเชนทางเลือกเป็นทศนิยม (ถ้ามี)',
 			fieldAmount: 'จำนวนเงิน',
+			fieldDigitize: 'แปลงสินทรัพย์เป็นดิจิทัล',
+			fieldDigitizeHint:
+				'หากผู้ให้บริการไม่มี fiat ที่สอดคล้องกัน อนุญาตทางเลือกดิจิทัล (เช่น USD→USDC, RUB→RUBX) การตั้งค่าขึ้นกับตลาดแลกเปลี่ยนหรือการตั้งค่าของคุณ',
 			fieldDl: 'กำหนดเวลา',
 			fieldDlHint:
 				'≤400 = นาทีนับจากการชำระ มากกว่านั้น = Unix timestamp (วินาทีถ้า <1e12 ไม่เช่นนั้น ms)',

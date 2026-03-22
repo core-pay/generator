@@ -185,184 +185,192 @@ const skPartial: DeepPartial<Translation> = {
 				'Chcete prijímať platby na webe? Otvorte generátor vložení, pridajte adresy príjemcu podľa poskytovateľa, nastavte menu a možnosti, skopírujte statický HTML formulár a spustite integráciu.',
 			integrationCtaGenerateNow: 'Generovať teraz'
 		},
+
 		infoPage: {
-			metaTitle: "System information — CorePay",
+			metaTitle: 'Systémové informácie — CorePay',
 			metaDescription:
-				"Developer reference for CorePay: provider requirements, provider data relay, payment embed generator, signed webhooks, OpenPGP verification, and REST API.",
-			title: "System information",
-			lead: "Technical overview of this deployment—provider requirements, server-to-server data relay, the embed generator, webhook signing, and JSON APIs.",
-			toc: "On this page",
-			navOverview: "Overview",
-			navStack: "Stack",
-			navGenerator: "Embed generator",
-			navLinkParams: "Payment link parameters",
-			navApi: "REST API",
-			navWebhooks: "Webhooks & signatures",
-			navDataApi: "Provider data relay",
-			navProviderRequirements: "Provider requirements",
-			overviewTitle: "Overview",
+				'Referencia pre vývojárov CorePay: požiadavky na poskytovateľa, presmerovanie dát, generátor vloženia, podpísané webhooky, overenie OpenPGP a REST API.',
+			title: 'Systémové informácie',
+			lead: 'Technický prehľad tohto nasadenia—požiadavky na poskytovateľa, presmerovanie dát server-server, generátor vloženia, podpisovanie webhookov a JSON API.',
+			toc: 'Na tejto stránke',
+			navOverview: 'Prehľad',
+			navStack: 'Stack',
+			navGenerator: 'Generátor vloženia',
+			navLinkParams: 'Parametre platobného odkazu',
+			navApi: 'REST API',
+			navWebhooks: 'Webhooky a podpisy',
+			navDataApi: 'Presmerovanie dát poskytovateľa',
+			navProviderRequirements: 'Požiadavky na poskytovateľa',
+			overviewTitle: 'Prehľad',
 			overviewP1:
-				"CorePay is a SvelteKit site that sends payers to configured providers (exchanges and similar integrations), can register a signed webhook per payment link (stored until the provider confirms), and exposes small JSON APIs for listings and server-to-server relay.",
+				'CorePay je lokalita SvelteKit, ktorá posiela platiteľov k nakonfigurovaným poskytovateľom (burzy a podobné integrácie), voliteľne upozorňuje váš server podpísanými webhookmi a poskytuje malé JSON API pre zoznamy a presmerovanie server-server.',
 			overviewP2:
-				"Integrators typically build links or forms that hit GET /link, use GET /api/v1/providers for UI lists, and verify webhook bodies using the published OpenPGP public keys.",
-			stackTitle: "Stack and configuration",
+				'Integrátori zvyčajne vytvárajú odkazy alebo formuláre na GET /link, používajú GET /api/v1/providers pre zoznamy v UI a overujú telá webhookov pomocou zverejnených verejných kľúčov OpenPGP.',
+			stackTitle: 'Stack a konfigurácia',
 			stackP1:
-				"The app uses the MOTA ĐApp stack (SvelteKit). Locales and navigation come from site config (e.g. vite-plugin-config); payment providers are defined in src/data/providers.ts (ids, URLs, optional dataUrl, optional refCode, optional remapKeys, suspension, expiration).",
+				'Aplikácia používa stack MOTA ĐApp (SvelteKit). Lokalizácie a navigácia pochádzajú z konfigurácie webu (napr. vite-plugin-config); platobní poskytovatelia sú v src/data/providers.ts (id, URL, voliteľné dataUrl, refCode, voliteľné remapKeys, pozastavenie, expirácia).',
 			stackP2:
-				"The payment link handler lives under src/lib/server/link; optional wh + data on GET /link are persisted in Cloudflare D1 using the Workers binding named by env DB_BINDING_NAME. Apply SQL from _migrations/ on that database. POST /api/v1/data from the provider composes the signed webhook body and delivers it to the stored URL.",
-			tableColRequirement: "Requirement",
-			tableColDesc: "Description",
-			generatorTitle: "Payment embed generator",
+				'Spracovateľ platobného odkazu je v src/lib/server/link; podpisovanie a doručovanie webhookov je zdieľané medzi /link a POST /api/v1/data.',
+			tableColRequirement: 'Požiadavka',
+			tableColDesc: 'Popis',
+			generatorTitle: 'Generátor platobného vloženia',
 			generatorP1:
-				"The /generator page builds a static HTML form (no JavaScript) whose action is this site’s /link URL. Fields follow the same rules as the payment link gateway (currency required). Use your production origin in the snippet when going live.",
-			linkParamsTitle: "Payment link composition (GET /link)",
+				'Stránka /generator vytvorí statický HTML formulár (bez JavaScriptu) s action na /link tejto lokality. Polia zodpovedajú rovnakým pravidlám ako pri platobnom odkaze (mena povinná). Pri nasadení do produkcie použite produkčný origin v úryvku.',
+			linkParamsTitle: 'Zloženie platobného odkazu (GET /link)',
 			linkParamsIntro1:
-				"This flow is a cleaned payment link: CorePay normalizes your parameters and forwards the payer straight to the provider’s payment app. It is not the same as that provider’s own merchant or marketing link—those are separate products.",
+				'Tento tok je upravený platobný odkaz: CorePay normalizuje vaše parametre a pošle platiteľa priamo do platobnej aplikácie poskytovateľa. Nie je to isté ako vlastný obchodný alebo marketingový odkaz poskytovateľa—to sú oddelené produkty.',
 			linkParamsIntro2:
-				"You call GET /link on your CorePay origin. The gateway validates the query, resolves provider and payee, then responds with HTTP 302 to the provider’s configured payment URL (paymentUrl or url in providers.ts). When wh is set, CorePay validates it and optional data, stores them in D1 keyed by the new payment-id, and never puts wh or data on the redirect URL.",
+				'Voláte GET /link na svojej CorePay origin. Brána overí dotaz, vyrieši poskytovateľa a príjemcu a odpovie HTTP 302 na nakonfigurovanú platobnú URL poskytovateľa (paymentUrl alebo url v providers.ts). Ak je nastavené wh, CorePay overí wh a voliteľné data, uloží ich v D1 pod novým payment-id a na presmerovaciu URL nikdy nedá wh ani data.',
 			linkParamsIntro3:
-				"The embed generator uses the parameter names in the first table. The orange preview opens the current values in a new tab. The compact address book (and any internal portal selector on multi-provider embeds) exists only on the CorePay request. On the provider URL, the same name address means a single payee id (the resolved receiver)—not the comma-separated book.",
-			linkParamsInboundTitle: "Parameters on the CorePay /link request",
-			linkTableColParameter: "Parameter",
-			linkTableColReq: "Required / optional",
-			linkTableColDesc: "Description",
-			linkReqBadgeRequired: "Required",
-			linkReqBadgeOptional: "Optional",
+				'Generátor vloženia používa názvy parametrov z prvej tabuľky. Oranžový náhľad otvorí aktuálne hodnoty na novej karte. Kompaktná adresa (a prípadný interný výber portálu pri vloženiach s viacerými poskytovateľmi) existuje len pri požiadavke na CorePay. Pri GET /link môžete použiť parameter provider ako synonymum pre portal; ani jeden sa neposiela do platobnej aplikácie. Na URL poskytovateľa address znamená jedno id príjemcu (vyriešeného)—nie kompaktnú knihu oddelenú čiarkami.',
+			linkParamsInboundTitle: 'Parametre požiadavky GET /link na CorePay',
+			linkTableColParameter: 'Parameter',
+			linkTableColReq: 'Povinné / voliteľné',
+			linkTableColDesc: 'Popis',
+			linkReqBadgeRequired: 'Povinné',
+			linkReqBadgeOptional: 'Voliteľné',
 			linkParamDescAddress:
-				"Required on GET /link only: comma-separated providerId:receiver compact book. CorePay resolves it to one provider and one payee id. On the redirect, that id is sent as a single address= query value (not the whole book string). Every provider id must be registered and active here.",
+				'Povinné len pri GET /link: kompaktná kniha oddelená čiarkami providerId:príjemca. CorePay ju vyrieši na jedného poskytovateľa a jedno id príjemcu. Pri presmerovaní sa toto id pošle ako jedna hodnota address= (nie celý reťazec knihy). Každé id poskytovateľa musí byť tu registrované a aktívne.',
 			linkParamDescCurrency:
-				"Receiving asset code (lowercased by the server). Letters, digits, “.”, “_”, and “-” only.",
+				'Kód prijímaného aktíva (serverom na malé písmená). Len písmená, číslice, „.“ , „_“ a „-“.',
 			linkParamDescPortal:
-				"When <code>address</code> lists multiple <code>providerId:receiver</code> pairs, required: that provider id selects the payee row. With a single pair, optional (if present it must match that id). CorePay-only; not sent on the redirect.",
+				'Keď <code>address</code> obsahuje viac párov <code>providerId:príjemca</code>, povinné: toto id poskytovateľa vyberie riadok príjemcu. Pri jednom páre voliteľné (ak je uvedené, musí sedieť). Len CorePay; nie na presmerovaní.',
 			linkParamDescProvider:
-				"Synonym for <code>portal</code> (same rules). Send only one of <code>portal</code> or <code>provider</code> per request. CorePay-only; never forwarded to the payment app.",
+				'Synonymum pre <code>portal</code> (rovnaké pravidlá). Na požiadavku len jedno z <code>portal</code> alebo <code>provider</code>. Len CorePay; nikdy sa neposiela do platobnej aplikácie.',
 			linkParamDescLang:
-				"UI / payment-app language; must be a locale enabled on this site. Omit to default to en.",
+				'Jazyk UI / platobnej aplikácie; musí byť locale povolená na tomto webe. Vynechaním predvolené en.',
 			linkParamDescAmount:
-				"Optional positive decimal amount forwarded to the payment app.",
+				'Voliteľná kladná desatinná suma poslaná do platobnej aplikácie.',
+			linkParamDescDigitize:
+				'Voliteľné. Pri <code>true</code>, <code>1</code> alebo <code>yes</code> sa prepošle ako <code>digitize=true</code>, aby poskytovateľ mohol ponúknuť digitalizované alternatívy (USDX, USDC, RUBX, …), keď príslušný fiat nie je k dispozícii. Preferenciu určuje burza alebo vaše nastavenia. Pri <code>false</code>, <code>0</code>, <code>no</code> alebo ak chýba, parameter sa neposiela—poskytovatelia absenciu berú ako false.',
 			linkParamDescDonate:
-				"Send donate=1 to mark a donation flow when the provider supports it.",
+				'Pošlite donate=1 na označenie darovacieho toku, ak to poskytovateľ podporuje.',
 			linkParamDescRc:
-				"Optional recurring pattern (e.g. d, m, 3d, 2w) validated by the gateway.",
+				'Voliteľný opakujúci sa vzor (napr. d, m, 3d, 2w) overený bránou.',
 			linkParamDescFiat:
-				"Optional fiat quote ticker (lowercased when forwarded).",
+				'Voliteľný ticker fiat kotácie (pri preposlaní na malé písmená).',
 			linkParamDescDl:
-				"Optional deadline: values ≤400 are treated as minutes from now; larger values as Unix time (seconds if &lt;1e12, else ms). Past deadlines are rejected.",
+				'Voliteľný termín: hodnoty ≤400 = minúty od teraz; väčšie = Unix čas (sekundy ak &lt;1e12, inak ms). Minulosť sa odmietne.',
 			linkParamDescSwap:
-				"Optional delivered-currency hint for the payment app.",
+				'Voliteľná nápoveda doručenej meny pre platobnú aplikáciu.',
 			linkParamDescOrg:
-				"Optional organization label, at most 25 Unicode characters.",
+				'Voliteľný názov organizácie, najviac 25 znakov Unicode.',
 			linkParamDescItem:
-				"Optional item or purpose label, at most 40 Unicode characters.",
+				'Voliteľný názov položky alebo účelu, najviac 40 znakov Unicode.',
 			linkParamDescPhoto:
-				"Optional merchant image URL (https, ipfs, or http on localhost). If the payment app only accepts https, replace <code>ipfs://</code> with the gateway <code>https://ipf.sk/</code> in the same path layout (e.g. <code>ipfs://bafy…/file</code> → <code>https://ipf.sk/ipfs/bafy…/file</code>).",
+				'Voliteľná URL obrázka obchodníka (https, ipfs alebo http na localhost). Ak aplikácia akceptuje len https, nahraďte <code>ipfs://</code> bránou <code>https://ipf.sk/</code> v rovnakom rozložení ciest (napr. <code>ipfs://bafy…/file</code> → <code>https://ipf.sk/ipfs/bafy…/file</code>).',
 			linkParamDescItemPhoto:
-				"Optional item image URL (same URL rules as photo), including rewriting <code>ipfs://</code> to <code>https://ipf.sk/</code> when you need https.",
+				'Voliteľná URL obrázka položky (rovnaké pravidlá ako photo), vrátane prepisu <code>ipfs://</code> na <code>https://ipf.sk/</code> pri potrebe https.',
 			linkParamDescWh:
-				"Optional webhook URL (https, ipfs, or http on localhost — same rules as photo). If set, CorePay validates it, stores it in D1 with the generated payment-id, and does not append it to the provider redirect. Delivery happens later when your backend POSTs payment details to /api/v1/data.",
+				'Voliteľná URL webhooku (https, ipfs alebo http na localhost—ako pri photo). Ak je nastavená, CorePay ju overí, uloží v D1 s vygenerovaným payment-id a nepripojí ju k presmerovaniu na poskytovateľa. Doručenie nasleduje, keď váš backend odošle údaje platby POSTom na /api/v1/data.',
 			linkParamDescData:
-				"Optional JSON object (URL-encoded); only allowed when wh is set. Canonicalized (keys sorted, minified) before storage. Not sent on the provider payment URL. Becomes <code>customData</code> on the outgoing webhook when present.",
-			linkParamsOutboundTitle: "What the end provider’s payment URL receives",
+				'Voliteľný JSON objekt (URL-kódovaný); povolené len ak je wh. Pred uložením sa kanonizuje (zoradené kľúče, minifikované). Neposiela sa na platobnú URL poskytovateľa. Ak je prítomné, na odchádzajúcom webhooku je <code>customData</code>.',
+			linkParamsOutboundTitle: 'Čo dostane platobná URL koncového poskytovateľa',
 			linkParamsOutboundIntro:
-				"The browser follows the redirect to the provider’s real payment entry—the environment where the payer completes the transfer. CorePay sends address= (resolved payee id), currency= (lowercased), and payment-id (new for each redirect). ref-code is included when providers.ts sets refCode. lang= is included when the resolved UI language is not English; omitted for English. Each optional row below is sent only when present and valid on GET /link. The data and wh parameters are never sent to the provider. The compact book and portal selector never appear on this URL.",
+				'Prehliadač sleduje presmerovanie na skutočný vstup platby poskytovateľa—prostredie, kde platiteľ dokončí prevod. CorePay posiela address= (vyriešené id príjemcu), currency= (malé písmená) a payment-id (nové pri každom presmerovaní). ref-code je zahrnuté, ak providers.ts nastaví refCode. lang= je zahrnuté, ak vyriešený jazyk UI nie je angličtina; pre angličtinu sa vynechá. Každý voliteľný riadok nižšie sa pošle len ak je na GET /link prítomný a platný. Parametre data a wh sa poskytovateľovi nikdy neposielajú. Kompaktná kniha, portal a provider sa na tejto URL neobjavia.',
 			linkParamsOutboundRemapNote:
-				"Optional per-provider remapKeys in providers.ts renames any default query key (e.g. ref-code → affiliate, payment-id → txn, amount → amt) for that provider’s payment app. Keys in the map are CorePay’s canonical names; omitted keys keep the default. The same applies to every optional forwarded parameter in the table.",
+				'Voliteľné remapKeys na poskytovateľa v providers.ts premenúvajú predvolené dotazové kľúče (napr. ref-code → affiliate, payment-id → txn, amount → amt) pre platobnú aplikáciu tohto poskytovateľa. Kľúče v mape sú kanonické názvy CorePay; vynechané zostanú predvolené. Rovnako pre každý voliteľný preposielaný parameter v tabuľke.',
 			linkOutDescAddress:
-				"Single payee id: the receiver from your book for the selected provider (the value after providerId: in that row). The name address matches GET /link, but here it is one id, not the comma-separated book. The payment app reads it from the address query parameter.",
-			linkOutDescCurrency: "Lowercased currency from the request.",
+				'Jedno id príjemcu: príjemca z vašej knihy pre zvoleného poskytovateľa (hodnota za providerId: v tom riadku). Názov address zodpovedá GET /link, tu je to jedno id, nie kniha oddelená čiarkami. Platobná aplikácia ho číta z query parametra address.',
+			linkOutDescCurrency: 'Mena z požiadavky na malé písmená.',
 			linkOutDescLang:
-				"Omitted when the payment language is English (the default). Present as lang= when the request resolves to a non-English locale enabled on this site.",
+				'Vynechané, ak je jazyk platby angličtina (predvolené). Ako lang= ak sa požiadavka vyrieši na neanglickú locale povolenú na tomto webe.',
 			linkOutDescRefCode:
-				"Optional when refCode is set in providers.ts for this provider; sent as ref-code unless remapKeys renames it.",
+				'Voliteľné, ak je v providers.ts pre tohto poskytovateľa refCode; posiela sa ako ref-code, pokiaľ remapKeys nepremenuje.',
 			linkOutDescPaymentId:
-				"Required. Generated by CorePay for this redirect: UUID v4 with hyphens removed, lowercase hexadecimal (e.g. a1b2c3d4e5f6789012345678abcdef). Use it in webhooks and reconciliation; remapKeys may rename the query key.",
+				'Povinné. CorePay vygeneruje pre toto presmerovanie: UUID v4 bez pomlčiek, hex na malé písmená (napr. a1b2c3d4e5f6789012345678abcdef). Použite vo webhookoch a zúčtovaní; remapKeys môže premenovať kľúč dotazu.',
 			linkOutDescAmount:
-				"Optional. Included when sent on GET /link and valid: positive decimal amount. remapKeys may rename the query key.",
+				'Voliteľné. Zahrnuté ak odoslané na GET /link a platné: kladná desatinná suma. remapKeys môže premenovať kľúč dotazu.',
+			linkOutDescDigitize:
+				'Voliteľné. Len ak GET /link pošle pravdivé <code>digitize</code> (<code>true</code>, <code>1</code> alebo <code>yes</code>); hodnota <code>true</code>. Vynechané pri false alebo ak chýba na bráne. remapKeys môže premenovať kľúč dotazu.',
 			linkOutDescDl:
-				"Optional. Included when sent on GET /link and valid: deadline (≤400 = minutes from now; larger = Unix time in seconds if &lt;1e12, else ms). Past deadlines are rejected on the gateway.",
+				'Voliteľné. Zahrnuté ak odoslané na GET /link a platné: termín (≤400 = minúty od teraz; väčšie = Unix v sekundách ak &lt;1e12, inak ms). Minulosť brána odmietne.',
 			linkOutDescFiat:
-				"Optional. Included when sent on GET /link; value is lowercased on the outbound URL.",
+				'Voliteľné. Zahrnuté ak odoslané na GET /link; hodnota na odchádzajúcej URL na malé písmená.',
 			linkOutDescDonate:
-				"Optional. Included when donate=1 or true on GET /link.",
+				'Voliteľné. Zahrnuté pri donate=1 alebo true na GET /link.',
 			linkOutDescRc:
-				"Optional. Included when sent on GET /link and valid recurring pattern (e.g. d, m, 3d, 2w), lowercased.",
+				'Voliteľné. Zahrnuté ak odoslané na GET /link a platný opakujúci sa vzor (napr. d, m, 3d, 2w), malé písmená.',
 			linkOutDescSwap:
-				"Optional. Included when sent on GET /link (delivered-currency hint for the payment app).",
+				'Voliteľné. Zahrnuté ak odoslané na GET /link (nápoveda doručenej meny pre platobnú aplikáciu).',
 			linkOutDescOrg:
-				"Optional. Included when sent on GET /link and valid: organization label, at most 25 Unicode characters.",
+				'Voliteľné. Zahrnuté ak odoslané na GET /link a platné: názov organizácie, najviac 25 znakov Unicode.',
 			linkOutDescItem:
-				"Optional. Included when sent on GET /link and valid: item or purpose label, at most 40 Unicode characters.",
+				'Voliteľné. Zahrnuté ak odoslané na GET /link a platné: názov položky alebo účelu, najviac 40 znakov Unicode.',
 			linkOutDescPhoto:
-				"Optional. Included when sent on GET /link and valid: merchant image URL (https, ipfs, or http on localhost). For https-only UIs, rewrite <code>ipfs://</code> to <code>https://ipf.sk/</code> keeping the equivalent path (e.g. via <code>/ipfs/…</code>).",
+				'Voliteľné. Zahrnuté ak odoslané na GET /link a platné: URL obrázka obchodníka (https, ipfs alebo http na localhost). Pre UI len https prepíšte <code>ipfs://</code> na <code>https://ipf.sk/</code> so zodpovedajúcou cestou (napr. cez <code>/ipfs/…</code>).',
 			linkOutDescItemPhoto:
-				"Optional. Included when sent on GET /link and valid: item image URL (same rules as photo), including <code>ipfs://</code> → <code>https://ipf.sk/</code> when required.",
-			linkExampleInboundTitle: "Example GET /link (CorePay gateway)",
+				'Voliteľné. Zahrnuté ak odoslané na GET /link a platné: URL obrázka položky (rovnaké pravidlá ako photo), vrátane <code>ipfs://</code> → <code>https://ipf.sk/</code> podľa potreby.',
+			linkExampleInboundTitle: 'Príklad GET /link (brána CorePay)',
 			linkExampleInboundNote:
-				"This hits your CorePay deployment first. The payer is then redirected to the provider’s own host and path.",
-			linkExampleOutboundTitle: "Example URL at the provider (illustrative)",
+				'Najprv zasiahne vaše nasadenie CorePay. Potom sa platiteľ presmeruje na vlastný host a cestu poskytovateľa.',
+			linkExampleOutboundTitle: 'Príklad URL u poskytovateľa (ilustrácia)',
 			linkParamsProviderCustomizationNote:
-				"The payer’s browser loads this URL at the end provider. If you already depend on a different payment-link layout or the provider only documents a fixed link format, contact us for customization.",
-			apiTitle: "REST API — /api/v1/…",
+				'Prehliadač platiteľa načíta túto URL u koncového poskytovateľa. Ak už závisíte na inom rozložení platobného odkazu alebo poskytovateľ dokumentuje len pevný formát, kontaktujte nás kvôli prispôsobeniu.',
+			apiTitle: 'REST API — /api/v1/…',
 			apiP1:
-				"JSON responses. OPTIONS is supported; responses include CORS headers (e.g. Access-Control-Allow-Origin: *) and X-APP-Version. Replace the version segment if your deployment uses another API version folder.",
+				'JSON odpovede. Podporované OPTIONS; odpovede obsahujú CORS hlavičky (napr. Access-Control-Allow-Origin: *) a X-APP-Version. Upravte segment verzie, ak vaše nasadenie používa inú cestu API.',
 			apiLiProviders:
-				"GET /api/v1/providers — JSON object with a providers array of entries (id, title, url, icon) for each active provider (not suspended, not past expiration).",
+				'GET /api/v1/providers — JSON objekt s poľom providers (id, title, url, icon) pre každého aktívneho poskytovateľa (nie pozastavený, nie expirovaný).',
 			apiLiData:
-				'POST /api/v1/data — provider backend reports a payment: strict JSON with required paymentId, amount, currency, status (sent or completed), addressTo, addressFrom, plus optional boolean <code>swap</code>. CorePay looks up the payment-id in D1; if missing, returns HTTP 200 with JSON body {{ "status": "ok", "wh": "notFound" }}. If found, builds canonical JSON (plus optional customData from the link), signs it, POSTs to the stored wh with X-Signature, retries up to three times, then returns HTTP 200 with {{ "status": "ok", "wh": "found", "delivered": &lt;boolean&gt; }}. Max body 64 KiB.',
+				'POST /api/v1/data — backend poskytovateľa hlási platbu: striktný JSON s povinnými paymentId, amount, currency, status (sent alebo completed), addressTo, addressFrom a voliteľným booleovským <code>swap</code>. CorePay vyhľadá payment-id v D1; ak chýba, HTTP 200 s telom JSON {{ "status": "ok", "wh": "notFound" }}. Ak existuje, zostaví kanonický JSON (plus voliteľné <code>customData</code> z odkazu), podpíše ho, odošle POST na uloženú wh s X-Signature, až tri opakovania, potom HTTP 200 s {{ "status": "ok", "wh": "found", "delivered": &lt;boolean&gt; }}. Max. telo 64 KiB.',
 			apiLiHealth:
-				"GET /api/v1/health — JSON with status, timestamp, environment, and version fields for uptime checks.",
+				'GET /api/v1/health — JSON so status, timestamp, environment a version pre kontroly dostupnosti.',
 			apiLiPing:
-				"GET /api/v1/ping — simple JSON with status, message, and timestamp.",
-			webhooksTitle: "Webhooks and X-Signature",
+				'GET /api/v1/ping — jednoduchý JSON so status, message a timestamp.',
+			webhooksTitle: 'Webhooky a X-Signature',
 			webhooksP1:
-				"When a payer opens GET /link with wh, CorePay stores the webhook URL and optional data in D1 under the generated payment-id, then redirects the browser to the provider. No POST to your server happens at redirect time.",
+				'Keď platiteľ otvorí GET /link s wh, CorePay uloží URL webhooku a voliteľné data v D1 pod vygenerované payment-id a presmeruje prehliadač k poskytovateľovi. Pri presmerovaní sa na váš server neodošle žiadny POST.',
 			webhooksP2:
-				"The provider’s backend calls <code>POST /api/v1/data</code> with the required keys in the table below and may add optional <code>swap</code> (boolean)—unknown keys are rejected with 400. CorePay merges them with optional <code>customData</code> from the link, canonicalizes the full object (sorted keys, minified), signs it, and <code>POST</code>s it to the registered <code>wh</code> with <code>Content-Type: application/json</code>.",
-			webhooksTableTitle: "JSON body POSTed to your webhook URL",
-			webhooksTableColKey: "JSON key",
+				'Backend poskytovateľa volá <code>POST /api/v1/data</code> s povinnými kľúčmi v tabuľke nižšie a môže pridať voliteľné <code>swap</code> (boolean)—neznáme kľúče vrátia 400. CorePay ich zlúči s voliteľným <code>customData</code> z odkazu, kanonizuje celý objekt (zoradené kľúče, minifikované), podpíše ho a <code>POST</code>ne na zaregistrovanú <code>wh</code> s <code>Content-Type: application/json</code>.',
+			webhooksTableTitle: 'JSON telo odoslané POSTom na vašu URL webhooku',
+			webhooksTableColKey: 'JSON kľúč',
 			webhooksBodyDescPaymentId:
-				"Same value as <code>payment-id</code> on the payment link: UUID v4 without hyphens, 32 lowercase hex characters. Use for reconciliation.",
+				'Rovnaká hodnota ako <code>payment-id</code> v platobnom odkaze: UUID v4 bez pomlčiek, 32 hex znakov malými písmenami. Na zúčtovanie.',
 			webhooksBodyDescAmount:
-				"Decimal amount as a string (e.g. <code>\"100\"</code> or <code>\"3.14\"</code>) or JSON number; normalized to a decimal string in the outgoing body. When <code>swap</code> is <code>true</code>, this is the amount in the delivered (post-swap) currency.",
+				'Desatinná suma ako reťazec (napr. <code>\"100\"</code> alebo <code>\"3.14\"</code>) alebo JSON číslo; v odchádzajúcom tele normalizované na desatinný reťazec. Keď je <code>swap</code> <code>true</code>, ide o sumu v doručenej (po-swape) mene.',
 			webhooksBodyDescCurrency:
-				"Asset code; lowercased by CorePay. Letters, digits, “.”, “_”, and “-” only. When <code>swap</code> is <code>true</code>, this is the delivered asset after the provider’s swap.",
+				'Kód aktíva; CorePay na malé písmená. Len písmená, číslice, „.“ , „_“ a „-“. Keď je <code>swap</code> <code>true</code>, ide o aktíva doručené po swape poskytovateľa.',
 			webhooksBodyDescSwap:
-				"Optional boolean from the provider’s <code>POST /api/v1/data</code>. <code>true</code> means the provider swapped to a different asset than the payer originally requested; <code>amount</code> and <code>currency</code> are then the post-swap values actually delivered. Omit or <code>false</code> when no swap occurred.",
+				'Voliteľný boolean z <code>POST /api/v1/data</code> poskytovateľa. <code>true</code> znamená, že poskytovateľ zamieňal na iné aktívum, než pôvodne žiadal platiteľ; vtedy sú <code>amount</code> a <code>currency</code> skutočné hodnoty po swape. Vynechať alebo <code>false</code>, ak swap nebol.',
 			webhooksBodyDescStatus:
-				"<code>sent</code> — user sent or submitted the transfer at the exchange (in-flight). <code>completed</code> — provider reports funds credited to the merchant account.",
+				'<code>sent</code> — používateľ odoslal alebo odovzdal prevod na burze (prebieha). <code>completed</code> — poskytovateľ hlási pripísanie prostriedkov na účet obchodníka.',
 			webhooksBodyDescAddressTo:
-				"Receiving-side identifier (e.g. merchant account or deposit id) as reported by the provider.",
+				'Identifikátor strany príjemcu (napr. účet obchodníka alebo id vkladu) podľa hlásenia poskytovateľa.',
 			webhooksBodyDescAddressFrom:
-				"Sending-side identifier (e.g. user wallet or exchange account id) as reported by the provider.",
+				'Identifikátor strany odosielateľa (napr. peňaženka používateľa alebo id účtu na burze) podľa hlásenia poskytovateľa.',
 			webhooksBodyDescCustomData:
-				"Present only if the payer’s GET /link included valid <code>data</code>. Canonical JSON object from the link (keys sorted, minified when stored); the full webhook payload is canonicalized again at send time.",
+				'Prítomné len ak GET /link platiteľa obsahoval platné <code>data</code>. Kanonický JSON objekt z odkazu (zoradené kľúče, minifikované pri uložení); celé telo webhooku sa pri odoslaní znova kanonizuje.',
 			webhooksP3:
-				"Header <code>X-Signature</code>: base64-encoded OpenPGP detached signature over the exact UTF-8 bytes of the JSON body.",
+				'Hlavička <code>X-Signature</code>: Base64 odpojený podpis OpenPGP nad presnými UTF-8 bajtmi JSON tela.',
 			webhooksP4:
-				"Delivery uses up to three attempts (immediate, then after 10s, then after 60s). Verify signatures using the public keys under /keys (GPG).",
+				'Doručenie používa až tri pokusy (okamžite, potom po 10 s, potom po 60 s). Podpisy overujte verejnými kľúčmi pod /keys (GPG).',
 			webhooksExampleTitle:
-				"Example JSON POST body your webhook receives (customData only if the payer’s link included data):",
-			dataApiTitle: "Provider data relay — POST /api/v1/data",
+				'Príklad JSON tela POST, ktoré váš webhook prijme (customData len ak odkaz platiteľa obsahoval data):',
+			dataApiTitle: 'Presmerovanie dát poskytovateľa — POST /api/v1/data',
 			dataApiP1:
-				"Called by the provider’s servers (not the payer’s browser). Body must be a JSON object with only the required webhook keys in the table above, optional <code>swap</code> (boolean), and no <code>customData</code> or <code>wh</code>—the target URL was set on the original GET /link.",
+				'Volajú ho servery poskytovateľa (nie prehliadač platiteľa). Telo musí byť JSON objekt len s povinnými kľúčmi webhooku z tabuľky vyššie, voliteľné <code>swap</code> (boolean) a bez <code>customData</code> ani <code>wh</code>—cieľová URL bola nastavená pri pôvodnom GET /link.',
 			dataApiP2:
-				'If no row exists for paymentId, the response is still HTTP 200 with <code>{{ "status": "ok", "wh": "notFound" }}</code>. If a row exists, CorePay signs and POSTs to the registered wh; the response is <code>{{ "status": "ok", "wh": "found", "delivered": &lt;boolean&gt; }}</code> after attempts complete. If signing or D1 is not configured, you may receive 503.',
-			providerRequirementsTitle: "Provider requirements",
+				'Ak pre paymentId neexistuje riadok, odpoveď je stále HTTP 200 s <code>{{ "status": "ok", "wh": "notFound" }}</code>. Ak existuje, CorePay podpíše a odošle POST na zaregistrovanú wh; odpoveď je <code>{{ "status": "ok", "wh": "found", "delivered": &lt;boolean&gt; }}</code> po dokončení pokusov. Ak nie je nakonfigurované podpisovanie, chýba env DB_BINDING_NAME alebo D1 nie je dostupné, môžete dostať 503.',
+			providerRequirementsTitle: 'Požiadavky na poskytovateľa',
 			providerRequirementsIntro:
-				"Expectations for payment providers integrating with CorePay: provide a payment link that prefills transfer details in your portal, accept our payment ID, confirm settlements to us, and give us a referral code for users we send.",
-			providerRequirementsReqPaymentLink: "Payment link",
+				'Očakávania voči platobným poskytovateľom pri integrácii s CorePay: poskytnite platobný odkaz, ktorý predvyplní údaje prevodu vo vašom portáli, akceptujte naše platobné ID, potvrďte nám vyrovnanie a dajte nám referenčný kód pre používateľov, ktorých k vám smerujeme.',
+			providerRequirementsReqPaymentLink: 'Platobný odkaz',
 			providerRequirementsDescPaymentLink:
-				"Create a payment link whose role is to prefill transfer information when the payer opens your portal.",
-			providerRequirementsReqPaymentId: "Payment ID variable",
-			providerRequirementsDescPaymentId: "Integrate the payment ID variable we send you—use it in your flow and keep it consistent end to end.",
-			providerRequirementsReqWebhook: "Webhook after successful transfer",
+				'Vytvorte platobný odkaz, ktorého úlohou je predvyplniť informácie o prevode, keď platiteľ otvorí váš portál.',
+			providerRequirementsReqPaymentId: 'Premenná platobného ID',
+			providerRequirementsDescPaymentId:
+				'Integrovať premennú platobného ID, ktorú vám pošleme—používajte ju vo svojom toku a zachovajte ju konzistentne.',
+			providerRequirementsReqWebhook: 'Webhook po úspešnom prevode',
 			providerRequirementsDescWebhook:
-				"After you know the payment state, POST JSON to our /api/v1/data with paymentId, amount, currency, status (sent or completed), addressTo, and addressFrom (and optional boolean swap if you changed the asset) so we can deliver the signed webhook to the merchant’s registered URL.",
-			providerRequirementsReqReferral: "Referral code",
-			providerRequirementsDescReferral: "Create a referral code for us so users we send are attributed correctly.",
+				'Keď poznáte stav platby, odošlite JSON na naše /api/v1/data s paymentId, amount, currency, status (sent alebo completed), addressTo a addressFrom (a voliteľný boolean swap, ak ste zmenili aktívum), aby sme mohli doručiť podpísaný webhook na zaregistrovanú URL obchodníka.',
+			providerRequirementsReqReferral: 'Referenčný kód',
+			providerRequirementsDescReferral:
+				'Vytvorte pre nás referenčný kód, aby sa používatelia, ktorých k vám posielame, správne priradili.',
 			versionNote:
-				"API responses may include the X-APP-Version header (from VITE_APP_VERSION at build time)."
+				'API odpovede môžu obsahovať hlavičku X-APP-Version (z VITE_APP_VERSION pri zostavení).'
 		},
+
 		providersPage: {
 			metaTitle: 'Poskytovatelia — CorePay',
 			metaDescription: 'Všetci podporovaní poskytovatelia a integrácie pre CorePay.',
@@ -436,6 +444,9 @@ const skPartial: DeepPartial<Translation> = {
 			fieldChainId: 'ID reťazca',
 			fieldChainIdHint: 'Voliteľné desiatkové ID reťazca.',
 			fieldAmount: 'Suma',
+			fieldDigitize: 'Digitalizovať aktíva',
+			fieldDigitizeHint:
+				'Ak poskytovateľ nemá zodpovedajúci fiat, povoliť digitálnu alternatívu (napr. USD→USDC, RUB→RUBX). Preferenciu určuje burza alebo vaše nastavenia.',
 			fieldDl: 'Termín',
 			fieldDlHint:
 				'≤400 = minúty od platby; vyššie = Unix časová pečiatka (sekundy ak <1e12, inak ms).',

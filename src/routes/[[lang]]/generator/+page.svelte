@@ -38,6 +38,7 @@
 	let addReceiver = '';
 	let currency = '';
 	let amount = '';
+	let digitize = true;
 	let dl = '';
 	let fiat = '';
 	let donate = false;
@@ -272,6 +273,7 @@
 				currency: d.currency,
 				...(resolvedLang.toLowerCase() !== 'en' ? { lang: resolvedLang } : {}),
 				amount: d.amount,
+				digitize: d.digitize,
 				dl: d.dl,
 				fiat: d.fiat,
 				donate: d.donate,
@@ -525,6 +527,21 @@
 						{#if err('amount')}
 							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('amount')}</p>
 						{/if}
+					</div>
+					<div>
+						<label class="flex cursor-pointer items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
+							<input
+								type="checkbox"
+								bind:checked={digitize}
+								class="mt-0.5 size-4 shrink-0 rounded border-slate-400"
+							/>
+							<span>
+								<span class="font-medium">{t('content.generatorPage.fieldDigitize', $LL)}</span>
+								<span class="mt-0.5 block text-xs font-normal text-gray-500 dark:text-gray-400">
+									{t('content.generatorPage.fieldDigitizeHint', $LL)}
+								</span>
+							</span>
+						</label>
 					</div>
 					<label class="flex cursor-pointer items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
 						<input type="checkbox" bind:checked={donate} class="size-4 rounded border-slate-400" />
