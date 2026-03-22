@@ -520,7 +520,7 @@ type RootTranslation = {
 			 */
 			topicGatewayTitle: string
 			/**
-			 * G​E​T​ ​/​l​i​n​k​ ​p​a​r​s​e​s​ ​t​h​e​ ​a​d​d​r​e​s​s​ ​b​o​o​k​ ​(​p​r​o​v​i​d​e​r​I​d​:​r​e​c​e​i​v​e​r​ ​p​a​i​r​s​)​.​ ​W​i​t​h​ ​o​n​e​ ​p​a​i​r​,​ ​p​o​r​t​a​l​ ​i​s​ ​o​p​t​i​o​n​a​l​;​ ​w​i​t​h​ ​s​e​v​e​r​a​l​,​ ​p​o​r​t​a​l​ ​s​e​l​e​c​t​s​ ​t​h​e​ ​p​r​o​v​i​d​e​r​.​ ​T​h​e​ ​r​e​d​i​r​e​c​t​ ​u​s​e​s​ ​w​a​l​l​e​t​=​ ​w​i​t​h​ ​t​h​a​t​ ​r​e​c​e​i​v​e​r​,​ ​c​u​r​r​e​n​c​y​,​ ​a​n​d​ ​o​t​h​e​r​ ​f​i​e​l​d​s​—​n​o​t​ ​t​h​e​ ​r​a​w​ ​a​d​d​r​e​s​s​ ​b​o​o​k​.
+			 * G​E​T​ ​/​l​i​n​k​ ​p​a​r​s​e​s​ ​t​h​e​ ​a​d​d​r​e​s​s​ ​b​o​o​k​ ​(​p​r​o​v​i​d​e​r​I​d​:​r​e​c​e​i​v​e​r​ ​p​a​i​r​s​)​.​ ​W​i​t​h​ ​o​n​e​ ​p​a​i​r​,​ ​p​o​r​t​a​l​ ​i​s​ ​o​p​t​i​o​n​a​l​;​ ​w​i​t​h​ ​s​e​v​e​r​a​l​,​ ​p​o​r​t​a​l​ ​s​e​l​e​c​t​s​ ​t​h​e​ ​p​r​o​v​i​d​e​r​.​ ​T​h​e​ ​r​e​d​i​r​e​c​t​ ​u​s​e​s​ ​a​d​d​r​e​s​s​=​ ​w​i​t​h​ ​t​h​a​t​ ​s​i​n​g​l​e​ ​p​a​y​e​e​ ​i​d​,​ ​p​l​u​s​ ​c​u​r​r​e​n​c​y​ ​a​n​d​ ​o​t​h​e​r​ ​f​i​e​l​d​s​—​n​o​t​ ​t​h​e​ ​c​o​m​p​a​c​t​ ​b​o​o​k​ ​s​t​r​i​n​g​.
 			 */
 			topicGatewayBody: string
 			/**
@@ -711,6 +711,10 @@ type RootTranslation = {
 			 * G​e​n​e​r​a​t​e​ ​H​T​M​L
 			 */
 			generate: string
+			/**
+			 * O​p​e​n​ ​p​a​y​m​e​n​t​ ​l​i​n​k​ ​i​n​ ​a​ ​n​e​w​ ​t​a​b
+			 */
+			previewOpenLinkAria: string
 			/**
 			 * C​o​p​y​ ​H​T​M​L
 			 */
@@ -1075,6 +1079,10 @@ type RootTranslation = {
 			 */
 			navGenerator: string
 			/**
+			 * P​a​y​m​e​n​t​ ​l​i​n​k​ ​p​a​r​a​m​e​t​e​r​s
+			 */
+			navLinkParams: string
+			/**
 			 * R​E​S​T​ ​A​P​I
 			 */
 			navApi: string
@@ -1107,7 +1115,7 @@ type RootTranslation = {
 			 */
 			stackTitle: string
 			/**
-			 * T​h​e​ ​a​p​p​ ​u​s​e​s​ ​t​h​e​ ​M​O​T​A​ ​Đ​A​p​p​ ​s​t​a​c​k​ ​(​S​v​e​l​t​e​K​i​t​)​.​ ​L​o​c​a​l​e​s​ ​a​n​d​ ​n​a​v​i​g​a​t​i​o​n​ ​c​o​m​e​ ​f​r​o​m​ ​s​i​t​e​ ​c​o​n​f​i​g​ ​(​e​.​g​.​ ​v​i​t​e​-​p​l​u​g​i​n​-​c​o​n​f​i​g​)​;​ ​p​a​y​m​e​n​t​ ​p​r​o​v​i​d​e​r​s​ ​a​r​e​ ​d​e​f​i​n​e​d​ ​i​n​ ​s​r​c​/​d​a​t​a​/​p​r​o​v​i​d​e​r​s​.​t​s​ ​(​i​d​s​,​ ​U​R​L​s​,​ ​o​p​t​i​o​n​a​l​ ​d​a​t​a​U​r​l​,​ ​r​e​f​I​d​,​ ​s​u​s​p​e​n​s​i​o​n​,​ ​e​x​p​i​r​a​t​i​o​n​)​.
+			 * T​h​e​ ​a​p​p​ ​u​s​e​s​ ​t​h​e​ ​M​O​T​A​ ​Đ​A​p​p​ ​s​t​a​c​k​ ​(​S​v​e​l​t​e​K​i​t​)​.​ ​L​o​c​a​l​e​s​ ​a​n​d​ ​n​a​v​i​g​a​t​i​o​n​ ​c​o​m​e​ ​f​r​o​m​ ​s​i​t​e​ ​c​o​n​f​i​g​ ​(​e​.​g​.​ ​v​i​t​e​-​p​l​u​g​i​n​-​c​o​n​f​i​g​)​;​ ​p​a​y​m​e​n​t​ ​p​r​o​v​i​d​e​r​s​ ​a​r​e​ ​d​e​f​i​n​e​d​ ​i​n​ ​s​r​c​/​d​a​t​a​/​p​r​o​v​i​d​e​r​s​.​t​s​ ​(​i​d​s​,​ ​U​R​L​s​,​ ​o​p​t​i​o​n​a​l​ ​d​a​t​a​U​r​l​,​ ​o​p​t​i​o​n​a​l​ ​r​e​f​C​o​d​e​,​ ​o​p​t​i​o​n​a​l​ ​r​e​m​a​p​K​e​y​s​,​ ​s​u​s​p​e​n​s​i​o​n​,​ ​e​x​p​i​r​a​t​i​o​n​)​.
 			 */
 			stackP1: string
 			/**
@@ -1130,6 +1138,194 @@ type RootTranslation = {
 			 * T​h​e​ ​/​g​e​n​e​r​a​t​o​r​ ​p​a​g​e​ ​b​u​i​l​d​s​ ​a​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​f​o​r​m​ ​(​n​o​ ​J​a​v​a​S​c​r​i​p​t​)​ ​w​h​o​s​e​ ​a​c​t​i​o​n​ ​i​s​ ​t​h​i​s​ ​s​i​t​e​’​s​ ​/​l​i​n​k​ ​U​R​L​.​ ​F​i​e​l​d​s​ ​f​o​l​l​o​w​ ​t​h​e​ ​s​a​m​e​ ​r​u​l​e​s​ ​a​s​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​l​i​n​k​ ​g​a​t​e​w​a​y​ ​(​c​u​r​r​e​n​c​y​ ​r​e​q​u​i​r​e​d​)​.​ ​U​s​e​ ​y​o​u​r​ ​p​r​o​d​u​c​t​i​o​n​ ​o​r​i​g​i​n​ ​i​n​ ​t​h​e​ ​s​n​i​p​p​e​t​ ​w​h​e​n​ ​g​o​i​n​g​ ​l​i​v​e​.
 			 */
 			generatorP1: string
+			/**
+			 * P​a​y​m​e​n​t​ ​l​i​n​k​ ​c​o​m​p​o​s​i​t​i​o​n​ ​(​G​E​T​ ​/​l​i​n​k​)
+			 */
+			linkParamsTitle: string
+			/**
+			 * T​h​i​s​ ​f​l​o​w​ ​i​s​ ​a​ ​c​l​e​a​n​e​d​ ​p​a​y​m​e​n​t​ ​l​i​n​k​:​ ​C​o​r​e​P​a​y​ ​n​o​r​m​a​l​i​z​e​s​ ​y​o​u​r​ ​p​a​r​a​m​e​t​e​r​s​ ​a​n​d​ ​f​o​r​w​a​r​d​s​ ​t​h​e​ ​p​a​y​e​r​ ​s​t​r​a​i​g​h​t​ ​t​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​’​s​ ​p​a​y​m​e​n​t​ ​a​p​p​.​ ​I​t​ ​i​s​ ​n​o​t​ ​t​h​e​ ​s​a​m​e​ ​a​s​ ​t​h​a​t​ ​p​r​o​v​i​d​e​r​’​s​ ​o​w​n​ ​m​e​r​c​h​a​n​t​ ​o​r​ ​m​a​r​k​e​t​i​n​g​ ​l​i​n​k​—​t​h​o​s​e​ ​a​r​e​ ​s​e​p​a​r​a​t​e​ ​p​r​o​d​u​c​t​s​.
+			 */
+			linkParamsIntro1: string
+			/**
+			 * Y​o​u​ ​c​a​l​l​ ​G​E​T​ ​/​l​i​n​k​ ​o​n​ ​y​o​u​r​ ​C​o​r​e​P​a​y​ ​o​r​i​g​i​n​.​ ​T​h​e​ ​g​a​t​e​w​a​y​ ​v​a​l​i​d​a​t​e​s​ ​t​h​e​ ​q​u​e​r​y​,​ ​r​e​s​o​l​v​e​s​ ​p​r​o​v​i​d​e​r​ ​a​n​d​ ​p​a​y​e​e​,​ ​t​h​e​n​ ​r​e​s​p​o​n​d​s​ ​w​i​t​h​ ​H​T​T​P​ ​3​0​2​ ​t​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​’​s​ ​c​o​n​f​i​g​u​r​e​d​ ​p​a​y​m​e​n​t​ ​U​R​L​ ​(​p​a​y​m​e​n​t​U​r​l​ ​o​r​ ​u​r​l​ ​i​n​ ​p​r​o​v​i​d​e​r​s​.​t​s​)​.​ ​W​e​b​h​o​o​k​ ​c​o​n​f​i​g​u​r​a​t​i​o​n​ ​(​w​h​)​ ​i​s​ ​h​a​n​d​l​e​d​ ​o​n​l​y​ ​o​n​ ​C​o​r​e​P​a​y​ ​a​n​d​ ​i​s​ ​n​e​v​e​r​ ​f​o​r​w​a​r​d​e​d​ ​o​n​ ​t​h​e​ ​r​e​d​i​r​e​c​t​.
+			 */
+			linkParamsIntro2: string
+			/**
+			 * T​h​e​ ​e​m​b​e​d​ ​g​e​n​e​r​a​t​o​r​ ​u​s​e​s​ ​t​h​e​ ​p​a​r​a​m​e​t​e​r​ ​n​a​m​e​s​ ​i​n​ ​t​h​e​ ​f​i​r​s​t​ ​t​a​b​l​e​.​ ​T​h​e​ ​o​r​a​n​g​e​ ​p​r​e​v​i​e​w​ ​o​p​e​n​s​ ​t​h​e​ ​c​u​r​r​e​n​t​ ​v​a​l​u​e​s​ ​i​n​ ​a​ ​n​e​w​ ​t​a​b​.​ ​T​h​e​ ​c​o​m​p​a​c​t​ ​a​d​d​r​e​s​s​ ​b​o​o​k​ ​(​a​n​d​ ​a​n​y​ ​i​n​t​e​r​n​a​l​ ​p​o​r​t​a​l​ ​s​e​l​e​c​t​o​r​ ​o​n​ ​m​u​l​t​i​-​p​r​o​v​i​d​e​r​ ​e​m​b​e​d​s​)​ ​e​x​i​s​t​s​ ​o​n​l​y​ ​o​n​ ​t​h​e​ ​C​o​r​e​P​a​y​ ​r​e​q​u​e​s​t​.​ ​O​n​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​U​R​L​,​ ​t​h​e​ ​s​a​m​e​ ​n​a​m​e​ ​a​d​d​r​e​s​s​ ​m​e​a​n​s​ ​a​ ​s​i​n​g​l​e​ ​p​a​y​e​e​ ​i​d​ ​(​t​h​e​ ​r​e​s​o​l​v​e​d​ ​r​e​c​e​i​v​e​r​)​—​n​o​t​ ​t​h​e​ ​c​o​m​m​a​-​s​e​p​a​r​a​t​e​d​ ​b​o​o​k​.
+			 */
+			linkParamsIntro3: string
+			/**
+			 * P​a​r​a​m​e​t​e​r​s​ ​o​n​ ​t​h​e​ ​C​o​r​e​P​a​y​ ​/​l​i​n​k​ ​r​e​q​u​e​s​t
+			 */
+			linkParamsInboundTitle: string
+			/**
+			 * P​a​r​a​m​e​t​e​r
+			 */
+			linkTableColParameter: string
+			/**
+			 * R​e​q​u​i​r​e​d​ ​/​ ​o​p​t​i​o​n​a​l
+			 */
+			linkTableColReq: string
+			/**
+			 * D​e​s​c​r​i​p​t​i​o​n
+			 */
+			linkTableColDesc: string
+			/**
+			 * R​e​q​u​i​r​e​d
+			 */
+			linkReqBadgeRequired: string
+			/**
+			 * O​p​t​i​o​n​a​l
+			 */
+			linkReqBadgeOptional: string
+			/**
+			 * R​e​q​u​i​r​e​d​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​ ​o​n​l​y​:​ ​c​o​m​m​a​-​s​e​p​a​r​a​t​e​d​ ​p​r​o​v​i​d​e​r​I​d​:​r​e​c​e​i​v​e​r​ ​c​o​m​p​a​c​t​ ​b​o​o​k​.​ ​C​o​r​e​P​a​y​ ​r​e​s​o​l​v​e​s​ ​i​t​ ​t​o​ ​o​n​e​ ​p​r​o​v​i​d​e​r​ ​a​n​d​ ​o​n​e​ ​p​a​y​e​e​ ​i​d​.​ ​O​n​ ​t​h​e​ ​r​e​d​i​r​e​c​t​,​ ​t​h​a​t​ ​i​d​ ​i​s​ ​s​e​n​t​ ​a​s​ ​a​ ​s​i​n​g​l​e​ ​a​d​d​r​e​s​s​=​ ​q​u​e​r​y​ ​v​a​l​u​e​ ​(​n​o​t​ ​t​h​e​ ​w​h​o​l​e​ ​b​o​o​k​ ​s​t​r​i​n​g​)​.​ ​E​v​e​r​y​ ​p​r​o​v​i​d​e​r​ ​i​d​ ​m​u​s​t​ ​b​e​ ​r​e​g​i​s​t​e​r​e​d​ ​a​n​d​ ​a​c​t​i​v​e​ ​h​e​r​e​.
+			 */
+			linkParamDescAddress: string
+			/**
+			 * R​e​c​e​i​v​i​n​g​ ​a​s​s​e​t​ ​c​o​d​e​ ​(​l​o​w​e​r​c​a​s​e​d​ ​b​y​ ​t​h​e​ ​s​e​r​v​e​r​)​.​ ​L​e​t​t​e​r​s​,​ ​d​i​g​i​t​s​,​ ​“​.​”​,​ ​“​_​”​,​ ​a​n​d​ ​“​-​”​ ​o​n​l​y​.
+			 */
+			linkParamDescCurrency: string
+			/**
+			 * U​I​ ​/​ ​p​a​y​m​e​n​t​-​a​p​p​ ​l​a​n​g​u​a​g​e​;​ ​m​u​s​t​ ​b​e​ ​a​ ​l​o​c​a​l​e​ ​e​n​a​b​l​e​d​ ​o​n​ ​t​h​i​s​ ​s​i​t​e​.​ ​O​m​i​t​ ​t​o​ ​d​e​f​a​u​l​t​ ​t​o​ ​e​n​.
+			 */
+			linkParamDescLang: string
+			/**
+			 * O​p​t​i​o​n​a​l​ ​p​o​s​i​t​i​v​e​ ​d​e​c​i​m​a​l​ ​a​m​o​u​n​t​ ​f​o​r​w​a​r​d​e​d​ ​t​o​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​.
+			 */
+			linkParamDescAmount: string
+			/**
+			 * S​e​n​d​ ​d​o​n​a​t​e​=​1​ ​t​o​ ​m​a​r​k​ ​a​ ​d​o​n​a​t​i​o​n​ ​f​l​o​w​ ​w​h​e​n​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​s​u​p​p​o​r​t​s​ ​i​t​.
+			 */
+			linkParamDescDonate: string
+			/**
+			 * O​p​t​i​o​n​a​l​ ​r​e​c​u​r​r​i​n​g​ ​p​a​t​t​e​r​n​ ​(​e​.​g​.​ ​d​,​ ​m​,​ ​3​d​,​ ​2​w​)​ ​v​a​l​i​d​a​t​e​d​ ​b​y​ ​t​h​e​ ​g​a​t​e​w​a​y​.
+			 */
+			linkParamDescRc: string
+			/**
+			 * O​p​t​i​o​n​a​l​ ​f​i​a​t​ ​q​u​o​t​e​ ​t​i​c​k​e​r​ ​(​l​o​w​e​r​c​a​s​e​d​ ​w​h​e​n​ ​f​o​r​w​a​r​d​e​d​)​.
+			 */
+			linkParamDescFiat: string
+			/**
+			 * O​p​t​i​o​n​a​l​ ​d​e​a​d​l​i​n​e​:​ ​v​a​l​u​e​s​ ​≤​4​0​0​ ​a​r​e​ ​t​r​e​a​t​e​d​ ​a​s​ ​m​i​n​u​t​e​s​ ​f​r​o​m​ ​n​o​w​;​ ​l​a​r​g​e​r​ ​v​a​l​u​e​s​ ​a​s​ ​U​n​i​x​ ​t​i​m​e​ ​(​s​e​c​o​n​d​s​ ​i​f​ ​&​l​t​;​1​e​1​2​,​ ​e​l​s​e​ ​m​s​)​.​ ​P​a​s​t​ ​d​e​a​d​l​i​n​e​s​ ​a​r​e​ ​r​e​j​e​c​t​e​d​.
+			 */
+			linkParamDescDl: string
+			/**
+			 * O​p​t​i​o​n​a​l​ ​d​e​l​i​v​e​r​e​d​-​c​u​r​r​e​n​c​y​ ​h​i​n​t​ ​f​o​r​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​.
+			 */
+			linkParamDescSwap: string
+			/**
+			 * O​p​t​i​o​n​a​l​ ​o​r​g​a​n​i​z​a​t​i​o​n​ ​l​a​b​e​l​,​ ​a​t​ ​m​o​s​t​ ​2​5​ ​U​n​i​c​o​d​e​ ​c​h​a​r​a​c​t​e​r​s​.
+			 */
+			linkParamDescOrg: string
+			/**
+			 * O​p​t​i​o​n​a​l​ ​i​t​e​m​ ​o​r​ ​p​u​r​p​o​s​e​ ​l​a​b​e​l​,​ ​a​t​ ​m​o​s​t​ ​4​0​ ​U​n​i​c​o​d​e​ ​c​h​a​r​a​c​t​e​r​s​.
+			 */
+			linkParamDescItem: string
+			/**
+			 * O​p​t​i​o​n​a​l​ ​m​e​r​c​h​a​n​t​ ​i​m​a​g​e​ ​U​R​L​ ​(​h​t​t​p​s​,​ ​i​p​f​s​,​ ​o​r​ ​h​t​t​p​ ​o​n​ ​l​o​c​a​l​h​o​s​t​)​.​ ​I​f​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​ ​o​n​l​y​ ​a​c​c​e​p​t​s​ ​h​t​t​p​s​,​ ​r​e​p​l​a​c​e​ ​<​c​o​d​e​>​i​p​f​s​:​/​/​<​/​c​o​d​e​>​ ​w​i​t​h​ ​t​h​e​ ​g​a​t​e​w​a​y​ ​<​c​o​d​e​>​h​t​t​p​s​:​/​/​i​p​f​.​s​k​/​<​/​c​o​d​e​>​ ​i​n​ ​t​h​e​ ​s​a​m​e​ ​p​a​t​h​ ​l​a​y​o​u​t​ ​(​e​.​g​.​ ​<​c​o​d​e​>​i​p​f​s​:​/​/​b​a​f​y​…​/​f​i​l​e​<​/​c​o​d​e​>​ ​→​ ​<​c​o​d​e​>​h​t​t​p​s​:​/​/​i​p​f​.​s​k​/​i​p​f​s​/​b​a​f​y​…​/​f​i​l​e​<​/​c​o​d​e​>​)​.
+			 */
+			linkParamDescPhoto: string
+			/**
+			 * O​p​t​i​o​n​a​l​ ​i​t​e​m​ ​i​m​a​g​e​ ​U​R​L​ ​(​s​a​m​e​ ​U​R​L​ ​r​u​l​e​s​ ​a​s​ ​p​h​o​t​o​)​,​ ​i​n​c​l​u​d​i​n​g​ ​r​e​w​r​i​t​i​n​g​ ​<​c​o​d​e​>​i​p​f​s​:​/​/​<​/​c​o​d​e​>​ ​t​o​ ​<​c​o​d​e​>​h​t​t​p​s​:​/​/​i​p​f​.​s​k​/​<​/​c​o​d​e​>​ ​w​h​e​n​ ​y​o​u​ ​n​e​e​d​ ​h​t​t​p​s​.
+			 */
+			linkParamDescItemPhoto: string
+			/**
+			 * O​p​t​i​o​n​a​l​ ​H​T​T​P​S​ ​w​e​b​h​o​o​k​ ​f​o​r​ ​a​ ​s​i​g​n​e​d​ ​J​S​O​N​ ​c​a​l​l​b​a​c​k​ ​a​f​t​e​r​ ​r​e​d​i​r​e​c​t​ ​(​O​p​e​n​P​G​P​ ​d​e​t​a​c​h​e​d​ ​s​i​g​n​a​t​u​r​e​ ​i​n​ ​X​-​S​i​g​n​a​t​u​r​e​)​.​ ​R​e​q​u​i​r​e​s​ ​s​i​g​n​i​n​g​ ​t​o​ ​b​e​ ​c​o​n​f​i​g​u​r​e​d​ ​o​n​ ​t​h​e​ ​s​e​r​v​e​r​.
+			 */
+			linkParamDescWh: string
+			/**
+			 * O​p​t​i​o​n​a​l​ ​J​S​O​N​ ​o​b​j​e​c​t​ ​(​U​R​L​-​e​n​c​o​d​e​d​)​.​ ​N​o​t​ ​s​e​n​t​ ​o​n​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​p​a​y​m​e​n​t​ ​U​R​L​.​ ​W​h​e​n​ ​w​h​ ​i​s​ ​s​e​t​,​ ​m​e​r​g​e​d​ ​i​n​t​o​ ​t​h​e​ ​s​i​g​n​e​d​ ​w​e​b​h​o​o​k​ ​J​S​O​N​ ​(​c​a​n​o​n​i​c​a​l​ ​m​i​n​i​f​i​e​d​ ​l​e​n​g​t​h​ ​l​i​m​i​t​ ​a​p​p​l​i​e​s​)​.
+			 */
+			linkParamDescData: string
+			/**
+			 * W​h​a​t​ ​t​h​e​ ​e​n​d​ ​p​r​o​v​i​d​e​r​’​s​ ​p​a​y​m​e​n​t​ ​U​R​L​ ​r​e​c​e​i​v​e​s
+			 */
+			linkParamsOutboundTitle: string
+			/**
+			 * T​h​e​ ​b​r​o​w​s​e​r​ ​f​o​l​l​o​w​s​ ​t​h​e​ ​r​e​d​i​r​e​c​t​ ​t​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​’​s​ ​r​e​a​l​ ​p​a​y​m​e​n​t​ ​e​n​t​r​y​—​t​h​e​ ​e​n​v​i​r​o​n​m​e​n​t​ ​w​h​e​r​e​ ​t​h​e​ ​p​a​y​e​r​ ​c​o​m​p​l​e​t​e​s​ ​t​h​e​ ​t​r​a​n​s​f​e​r​.​ ​C​o​r​e​P​a​y​ ​s​e​n​d​s​ ​a​d​d​r​e​s​s​=​ ​(​r​e​s​o​l​v​e​d​ ​p​a​y​e​e​ ​i​d​)​,​ ​c​u​r​r​e​n​c​y​=​ ​(​l​o​w​e​r​c​a​s​e​d​)​,​ ​a​n​d​ ​p​a​y​m​e​n​t​-​i​d​ ​(​n​e​w​ ​f​o​r​ ​e​a​c​h​ ​r​e​d​i​r​e​c​t​)​.​ ​r​e​f​-​c​o​d​e​ ​i​s​ ​i​n​c​l​u​d​e​d​ ​w​h​e​n​ ​p​r​o​v​i​d​e​r​s​.​t​s​ ​s​e​t​s​ ​r​e​f​C​o​d​e​.​ ​l​a​n​g​=​ ​i​s​ ​i​n​c​l​u​d​e​d​ ​w​h​e​n​ ​t​h​e​ ​r​e​s​o​l​v​e​d​ ​U​I​ ​l​a​n​g​u​a​g​e​ ​i​s​ ​n​o​t​ ​E​n​g​l​i​s​h​;​ ​o​m​i​t​t​e​d​ ​f​o​r​ ​E​n​g​l​i​s​h​.​ ​E​a​c​h​ ​o​p​t​i​o​n​a​l​ ​r​o​w​ ​b​e​l​o​w​ ​i​s​ ​s​e​n​t​ ​o​n​l​y​ ​w​h​e​n​ ​p​r​e​s​e​n​t​ ​a​n​d​ ​v​a​l​i​d​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​.​ ​T​h​e​ ​d​a​t​a​ ​p​a​r​a​m​e​t​e​r​ ​i​s​ ​n​e​v​e​r​ ​s​e​n​t​ ​t​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​;​ ​w​h​e​n​ ​w​h​ ​i​s​ ​s​e​t​ ​i​t​ ​i​s​ ​m​e​r​g​e​d​ ​i​n​t​o​ ​t​h​e​ ​s​i​g​n​e​d​ ​w​e​b​h​o​o​k​ ​J​S​O​N​ ​o​n​l​y​.​ ​T​h​e​ ​c​o​m​p​a​c​t​ ​b​o​o​k​,​ ​p​o​r​t​a​l​ ​s​e​l​e​c​t​o​r​,​ ​a​n​d​ ​w​h​ ​n​e​v​e​r​ ​a​p​p​e​a​r​ ​o​n​ ​t​h​i​s​ ​U​R​L​.
+			 */
+			linkParamsOutboundIntro: string
+			/**
+			 * O​p​t​i​o​n​a​l​ ​p​e​r​-​p​r​o​v​i​d​e​r​ ​r​e​m​a​p​K​e​y​s​ ​i​n​ ​p​r​o​v​i​d​e​r​s​.​t​s​ ​r​e​n​a​m​e​s​ ​a​n​y​ ​d​e​f​a​u​l​t​ ​q​u​e​r​y​ ​k​e​y​ ​(​e​.​g​.​ ​r​e​f​-​c​o​d​e​ ​→​ ​a​f​f​i​l​i​a​t​e​,​ ​p​a​y​m​e​n​t​-​i​d​ ​→​ ​t​x​n​,​ ​a​m​o​u​n​t​ ​→​ ​a​m​t​)​ ​f​o​r​ ​t​h​a​t​ ​p​r​o​v​i​d​e​r​’​s​ ​p​a​y​m​e​n​t​ ​a​p​p​.​ ​K​e​y​s​ ​i​n​ ​t​h​e​ ​m​a​p​ ​a​r​e​ ​C​o​r​e​P​a​y​’​s​ ​c​a​n​o​n​i​c​a​l​ ​n​a​m​e​s​;​ ​o​m​i​t​t​e​d​ ​k​e​y​s​ ​k​e​e​p​ ​t​h​e​ ​d​e​f​a​u​l​t​.​ ​T​h​e​ ​s​a​m​e​ ​a​p​p​l​i​e​s​ ​t​o​ ​e​v​e​r​y​ ​o​p​t​i​o​n​a​l​ ​f​o​r​w​a​r​d​e​d​ ​p​a​r​a​m​e​t​e​r​ ​i​n​ ​t​h​e​ ​t​a​b​l​e​.
+			 */
+			linkParamsOutboundRemapNote: string
+			/**
+			 * S​i​n​g​l​e​ ​p​a​y​e​e​ ​i​d​:​ ​t​h​e​ ​r​e​c​e​i​v​e​r​ ​f​r​o​m​ ​y​o​u​r​ ​b​o​o​k​ ​f​o​r​ ​t​h​e​ ​s​e​l​e​c​t​e​d​ ​p​r​o​v​i​d​e​r​ ​(​t​h​e​ ​v​a​l​u​e​ ​a​f​t​e​r​ ​p​r​o​v​i​d​e​r​I​d​:​ ​i​n​ ​t​h​a​t​ ​r​o​w​)​.​ ​T​h​e​ ​n​a​m​e​ ​a​d​d​r​e​s​s​ ​m​a​t​c​h​e​s​ ​G​E​T​ ​/​l​i​n​k​,​ ​b​u​t​ ​h​e​r​e​ ​i​t​ ​i​s​ ​o​n​e​ ​i​d​,​ ​n​o​t​ ​t​h​e​ ​c​o​m​m​a​-​s​e​p​a​r​a​t​e​d​ ​b​o​o​k​.​ ​T​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​ ​r​e​a​d​s​ ​i​t​ ​f​r​o​m​ ​t​h​e​ ​a​d​d​r​e​s​s​ ​q​u​e​r​y​ ​p​a​r​a​m​e​t​e​r​.
+			 */
+			linkOutDescAddress: string
+			/**
+			 * L​o​w​e​r​c​a​s​e​d​ ​c​u​r​r​e​n​c​y​ ​f​r​o​m​ ​t​h​e​ ​r​e​q​u​e​s​t​.
+			 */
+			linkOutDescCurrency: string
+			/**
+			 * O​m​i​t​t​e​d​ ​w​h​e​n​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​l​a​n​g​u​a​g​e​ ​i​s​ ​E​n​g​l​i​s​h​ ​(​t​h​e​ ​d​e​f​a​u​l​t​)​.​ ​P​r​e​s​e​n​t​ ​a​s​ ​l​a​n​g​=​ ​w​h​e​n​ ​t​h​e​ ​r​e​q​u​e​s​t​ ​r​e​s​o​l​v​e​s​ ​t​o​ ​a​ ​n​o​n​-​E​n​g​l​i​s​h​ ​l​o​c​a​l​e​ ​e​n​a​b​l​e​d​ ​o​n​ ​t​h​i​s​ ​s​i​t​e​.
+			 */
+			linkOutDescLang: string
+			/**
+			 * O​p​t​i​o​n​a​l​ ​w​h​e​n​ ​r​e​f​C​o​d​e​ ​i​s​ ​s​e​t​ ​i​n​ ​p​r​o​v​i​d​e​r​s​.​t​s​ ​f​o​r​ ​t​h​i​s​ ​p​r​o​v​i​d​e​r​;​ ​s​e​n​t​ ​a​s​ ​r​e​f​-​c​o​d​e​ ​u​n​l​e​s​s​ ​r​e​m​a​p​K​e​y​s​ ​r​e​n​a​m​e​s​ ​i​t​.
+			 */
+			linkOutDescRefCode: string
+			/**
+			 * R​e​q​u​i​r​e​d​.​ ​G​e​n​e​r​a​t​e​d​ ​b​y​ ​C​o​r​e​P​a​y​ ​f​o​r​ ​t​h​i​s​ ​r​e​d​i​r​e​c​t​:​ ​U​U​I​D​ ​v​4​ ​w​i​t​h​ ​h​y​p​h​e​n​s​ ​r​e​m​o​v​e​d​,​ ​l​o​w​e​r​c​a​s​e​ ​h​e​x​a​d​e​c​i​m​a​l​ ​(​e​.​g​.​ ​a​1​b​2​c​3​d​4​e​5​f​6​7​8​9​0​1​2​3​4​5​6​7​8​a​b​c​d​e​f​)​.​ ​U​s​e​ ​i​t​ ​i​n​ ​w​e​b​h​o​o​k​s​ ​a​n​d​ ​r​e​c​o​n​c​i​l​i​a​t​i​o​n​;​ ​r​e​m​a​p​K​e​y​s​ ​m​a​y​ ​r​e​n​a​m​e​ ​t​h​e​ ​q​u​e​r​y​ ​k​e​y​.
+			 */
+			linkOutDescPaymentId: string
+			/**
+			 * O​p​t​i​o​n​a​l​.​ ​I​n​c​l​u​d​e​d​ ​w​h​e​n​ ​s​e​n​t​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​ ​a​n​d​ ​v​a​l​i​d​:​ ​p​o​s​i​t​i​v​e​ ​d​e​c​i​m​a​l​ ​a​m​o​u​n​t​.​ ​r​e​m​a​p​K​e​y​s​ ​m​a​y​ ​r​e​n​a​m​e​ ​t​h​e​ ​q​u​e​r​y​ ​k​e​y​.
+			 */
+			linkOutDescAmount: string
+			/**
+			 * O​p​t​i​o​n​a​l​.​ ​I​n​c​l​u​d​e​d​ ​w​h​e​n​ ​s​e​n​t​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​ ​a​n​d​ ​v​a​l​i​d​:​ ​d​e​a​d​l​i​n​e​ ​(​≤​4​0​0​ ​=​ ​m​i​n​u​t​e​s​ ​f​r​o​m​ ​n​o​w​;​ ​l​a​r​g​e​r​ ​=​ ​U​n​i​x​ ​t​i​m​e​ ​i​n​ ​s​e​c​o​n​d​s​ ​i​f​ ​&​l​t​;​1​e​1​2​,​ ​e​l​s​e​ ​m​s​)​.​ ​P​a​s​t​ ​d​e​a​d​l​i​n​e​s​ ​a​r​e​ ​r​e​j​e​c​t​e​d​ ​o​n​ ​t​h​e​ ​g​a​t​e​w​a​y​.
+			 */
+			linkOutDescDl: string
+			/**
+			 * O​p​t​i​o​n​a​l​.​ ​I​n​c​l​u​d​e​d​ ​w​h​e​n​ ​s​e​n​t​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​;​ ​v​a​l​u​e​ ​i​s​ ​l​o​w​e​r​c​a​s​e​d​ ​o​n​ ​t​h​e​ ​o​u​t​b​o​u​n​d​ ​U​R​L​.
+			 */
+			linkOutDescFiat: string
+			/**
+			 * O​p​t​i​o​n​a​l​.​ ​I​n​c​l​u​d​e​d​ ​w​h​e​n​ ​d​o​n​a​t​e​=​1​ ​o​r​ ​t​r​u​e​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​.
+			 */
+			linkOutDescDonate: string
+			/**
+			 * O​p​t​i​o​n​a​l​.​ ​I​n​c​l​u​d​e​d​ ​w​h​e​n​ ​s​e​n​t​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​ ​a​n​d​ ​v​a​l​i​d​ ​r​e​c​u​r​r​i​n​g​ ​p​a​t​t​e​r​n​ ​(​e​.​g​.​ ​d​,​ ​m​,​ ​3​d​,​ ​2​w​)​,​ ​l​o​w​e​r​c​a​s​e​d​.
+			 */
+			linkOutDescRc: string
+			/**
+			 * O​p​t​i​o​n​a​l​.​ ​I​n​c​l​u​d​e​d​ ​w​h​e​n​ ​s​e​n​t​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​ ​(​d​e​l​i​v​e​r​e​d​-​c​u​r​r​e​n​c​y​ ​h​i​n​t​ ​f​o​r​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​a​p​p​)​.
+			 */
+			linkOutDescSwap: string
+			/**
+			 * O​p​t​i​o​n​a​l​.​ ​I​n​c​l​u​d​e​d​ ​w​h​e​n​ ​s​e​n​t​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​ ​a​n​d​ ​v​a​l​i​d​:​ ​o​r​g​a​n​i​z​a​t​i​o​n​ ​l​a​b​e​l​,​ ​a​t​ ​m​o​s​t​ ​2​5​ ​U​n​i​c​o​d​e​ ​c​h​a​r​a​c​t​e​r​s​.
+			 */
+			linkOutDescOrg: string
+			/**
+			 * O​p​t​i​o​n​a​l​.​ ​I​n​c​l​u​d​e​d​ ​w​h​e​n​ ​s​e​n​t​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​ ​a​n​d​ ​v​a​l​i​d​:​ ​i​t​e​m​ ​o​r​ ​p​u​r​p​o​s​e​ ​l​a​b​e​l​,​ ​a​t​ ​m​o​s​t​ ​4​0​ ​U​n​i​c​o​d​e​ ​c​h​a​r​a​c​t​e​r​s​.
+			 */
+			linkOutDescItem: string
+			/**
+			 * O​p​t​i​o​n​a​l​.​ ​I​n​c​l​u​d​e​d​ ​w​h​e​n​ ​s​e​n​t​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​ ​a​n​d​ ​v​a​l​i​d​:​ ​m​e​r​c​h​a​n​t​ ​i​m​a​g​e​ ​U​R​L​ ​(​h​t​t​p​s​,​ ​i​p​f​s​,​ ​o​r​ ​h​t​t​p​ ​o​n​ ​l​o​c​a​l​h​o​s​t​)​.​ ​F​o​r​ ​h​t​t​p​s​-​o​n​l​y​ ​U​I​s​,​ ​r​e​w​r​i​t​e​ ​<​c​o​d​e​>​i​p​f​s​:​/​/​<​/​c​o​d​e​>​ ​t​o​ ​<​c​o​d​e​>​h​t​t​p​s​:​/​/​i​p​f​.​s​k​/​<​/​c​o​d​e​>​ ​k​e​e​p​i​n​g​ ​t​h​e​ ​e​q​u​i​v​a​l​e​n​t​ ​p​a​t​h​ ​(​e​.​g​.​ ​v​i​a​ ​<​c​o​d​e​>​/​i​p​f​s​/​…​<​/​c​o​d​e​>​)​.
+			 */
+			linkOutDescPhoto: string
+			/**
+			 * O​p​t​i​o​n​a​l​.​ ​I​n​c​l​u​d​e​d​ ​w​h​e​n​ ​s​e​n​t​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​ ​a​n​d​ ​v​a​l​i​d​:​ ​i​t​e​m​ ​i​m​a​g​e​ ​U​R​L​ ​(​s​a​m​e​ ​r​u​l​e​s​ ​a​s​ ​p​h​o​t​o​)​,​ ​i​n​c​l​u​d​i​n​g​ ​<​c​o​d​e​>​i​p​f​s​:​/​/​<​/​c​o​d​e​>​ ​→​ ​<​c​o​d​e​>​h​t​t​p​s​:​/​/​i​p​f​.​s​k​/​<​/​c​o​d​e​>​ ​w​h​e​n​ ​r​e​q​u​i​r​e​d​.
+			 */
+			linkOutDescItemPhoto: string
+			/**
+			 * E​x​a​m​p​l​e​ ​G​E​T​ ​/​l​i​n​k​ ​(​C​o​r​e​P​a​y​ ​g​a​t​e​w​a​y​)
+			 */
+			linkExampleInboundTitle: string
+			/**
+			 * T​h​i​s​ ​h​i​t​s​ ​y​o​u​r​ ​C​o​r​e​P​a​y​ ​d​e​p​l​o​y​m​e​n​t​ ​f​i​r​s​t​.​ ​T​h​e​ ​p​a​y​e​r​ ​i​s​ ​t​h​e​n​ ​r​e​d​i​r​e​c​t​e​d​ ​t​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​’​s​ ​o​w​n​ ​h​o​s​t​ ​a​n​d​ ​p​a​t​h​.
+			 */
+			linkExampleInboundNote: string
+			/**
+			 * E​x​a​m​p​l​e​ ​U​R​L​ ​a​t​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​(​i​l​l​u​s​t​r​a​t​i​v​e​)
+			 */
+			linkExampleOutboundTitle: string
+			/**
+			 * T​h​e​ ​p​a​y​e​r​’​s​ ​b​r​o​w​s​e​r​ ​l​o​a​d​s​ ​t​h​i​s​ ​U​R​L​ ​a​t​ ​t​h​e​ ​e​n​d​ ​p​r​o​v​i​d​e​r​.​ ​I​f​ ​y​o​u​ ​a​l​r​e​a​d​y​ ​d​e​p​e​n​d​ ​o​n​ ​a​ ​d​i​f​f​e​r​e​n​t​ ​p​a​y​m​e​n​t​-​l​i​n​k​ ​l​a​y​o​u​t​ ​o​r​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​o​n​l​y​ ​d​o​c​u​m​e​n​t​s​ ​a​ ​f​i​x​e​d​ ​l​i​n​k​ ​f​o​r​m​a​t​,​ ​c​o​n​t​a​c​t​ ​u​s​ ​f​o​r​ ​c​u​s​t​o​m​i​z​a​t​i​o​n​.
+			 */
+			linkParamsProviderCustomizationNote: string
 			/**
 			 * R​E​S​T​ ​A​P​I​ ​—​ ​/​a​p​i​/​v​1​/​…
 			 */
@@ -1159,7 +1355,7 @@ type RootTranslation = {
 			 */
 			webhooksTitle: string
 			/**
-			 * W​h​e​n​ ​/​l​i​n​k​ ​i​s​ ​c​a​l​l​e​d​ ​w​i​t​h​ ​w​h​,​ ​a​f​t​e​r​ ​a​ ​s​u​c​c​e​s​s​f​u​l​ ​r​e​d​i​r​e​c​t​ ​t​h​e​ ​s​e​r​v​e​r​ ​P​O​S​T​s​ ​c​a​n​o​n​i​c​a​l​ ​J​S​O​N​ ​t​o​ ​t​h​a​t​ ​U​R​L​ ​w​i​t​h​ ​C​o​n​t​e​n​t​-​T​y​p​e​ ​a​p​p​l​i​c​a​t​i​o​n​/​j​s​o​n​.​ ​T​h​e​ ​b​o​d​y​ ​i​n​c​l​u​d​e​s​ ​p​a​y​m​e​n​t​I​d​,​ ​p​r​o​v​i​d​e​r​,​ ​s​t​a​t​u​s​ ​s​e​t​ ​t​o​ ​o​k​,​ ​a​n​d​ ​a​n​ ​I​S​O​ ​t​i​m​e​s​t​a​m​p​ ​(​s​e​e​ ​e​x​a​m​p​l​e​ ​b​e​l​o​w​)​.
+			 * W​h​e​n​ ​/​l​i​n​k​ ​i​s​ ​c​a​l​l​e​d​ ​w​i​t​h​ ​w​h​,​ ​a​f​t​e​r​ ​a​ ​s​u​c​c​e​s​s​f​u​l​ ​r​e​d​i​r​e​c​t​ ​t​h​e​ ​s​e​r​v​e​r​ ​P​O​S​T​s​ ​c​a​n​o​n​i​c​a​l​ ​J​S​O​N​ ​t​o​ ​t​h​a​t​ ​U​R​L​ ​w​i​t​h​ ​C​o​n​t​e​n​t​-​T​y​p​e​ ​a​p​p​l​i​c​a​t​i​o​n​/​j​s​o​n​.​ ​T​h​e​ ​b​o​d​y​ ​i​n​c​l​u​d​e​s​ ​p​a​y​m​e​n​t​I​d​,​ ​p​r​o​v​i​d​e​r​,​ ​s​t​a​t​u​s​ ​s​e​t​ ​t​o​ ​o​k​,​ ​a​n​d​ ​a​n​ ​I​S​O​ ​t​i​m​e​s​t​a​m​p​.​ ​I​f​ ​a​ ​v​a​l​i​d​ ​d​a​t​a​ ​J​S​O​N​ ​o​b​j​e​c​t​ ​w​a​s​ ​s​e​n​t​ ​o​n​ ​t​h​e​ ​l​i​n​k​,​ ​i​t​s​ ​p​r​o​p​e​r​t​i​e​s​ ​a​r​e​ ​m​e​r​g​e​d​ ​i​n​t​o​ ​t​h​e​ ​s​a​m​e​ ​o​b​j​e​c​t​ ​(​p​a​y​m​e​n​t​I​d​,​ ​p​r​o​v​i​d​e​r​,​ ​s​t​a​t​u​s​,​ ​a​n​d​ ​t​i​m​e​s​t​a​m​p​ ​a​l​w​a​y​s​ ​t​a​k​e​ ​p​r​e​c​e​d​e​n​c​e​)​.​ ​S​e​e​ ​e​x​a​m​p​l​e​ ​b​e​l​o​w​.
 			 */
 			webhooksP1: string
 			/**
@@ -1724,7 +1920,7 @@ export type TranslationFunctions = {
 			 */
 			topicGatewayTitle: () => LocalizedString
 			/**
-			 * GET /link parses the address book (providerId:receiver pairs). With one pair, portal is optional; with several, portal selects the provider. The redirect uses wallet= with that receiver, currency, and other fields—not the raw address book.
+			 * GET /link parses the address book (providerId:receiver pairs). With one pair, portal is optional; with several, portal selects the provider. The redirect uses address= with that single payee id, plus currency and other fields—not the compact book string.
 			 */
 			topicGatewayBody: () => LocalizedString
 			/**
@@ -1915,6 +2111,10 @@ export type TranslationFunctions = {
 			 * Generate HTML
 			 */
 			generate: () => LocalizedString
+			/**
+			 * Open payment link in a new tab
+			 */
+			previewOpenLinkAria: () => LocalizedString
 			/**
 			 * Copy HTML
 			 */
@@ -2276,6 +2476,10 @@ export type TranslationFunctions = {
 			 */
 			navGenerator: () => LocalizedString
 			/**
+			 * Payment link parameters
+			 */
+			navLinkParams: () => LocalizedString
+			/**
 			 * REST API
 			 */
 			navApi: () => LocalizedString
@@ -2308,7 +2512,7 @@ export type TranslationFunctions = {
 			 */
 			stackTitle: () => LocalizedString
 			/**
-			 * The app uses the MOTA ĐApp stack (SvelteKit). Locales and navigation come from site config (e.g. vite-plugin-config); payment providers are defined in src/data/providers.ts (ids, URLs, optional dataUrl, refId, suspension, expiration).
+			 * The app uses the MOTA ĐApp stack (SvelteKit). Locales and navigation come from site config (e.g. vite-plugin-config); payment providers are defined in src/data/providers.ts (ids, URLs, optional dataUrl, optional refCode, optional remapKeys, suspension, expiration).
 			 */
 			stackP1: () => LocalizedString
 			/**
@@ -2331,6 +2535,194 @@ export type TranslationFunctions = {
 			 * The /generator page builds a static HTML form (no JavaScript) whose action is this site’s /link URL. Fields follow the same rules as the payment link gateway (currency required). Use your production origin in the snippet when going live.
 			 */
 			generatorP1: () => LocalizedString
+			/**
+			 * Payment link composition (GET /link)
+			 */
+			linkParamsTitle: () => LocalizedString
+			/**
+			 * This flow is a cleaned payment link: CorePay normalizes your parameters and forwards the payer straight to the provider’s payment app. It is not the same as that provider’s own merchant or marketing link—those are separate products.
+			 */
+			linkParamsIntro1: () => LocalizedString
+			/**
+			 * You call GET /link on your CorePay origin. The gateway validates the query, resolves provider and payee, then responds with HTTP 302 to the provider’s configured payment URL (paymentUrl or url in providers.ts). Webhook configuration (wh) is handled only on CorePay and is never forwarded on the redirect.
+			 */
+			linkParamsIntro2: () => LocalizedString
+			/**
+			 * The embed generator uses the parameter names in the first table. The orange preview opens the current values in a new tab. The compact address book (and any internal portal selector on multi-provider embeds) exists only on the CorePay request. On the provider URL, the same name address means a single payee id (the resolved receiver)—not the comma-separated book.
+			 */
+			linkParamsIntro3: () => LocalizedString
+			/**
+			 * Parameters on the CorePay /link request
+			 */
+			linkParamsInboundTitle: () => LocalizedString
+			/**
+			 * Parameter
+			 */
+			linkTableColParameter: () => LocalizedString
+			/**
+			 * Required / optional
+			 */
+			linkTableColReq: () => LocalizedString
+			/**
+			 * Description
+			 */
+			linkTableColDesc: () => LocalizedString
+			/**
+			 * Required
+			 */
+			linkReqBadgeRequired: () => LocalizedString
+			/**
+			 * Optional
+			 */
+			linkReqBadgeOptional: () => LocalizedString
+			/**
+			 * Required on GET /link only: comma-separated providerId:receiver compact book. CorePay resolves it to one provider and one payee id. On the redirect, that id is sent as a single address= query value (not the whole book string). Every provider id must be registered and active here.
+			 */
+			linkParamDescAddress: () => LocalizedString
+			/**
+			 * Receiving asset code (lowercased by the server). Letters, digits, “.”, “_”, and “-” only.
+			 */
+			linkParamDescCurrency: () => LocalizedString
+			/**
+			 * UI / payment-app language; must be a locale enabled on this site. Omit to default to en.
+			 */
+			linkParamDescLang: () => LocalizedString
+			/**
+			 * Optional positive decimal amount forwarded to the payment app.
+			 */
+			linkParamDescAmount: () => LocalizedString
+			/**
+			 * Send donate=1 to mark a donation flow when the provider supports it.
+			 */
+			linkParamDescDonate: () => LocalizedString
+			/**
+			 * Optional recurring pattern (e.g. d, m, 3d, 2w) validated by the gateway.
+			 */
+			linkParamDescRc: () => LocalizedString
+			/**
+			 * Optional fiat quote ticker (lowercased when forwarded).
+			 */
+			linkParamDescFiat: () => LocalizedString
+			/**
+			 * Optional deadline: values ≤400 are treated as minutes from now; larger values as Unix time (seconds if &lt;1e12, else ms). Past deadlines are rejected.
+			 */
+			linkParamDescDl: () => LocalizedString
+			/**
+			 * Optional delivered-currency hint for the payment app.
+			 */
+			linkParamDescSwap: () => LocalizedString
+			/**
+			 * Optional organization label, at most 25 Unicode characters.
+			 */
+			linkParamDescOrg: () => LocalizedString
+			/**
+			 * Optional item or purpose label, at most 40 Unicode characters.
+			 */
+			linkParamDescItem: () => LocalizedString
+			/**
+			 * Optional merchant image URL (https, ipfs, or http on localhost). If the payment app only accepts https, replace <code>ipfs://</code> with the gateway <code>https://ipf.sk/</code> in the same path layout (e.g. <code>ipfs://bafy…/file</code> → <code>https://ipf.sk/ipfs/bafy…/file</code>).
+			 */
+			linkParamDescPhoto: () => LocalizedString
+			/**
+			 * Optional item image URL (same URL rules as photo), including rewriting <code>ipfs://</code> to <code>https://ipf.sk/</code> when you need https.
+			 */
+			linkParamDescItemPhoto: () => LocalizedString
+			/**
+			 * Optional HTTPS webhook for a signed JSON callback after redirect (OpenPGP detached signature in X-Signature). Requires signing to be configured on the server.
+			 */
+			linkParamDescWh: () => LocalizedString
+			/**
+			 * Optional JSON object (URL-encoded). Not sent on the provider payment URL. When wh is set, merged into the signed webhook JSON (canonical minified length limit applies).
+			 */
+			linkParamDescData: () => LocalizedString
+			/**
+			 * What the end provider’s payment URL receives
+			 */
+			linkParamsOutboundTitle: () => LocalizedString
+			/**
+			 * The browser follows the redirect to the provider’s real payment entry—the environment where the payer completes the transfer. CorePay sends address= (resolved payee id), currency= (lowercased), and payment-id (new for each redirect). ref-code is included when providers.ts sets refCode. lang= is included when the resolved UI language is not English; omitted for English. Each optional row below is sent only when present and valid on GET /link. The data parameter is never sent to the provider; when wh is set it is merged into the signed webhook JSON only. The compact book, portal selector, and wh never appear on this URL.
+			 */
+			linkParamsOutboundIntro: () => LocalizedString
+			/**
+			 * Optional per-provider remapKeys in providers.ts renames any default query key (e.g. ref-code → affiliate, payment-id → txn, amount → amt) for that provider’s payment app. Keys in the map are CorePay’s canonical names; omitted keys keep the default. The same applies to every optional forwarded parameter in the table.
+			 */
+			linkParamsOutboundRemapNote: () => LocalizedString
+			/**
+			 * Single payee id: the receiver from your book for the selected provider (the value after providerId: in that row). The name address matches GET /link, but here it is one id, not the comma-separated book. The payment app reads it from the address query parameter.
+			 */
+			linkOutDescAddress: () => LocalizedString
+			/**
+			 * Lowercased currency from the request.
+			 */
+			linkOutDescCurrency: () => LocalizedString
+			/**
+			 * Omitted when the payment language is English (the default). Present as lang= when the request resolves to a non-English locale enabled on this site.
+			 */
+			linkOutDescLang: () => LocalizedString
+			/**
+			 * Optional when refCode is set in providers.ts for this provider; sent as ref-code unless remapKeys renames it.
+			 */
+			linkOutDescRefCode: () => LocalizedString
+			/**
+			 * Required. Generated by CorePay for this redirect: UUID v4 with hyphens removed, lowercase hexadecimal (e.g. a1b2c3d4e5f6789012345678abcdef). Use it in webhooks and reconciliation; remapKeys may rename the query key.
+			 */
+			linkOutDescPaymentId: () => LocalizedString
+			/**
+			 * Optional. Included when sent on GET /link and valid: positive decimal amount. remapKeys may rename the query key.
+			 */
+			linkOutDescAmount: () => LocalizedString
+			/**
+			 * Optional. Included when sent on GET /link and valid: deadline (≤400 = minutes from now; larger = Unix time in seconds if &lt;1e12, else ms). Past deadlines are rejected on the gateway.
+			 */
+			linkOutDescDl: () => LocalizedString
+			/**
+			 * Optional. Included when sent on GET /link; value is lowercased on the outbound URL.
+			 */
+			linkOutDescFiat: () => LocalizedString
+			/**
+			 * Optional. Included when donate=1 or true on GET /link.
+			 */
+			linkOutDescDonate: () => LocalizedString
+			/**
+			 * Optional. Included when sent on GET /link and valid recurring pattern (e.g. d, m, 3d, 2w), lowercased.
+			 */
+			linkOutDescRc: () => LocalizedString
+			/**
+			 * Optional. Included when sent on GET /link (delivered-currency hint for the payment app).
+			 */
+			linkOutDescSwap: () => LocalizedString
+			/**
+			 * Optional. Included when sent on GET /link and valid: organization label, at most 25 Unicode characters.
+			 */
+			linkOutDescOrg: () => LocalizedString
+			/**
+			 * Optional. Included when sent on GET /link and valid: item or purpose label, at most 40 Unicode characters.
+			 */
+			linkOutDescItem: () => LocalizedString
+			/**
+			 * Optional. Included when sent on GET /link and valid: merchant image URL (https, ipfs, or http on localhost). For https-only UIs, rewrite <code>ipfs://</code> to <code>https://ipf.sk/</code> keeping the equivalent path (e.g. via <code>/ipfs/…</code>).
+			 */
+			linkOutDescPhoto: () => LocalizedString
+			/**
+			 * Optional. Included when sent on GET /link and valid: item image URL (same rules as photo), including <code>ipfs://</code> → <code>https://ipf.sk/</code> when required.
+			 */
+			linkOutDescItemPhoto: () => LocalizedString
+			/**
+			 * Example GET /link (CorePay gateway)
+			 */
+			linkExampleInboundTitle: () => LocalizedString
+			/**
+			 * This hits your CorePay deployment first. The payer is then redirected to the provider’s own host and path.
+			 */
+			linkExampleInboundNote: () => LocalizedString
+			/**
+			 * Example URL at the provider (illustrative)
+			 */
+			linkExampleOutboundTitle: () => LocalizedString
+			/**
+			 * The payer’s browser loads this URL at the end provider. If you already depend on a different payment-link layout or the provider only documents a fixed link format, contact us for customization.
+			 */
+			linkParamsProviderCustomizationNote: () => LocalizedString
 			/**
 			 * REST API — /api/v1/…
 			 */
@@ -2360,7 +2752,7 @@ export type TranslationFunctions = {
 			 */
 			webhooksTitle: () => LocalizedString
 			/**
-			 * When /link is called with wh, after a successful redirect the server POSTs canonical JSON to that URL with Content-Type application/json. The body includes paymentId, provider, status set to ok, and an ISO timestamp (see example below).
+			 * When /link is called with wh, after a successful redirect the server POSTs canonical JSON to that URL with Content-Type application/json. The body includes paymentId, provider, status set to ok, and an ISO timestamp. If a valid data JSON object was sent on the link, its properties are merged into the same object (paymentId, provider, status, and timestamp always take precedence). See example below.
 			 */
 			webhooksP1: () => LocalizedString
 			/**

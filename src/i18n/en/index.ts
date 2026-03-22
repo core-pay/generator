@@ -157,7 +157,7 @@ const en: Translation = {
 			topicsTitle: "What you can do here",
 			topicGatewayTitle: "Payment link gateway",
 			topicGatewayBody:
-				"GET /link parses the address book (providerId:receiver pairs). With one pair, portal is optional; with several, portal selects the provider. The redirect uses wallet= with that receiver, currency, and other fields—not the raw address book.",
+				"GET /link parses the address book (providerId:receiver pairs). With one pair, portal is optional; with several, portal selects the provider. The redirect uses address= with that single payee id, plus currency and other fields—not the compact book string.",
 			topicGeneratorTitle: "Payment embed generator",
 			topicGeneratorBody:
 				"Produce a plain HTML+CSS form (no JavaScript) that submits to this site’s /link—same fields as the gateway. Multiple address rows add a provider selector; a single row does not.",
@@ -225,6 +225,7 @@ const en: Translation = {
 			sectionPreview: "Preview",
 			sectionSnippet: "Embed code",
 			generate: "Generate HTML",
+			previewOpenLinkAria: "Open payment link in a new tab",
 			copy: "Copy HTML",
 			copied: "Copied",
 			copyFailed: "Could not copy to the clipboard.",
@@ -322,6 +323,7 @@ const en: Translation = {
 			navOverview: "Overview",
 			navStack: "Stack",
 			navGenerator: "Embed generator",
+			navLinkParams: "Payment link parameters",
 			navApi: "REST API",
 			navWebhooks: "Webhooks & signatures",
 			navDataApi: "Provider data relay",
@@ -333,7 +335,7 @@ const en: Translation = {
 				"Integrators typically build links or forms that hit GET /link, use GET /api/v1/providers for UI lists, and verify webhook bodies using the published OpenPGP public keys.",
 			stackTitle: "Stack and configuration",
 			stackP1:
-				"The app uses the MOTA ĐApp stack (SvelteKit). Locales and navigation come from site config (e.g. vite-plugin-config); payment providers are defined in src/data/providers.ts (ids, URLs, optional dataUrl, refId, suspension, expiration).",
+				"The app uses the MOTA ĐApp stack (SvelteKit). Locales and navigation come from site config (e.g. vite-plugin-config); payment providers are defined in src/data/providers.ts (ids, URLs, optional dataUrl, optional refCode, optional remapKeys, suspension, expiration).",
 			stackP2:
 				"The payment link handler lives under src/lib/server/link; webhook signing and delivery are shared between /link and POST /api/v1/data.",
 			tableColRequirement: "Requirement",
@@ -341,6 +343,89 @@ const en: Translation = {
 			generatorTitle: "Payment embed generator",
 			generatorP1:
 				"The /generator page builds a static HTML form (no JavaScript) whose action is this site’s /link URL. Fields follow the same rules as the payment link gateway (currency required). Use your production origin in the snippet when going live.",
+			linkParamsTitle: "Payment link composition (GET /link)",
+			linkParamsIntro1:
+				"This flow is a cleaned payment link: CorePay normalizes your parameters and forwards the payer straight to the provider’s payment app. It is not the same as that provider’s own merchant or marketing link—those are separate products.",
+			linkParamsIntro2:
+				"You call GET /link on your CorePay origin. The gateway validates the query, resolves provider and payee, then responds with HTTP 302 to the provider’s configured payment URL (paymentUrl or url in providers.ts). Webhook configuration (wh) is handled only on CorePay and is never forwarded on the redirect.",
+			linkParamsIntro3:
+				"The embed generator uses the parameter names in the first table. The orange preview opens the current values in a new tab. The compact address book (and any internal portal selector on multi-provider embeds) exists only on the CorePay request. On the provider URL, the same name address means a single payee id (the resolved receiver)—not the comma-separated book.",
+			linkParamsInboundTitle: "Parameters on the CorePay /link request",
+			linkTableColParameter: "Parameter",
+			linkTableColReq: "Required / optional",
+			linkTableColDesc: "Description",
+			linkReqBadgeRequired: "Required",
+			linkReqBadgeOptional: "Optional",
+			linkParamDescAddress:
+				"Required on GET /link only: comma-separated providerId:receiver compact book. CorePay resolves it to one provider and one payee id. On the redirect, that id is sent as a single address= query value (not the whole book string). Every provider id must be registered and active here.",
+			linkParamDescCurrency:
+				"Receiving asset code (lowercased by the server). Letters, digits, “.”, “_”, and “-” only.",
+			linkParamDescLang:
+				"UI / payment-app language; must be a locale enabled on this site. Omit to default to en.",
+			linkParamDescAmount:
+				"Optional positive decimal amount forwarded to the payment app.",
+			linkParamDescDonate:
+				"Send donate=1 to mark a donation flow when the provider supports it.",
+			linkParamDescRc:
+				"Optional recurring pattern (e.g. d, m, 3d, 2w) validated by the gateway.",
+			linkParamDescFiat:
+				"Optional fiat quote ticker (lowercased when forwarded).",
+			linkParamDescDl:
+				"Optional deadline: values ≤400 are treated as minutes from now; larger values as Unix time (seconds if &lt;1e12, else ms). Past deadlines are rejected.",
+			linkParamDescSwap:
+				"Optional delivered-currency hint for the payment app.",
+			linkParamDescOrg:
+				"Optional organization label, at most 25 Unicode characters.",
+			linkParamDescItem:
+				"Optional item or purpose label, at most 40 Unicode characters.",
+			linkParamDescPhoto:
+				"Optional merchant image URL (https, ipfs, or http on localhost). If the payment app only accepts https, replace <code>ipfs://</code> with the gateway <code>https://ipf.sk/</code> in the same path layout (e.g. <code>ipfs://bafy…/file</code> → <code>https://ipf.sk/ipfs/bafy…/file</code>).",
+			linkParamDescItemPhoto:
+				"Optional item image URL (same URL rules as photo), including rewriting <code>ipfs://</code> to <code>https://ipf.sk/</code> when you need https.",
+			linkParamDescWh:
+				"Optional HTTPS webhook for a signed JSON callback after redirect (OpenPGP detached signature in X-Signature). Requires signing to be configured on the server.",
+			linkParamDescData:
+				"Optional JSON object (URL-encoded). Not sent on the provider payment URL. When wh is set, merged into the signed webhook JSON (canonical minified length limit applies).",
+			linkParamsOutboundTitle: "What the end provider’s payment URL receives",
+			linkParamsOutboundIntro:
+				"The browser follows the redirect to the provider’s real payment entry—the environment where the payer completes the transfer. CorePay sends address= (resolved payee id), currency= (lowercased), and payment-id (new for each redirect). ref-code is included when providers.ts sets refCode. lang= is included when the resolved UI language is not English; omitted for English. Each optional row below is sent only when present and valid on GET /link. The data parameter is never sent to the provider; when wh is set it is merged into the signed webhook JSON only. The compact book, portal selector, and wh never appear on this URL.",
+			linkParamsOutboundRemapNote:
+				"Optional per-provider remapKeys in providers.ts renames any default query key (e.g. ref-code → affiliate, payment-id → txn, amount → amt) for that provider’s payment app. Keys in the map are CorePay’s canonical names; omitted keys keep the default. The same applies to every optional forwarded parameter in the table.",
+			linkOutDescAddress:
+				"Single payee id: the receiver from your book for the selected provider (the value after providerId: in that row). The name address matches GET /link, but here it is one id, not the comma-separated book. The payment app reads it from the address query parameter.",
+			linkOutDescCurrency: "Lowercased currency from the request.",
+			linkOutDescLang:
+				"Omitted when the payment language is English (the default). Present as lang= when the request resolves to a non-English locale enabled on this site.",
+			linkOutDescRefCode:
+				"Optional when refCode is set in providers.ts for this provider; sent as ref-code unless remapKeys renames it.",
+			linkOutDescPaymentId:
+				"Required. Generated by CorePay for this redirect: UUID v4 with hyphens removed, lowercase hexadecimal (e.g. a1b2c3d4e5f6789012345678abcdef). Use it in webhooks and reconciliation; remapKeys may rename the query key.",
+			linkOutDescAmount:
+				"Optional. Included when sent on GET /link and valid: positive decimal amount. remapKeys may rename the query key.",
+			linkOutDescDl:
+				"Optional. Included when sent on GET /link and valid: deadline (≤400 = minutes from now; larger = Unix time in seconds if &lt;1e12, else ms). Past deadlines are rejected on the gateway.",
+			linkOutDescFiat:
+				"Optional. Included when sent on GET /link; value is lowercased on the outbound URL.",
+			linkOutDescDonate:
+				"Optional. Included when donate=1 or true on GET /link.",
+			linkOutDescRc:
+				"Optional. Included when sent on GET /link and valid recurring pattern (e.g. d, m, 3d, 2w), lowercased.",
+			linkOutDescSwap:
+				"Optional. Included when sent on GET /link (delivered-currency hint for the payment app).",
+			linkOutDescOrg:
+				"Optional. Included when sent on GET /link and valid: organization label, at most 25 Unicode characters.",
+			linkOutDescItem:
+				"Optional. Included when sent on GET /link and valid: item or purpose label, at most 40 Unicode characters.",
+			linkOutDescPhoto:
+				"Optional. Included when sent on GET /link and valid: merchant image URL (https, ipfs, or http on localhost). For https-only UIs, rewrite <code>ipfs://</code> to <code>https://ipf.sk/</code> keeping the equivalent path (e.g. via <code>/ipfs/…</code>).",
+			linkOutDescItemPhoto:
+				"Optional. Included when sent on GET /link and valid: item image URL (same rules as photo), including <code>ipfs://</code> → <code>https://ipf.sk/</code> when required.",
+			linkExampleInboundTitle: "Example GET /link (CorePay gateway)",
+			linkExampleInboundNote:
+				"This hits your CorePay deployment first. The payer is then redirected to the provider’s own host and path.",
+			linkExampleOutboundTitle: "Example URL at the provider (illustrative)",
+			linkParamsProviderCustomizationNote:
+				"The payer’s browser loads this URL at the end provider. If you already depend on a different payment-link layout or the provider only documents a fixed link format, contact us for customization.",
 			apiTitle: "REST API — /api/v1/…",
 			apiP1:
 				"JSON responses. OPTIONS is supported; responses include CORS headers (e.g. Access-Control-Allow-Origin: *) and X-APP-Version. Replace the version segment if your deployment uses another API version folder.",
@@ -354,7 +439,7 @@ const en: Translation = {
 				"GET /api/v1/ping — simple JSON with status, message, and timestamp.",
 			webhooksTitle: "Webhooks and X-Signature",
 			webhooksP1:
-				"When /link is called with wh, after a successful redirect the server POSTs canonical JSON to that URL with Content-Type application/json. The body includes paymentId, provider, status set to ok, and an ISO timestamp (see example below).",
+				"When /link is called with wh, after a successful redirect the server POSTs canonical JSON to that URL with Content-Type application/json. The body includes paymentId, provider, status set to ok, and an ISO timestamp. If a valid data JSON object was sent on the link, its properties are merged into the same object (paymentId, provider, status, and timestamp always take precedence). See example below.",
 			webhooksP2:
 				"The X-Signature header is a base64-encoded OpenPGP detached signature over the exact UTF-8 body bytes (same canonical JSON rules: sorted keys at every level, undefined omitted). Private signing credentials stay on the server; verify payloads with the published public keys.",
 			webhooksP3:

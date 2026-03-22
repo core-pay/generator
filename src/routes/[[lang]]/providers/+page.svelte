@@ -2,6 +2,7 @@
 	import { ArrowUpRight } from 'lucide-svelte';
 	import { page } from '$app/state';
 	import { providers, type Provider } from '$data/providers';
+	import { outboundQueryKey } from '$lib/helpers/outboundQueryKey';
 	import { LL, t, type LLType, pathWithLocale } from '$lib/helpers/i18n';
 	import { providerInactiveReason } from '$lib/helpers/providerStatus';
 	import { getSiteConfig } from '$lib/helpers/siteConfig';
@@ -10,19 +11,18 @@
 	$: locale = (page.data as { locale?: string }).locale ?? defaultLocale;
 	$: supportProviderListingHref = `${pathWithLocale('/support', locale, defaultLocale)}?subject=providerListing`;
 
-	function providerOutboundUrl(urlString: string, refId?: string | null): string {
+	function providerOutboundUrl(p: Pick<Provider, 'url' | 'refCode' | 'remapKeys'>): string {
+		const code = p.refCode?.trim();
 		let u: URL;
 		try {
-			u = new URL(urlString);
+			u = new URL(p.url);
 		} catch {
-			if (!refId?.trim()) return urlString;
-			return urlString + (urlString.includes('?') ? '&' : '?') + refId;
+			if (!code) return p.url;
+			const qk = outboundQueryKey('ref-code', p.remapKeys);
+			return p.url + (p.url.includes('?') ? '&' : '?') + encodeURIComponent(qk) + '=' + encodeURIComponent(code);
 		}
-		if (refId?.trim()) {
-			const extra = new URLSearchParams(refId);
-			for (const [k, v] of extra.entries()) {
-				u.searchParams.append(k, v);
-			}
+		if (code) {
+			u.searchParams.set(outboundQueryKey('ref-code', p.remapKeys), code);
 		}
 		return u.toString();
 	}
@@ -121,7 +121,7 @@
 					</span>
 				{:else}
 					<a
-						href={providerOutboundUrl(p.url, p.refId)}
+						href={providerOutboundUrl(p)}
 						target="_blank"
 						rel="noopener noreferrer"
 						class="mt-5 box-border inline-flex max-w-full items-center gap-2 text-sm font-medium text-emerald-600 no-underline transition-colors hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300"

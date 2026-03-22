@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { LL } from '$lib/helpers/i18n';
-	import { t, pathWithLocale } from '$lib/helpers/i18n';
+	import { t, pathWithLocale, type LLType } from '$lib/helpers/i18n';
 	import { getSiteConfig } from '$lib/helpers/siteConfig';
 
 	const defaultLocale = getSiteConfig()?.language?.defaultLocale ?? 'en';
@@ -14,12 +14,66 @@
 	const linkWebhookExample =
 		'{"paymentId":"…","provider":"…","status":"ok","timestamp":"…"}';
 
+	/** Illustrative URLs (labels are translated; paths are technical). */
+	const linkExampleInbound =
+		'https://corepay.money/link?address=ping%3AMERCHANT123&currency=xcb&lang=en';
+	const linkExampleOutbound =
+		'https://provider-pay.example/path?address=MERCHANT123&currency=xcb&payment-id=a1b2c3d4e5f6789012345678abcdef&ref-code=spjSUXQo';
+
+	type LinkReqKind = 'required' | 'optional';
+
+	const linkInboundRows: { param: string; req: LinkReqKind; descKey: string }[] = [
+		{ param: 'address', req: 'required', descKey: 'content.infoPage.linkParamDescAddress' },
+		{ param: 'currency', req: 'required', descKey: 'content.infoPage.linkParamDescCurrency' },
+		{ param: 'lang', req: 'optional', descKey: 'content.infoPage.linkParamDescLang' },
+		{ param: 'amount', req: 'optional', descKey: 'content.infoPage.linkParamDescAmount' },
+		{ param: 'donate', req: 'optional', descKey: 'content.infoPage.linkParamDescDonate' },
+		{ param: 'rc', req: 'optional', descKey: 'content.infoPage.linkParamDescRc' },
+		{ param: 'fiat', req: 'optional', descKey: 'content.infoPage.linkParamDescFiat' },
+		{ param: 'dl', req: 'optional', descKey: 'content.infoPage.linkParamDescDl' },
+		{ param: 'swap', req: 'optional', descKey: 'content.infoPage.linkParamDescSwap' },
+		{ param: 'org', req: 'optional', descKey: 'content.infoPage.linkParamDescOrg' },
+		{ param: 'item', req: 'optional', descKey: 'content.infoPage.linkParamDescItem' },
+		{ param: 'photo', req: 'optional', descKey: 'content.infoPage.linkParamDescPhoto' },
+		{ param: 'item-photo', req: 'optional', descKey: 'content.infoPage.linkParamDescItemPhoto' },
+		{ param: 'wh', req: 'optional', descKey: 'content.infoPage.linkParamDescWh' },
+		{ param: 'data', req: 'optional', descKey: 'content.infoPage.linkParamDescData' }
+	];
+
+	const linkOutboundRows: { param: string; req: LinkReqKind; descKey: string }[] = [
+		{ param: 'address', req: 'required', descKey: 'content.infoPage.linkOutDescAddress' },
+		{ param: 'currency', req: 'required', descKey: 'content.infoPage.linkOutDescCurrency' },
+		{ param: 'payment-id', req: 'required', descKey: 'content.infoPage.linkOutDescPaymentId' },
+		{ param: 'ref-code', req: 'optional', descKey: 'content.infoPage.linkOutDescRefCode' },
+		{ param: 'lang', req: 'optional', descKey: 'content.infoPage.linkOutDescLang' },
+		{ param: 'amount', req: 'optional', descKey: 'content.infoPage.linkOutDescAmount' },
+		{ param: 'dl', req: 'optional', descKey: 'content.infoPage.linkOutDescDl' },
+		{ param: 'fiat', req: 'optional', descKey: 'content.infoPage.linkOutDescFiat' },
+		{ param: 'donate', req: 'optional', descKey: 'content.infoPage.linkOutDescDonate' },
+		{ param: 'rc', req: 'optional', descKey: 'content.infoPage.linkOutDescRc' },
+		{ param: 'swap', req: 'optional', descKey: 'content.infoPage.linkOutDescSwap' },
+		{ param: 'org', req: 'optional', descKey: 'content.infoPage.linkOutDescOrg' },
+		{ param: 'item', req: 'optional', descKey: 'content.infoPage.linkOutDescItem' },
+		{ param: 'photo', req: 'optional', descKey: 'content.infoPage.linkOutDescPhoto' },
+		{ param: 'item-photo', req: 'optional', descKey: 'content.infoPage.linkOutDescItemPhoto' }
+	];
+
+	function linkReqBadge(kind: LinkReqKind, ll: LLType): string {
+		switch (kind) {
+			case 'required':
+				return t('content.infoPage.linkReqBadgeRequired', ll);
+			case 'optional':
+				return t('content.infoPage.linkReqBadgeOptional', ll);
+		}
+	}
+
 	const tocItems = [
 		{ href: '#overview', labelKey: 'content.infoPage.navOverview' },
 		{ href: '#stack', labelKey: 'content.infoPage.navStack' },
 		{ href: '#provider-requirements', labelKey: 'content.infoPage.navProviderRequirements' },
 		{ href: '#data-api', labelKey: 'content.infoPage.navDataApi' },
 		{ href: '#generator', labelKey: 'content.infoPage.navGenerator' },
+		{ href: '#link-params', labelKey: 'content.infoPage.navLinkParams' },
 		{ href: '#webhooks', labelKey: 'content.infoPage.navWebhooks' },
 		{ href: '#rest-api', labelKey: 'content.infoPage.navApi' }
 	] as const;
@@ -160,6 +214,117 @@
 					>
 						{loc('/generator')}
 					</a>
+				</p>
+			</section>
+
+			<section id="link-params" class="scroll-mt-28">
+				<h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white md:text-2xl">
+					{t('content.infoPage.linkParamsTitle', $LL)}
+				</h2>
+				<div class="mb-8 space-y-4 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
+					<p>{t('content.infoPage.linkParamsIntro1', $LL)}</p>
+					<p>{t('content.infoPage.linkParamsIntro2', $LL)}</p>
+					<p>{t('content.infoPage.linkParamsIntro3', $LL)}</p>
+				</div>
+
+				<h3 class="mb-3 text-lg font-semibold text-gray-900 dark:text-white">
+					{t('content.infoPage.linkParamsInboundTitle', $LL)}
+				</h3>
+				<div class="mb-6 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-600/60">
+					<table class="w-full min-w-[22rem] border-collapse text-left text-sm">
+						<thead>
+							<tr class="border-b border-slate-200 bg-slate-50/95 dark:border-slate-600/60 dark:bg-slate-800/50">
+								<th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">
+									{t('content.infoPage.linkTableColParameter', $LL)}
+								</th>
+								<th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">
+									{t('content.infoPage.linkTableColReq', $LL)}
+								</th>
+								<th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">
+									{t('content.infoPage.linkTableColDesc', $LL)}
+								</th>
+							</tr>
+						</thead>
+						<tbody class="divide-y divide-slate-200 dark:divide-slate-600/50">
+							{#each linkInboundRows as row}
+								<tr class="bg-white/80 dark:bg-slate-900/20">
+									<td class="px-4 py-3 align-top font-mono text-xs text-slate-900 dark:text-slate-100">
+										{row.param}
+									</td>
+									<td class="whitespace-nowrap px-4 py-3 align-top text-slate-700 dark:text-slate-300">
+										{linkReqBadge(row.req, $LL)}
+									</td>
+									<td class="px-4 py-3 text-slate-600 dark:text-slate-400 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.8125rem] dark:[&_code]:bg-slate-800 dark:[&_code]:text-slate-200">
+										<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted i18n copy only -->
+										{@html t(row.descKey, $LL)}
+									</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+
+				<p class="mb-2 text-sm font-medium text-slate-700 dark:text-slate-300">
+					{t('content.infoPage.linkExampleInboundTitle', $LL)}
+				</p>
+				<pre
+					class="mb-2 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-800 dark:border-slate-600/60 dark:bg-slate-900/60 dark:text-slate-200"
+				><code>{linkExampleInbound}</code></pre>
+				<p class="mb-10 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+					{t('content.infoPage.linkExampleInboundNote', $LL)}
+				</p>
+
+				<h3 class="mb-3 text-lg font-semibold text-gray-900 dark:text-white">
+					{t('content.infoPage.linkParamsOutboundTitle', $LL)}
+				</h3>
+				<p class="mb-4 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
+					{t('content.infoPage.linkParamsOutboundIntro', $LL)}
+				</p>
+				<p class="mb-4 text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
+					{t('content.infoPage.linkParamsOutboundRemapNote', $LL)}
+				</p>
+				<div class="mb-6 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-600/60">
+					<table class="w-full min-w-[22rem] border-collapse text-left text-sm">
+						<thead>
+							<tr class="border-b border-slate-200 bg-slate-50/95 dark:border-slate-600/60 dark:bg-slate-800/50">
+								<th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">
+									{t('content.infoPage.linkTableColParameter', $LL)}
+								</th>
+								<th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">
+									{t('content.infoPage.linkTableColReq', $LL)}
+								</th>
+								<th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">
+									{t('content.infoPage.linkTableColDesc', $LL)}
+								</th>
+							</tr>
+						</thead>
+						<tbody class="divide-y divide-slate-200 dark:divide-slate-600/50">
+							{#each linkOutboundRows as row}
+								<tr class="bg-white/80 dark:bg-slate-900/20">
+									<td class="px-4 py-3 align-top font-mono text-xs text-slate-900 dark:text-slate-100">
+										{row.param}
+									</td>
+									<td class="whitespace-nowrap px-4 py-3 align-top text-slate-700 dark:text-slate-300">
+										{linkReqBadge(row.req, $LL)}
+									</td>
+									<td class="px-4 py-3 text-slate-600 dark:text-slate-400 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.8125rem] dark:[&_code]:bg-slate-800 dark:[&_code]:text-slate-200">
+										<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted i18n copy only -->
+										{@html t(row.descKey, $LL)}
+									</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+
+				<p class="mb-2 text-sm font-medium text-slate-700 dark:text-slate-300">
+					{t('content.infoPage.linkExampleOutboundTitle', $LL)}
+				</p>
+				<pre
+					class="mb-2 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-800 dark:border-slate-600/60 dark:bg-slate-900/60 dark:text-slate-200"
+				><code>{linkExampleOutbound}</code></pre>
+				<p class="text-[1.0625rem] leading-relaxed text-gray-600 dark:text-gray-400">
+					{t('content.infoPage.linkParamsProviderCustomizationNote', $LL)}
 				</p>
 			</section>
 

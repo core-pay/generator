@@ -4,6 +4,7 @@ import { parseAddressBookCompact } from '$lib/helpers/linkAddressBookFormat';
 import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
 import { providerInactiveReason } from '$lib/helpers/providerStatus';
 import { LINK_DATA_JSON_MAX_LENGTH } from '$lib/validation/linkEmbedSchema';
+import { outboundQueryKey } from '$lib/helpers/outboundQueryKey';
 import { providers, type Provider } from '$data/providers';
 import { linkGatewayErrorResponse } from './htmlError';
 import { buildWebhookBody, signLinkWebhookBody } from './webhookPayload';
@@ -57,8 +58,8 @@ function resolveLinkLangParam(raw: string | null): string {
 
 /**
  * `address` is `providerId:receiver` entries separated by commas.
- * Single entry: that provider’s wallet is used; `portal` may be omitted (if present, it must match).
- * Multiple entries: `portal` is required to choose which wallet to send.
+ * Single entry: that provider’s receiver is used; `portal` may be omitted (if present, it must match).
+ * Multiple entries: `portal` is required to choose which receiver to use.
  */
 function resolveWalletAndProvider(addrRaw: string, portalParam: string | null): { wallet: string; provider: Provider } {
 	const book = parseAddressBookCompact(addrRaw);
@@ -216,35 +217,36 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 		return linkGatewayErrorResponse('Configuration error', 'Provider payment URL is invalid.');
 	}
 
-	out.searchParams.set('wallet', wallet);
-	out.searchParams.set('currency', currency);
-	out.searchParams.set('lang', langForward);
-	if (amount) out.searchParams.set('amount', amount);
-	if (dlForward) out.searchParams.set('dl', dlForward);
-	if (fiat) out.searchParams.set('fiat', fiat);
-	if (donate) out.searchParams.set('donate', donate);
-	if (rc) out.searchParams.set('rc', rc);
-	if (swap) out.searchParams.set('swap', swap);
-	if (org) out.searchParams.set('org', org);
-	if (item) out.searchParams.set('item', item);
-	if (dataStr) out.searchParams.set('data', dataStr);
-	if (photo) out.searchParams.set('photo', photo);
-	if (itemPhoto) out.searchParams.set('item-photo', itemPhoto);
+	const rk = (canonical: string) => outboundQueryKey(canonical, provider.remapKeys);
 
-	if (provider.refId?.trim()) {
-		const extra = new URLSearchParams(provider.refId.trim());
-		for (const [k, v] of extra.entries()) {
-			out.searchParams.set(k, v);
-		}
+	const paymentId = globalThis.crypto.randomUUID().replace(/-/g, '').toLowerCase();
+	const refTrim = provider.refCode?.trim();
+
+	/** Resolved payee id for this provider (not the compact book from GET /link). */
+	out.searchParams.set(rk('address'), wallet);
+	out.searchParams.set(rk('currency'), currency);
+	out.searchParams.set(rk('payment-id'), paymentId);
+	if (refTrim) {
+		out.searchParams.set(rk('ref-code'), refTrim);
 	}
-
-	const paymentId = globalThis.crypto.randomUUID().replace(/-/g, '');
-	out.searchParams.set('payment-id', paymentId);
+	if (langForward !== 'en') {
+		out.searchParams.set(rk('lang'), langForward);
+	}
+	if (amount) out.searchParams.set(rk('amount'), amount);
+	if (dlForward) out.searchParams.set(rk('dl'), dlForward);
+	if (fiat) out.searchParams.set(rk('fiat'), fiat);
+	if (donate) out.searchParams.set(rk('donate'), donate);
+	if (rc) out.searchParams.set(rk('rc'), rc);
+	if (swap) out.searchParams.set(rk('swap'), swap);
+	if (org) out.searchParams.set(rk('org'), org);
+	if (item) out.searchParams.set(rk('item'), item);
+	if (photo) out.searchParams.set(rk('photo'), photo);
+	if (itemPhoto) out.searchParams.set(rk('item-photo'), itemPhoto);
 
 	const redirectUrl = out.toString();
 
 	if (wh) {
-		const body = buildWebhookBody(paymentId, provider.id);
+		const body = buildWebhookBody(paymentId, provider.id, dataStr);
 		const signature = await signLinkWebhookBody(body);
 		if (!signature) {
 			return linkGatewayErrorResponse(

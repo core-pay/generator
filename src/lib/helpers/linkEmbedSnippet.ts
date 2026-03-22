@@ -43,7 +43,7 @@ export type LinkEmbedSnippetLabels = {
 
 /**
  * Static HTML+CSS embed: **GET** form to `linkAction` (this site’s `/link`). No JavaScript.
- * Visible control: if more than one **`portalOptions`** entry, a `<select name="portal">` in that order (first preselected, required). With a single provider, no portal control (gateway infers the wallet from `address` alone).
+ * Visible control: if more than one **`portalOptions`** entry, a `<select name="portal">` in that order (first preselected, required). With a single provider, no portal control (gateway infers the payee from the compact `address` book alone).
  */
 export function buildLinkEmbedFormHtml(opts: {
 	/** Absolute URL to `GET /link` on the CorePay site (e.g. production origin). */

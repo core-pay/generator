@@ -31,18 +31,18 @@ Site-wide defaults (**theme-color**, **keywords**, **description**, **og:type**)
 
 Handler: [`src/routes/link/+server.ts`](src/routes/link/+server.ts) → [`processLinkGet`](src/lib/server/link/processLink.ts).
 
-`GET /link` validates query parameters, parses **`address`** as a compact book **`providerId:receiver,…`**, picks the wallet for the chosen provider, merges the provider `refId` from [`src/data/providers.ts`](src/data/providers.ts), appends a hyphen-free UUID as `payment-id`, and **302 redirects** to the provider `paymentUrl` (or `url`) with **`wallet=<receiver>`** (and other forwarded params)—not the full address book.
+`GET /link` validates query parameters, parses **`address`** as a compact book **`providerId:receiver,…`**, picks the payee for the chosen provider, appends a required hyphen-free **lowercase** UUID v4 hex string as **`payment-id`** (generated per redirect), optionally appends **`ref-code=<refCode>`** from [`src/data/providers.ts`](src/data/providers.ts) when `refCode` is set, and **302 redirects** to the provider `paymentUrl` (or `url`) with **`address=<receiver>`** (single payee id, not the compact book) plus other validated optional query forwards. **`lang=`** is included only when the resolved UI language is not English. **`data`** is **not** added to the provider URL; when **`wh`** is set, it is merged into the signed webhook JSON. Per-provider **`remapKeys`** can rename default query keys (e.g. `ref-code` → `affiliate`).
 
 ### Flow (step by step)
 
 1. **Read query string** — all parameters come from `event.url.searchParams`.
-2. **Resolve wallet** — parse `address` with `parseAddressBookCompact` ([`linkAddressBookFormat`](src/lib/helpers/linkAddressBookFormat.ts)). If there is **one** `provider:receiver` pair, use that receiver; `portal` is optional but must match that id if sent. If there are **several** pairs, **`portal` is required** and selects which receiver to use.
+2. **Resolve payee** — parse `address` with `parseAddressBookCompact` ([`linkAddressBookFormat`](src/lib/helpers/linkAddressBookFormat.ts)). If there is **one** `provider:receiver` pair, use that receiver; `portal` is optional but must match that id if sent. If there are **several** pairs, **`portal` is required** and selects which receiver to use.
 3. **Registry** — the provider id must exist in [`providers`](src/data/providers.ts); otherwise the request fails.
 4. **Validate** — `currency` (required, lowercased) and optional fields (`amount`, `dl`, `fiat`, …) per `processLinkGet`; invalid input returns an **HTML error** (`linkGatewayErrorResponse`), not a redirect.
 5. **Provider status** — suspended or expired listings return an HTML error (no redirect).
-6. **Outbound URL** — base = `paymentUrl` or `url`. Set **`wallet`**, **`currency`**, resolved **`lang`**, then optional forwards (`amount`, `dl`, …), then merge **`refId`** query pairs, then set **`payment-id`**.
-7. **Webhook (optional)** — if `wh` is set, build and sign the payload; if signing is misconfigured, return HTML error. Otherwise schedule delivery (**`waitUntil`** on Cloudflare when available) and still return the redirect.
-8. **Response** — **302** with `Location` set to the payment app URL. **`portal`**, **`address`**, and **`wh`** never appear on that URL.
+6. **Outbound URL** — base = `paymentUrl` or `url`. Set **`address`** (resolved receiver id), **`currency`**, required **`payment-id`** (UUID v4 without hyphens, lowercase hex), optional **`ref-code`** when `refCode` is set, **`lang`** only when not English, then optional validated forwards (`amount`, `dl`, `fiat`, `donate`, `rc`, `swap`, `org`, `item`, `photo`, `item-photo`). Do **not** put **`data`** on this URL. Apply **`remapKeys`** to every outbound key name when present.
+7. **Webhook (optional)** — if `wh` is set, build and sign the payload (merge valid **`data`** JSON into the webhook body when present; `paymentId`, `provider`, `status`, and `timestamp` always win on key conflicts); if signing is misconfigured, return HTML error. Otherwise schedule delivery (**`waitUntil`** on Cloudflare when available) and still return the redirect.
+8. **Response** — **302** with `Location` set to the payment app URL. The **compact book** `address` query, **`portal`**, **`wh`**, and **`data`** from `GET /link` never appear on that URL; the payee is sent only as **`address=<resolved receiver>`**.
 
 ```mermaid
 flowchart TD
@@ -52,7 +52,7 @@ flowchart TD
   C --> D{Single provider only?}
   D -->|yes| E{portal omitted or matches that id?}
   E -->|no| Z
-  E -->|yes| H[wallet = that receiver]
+  E -->|yes| H[receiver = that payee id]
   D -->|no| F{portal provided?}
   F -->|no| Z
   F -->|yes| G{portal in book with receiver?}
@@ -65,7 +65,7 @@ flowchart TD
   J -->|no| K[Validate currency and optional params]
   K -->|invalid| Z
   K -->|ok| L[Build URL: paymentUrl or url]
-  L --> M[Set wallet, currency, lang, other optionals, refId, payment-id]
+  L --> M[Set address=receiver, currency, lang, other optionals, ref-code?, payment-id]
   M --> N{wh set?}
   N -->|yes| O{GPG signing OK?}
   O -->|no| W[HTML error: webhook config]
@@ -82,14 +82,14 @@ sequenceDiagram
   participant WH as Webhook URL
 
   Browser->>Gateway: GET /link?address=...&currency=... (portal optional when one pair)
-  Note over Gateway: Parse book, resolve wallet, validate, check provider
+  Note over Gateway: Parse book, resolve payee, validate, check provider
   alt validation or provider error
     Gateway-->>Browser: HTML error page
   else success
     opt wh present and signing OK
       Gateway->>Gateway: waitUntil(deliverWebhook)
     end
-    Gateway-->>Browser: 302 Location = PayApp + wallet=... and params
+    Gateway-->>Browser: 302 Location = PayApp + address=... and params
     Browser->>PayApp: GET payment URL
     opt async webhook
       Gateway->>WH: POST JSON + X-Signature retries
@@ -99,14 +99,14 @@ sequenceDiagram
 
 ### Query parameters
 
-(URL-decoded by the server.) **`address`** (required compact book **`providerId:receiver,providerId:receiver,…`** — comma-separated entries, first **`:`** in each entry splits id and receiver). **`portal`** (provider id): **required** when **`address`** lists **more than one** provider; **optional** when there is only one pair (e.g. `ping:wallet`)—if present with a single pair, it must match that provider id. **`currency`** (required, lowercased). Optional **`lang`**, **`amount`**, **`dl`**, **`fiat`**, **`donate`**, **`rc`**, **`swap`**, **`org`** (≤25 chars), **`item`** (≤40 chars), **`wh`**, **`data`**, **`photo`**, **`item-photo`**. Internal-only: **`portal`**, **`address`**, and **`wh`** are not forwarded to the payment app.
+(URL-decoded by the server.) **`address`** (required compact book **`providerId:receiver,providerId:receiver,…`** — comma-separated entries, first **`:`** in each entry splits id and receiver). **`portal`** (provider id): **required** when **`address`** lists **more than one** provider; **optional** when there is only one pair (e.g. `ping:receiverId`)—if present with a single pair, it must match that provider id. **`currency`** (required, lowercased). Optional **`lang`**, **`amount`**, **`dl`**, **`fiat`**, **`donate`**, **`rc`**, **`swap`**, **`org`** (≤25 chars), **`item`** (≤40 chars), **`wh`**, **`data`**, **`photo`**, **`item-photo`**. On the **redirect**, the compact book, **`portal`**, **`wh`**, and **`data`** are not forwarded; validated optional fields (except **`data`**) are forwarded to the payment app; the payee is sent as **`address=<single receiver>`** (same parameter name, different meaning).
 
-The handler **does not** read or forward **`network`** or **`chain`**; extra unknown query keys are ignored. Use **`currency`** (and provider **`refId`** in [`providers.ts`](src/data/providers.ts) if you need fixed query pairs on the payment URL).
+The handler **does not** read or forward **`network`** or **`chain`**; extra unknown query keys are ignored. Use **`currency`**, optional **`refCode`** (emitted as **`ref-code`** unless remapped), and **`remapKeys`** in [`providers.ts`](src/data/providers.ts) when the payment app expects different parameter names.
 
 ### `dl` and webhook
 
 - **`dl`**: if the numeric value is ≤ `400`, it is treated as minutes-from-now and forwarded unchanged; if greater, it is treated as a Unix deadline (seconds if `< 1e12`, else ms) and the link is rejected when that time is in the past.
-- **Webhook** (`wh`): after a successful redirect response, the server POSTs canonical JSON (same rules as coreport `canonicalJson`: sorted keys, `undefined` omitted)
+- **Webhook** (`wh`): after a successful redirect response, the server POSTs canonical JSON (same rules as coreport `canonicalJson`: sorted keys, `undefined` omitted). The body always includes `paymentId`, `provider`, `status` (`ok`), and `timestamp`; if **`data`** was sent on the link and valid, its properties are merged into that object (those four keys always take precedence on conflicts). Example shape:
   `{"paymentId":"…","provider":"…","status":"ok","timestamp":"…"}`
   with **`X-Signature`**: OpenPGP **detached** signature, **base64** — uses **`PRIVATE_WEBHOOK_GPG_PRIVATE_KEY`** and optional **`PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE`** (same env names as coreport). Retries: **10s** and **60s** after failures (3 attempts total). Signing is required whenever `wh` is set.
 
