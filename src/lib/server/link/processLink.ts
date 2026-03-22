@@ -4,10 +4,10 @@ import { parseAddressBookCompact } from '$lib/helpers/linkAddressBookFormat';
 import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
 import { providerInactiveReason } from '$lib/helpers/providerStatus';
 import { LINK_DATA_JSON_MAX_LENGTH } from '$lib/validation/linkEmbedSchema';
+import { outboundQueryKey } from '$lib/helpers/outboundQueryKey';
 import { providers, type Provider } from '$data/providers';
 import { linkGatewayErrorResponse } from './htmlError';
-import { buildWebhookBody, signLinkWebhookBody } from './webhookPayload';
-import { deliverWebhookWithRetries } from './webhookDeliver';
+import { getLinkWebhookD1, insertLinkWebhookPending } from './linkWebhookD1';
 
 function parseDl(dl: string | null): { expired: boolean; forward: string | null; error?: string } {
 	if (dl === null || dl.trim() === '') return { expired: false, forward: null };
@@ -57,8 +57,8 @@ function resolveLinkLangParam(raw: string | null): string {
 
 /**
  * `address` is `providerId:receiver` entries separated by commas.
- * Single entry: that provider’s wallet is used; `portal` may be omitted (if present, it must match).
- * Multiple entries: `portal` is required to choose which wallet to send.
+ * Single entry: that provider’s receiver is used; `portal` may be omitted (if present, it must match).
+ * Multiple entries: `portal` is required to choose which receiver to use.
  */
 function resolveWalletAndProvider(addrRaw: string, portalParam: string | null): { wallet: string; provider: Provider } {
 	const book = parseAddressBookCompact(addrRaw);
@@ -104,6 +104,18 @@ function validateRc(rc: string | null): string | null {
 	return t;
 }
 
+/** `portal` or synonym `provider` (CorePay-only; never forwarded to the payment app). */
+function resolvePortalSelector(sp: URLSearchParams): string | null {
+	const portal = sp.get('portal')?.trim();
+	const provider = sp.get('provider')?.trim();
+	if (portal && provider && portal !== provider) {
+		throw new Error(
+			'portal and provider disagree; use only one selector (same provider id), or omit one.'
+		);
+	}
+	return portal || provider || null;
+}
+
 export async function processLinkGet(event: RequestEvent): Promise<Response> {
 	const sp = event.url.searchParams;
 
@@ -127,7 +139,7 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 	try {
 		const addrRaw = sp.get('address')?.trim();
 		if (!addrRaw) throw new Error('Missing required parameter: address.');
-		const resolved = resolveWalletAndProvider(addrRaw, sp.get('portal'));
+		const resolved = resolveWalletAndProvider(addrRaw, resolvePortalSelector(sp));
 		provider = resolved.provider;
 		wallet = resolved.wallet;
 
@@ -172,8 +184,16 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 			item = itemRaw;
 		}
 
+		photo = parseOptionalUrl('photo', sp.get('photo'), { allowHttpLocalhost: true });
+		itemPhoto = parseOptionalUrl('item-photo', sp.get('item-photo'), { allowHttpLocalhost: true });
+
+		wh = parseOptionalUrl('wh', sp.get('wh'), { allowHttpLocalhost: true });
+
 		const dataRaw = sp.get('data')?.trim();
 		if (dataRaw) {
+			if (!wh) {
+				throw new Error('Additional webhook data (data) requires wh (webhook URL).');
+			}
 			let parsed: unknown;
 			try {
 				parsed = JSON.parse(dataRaw) as unknown;
@@ -190,11 +210,6 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 				);
 			}
 		}
-
-		photo = parseOptionalUrl('photo', sp.get('photo'), { allowHttpLocalhost: true });
-		itemPhoto = parseOptionalUrl('item-photo', sp.get('item-photo'), { allowHttpLocalhost: true });
-
-		wh = parseOptionalUrl('wh', sp.get('wh'), { allowHttpLocalhost: true });
 	} catch (e) {
 		const msg = e instanceof Error ? e.message : 'Invalid request.';
 		return linkGatewayErrorResponse('Invalid link', msg);
@@ -216,49 +231,57 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 		return linkGatewayErrorResponse('Configuration error', 'Provider payment URL is invalid.');
 	}
 
-	out.searchParams.set('wallet', wallet);
-	out.searchParams.set('currency', currency);
-	out.searchParams.set('lang', langForward);
-	if (amount) out.searchParams.set('amount', amount);
-	if (dlForward) out.searchParams.set('dl', dlForward);
-	if (fiat) out.searchParams.set('fiat', fiat);
-	if (donate) out.searchParams.set('donate', donate);
-	if (rc) out.searchParams.set('rc', rc);
-	if (swap) out.searchParams.set('swap', swap);
-	if (org) out.searchParams.set('org', org);
-	if (item) out.searchParams.set('item', item);
-	if (dataStr) out.searchParams.set('data', dataStr);
-	if (photo) out.searchParams.set('photo', photo);
-	if (itemPhoto) out.searchParams.set('item-photo', itemPhoto);
+	const rk = (canonical: string) => outboundQueryKey(canonical, provider.remapKeys);
 
-	if (provider.refId?.trim()) {
-		const extra = new URLSearchParams(provider.refId.trim());
-		for (const [k, v] of extra.entries()) {
-			out.searchParams.set(k, v);
-		}
+	const paymentId = globalThis.crypto.randomUUID().replace(/-/g, '').toLowerCase();
+	const refTrim = provider.refCode?.trim();
+
+	/** Resolved payee id for this provider (not the compact book from GET /link). */
+	out.searchParams.set(rk('address'), wallet);
+	out.searchParams.set(rk('currency'), currency);
+	out.searchParams.set(rk('payment-id'), paymentId);
+	if (refTrim) {
+		out.searchParams.set(rk('ref-code'), refTrim);
 	}
-
-	const paymentId = globalThis.crypto.randomUUID().replace(/-/g, '');
-	out.searchParams.set('payment-id', paymentId);
+	if (langForward !== 'en') {
+		out.searchParams.set(rk('lang'), langForward);
+	}
+	if (amount) out.searchParams.set(rk('amount'), amount);
+	if (dlForward) out.searchParams.set(rk('dl'), dlForward);
+	if (fiat) out.searchParams.set(rk('fiat'), fiat);
+	if (donate) out.searchParams.set(rk('donate'), donate);
+	if (rc) out.searchParams.set(rk('rc'), rc);
+	if (swap) out.searchParams.set(rk('swap'), swap);
+	if (org) out.searchParams.set(rk('org'), org);
+	if (item) out.searchParams.set(rk('item'), item);
+	if (photo) out.searchParams.set(rk('photo'), photo);
+	if (itemPhoto) out.searchParams.set(rk('item-photo'), itemPhoto);
 
 	const redirectUrl = out.toString();
 
 	if (wh) {
-		const body = buildWebhookBody(paymentId, provider.id);
-		const signature = await signLinkWebhookBody(body);
-		if (!signature) {
+		const db = getLinkWebhookD1(event);
+		if (!db) {
 			return linkGatewayErrorResponse(
 				'Configuration error',
-				'Webhook URL was set but signing is not configured. Set PRIVATE_WEBHOOK_GPG_PRIVATE_KEY (OpenPGP armored key, same as coreport).'
+				'Webhook URL was set but D1 is not available. Set env DB_BINDING_NAME to your Workers D1 binding name and bind that database in the dashboard.'
 			);
 		}
-
-		const bg = () => deliverWebhookWithRetries(wh, body, signature, event.fetch);
-		const wu = (
-			event.platform as { context?: { waitUntil: (p: Promise<unknown>) => void } } | undefined
-		)?.context?.waitUntil;
-		if (wu) wu(bg());
-		else void bg();
+		const createdAtIso = new Date().toISOString();
+		try {
+			await insertLinkWebhookPending(db, {
+				id: paymentId,
+				wh,
+				data: dataStr,
+				createdAtIso
+			});
+		} catch (e) {
+			console.error('[link] Failed to persist webhook registration:', e);
+			return linkGatewayErrorResponse(
+				'Configuration error',
+				'Could not store webhook registration. Check D1 migrations and binding.'
+			);
+		}
 	}
 
 	return new Response(null, {

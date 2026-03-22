@@ -177,6 +177,10 @@ export function createLinkEmbedFormSchema(m: LinkEmbedValidationMessages) {
 			]);
 			checkOptionalUrl(val.wh, m.webhookUrlScheme, m.webhookUrlInvalid, ctx, ['wh']);
 
+			if (val.dataJson?.trim() && !val.wh?.trim()) {
+				ctx.addIssue({ code: 'custom', path: ['dataJson'], message: m.dataRequiresWh });
+			}
+
 			const activeIds = new Set(getActiveProviders(providers).map((p) => p.id));
 			const seen = new Set<string>();
 			const compact = serializeAddressBookCompact(val.addressBookRows);

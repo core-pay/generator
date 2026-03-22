@@ -18,8 +18,16 @@ export type Provider = {
 	suspended?: boolean;
 	/** ISO date `YYYY-MM-DD`; inactive after that calendar day (local). Omit or `null` for no expiry */
 	expiration?: string | null;
-	/** Optional referral query fragment (`key=value` or `a=1&b=2`, no leading `?`) merged into the outbound URL */
-	refId?: string;
+	/**
+	 * Optional referral code merged into the payment redirect as query **`ref-code`** when set (value only here).
+	 * Use `remapKeys` if the provider expects a different parameter name.
+	 */
+	refCode?: string;
+	/**
+	 * Optional map from **canonical** outbound names CorePay emits to **provider** query names.
+	 * Example: `{ "ref-code": "affiliate", "payment-id": "txn" }`. Omitted keys keep the default name.
+	 */
+	remapKeys?: Record<string, string>;
 };
 
 export const providers: Provider[] = [
@@ -32,6 +40,6 @@ export const providers: Provider[] = [
 		url: 'https://app.ping.exchange',
 		paymentUrl: 'https://app.ping.exchange',
 		dataUrl: 'https://app.ping.exchange',
-		refId: 'ref-code=spjSUXQo'
+		refCode: 'spjSUXQo'
 	}
 ];

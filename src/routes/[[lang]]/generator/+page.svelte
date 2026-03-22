@@ -5,6 +5,7 @@
 	import type { PageData } from './$types';
 	import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
 	import { copyToClipboard } from '$lib/helpers/keys';
+	import { buildLinkGatewayHref } from '$lib/helpers/linkGatewayQuery';
 	import { buildLinkEmbedFormHtml } from '$lib/helpers/linkEmbedSnippet';
 	import { get } from 'svelte/store';
 	import { getLLForLocale, LL, pathWithLocale, t, type LLType } from '$lib/helpers/i18n';
@@ -82,6 +83,7 @@
 			dataJsonTooLong: t('content.generatorPage.validation.dataJsonTooLong', ll, {
 				max: String(LINK_DATA_JSON_MAX_LENGTH)
 			}),
+			dataRequiresWh: t('content.generatorPage.validation.dataRequiresWh', ll),
 			photoUrlScheme: t('content.generatorPage.validation.photoUrlScheme', ll),
 			photoUrlInvalid: t('content.generatorPage.validation.photoUrlInvalid', ll),
 			itemPhotoUrlScheme: t('content.generatorPage.validation.itemPhotoUrlScheme', ll),
@@ -214,6 +216,26 @@
 			out[key].push(issue.message);
 		}
 		return out;
+	}
+
+	function openPaymentLinkPreview() {
+		if (!browser) return;
+		formError = '';
+		fieldErrors = {};
+		if (!data.activeProviders.length) {
+			formError = t('content.generatorPage.noProviders', $LL);
+			return;
+		}
+		const r = linkEmbedSchema.safeParse(collectPayload());
+		if (!r.success) {
+			fieldErrors = issuesToFieldErrors(r.error.issues);
+			return;
+		}
+		const d = r.data;
+		const lang = resolveEmbedLangCode();
+		const portal = addressRows.length > 1 ? previewPortal : undefined;
+		const href = buildLinkGatewayHref(data.linkBaseUrl, d, { embedLangCode: lang, portal });
+		window.open(href, '_blank', 'noopener,noreferrer');
 	}
 
 	async function generateEmbed() {
@@ -754,8 +776,10 @@
 						<button
 							id="gen-preview-submit"
 							type="button"
-							disabled
-							class="mt-3 flex h-10 w-full cursor-pointer items-center justify-center rounded-full bg-[#ef6100] text-sm font-semibold text-white shadow-md shadow-orange-500/35"
+							disabled={!canGenerateEmbed}
+							class="mt-3 flex h-10 w-full cursor-pointer items-center justify-center rounded-full bg-[#ef6100] text-sm font-semibold text-white shadow-md shadow-orange-500/35 disabled:cursor-not-allowed disabled:opacity-45"
+							onclick={openPaymentLinkPreview}
+							aria-label={t('content.generatorPage.previewOpenLinkAria', $LL)}
 						>
 							{previewButtonLabel}
 						</button>
