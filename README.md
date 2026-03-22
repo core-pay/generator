@@ -25,6 +25,8 @@ Installs use [`.npmrc`](.npmrc) **`legacy-peer-deps=true`** so `npm install` / `
 
 Production builds use **`@sveltejs/adapter-cloudflare`** for Cloudflare Workers/Pages. Add **`wrangler`** as a dev dependency (the adapter imports it at build time) and configure **`wrangler.toml`** / output directory per the [adapter docs](https://svelte.dev/docs/kit/adapter-cloudflare). Server code avoids **`node:buffer`** / **`node:crypto`** where possible for edge-friendly runtimes.
 
+Site-wide defaults (**theme-color**, **keywords**, **description**, **og:type**) live in **`vite.config.ts`** → `themeConfig.metadata`; add **`og:image`** there manually when needed (absolute **`https://…`** URL). Per-route **`<svelte:head>`** meta is merged afterward and overrides the same **name** / **property** for consumers that honor the last matching tag. **Viewport** is only in **`src/app.html`**.
+
 ## Payment link gateway (`/link`)
 
 Handler: [`src/routes/link/+server.ts`](src/routes/link/+server.ts) → [`processLinkGet`](src/lib/server/link/processLink.ts).
