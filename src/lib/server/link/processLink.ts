@@ -128,6 +128,7 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 	let donate: string | null = null;
 	let rc: string | null = null;
 	let swap: string | null = null;
+	let digitizeForward: string | null = null;
 	let org: string | null = null;
 	let item: string | null = null;
 	let dataStr: string | null = null;
@@ -171,6 +172,18 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 
 		const swapRaw = sp.get('swap')?.trim();
 		if (swapRaw) swap = swapRaw;
+
+		const digitizeRaw = sp.get('digitize')?.trim();
+		if (digitizeRaw) {
+			const d = digitizeRaw.toLowerCase();
+			if (d === 'true' || d === '1' || d === 'yes') {
+				digitizeForward = 'true';
+			} else if (d === 'false' || d === '0' || d === 'no') {
+				// Omit from redirect — provider treats absent digitize as false
+			} else {
+				throw new Error('Invalid digitize (use true, 1, yes, false, 0, no, or omit).');
+			}
+		}
 
 		const orgRaw = sp.get('org')?.trim();
 		if (orgRaw) {
@@ -247,6 +260,7 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 		out.searchParams.set(rk('lang'), langForward);
 	}
 	if (amount) out.searchParams.set(rk('amount'), amount);
+	if (digitizeForward) out.searchParams.set(rk('digitize'), digitizeForward);
 	if (dlForward) out.searchParams.set(rk('dl'), dlForward);
 	if (fiat) out.searchParams.set(rk('fiat'), fiat);
 	if (donate) out.searchParams.set(rk('donate'), donate);

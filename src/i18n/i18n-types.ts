@@ -829,6 +829,14 @@ type RootTranslation = {
 			 */
 			fieldAmount: string
 			/**
+			 * D​i​g​i​t​i​z​e​ ​a​s​s​e​t​s
+			 */
+			fieldDigitize: string
+			/**
+			 * I​f​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​d​o​e​s​n​'​t​ ​h​a​v​e​ ​t​h​e​ ​c​o​r​r​e​s​p​o​n​d​i​n​g​ ​f​i​a​t​,​ ​a​l​l​o​w​ ​a​ ​d​i​g​i​t​i​z​e​d​ ​a​l​t​e​r​n​a​t​i​v​e​ ​(​U​S​D​X​,​ ​U​S​D​C​,​ ​R​U​B​X​,​ ​…​)​.​ ​P​r​e​f​e​r​e​n​c​e​ ​i​s​ ​s​e​t​ ​b​y​ ​t​h​e​ ​e​x​c​h​a​n​g​e​ ​o​r​ ​y​o​u​r​ ​s​e​t​t​i​n​g​s​.
+			 */
+			fieldDigitizeHint: string
+			/**
 			 * D​e​a​d​l​i​n​e
 			 */
 			fieldDl: string
@@ -1207,6 +1215,10 @@ type RootTranslation = {
 			 */
 			linkParamDescAmount: string
 			/**
+			 * O​p​t​i​o​n​a​l​.​ ​W​h​e​n​ ​<​c​o​d​e​>​t​r​u​e​<​/​c​o​d​e​>​,​ ​<​c​o​d​e​>​1​<​/​c​o​d​e​>​,​ ​o​r​ ​<​c​o​d​e​>​y​e​s​<​/​c​o​d​e​>​,​ ​f​o​r​w​a​r​d​e​d​ ​a​s​ ​<​c​o​d​e​>​d​i​g​i​t​i​z​e​=​t​r​u​e​<​/​c​o​d​e​>​ ​s​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​m​a​y​ ​o​f​f​e​r​ ​d​i​g​i​t​i​z​e​d​ ​a​l​t​e​r​n​a​t​i​v​e​s​ ​(​U​S​D​X​,​ ​U​S​D​C​,​ ​R​U​B​X​,​ ​…​)​ ​w​h​e​n​ ​t​h​e​ ​c​o​r​r​e​s​p​o​n​d​i​n​g​ ​f​i​a​t​ ​i​s​ ​u​n​a​v​a​i​l​a​b​l​e​.​ ​P​r​e​f​e​r​e​n​c​e​ ​i​s​ ​s​e​t​ ​b​y​ ​t​h​e​ ​e​x​c​h​a​n​g​e​ ​o​r​ ​y​o​u​r​ ​s​e​t​t​i​n​g​s​.​ ​W​h​e​n​ ​<​c​o​d​e​>​f​a​l​s​e​<​/​c​o​d​e​>​,​ ​<​c​o​d​e​>​0​<​/​c​o​d​e​>​,​ ​<​c​o​d​e​>​n​o​<​/​c​o​d​e​>​,​ ​o​r​ ​o​m​i​t​t​e​d​,​ ​t​h​e​ ​p​a​r​a​m​e​t​e​r​ ​i​s​ ​n​o​t​ ​s​e​n​t​—​p​r​o​v​i​d​e​r​s​ ​t​r​e​a​t​ ​a​b​s​e​n​c​e​ ​a​s​ ​f​a​l​s​e​.
+			 */
+			linkParamDescDigitize: string
+			/**
 			 * S​e​n​d​ ​d​o​n​a​t​e​=​1​ ​t​o​ ​m​a​r​k​ ​a​ ​d​o​n​a​t​i​o​n​ ​f​l​o​w​ ​w​h​e​n​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​s​u​p​p​o​r​t​s​ ​i​t​.
 			 */
 			linkParamDescDonate: string
@@ -1286,6 +1298,10 @@ type RootTranslation = {
 			 * O​p​t​i​o​n​a​l​.​ ​I​n​c​l​u​d​e​d​ ​w​h​e​n​ ​s​e​n​t​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​ ​a​n​d​ ​v​a​l​i​d​:​ ​p​o​s​i​t​i​v​e​ ​d​e​c​i​m​a​l​ ​a​m​o​u​n​t​.​ ​r​e​m​a​p​K​e​y​s​ ​m​a​y​ ​r​e​n​a​m​e​ ​t​h​e​ ​q​u​e​r​y​ ​k​e​y​.
 			 */
 			linkOutDescAmount: string
+			/**
+			 * O​p​t​i​o​n​a​l​.​ ​I​n​c​l​u​d​e​d​ ​o​n​l​y​ ​w​h​e​n​ ​G​E​T​ ​/​l​i​n​k​ ​s​e​n​d​s​ ​a​ ​t​r​u​t​h​y​ ​<​c​o​d​e​>​d​i​g​i​t​i​z​e​<​/​c​o​d​e​>​ ​(​<​c​o​d​e​>​t​r​u​e​<​/​c​o​d​e​>​,​ ​<​c​o​d​e​>​1​<​/​c​o​d​e​>​,​ ​o​r​ ​<​c​o​d​e​>​y​e​s​<​/​c​o​d​e​>​)​;​ ​v​a​l​u​e​ ​i​s​ ​<​c​o​d​e​>​t​r​u​e​<​/​c​o​d​e​>​.​ ​O​m​i​t​t​e​d​ ​w​h​e​n​ ​f​a​l​s​e​ ​o​r​ ​a​b​s​e​n​t​ ​o​n​ ​t​h​e​ ​g​a​t​e​w​a​y​ ​r​e​q​u​e​s​t​.​ ​r​e​m​a​p​K​e​y​s​ ​m​a​y​ ​r​e​n​a​m​e​ ​t​h​e​ ​q​u​e​r​y​ ​k​e​y​.
+			 */
+			linkOutDescDigitize: string
 			/**
 			 * O​p​t​i​o​n​a​l​.​ ​I​n​c​l​u​d​e​d​ ​w​h​e​n​ ​s​e​n​t​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​ ​a​n​d​ ​v​a​l​i​d​:​ ​d​e​a​d​l​i​n​e​ ​(​≤​4​0​0​ ​=​ ​m​i​n​u​t​e​s​ ​f​r​o​m​ ​n​o​w​;​ ​l​a​r​g​e​r​ ​=​ ​U​n​i​x​ ​t​i​m​e​ ​i​n​ ​s​e​c​o​n​d​s​ ​i​f​ ​&​l​t​;​1​e​1​2​,​ ​e​l​s​e​ ​m​s​)​.​ ​P​a​s​t​ ​d​e​a​d​l​i​n​e​s​ ​a​r​e​ ​r​e​j​e​c​t​e​d​ ​o​n​ ​t​h​e​ ​g​a​t​e​w​a​y​.
 			 */
@@ -2288,6 +2304,14 @@ export type TranslationFunctions = {
 			 */
 			fieldAmount: () => LocalizedString
 			/**
+			 * Digitize assets
+			 */
+			fieldDigitize: () => LocalizedString
+			/**
+			 * If the provider doesn't have the corresponding fiat, allow a digitized alternative (USDX, USDC, RUBX, …). Preference is set by the exchange or your settings.
+			 */
+			fieldDigitizeHint: () => LocalizedString
+			/**
 			 * Deadline
 			 */
 			fieldDl: () => LocalizedString
@@ -2664,6 +2688,10 @@ export type TranslationFunctions = {
 			 */
 			linkParamDescAmount: () => LocalizedString
 			/**
+			 * Optional. When <code>true</code>, <code>1</code>, or <code>yes</code>, forwarded as <code>digitize=true</code> so the provider may offer digitized alternatives (USDX, USDC, RUBX, …) when the corresponding fiat is unavailable. Preference is set by the exchange or your settings. When <code>false</code>, <code>0</code>, <code>no</code>, or omitted, the parameter is not sent—providers treat absence as false.
+			 */
+			linkParamDescDigitize: () => LocalizedString
+			/**
 			 * Send donate=1 to mark a donation flow when the provider supports it.
 			 */
 			linkParamDescDonate: () => LocalizedString
@@ -2743,6 +2771,10 @@ export type TranslationFunctions = {
 			 * Optional. Included when sent on GET /link and valid: positive decimal amount. remapKeys may rename the query key.
 			 */
 			linkOutDescAmount: () => LocalizedString
+			/**
+			 * Optional. Included only when GET /link sends a truthy <code>digitize</code> (<code>true</code>, <code>1</code>, or <code>yes</code>); value is <code>true</code>. Omitted when false or absent on the gateway request. remapKeys may rename the query key.
+			 */
+			linkOutDescDigitize: () => LocalizedString
 			/**
 			 * Optional. Included when sent on GET /link and valid: deadline (≤400 = minutes from now; larger = Unix time in seconds if &lt;1e12, else ms). Past deadlines are rejected on the gateway.
 			 */
