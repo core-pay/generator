@@ -77,14 +77,9 @@ export function createLinkEmbedFormSchema(m: LinkEmbedValidationMessages) {
 			currency: z
 				.string()
 				.trim()
-				.refine((s) => s === '' || /^[a-z0-9._-]+$/i.test(s), m.currencyInvalid)
-				.transform((s) => (s === '' ? undefined : s.toLowerCase())),
-			network: z
-				.string()
-				.trim()
-				.min(1, m.networkRequired)
-				.refine((s) => /^[a-z0-9._-]+$/i.test(s), m.networkInvalid)
-				.transform((s) => s.toLowerCase()),
+				.min(1, m.currencyRequired)
+				.transform((s) => s.toLowerCase())
+				.refine((s) => /^[a-z0-9._-]+$/.test(s), m.currencyInvalid),
 			amount: z
 				.string()
 				.trim()
@@ -93,11 +88,6 @@ export function createLinkEmbedFormSchema(m: LinkEmbedValidationMessages) {
 			dl: z
 				.string()
 				.trim()
-				.transform((s) => (s === '' ? undefined : s)),
-			chain: z
-				.string()
-				.trim()
-				.refine((s) => s === '' || /^[0-9]+$/.test(s), m.chainInvalid)
 				.transform((s) => (s === '' ? undefined : s)),
 			fiat: z
 				.string()

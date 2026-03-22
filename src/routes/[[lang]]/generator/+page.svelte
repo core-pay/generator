@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { browser } from '$app/environment';
-	import { ChevronDown, ChevronUp, Copy, Plus, Trash2, X } from 'lucide-svelte';
+	import { ChevronDown, ChevronUp, Copy, Plus, Trash2 } from 'lucide-svelte';
 	import { page } from '$app/state';
 	import type { PageData } from './$types';
 	import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
@@ -17,7 +17,6 @@
 		LINK_DATA_JSON_MAX_LENGTH,
 		type RcPeriodKey
 	} from '$lib/validation/linkEmbedSchema';
-	import { PAYMENT_NETWORKS, PAYMENT_NETWORKS_DROPDOWN } from '$data/networks';
 
 	export let data: PageData;
 
@@ -25,15 +24,18 @@
 	$: locale = (page.data as { locale?: string }).locale ?? defaultLocale;
 	$: keysHref = pathWithLocale('/keys', locale, defaultLocale);
 
+	/** Unified height (`h-10`) for generator inputs, selects, and row buttons */
+	const genControl =
+		'box-border h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm leading-5 text-gray-900 outline-none focus:border-indigo-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white';
+	const genBtnSecondary =
+		'inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium leading-none text-gray-800 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700';
+
 	type AddressRow = { providerId: string; receiver: string };
 
 	let addressRows: AddressRow[] = [];
 	let addProviderId = '';
 	let addReceiver = '';
 	let currency = '';
-	let networkPresetId = 'core';
-	let networkOtherMode = false;
-	let networkCustomValue = '';
 	let amount = '';
 	let dl = '';
 	let fiat = '';
@@ -47,11 +49,9 @@
 	let photo = '';
 	let itemPhoto = '';
 	let wh = '';
-	let chainId = '';
 
 	let fieldErrors: Record<string, string[]> = {};
 	let formError = '';
-	let chainOpen = false;
 	let advancedOpen = false;
 	let snippet = '';
 	let previewPortal = '';
@@ -140,16 +140,11 @@
 		title: data.activeProviders.find((p) => p.id === r.providerId)?.title ?? r.providerId
 	}));
 
-	$: networkOkForGenerate =
-		!networkOtherMode ||
-		(networkCustomValue.trim().length > 0 &&
-			/^[a-z0-9._-]+$/i.test(networkCustomValue.trim()));
-
 	$: canGenerateEmbed =
 		data.activeProviders.length > 0 &&
 		addressRows.length >= 1 &&
-		networkOkForGenerate &&
-		(currency.trim() === '' || /^[a-z0-9._-]+$/i.test(currency.trim()));
+		currency.trim().length > 0 &&
+		/^[a-z0-9._-]+$/i.test(currency.trim());
 
 	$: {
 		addressRows;
@@ -184,45 +179,6 @@
 		addressRows = next;
 	}
 
-	function resolvedNetworkValue(): string {
-		if (networkOtherMode) return networkCustomValue;
-		return PAYMENT_NETWORKS.find((n) => n.id === networkPresetId)?.network ?? '';
-	}
-
-	function applyNetworkPresetSideEffects(presetId: string) {
-		const opt = PAYMENT_NETWORKS.find((n) => n.id === presetId);
-		if (opt?.defaultChainId) {
-			chainId = opt.defaultChainId;
-		} else {
-			chainId = '';
-		}
-	}
-
-	function handleNetworkSelect(e: Event) {
-		const el = e.currentTarget as HTMLSelectElement;
-		const v = el.value;
-		if (v === '__other__') {
-			networkOtherMode = true;
-			networkCustomValue = '';
-			chainId = '';
-			el.value = networkPresetId;
-			return;
-		}
-		networkOtherMode = false;
-		networkPresetId = v;
-		applyNetworkPresetSideEffects(v);
-	}
-
-	function exitNetworkOtherMode() {
-		networkOtherMode = false;
-		networkCustomValue = '';
-		applyNetworkPresetSideEffects(networkPresetId);
-	}
-
-	$: showChainSection =
-		networkOtherMode ||
-		PAYMENT_NETWORKS.find((n) => n.id === networkPresetId)?.showChain === true;
-
 	$: if (!wh.trim()) {
 		dataJson = '';
 	}
@@ -234,13 +190,11 @@
 				receiver: r.receiver
 			})),
 			currency,
-			network: resolvedNetworkValue(),
 			amount,
 			dl,
 			fiat,
 			donate,
 			rc: composeRcValue(rcCount, rcPeriod),
-			chain: chainId,
 			swap,
 			org,
 			item,
@@ -293,15 +247,13 @@
 			})),
 			fields: {
 				address: d.address,
-				...(d.currency ? { currency: d.currency } : {}),
+				currency: d.currency,
 				...(resolvedLang.toLowerCase() !== 'en' ? { lang: resolvedLang } : {}),
 				amount: d.amount,
 				dl: d.dl,
 				fiat: d.fiat,
 				donate: d.donate,
 				rc: d.rc,
-				network: d.network,
-				chain: d.chain,
 				swap: d.swap,
 				org: d.org,
 				item: d.item,
@@ -317,7 +269,7 @@
 					ll,
 					!!d.donate,
 					d.amount ?? '',
-					d.currency ?? '',
+					d.currency,
 					d.fiat ?? '',
 					resolvedLang
 				)
@@ -478,197 +430,76 @@
 								<p class="mt-1 text-sm text-red-600 dark:text-red-400">{msg}</p>
 							{/each}
 						{/if}
-						<div class="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-end">
-							<div class="min-w-0 flex-1 sm:max-w-[200px]">
-								<label for="gen-add-provider" class="mb-1 block text-xs text-gray-600 dark:text-gray-400"
+						<div class="mt-3 space-y-3">
+							<div>
+								<label for="gen-add-provider" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
 									>{t('content.generatorPage.addressBookPickProvider', $LL)}</label
 								>
 								<select
 									id="gen-add-provider"
 									bind:value={addProviderId}
 									disabled={!providersAvailableToAdd.length}
-									class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+									class="{genControl} w-full"
 								>
 									{#each providersAvailableToAdd as p (p.id)}
 										<option value={p.id}>{p.title}</option>
 									{/each}
 								</select>
 							</div>
-							<div class="min-w-0 flex-[2]">
-								<label for="gen-add-receiver" class="mb-1 block text-xs text-gray-600 dark:text-gray-400"
-									>{t('content.generatorPage.addressBookReceiverColumn', $LL)}</label
+							<div class="flex flex-col gap-2 sm:flex-row sm:items-end">
+								<div class="min-w-0 flex-1">
+									<label for="gen-add-receiver" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
+										>{t('content.generatorPage.addressBookReceiverColumn', $LL)}</label
+									>
+									<input
+										id="gen-add-receiver"
+										bind:value={addReceiver}
+										type="text"
+										autocomplete="off"
+										placeholder={t('content.generatorPage.addressBookReceiverPlaceholder', $LL)}
+										class="{genControl} w-full min-w-0 font-zephirum"
+									/>
+								</div>
+								<button
+									type="button"
+									class={genBtnSecondary}
+									disabled={!addProviderId || !addReceiver.trim() || !providersAvailableToAdd.length}
+									onclick={addAddressRow}
 								>
-								<input
-									id="gen-add-receiver"
-									bind:value={addReceiver}
-									type="text"
-									autocomplete="off"
-									placeholder={t('content.generatorPage.addressBookReceiverPlaceholder', $LL)}
-									class="font-zephirum w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-								/>
+									<Plus class="size-4" aria-hidden="true" />
+									{t('content.generatorPage.addressBookAdd', $LL)}
+								</button>
 							</div>
-							<button
-								type="button"
-								class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-gray-800 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
-								disabled={!addProviderId || !addReceiver.trim() || !providersAvailableToAdd.length}
-								onclick={addAddressRow}
-							>
-								<Plus class="size-4" aria-hidden="true" />
-								{t('content.generatorPage.addressBookAdd', $LL)}
-							</button>
 						</div>
 					</div>
-					<div class="flex flex-col gap-4 sm:flex-row sm:items-start">
-						<div class="min-w-0 w-full sm:w-1/2 sm:flex-1">
-							<label for="gen-currency" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
-								>{t('content.generatorPage.fieldCurrency', $LL)}</label
-							>
-							<input
-								id="gen-currency"
-								bind:value={currency}
-								type="text"
-								placeholder="xcb"
-								autocomplete="off"
-								class="font-zephirum box-border h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm leading-5 text-gray-900 outline-none focus:border-indigo-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-							/>
-							{#if err('currency')}
-								<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('currency')}</p>
-							{/if}
-						</div>
-						<div class="min-w-0 w-full sm:w-1/2 sm:flex-1">
-							{#if networkOtherMode}
-								<label for="gen-network-custom" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
-									>{t('content.generatorPage.fieldNetwork', $LL)}</label
-								>
-								<div class="relative">
-									<input
-										id="gen-network-custom"
-										bind:value={networkCustomValue}
-										type="text"
-										autocomplete="off"
-										placeholder={t('content.generatorPage.fieldNetworkCustomPlaceholder', $LL)}
-										aria-describedby={err('network') ? 'gen-network-custom-err' : undefined}
-										class="box-border h-10 w-full rounded-lg border border-slate-300 bg-white pl-3 pr-10 text-sm leading-5 text-gray-900 outline-none focus:border-indigo-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-									/>
-									<button
-										type="button"
-										class="absolute right-1.5 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-gray-500 hover:bg-slate-100 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-slate-700 dark:hover:text-white"
-										onclick={exitNetworkOtherMode}
-										aria-label={t('content.generatorPage.networkBackToPresets', $LL)}
-									>
-										<X class="size-4" aria-hidden="true" />
-									</button>
-								</div>
-								{#if err('network')}
-									<p id="gen-network-custom-err" class="mt-1 text-sm text-red-600 dark:text-red-400">
-										{err('network')}
-									</p>
-								{/if}
-							{:else}
-								<label for="gen-network-preset" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
-									>{t('content.generatorPage.fieldNetwork', $LL)}</label
-								>
-								<select
-									id="gen-network-preset"
-									class="box-border h-10 w-full cursor-context-menu rounded-lg border border-slate-300 bg-white px-3 text-sm leading-5 text-gray-900 outline-none focus:border-indigo-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-									value={networkPresetId}
-									onchange={handleNetworkSelect}
-								>
-									{#each PAYMENT_NETWORKS_DROPDOWN as n (n.id)}
-										<option value={n.id}>{n.label}</option>
-									{/each}
-									<option value="__other__">{t('content.generatorPage.fieldNetworkOtherOption', $LL)}</option>
-								</select>
-								{#if err('network')}
-									<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('network')}</p>
-								{/if}
-							{/if}
-						</div>
-					</div>
-					{#if showChainSection}
-						<div>
-							<button
-								type="button"
-								id="gen-chain-toggle"
-								class="flex w-full items-center justify-between gap-2 rounded-md px-0.5 py-1 text-left text-xs font-medium text-gray-700 hover:bg-slate-50 dark:text-gray-300 dark:hover:bg-slate-800/60"
-								aria-expanded={chainOpen}
-								aria-controls="gen-chain-panel"
-								onclick={() => (chainOpen = !chainOpen)}
-							>
-								<span>{t('content.generatorPage.sectionChain', $LL)}</span>
-								{#if chainOpen}
-									<ChevronUp class="size-3.5 shrink-0 opacity-60" aria-hidden="true" />
-								{:else}
-									<ChevronDown class="size-3.5 shrink-0 opacity-60" aria-hidden="true" />
-								{/if}
-							</button>
-							{#if chainOpen}
-								<div
-									id="gen-chain-panel"
-									class="mt-1.5 space-y-1"
-									role="region"
-									aria-labelledby="gen-chain-toggle"
-								>
-									<label for="gen-chain-id" class="block text-xs text-gray-600 dark:text-gray-400"
-										>{t('content.generatorPage.fieldChainId', $LL)}</label
-									>
-									<input
-										id="gen-chain-id"
-										bind:value={chainId}
-										type="text"
-										inputmode="numeric"
-										pattern="[0-9]*"
-										autocomplete="off"
-										aria-describedby={err('chain')
-											? 'gen-chain-id-hint gen-chain-id-err'
-											: 'gen-chain-id-hint'}
-										class="mt-0.5 w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm text-gray-900 outline-none focus:border-indigo-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-									/>
-									<p
-										id="gen-chain-id-hint"
-										class="mt-1 text-[11px] leading-snug text-gray-500 dark:text-gray-500"
-									>
-										{t('content.generatorPage.fieldChainIdHint', $LL)}
-									</p>
-									{#if err('chain')}
-										<p id="gen-chain-id-err" class="mt-0.5 text-xs text-red-600 dark:text-red-400">
-											{err('chain')}
-										</p>
-									{/if}
-								</div>
-							{/if}
-						</div>
-					{/if}
-					<div>
-						<label for="gen-embed-lang" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
-							>{t('content.generatorPage.fieldLanguage', $LL)}</label
+					<div class="max-w-md">
+						<label for="gen-currency" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
+							>{t('content.generatorPage.fieldCurrency', $LL)}</label
 						>
-						<select
-							id="gen-embed-lang"
-							bind:value={embedLang}
-							class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-gray-900 outline-none focus:border-indigo-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-						>
-							{#each data.localeOptions as lo (lo.code)}
-								<option value={lo.code}>{lo.name}</option>
-							{/each}
-						</select>
+						<input
+							id="gen-currency"
+							bind:value={currency}
+							type="text"
+							placeholder="xcb"
+							autocomplete="off"
+							class="{genControl} w-full font-zephirum"
+						/>
+						{#if err('currency')}
+							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('currency')}</p>
+						{/if}
 					</div>
 				</div>
 
-				<fieldset class="space-y-4 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+				<fieldset class="rounded-xl border border-slate-200 px-4 pb-3 pt-1 dark:border-slate-700">
 					<legend class="px-1 text-sm font-medium text-gray-700 dark:text-gray-300">
 						{t('content.generatorPage.optionalLegend', $LL)}
 					</legend>
+					<div class="mt-1 space-y-3">
 					<div>
-						<label for="gen-amount" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+						<label for="gen-amount" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
 							>{t('content.generatorPage.fieldAmount', $LL)}</label
 						>
-						<input
-							id="gen-amount"
-							bind:value={amount}
-							type="text"
-							class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-						/>
+						<input id="gen-amount" bind:value={amount} type="text" class="{genControl} w-full" />
 						{#if err('amount')}
 							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('amount')}</p>
 						{/if}
@@ -678,11 +509,11 @@
 						{t('content.generatorPage.fieldDonate', $LL)}
 					</label>
 					<div>
-						<span class="mb-1 block text-sm text-gray-700 dark:text-gray-300" id="gen-rc-label"
+						<span class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300" id="gen-rc-label"
 							>{t('content.generatorPage.fieldRc', $LL)}</span
 						>
 						<p class="mb-1 text-xs text-gray-500 dark:text-gray-400">{t('content.generatorPage.fieldRcHint', $LL)}</p>
-						<div class="flex flex-wrap items-center gap-2">
+						<div class="flex flex-wrap items-stretch gap-2">
 							<input
 								id="gen-rc-count"
 								bind:value={rcCount}
@@ -690,13 +521,13 @@
 								inputmode="numeric"
 								autocomplete="off"
 								aria-labelledby="gen-rc-label"
-								class="w-24 shrink-0 rounded-lg border border-slate-300 bg-white px-3 py-2 tabular-nums dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+								class="{genControl} w-24 shrink-0 tabular-nums"
 							/>
 							<select
 								id="gen-rc-period"
 								bind:value={rcPeriod}
 								aria-labelledby="gen-rc-label"
-								class="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-gray-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+								class="{genControl} min-w-0 flex-1"
 							>
 								<option value="">{t('content.generatorPage.rcPeriodNone', $LL)}</option>
 								<option value="d">{t('content.generatorPage.rcPeriodDay', $LL)}</option>
@@ -710,7 +541,7 @@
 						{/if}
 					</div>
 					<div>
-						<label for="gen-fiat" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+						<label for="gen-fiat" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
 							>{t('content.generatorPage.fieldFiat', $LL)}</label
 						>
 						<input
@@ -718,17 +549,27 @@
 							bind:value={fiat}
 							type="text"
 							placeholder="usd"
-							class="font-zephirum w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+							class="{genControl} w-full font-zephirum"
 						/>
 						{#if err('fiat')}
 							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('fiat')}</p>
 						{/if}
 					</div>
+					<div>
+						<label for="gen-embed-lang" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
+							>{t('content.generatorPage.fieldLanguage', $LL)}</label
+						>
+						<select id="gen-embed-lang" bind:value={embedLang} class="{genControl} w-full">
+							{#each data.localeOptions as lo (lo.code)}
+								<option value={lo.code}>{lo.name}</option>
+							{/each}
+						</select>
+					</div>
 					<div class="border-t border-slate-200 pt-2 dark:border-slate-600">
 						<button
 							type="button"
 							id="gen-advanced-toggle"
-							class="flex w-full items-center justify-between gap-2 rounded-lg px-1 py-2 text-left text-sm font-medium text-gray-800 hover:bg-slate-50 dark:text-gray-200 dark:hover:bg-slate-800/60"
+							class="flex h-10 w-full items-center justify-between gap-2 rounded-lg px-1 text-left text-sm font-medium text-gray-800 hover:bg-slate-50 dark:text-gray-200 dark:hover:bg-slate-800/60"
 							aria-expanded={advancedOpen}
 							aria-controls="gen-advanced-panel"
 							onclick={() => (advancedOpen = !advancedOpen)}
@@ -748,94 +589,64 @@
 								aria-labelledby="gen-advanced-toggle"
 							>
 								<div>
-									<label for="gen-dl" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+									<label for="gen-dl" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
 										>{t('content.generatorPage.fieldDl', $LL)}</label
 									>
 									<p class="mb-1 text-xs text-gray-500 dark:text-gray-400">
 										{t('content.generatorPage.fieldDlHint', $LL)}
 									</p>
-									<input
-										id="gen-dl"
-										bind:value={dl}
-										type="text"
-										class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-									/>
+									<input id="gen-dl" bind:value={dl} type="text" class="{genControl} w-full" />
 									{#if err('dl')}
 										<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('dl')}</p>
 									{/if}
 								</div>
 								<div>
-									<label for="gen-swap" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+									<label for="gen-swap" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
 										>{t('content.generatorPage.fieldSwap', $LL)}</label
 									>
-									<input
-										id="gen-swap"
-										bind:value={swap}
-										type="text"
-										class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-									/>
+									<input id="gen-swap" bind:value={swap} type="text" class="{genControl} w-full" />
 									{#if err('swap')}
 										<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('swap')}</p>
 									{/if}
 								</div>
 								<div>
-									<label for="gen-org" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+									<label for="gen-org" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
 										>{t('content.generatorPage.fieldOrg', $LL)}</label
 									>
-									<input
-										id="gen-org"
-										bind:value={org}
-										type="text"
-										class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-									/>
+									<input id="gen-org" bind:value={org} type="text" class="{genControl} w-full" />
 									{#if err('org')}
 										<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('org')}</p>
 									{/if}
 								</div>
 								<div>
-									<label for="gen-item" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+									<label for="gen-item" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
 										>{t('content.generatorPage.fieldItem', $LL)}</label
 									>
-									<input
-										id="gen-item"
-										bind:value={item}
-										type="text"
-										class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-									/>
+									<input id="gen-item" bind:value={item} type="text" class="{genControl} w-full" />
 									{#if err('item')}
 										<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('item')}</p>
 									{/if}
 								</div>
 								<div>
-									<label for="gen-photo" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+									<label for="gen-photo" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
 										>{t('content.generatorPage.fieldPhoto', $LL)}</label
 									>
-									<input
-										id="gen-photo"
-										bind:value={photo}
-										type="url"
-										class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-									/>
+									<input id="gen-photo" bind:value={photo} type="url" class="{genControl} w-full" />
 									{#if err('photo')}
 										<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('photo')}</p>
 									{/if}
 								</div>
 								<div>
-									<label for="gen-item-photo" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+									<label for="gen-item-photo" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
 										>{t('content.generatorPage.fieldItemPhoto', $LL)}</label
 									>
-									<input
-										id="gen-item-photo"
-										bind:value={itemPhoto}
-										type="url"
-										class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
-									/>
+									<input id="gen-item-photo" bind:value={itemPhoto} type="url" class="{genControl} w-full" />
 									{#if err('itemPhoto')}
 										<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('itemPhoto')}</p>
 									{/if}
 								</div>
 								<div>
-									<label for="gen-wh" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+									<label for="gen-wh" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
 										>{t('content.generatorPage.fieldWh', $LL)}</label
 									>
 									<input
@@ -843,7 +654,7 @@
 										bind:value={wh}
 										type="url"
 										aria-describedby="gen-wh-hint"
-										class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+										class="{genControl} w-full"
 									/>
 									<p
 										id="gen-wh-hint"
@@ -862,7 +673,7 @@
 								</div>
 								{#if wh.trim()}
 									<div>
-										<label for="gen-data" class="mb-1 block text-sm text-gray-700 dark:text-gray-300"
+										<label for="gen-data" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
 											>{t('content.generatorPage.fieldDataJson', $LL)}</label
 										>
 										<textarea
@@ -870,7 +681,7 @@
 											bind:value={dataJson}
 											rows="3"
 											placeholder={'{"orderId":"…"}'}
-											class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+											class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm leading-5 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
 										></textarea>
 										{#if err('dataJson')}
 											<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('dataJson')}</p>
@@ -879,6 +690,7 @@
 								{/if}
 							</div>
 						{/if}
+					</div>
 					</div>
 				</fieldset>
 
@@ -889,7 +701,7 @@
 				<button
 					type="button"
 					disabled={!canGenerateEmbed}
-					class="w-full cursor-pointer rounded-full bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-45"
+					class="flex h-10 w-full cursor-pointer items-center justify-center rounded-full bg-indigo-600 px-6 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-45"
 					onclick={generateEmbed}
 				>
 					{t('content.generatorPage.generate', $LL)}
@@ -943,7 +755,7 @@
 							id="gen-preview-submit"
 							type="button"
 							disabled
-							class="mt-3 w-full cursor-pointer rounded-full bg-[#ef6100] py-2.5 text-sm font-semibold text-white shadow-md shadow-orange-500/35"
+							class="mt-3 flex h-10 w-full cursor-pointer items-center justify-center rounded-full bg-[#ef6100] text-sm font-semibold text-white shadow-md shadow-orange-500/35"
 						>
 							{previewButtonLabel}
 						</button>
@@ -964,7 +776,7 @@
 							><code>{snippet}</code></pre>
 							<button
 								type="button"
-								class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+								class="flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-4 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
 								onclick={copySnippet}
 							>
 								<Copy class="size-4 shrink-0" aria-hidden="true" />

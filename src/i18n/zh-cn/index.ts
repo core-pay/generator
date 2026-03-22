@@ -157,7 +157,6 @@ const zhCNPartial: DeepPartial<Translation> = {
 			navKeys: '密钥注册表',
 			navProviders: '提供商',
 			navSupport: '支持',
-			navEnv: '环境变量',
 			overviewTitle: '概览',
 			overviewP1:
 				'CorePay 是一个 SvelteKit 站点，将付款人导向已配置的提供商（交易所及类似集成），可选通过签名 Webhook 通知您的服务器，并提供用于列表与服务器间转发的小型 JSON API。',
@@ -185,14 +184,14 @@ const zhCNPartial: DeepPartial<Translation> = {
 				'服务端支付链接网关（查询字符串 API、302 重定向）。无语言前缀。',
 			gatewayTitle: '支付链接网关 — GET /link',
 			gatewayP1:
-				'校验查询参数，将 address 解析为 providerId:收款方 对，解析所选提供商对应的钱包（仅当有多对时才必须提供 portal），在已配置时合并提供商 refId，追加 payment-id，并以 HTTP 302 跳转到支付 URL，且 wallet= 设为该收款方—而非 address=。',
+				'校验查询参数，将 address 解析为 providerId:收款方 对，解析所选提供商对应的钱包（仅当有多对时才必须提供 portal），在已配置时合并提供商 refId，追加 payment-id，并以 HTTP 302 跳转到支付 URL，且设置 wallet= 为该收款方并带上货币—而非 address=。',
 			gatewayP2:
-				'必填：address（紧凑地址簿）、network（小写网络 id）。portal（提供商 ID）在 address 列出多个提供商时必填；仅一对时可选（若传入则必须匹配）。可选：lang、currency（小写；不填则支付应用使用该网络的原生资产）、amount、dl、chain（十进制链 ID）、fiat、donate、rc、swap、org（≤25 字符）、item（≤40 字符）、wh、data、photo、item-photo。portal、address、wh 不会转发给支付应用。',
+				'必填：address（紧凑地址簿）、currency（小写）。portal（提供商 ID）在 address 列出多个提供商时必填；仅一对时可选（若传入则必须匹配）。可选：lang、amount、dl、fiat、donate、rc、swap、org（≤25 字符）、item（≤40 字符）、wh、data、photo、item-photo。**network** 与 **chain** 不会被读取或转发。portal、address、wh 不会转发给支付应用。',
 			gatewayDl:
 				'dl：值 ≤400 视为自此刻起的分钟数；更大值为 Unix 截止时间（<1e12 为秒，否则为毫秒）。已过期的截止时间将被拒绝。',
 			generatorTitle: '支付嵌入生成器',
 			generatorP1:
-				'/generator 页面生成静态 HTML 表单（无 JavaScript），action 为本站 /link URL。参数与网关一致：network 必填；currency 与 chain 可选（不填 currency 则使用该网络原生资产）；上线时请在生产片段中使用生产源站。',
+				'/generator 页面生成静态 HTML 表单（无 JavaScript），action 为本站 /link URL。参数与网关一致（货币必填）；**network** 与 **chain** 不在表单中。上线时请在生产片段中使用生产源站。',
 			apiTitle: 'REST API — /api/v1/…',
 			apiP1:
 				'JSON 响应。支持 OPTIONS；响应含 CORS 头（如 Access-Control-Allow-Origin: *）与 X-APP-Version。若部署使用不同 API 路径，请相应调整版本段。',
@@ -227,20 +226,8 @@ const zhCNPartial: DeepPartial<Translation> = {
 			supportTitle: '支持 — /support',
 			supportP1:
 				'支持页面可根据模块配置提供 AI 回答与/或邮件工单（见站点配置中的 modules.support）。支持 AI API 限制为按配置的同源浏览器使用。',
-			envTitle: '服务器环境（参考）',
-			envP1:
-				'本项目常见的私有环境变量：',
-			envLiWebhookKey:
-				'PRIVATE_WEBHOOK_GPG_PRIVATE_KEY — 用于签署 Webhook 正文的 OpenPGP 私钥（armored）。',
-			envLiWebhookPass:
-				'PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE — 该密钥的可选口令。',
-			envLiAiKey: 'AI_API_KEY、AI_API_URL — 在启用并配置 POST /api/v1/support/ai 时使用。',
-			envP2:
-				'可设置 PUBLIC_* 公共变量用于构建时配置（如 PUBLIC_SITE_URL）。具体取决于托管与已启用的功能。',
 			versionNote:
-				'API 响应可包含 X-APP-Version 头（来自构建时 VITE_APP_VERSION）。',
-			deployNote:
-				'集成时请用生产 URL 替换示例源站与路径。'
+				'API 响应可包含 X-APP-Version 头（来自构建时 VITE_APP_VERSION）。'
 		},
 		providersPage: {
 			metaTitle: '提供商 — CorePay',
@@ -336,7 +323,7 @@ const zhCNPartial: DeepPartial<Translation> = {
 			fieldWhHintAfter: '中的公钥验证负载。',
 			optionalLegend: '可选字段',
 			sectionAdvancedSettings: '高级设置',
-			requiredNote: '至少一行提供商地址。网络必填；货币可选（不填则支付应用使用该网络的原生资产）。',
+			requiredNote: '至少一行提供商地址。货币必填。',
 			snippetEmpty: '运行「生成 HTML」以生成嵌入代码。',
 			embedNote:
 				'表单提交到本站的 /link URL（从您生成时所在页面解析的绝对 URL）。上线时请用生产域名替换源站。',

@@ -203,7 +203,6 @@ const skPartial: DeepPartial<Translation> = {
 			navKeys: 'Register kľúčov',
 			navProviders: 'Poskytovatelia',
 			navSupport: 'Podpora',
-			navEnv: 'Premenné prostredia',
 			overviewTitle: 'Prehľad',
 			overviewP1:
 				'CorePay je lokalita SvelteKit, ktorá posiela platiteľov k nakonfigurovaným poskytovateľom (burzy a podobné integrácie), voliteľne upozorňuje váš server podpísanými webhookmi a poskytuje malé JSON API pre zoznamy a presmerovanie server-server.',
@@ -231,14 +230,14 @@ const skPartial: DeepPartial<Translation> = {
 				'Serverová brána platobných odkazov (API query string, presmerovanie 302). Bez jazykového prefixu.',
 			gatewayTitle: 'Brána platobných odkazov — GET /link',
 			gatewayP1:
-				'Overí query parametre, rozparsuje address ako páry providerId:príjemca, vyrieši peňaženku pre zvoleného poskytovateľa (portal len ak je viac ako jeden pár), zlúči refId poskytovateľa ak je nastavené, doplní payment-id a odpovie HTTP 302 na platobnú URL s wallet= pre toho príjcu—nie address=.',
+				'Overí query parametre, rozparsuje address ako páry providerId:príjemca, vyrieši peňaženku pre zvoleného poskytovateľa (portal len ak je viac ako jeden pár), zlúči refId poskytovateľa ak je nastavené, doplní payment-id a odpovie HTTP 302 na platobnú URL s wallet= pre toho príjcu a menou—nie address=.',
 			gatewayP2:
-				'Povinné: address (kompaktná kniha), network (ID siete malými písmenami). portal (ID poskytovateľa) je povinný, ak address obsahuje viacerých poskytovateľov; voliteľný pri jedinom páre (ak je uvedený, musí sedieť). Voliteľné: lang, currency (malými písmenami; bez nej = natívne aktívum siete v platobnej aplikácii), amount, dl, chain (ID reťazca v desiatkovej sústave), fiat, donate, rc, swap, org (≤25 znakov), item (≤40 znakov), wh, data, photo, item-photo. portal, address a wh sa neposielajú do platobnej aplikácie.',
+				'Povinné: address (kompaktná kniha), currency (malými písmenami). portal (ID poskytovateľa) je povinný, ak address obsahuje viacerých poskytovateľov; voliteľný pri jedinom páre (ak je uvedený, musí sedieť). Voliteľné: lang, amount, dl, fiat, donate, rc, swap, org (≤25 znakov), item (≤40 znakov), wh, data, photo, item-photo. **network** a **chain** sa nečítajú ani neposielajú. portal, address a wh sa neposielajú do platobnej aplikácie.',
 			gatewayDl:
 				'dl: hodnoty ≤400 sa berú ako minúty od teraz; väčšie hodnoty sú Unix termíny (sekundy ak <1e12, inak milisekundy). Po uplynutí termínu sú zamietnuté.',
 			generatorTitle: 'Generátor platobného vloženia',
 			generatorP1:
-				'Stránka /generator vytvorí statický HTML formulár (bez JavaScriptu) s action na /link tejto lokality. Parametre ako pri bráne: network je povinný; currency a chain sú voliteľné (bez currency = natívne aktívum siete); pri nasadení do produkcie použite produkčný origin v úryvku.',
+				'Stránka /generator vytvorí statický HTML formulár (bez JavaScriptu) s action na /link tejto lokality. Parametre ako pri bráne (mena povinná); **network** a **chain** nie sú súčasťou formulára. Pri nasadení do produkcie použite produkčný origin v úryvku.',
 			apiTitle: 'REST API — /api/v1/…',
 			apiP1:
 				'JSON odpovede. Podporované OPTIONS; odpovede obsahujú CORS hlavičky (napr. Access-Control-Allow-Origin: *) a X-APP-Version. Upravte segment verzie, ak vaše nasadenie používa inú cestu API.',
@@ -273,20 +272,8 @@ const skPartial: DeepPartial<Translation> = {
 			supportTitle: 'Podpora — /support',
 			supportP1:
 				'Stránka podpory môže podľa konfigurácie modulu ponúkať odpovede s AI a/alebo e-mailové tikety (pozri modules.support v konfigurácii webu). API AI podpory je obmedzené na použitie z prehliadača so zhodným origin podľa konfigurácie.',
-			envTitle: 'Serverové prostredie (referencia)',
-			envP1:
-				'Typické súkromné premenné prostredia pre tento projekt:',
-			envLiWebhookKey:
-				'PRIVATE_WEBHOOK_GPG_PRIVATE_KEY — súkromný kľúč OpenPGP (armored) na podpisovanie tel webhookov.',
-			envLiWebhookPass:
-				'PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE — voliteľná prístupová fráza pre tento kľúč.',
-			envLiAiKey: 'AI_API_KEY, AI_API_URL — keď je POST /api/v1/support/ai zapnutý a nakonfigurovaný.',
-			envP2:
-				'Verejné premenné PUBLIC_* môžu byť nastavené pre konfiguráciu pri zostavení (napr. PUBLIC_SITE_URL). Presné nastavenie závisí od hostingu a zapnutých funkcií.',
 			versionNote:
-				'API odpovede môžu obsahovať hlavičku X-APP-Version (z VITE_APP_VERSION pri zostavení).',
-			deployNote:
-				'Pri integrácii nahraďte príkladové originy a cesty produkčnou URL.'
+				'API odpovede môžu obsahovať hlavičku X-APP-Version (z VITE_APP_VERSION pri zostavení).'
 		},
 		providersPage: {
 			metaTitle: 'Poskytovatelia — CorePay',
@@ -384,8 +371,7 @@ const skPartial: DeepPartial<Translation> = {
 			fieldWhHintAfter: '.',
 			optionalLegend: 'Voliteľné polia',
 			sectionAdvancedSettings: 'Rozšírené nastavenia',
-			requiredNote:
-				'Aspoň jedna adresa poskytovateľa. Sieť je povinná; mena je voliteľná (bez nej platobná aplikácia použije natívne aktívum siete).',
+			requiredNote: 'Aspoň jedna adresa poskytovateľa. Mena je povinná.',
 			snippetEmpty: 'Spustite „Generovať HTML“ na vytvorenie kódu vloženia.',
 			embedNote:
 				'Formulár odosiela na /link tejto lokality (absolútna URL zo stránky, kde generujete). Pri nasadení nahraďte origin produkčnou doménou.',

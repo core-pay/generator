@@ -162,7 +162,6 @@ const ptBRPartial: DeepPartial<Translation> = {
 			navKeys: 'Registro de chaves',
 			navProviders: 'Provedores',
 			navSupport: 'Suporte',
-			navEnv: 'Variáveis de ambiente',
 			overviewTitle: 'Visão geral',
 			overviewP1:
 				'CorePay é um site SvelteKit que envia pagadores a provedores configurados (exchanges e integrações semelhantes), notifica opcionalmente seu servidor via webhooks assinados e expõe pequenas APIs JSON para listagens e reencaminhamento servidor a servidor.',
@@ -190,14 +189,14 @@ const ptBRPartial: DeepPartial<Translation> = {
 				'Gateway de links de pagamento no servidor (API de query string, redirecionamento 302). Sem prefixo de idioma.',
 			gatewayTitle: 'Gateway de links de pagamento — GET /link',
 			gatewayP1:
-				'Valida parâmetros de consulta, analisa address como pares providerId:recebedor, resolve a carteira do provedor escolhido (portal obrigatório só se houver mais de um par), mescla o refId do provedor quando configurado, acrescenta payment-id e responde com HTTP 302 para a URL de pagamento com wallet= desse recebedor—não address=.',
+				'Valida parâmetros de consulta, analisa address como pares providerId:recebedor, resolve a carteira do provedor escolhido (portal obrigatório só se houver mais de um par), mescla o refId do provedor quando configurado, acrescenta payment-id e responde com HTTP 302 para a URL de pagamento com wallet= desse recebedor e a moeda—não address=.',
 			gatewayP2:
-				'Obrigatórios: address (livro compacto), network (id da rede em minúsculas). portal (id do provedor) é obrigatório quando address lista vários provedores; opcional com um único par (se enviado, deve coincidir). Opcionais: lang, currency (minúsculas; omitir = ativo nativo dessa rede no app de pagamento), amount, dl, chain (id da cadeia em decimal), fiat, donate, rc, swap, org (≤25 caracteres), item (≤40 caracteres), wh, data, photo, item-photo. portal, address e wh não são repassados ao app de pagamento.',
+				'Obrigatórios: address (livro compacto), currency (minúsculas). portal (id do provedor) é obrigatório quando address lista vários provedores; opcional com um único par (se enviado, deve coincidir). Opcionais: lang, amount, dl, fiat, donate, rc, swap, org (≤25 caracteres), item (≤40 caracteres), wh, data, photo, item-photo. **network** e **chain** não são lidos nem repassados. portal, address e wh não são repassados ao app de pagamento.',
 			gatewayDl:
 				'dl: valores ≤400 são interpretados como minutos a partir de agora; valores maiores são prazos Unix (segundos se <1e12, senão milissegundos). Prazos expirados são rejeitados.',
 			generatorTitle: 'Gerador de incorporação de pagamento',
 			generatorP1:
-				'A página /generator produz um formulário HTML estático (sem JavaScript) cuja action é a URL /link deste site. Os parâmetros coincidem com o gateway: network obrigatória; currency e chain opcionais (sem currency = ativo nativo da rede); use a origem de produção no trecho ao publicar.',
+				'A página /generator produz um formulário HTML estático (sem JavaScript) cuja action é a URL /link deste site. Os parâmetros coincidem com o gateway (moeda obrigatória); **network** e **chain** não fazem parte do formulário. Use a origem de produção no trecho ao publicar.',
 			apiTitle: 'API REST — /api/v1/…',
 			apiP1:
 				'Respostas JSON. OPTIONS suportado; respostas incluem cabeçalhos CORS (ex. Access-Control-Allow-Origin: *) e X-APP-Version. Ajuste o segmento de versão se sua implantação usar outro caminho de API.',
@@ -232,20 +231,8 @@ const ptBRPartial: DeepPartial<Translation> = {
 			supportTitle: 'Suporte — /support',
 			supportP1:
 				'A página de suporte pode oferecer respostas com IA e/ou tickets por e-mail conforme a configuração do módulo (veja modules.support na configuração do site). A API de IA de suporte limita-se ao uso no navegador com a origem configurada.',
-			envTitle: 'Ambiente do servidor (referência)',
-			envP1:
-				'Variáveis de ambiente privadas típicas deste projeto:',
-			envLiWebhookKey:
-				'PRIVATE_WEBHOOK_GPG_PRIVATE_KEY — chave privada OpenPGP (armored) para assinar corpos de webhook.',
-			envLiWebhookPass:
-				'PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE — frase secreta opcional para essa chave.',
-			envLiAiKey: 'AI_API_KEY, AI_API_URL — quando POST /api/v1/support/ai está ativado e configurado.',
-			envP2:
-				'Variáveis públicas PUBLIC_* podem ser definidas para configuração em tempo de build (ex. PUBLIC_SITE_URL). A configuração exata depende da hospedagem e dos recursos ativados.',
 			versionNote:
-				'Respostas de API podem incluir o cabeçalho X-APP-Version (de VITE_APP_VERSION no build).',
-			deployNote:
-				'Substitua origens e caminhos de exemplo pela sua URL de produção ao integrar.'
+				'Respostas de API podem incluir o cabeçalho X-APP-Version (de VITE_APP_VERSION no build).'
 		},
 		providersPage: {
 			metaTitle: 'Provedores — CorePay',
@@ -343,8 +330,7 @@ const ptBRPartial: DeepPartial<Translation> = {
 			fieldWhHintAfter: '.',
 			optionalLegend: 'Campos opcionais',
 			sectionAdvancedSettings: 'Configurações avançadas',
-			requiredNote:
-				'Pelo menos um endereço de provedor. Rede é obrigatória; moeda é opcional (omitir = ativo nativo dessa rede no app de pagamento).',
+			requiredNote: 'Pelo menos um endereço de provedor. Moeda é obrigatória.',
 			snippetEmpty: 'Execute «Gerar HTML» para produzir o código de incorporação.',
 			embedNote:
 				'O formulário envia para a URL /link deste site (URL absoluta da página onde você gera). Substitua a origem pelo domínio de produção ao publicar.',
