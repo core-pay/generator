@@ -16,8 +16,9 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 const languageConfig = {
 	enabled: true,
 	icon: 'languages',
-	showName: false,
-	availableLocales: ['en', 'sk', 'es', 'ja', 'pt-br', 'ru', 'th', 'zh-cn'],
+	showName: true,
+	// Order: en first, then alphabetical by each locale's language.descriptiveName (src/i18n/*/index.ts)
+	availableLocales: ['en', 'es', 'pt-br', 'sk', 'ru', 'th', 'zh-cn', 'ja'],
 	defaultLocale: 'en',
 	autoDetect: true,
 	addIcons: true
