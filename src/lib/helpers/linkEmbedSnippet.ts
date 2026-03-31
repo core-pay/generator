@@ -109,7 +109,7 @@ export function buildLinkEmbedFormHtml(opts: {
 <style>
 .cp-embed-root{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box}
 .cp-embed-root *,.cp-embed-root *::before,.cp-embed-root *::after{box-sizing:inherit}
-.cp-embed-card{max-width:420px;border:1px solid #475569;border-radius:16px;background:#fde6d8;padding:16px 18px}
+.cp-embed-card{max-width:420px;border:1px solid #b45309;border-radius:16px;background:#fde6d8;padding:16px 18px}
 .cp-embed-head{display:flex;align-items:flex-start;gap:14px}
 .cp-embed-logo{width:48px;height:48px;border-radius:10px;flex-shrink:0;object-fit:contain}
 .cp-embed-brand{font-size:1.125rem;font-weight:700;color:#0f172a;margin:0 0 2px;letter-spacing:-0.02em;line-height:1.25}

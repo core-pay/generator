@@ -119,7 +119,7 @@ const siteConfigClient: Config = {
 				},
 				{
 					label: 'footer.poweredBy',
-					href: 'https://github.com/bchainhub/dapp-starter',
+					href: 'https://mota.dog',
 					target: '_blank'
 				}
 			],

@@ -753,7 +753,7 @@
 						{t('content.generatorPage.sectionPreview', $LL)}
 					</h2>
 					<div
-						class="max-w-[420px] rounded-2xl border border-slate-600 bg-[#fde6d8] p-4 text-slate-900 dark:border-slate-500"
+						class="max-w-[420px] rounded-2xl border border-[#b45309] bg-[#fde6d8] p-4 text-slate-900"
 					>
 						<div class="flex gap-3.5">
 							<img
