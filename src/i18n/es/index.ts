@@ -133,7 +133,8 @@ const esPartial: DeepPartial<Translation> = {
 			downloadKey: "Descargar {keyName}",
 			viewOnKeyServer: "Ver en el servidor de claves",
 			copiedToClipboard: "Clave copiada al portapapeles",
-			failedToCopy: "No se pudo copiar la clave"
+			failedToCopy: "No se pudo copiar la clave",
+			backToList: "Volver a la lista"
 		}
 	},
 
@@ -145,7 +146,7 @@ const esPartial: DeepPartial<Translation> = {
 			heroTitle: 'CorePay',
 			heroTagline: 'Enlaces de pago, incrustaciones estáticas y APIs para ₡ore y proveedores asociados.',
 			heroLead:
-				'Dirija a los pagadores a las apps configuradas con GET /link, copie un formulario HTML sin JavaScript desde el generador y verifique webhooks firmados con OpenPGP. Un solo sitio para integraciones, claves y documentación.',
+				'Dirija a los pagadores a las apps configuradas con GET /link, copie un formulario HTML sin JavaScript desde el generador y verifique webhooks firmados con JOSE (EdDSA). Un solo sitio para integraciones, claves y documentación.',
 			ctaBuildEmbed: 'Crear incrustación de pago',
 			ctaSystemInfo: 'Información del sistema',
 			ctaProviders: 'Proveedores',
@@ -163,10 +164,10 @@ const esPartial: DeepPartial<Translation> = {
 				'GET /api/v1/providers para integraciones activas; GET health y ping para operaciones; POST /api/v1/data para reenviar JSON firmado a puntos finales HTTPS en los hosts dataUrl del proveedor cuando esté habilitado.',
 			topicWebhooksTitle: 'Webhooks firmados',
 			topicWebhooksBody:
-				'Las cargas son JSON minificado con claves ordenadas. Verifique la firma OpenPGP separada en X-Signature con las claves públicas publicadas en Registro de claves—igual que en despliegues tipo coreport.',
-			topicKeysTitle: 'Registro de claves',
+				'Los comerciantes pueden registrar wh en GET /link; tras POST de los campos de pago a /api/v1/data, CorePay envía JSON canónico con X-Signature (JWS compacto separado, EdDSA). Verifique con /.well-known/signing-keys.json.',
+			topicKeysTitle: 'Claves de firma de webhooks',
 			topicKeysBody:
-				'Claves públicas OpenPGP y material relacionado para auditores e integradores que verifican las firmas salientes de webhooks de esta instancia CorePay.',
+				'Claves públicas Ed25519 en formato JWKS en /.well-known/signing-keys.json para auditores e integradores que verifican las firmas salientes de webhooks de esta instancia CorePay.',
 			topicProvidersTitle: 'Directorio de proveedores',
 			topicProvidersBody:
 				'Explore exchanges y apps admitidos, URLs salientes y estado. El listado JSON para su propia interfaz proviene de la API de proveedores.',
@@ -184,7 +185,7 @@ const esPartial: DeepPartial<Translation> = {
 		infoPage: {
 			metaTitle: 'Información del sistema — CorePay',
 			metaDescription:
-				'Referencia para desarrolladores de CorePay: requisitos para proveedores, reenvío de datos, generador de incrustación, webhooks firmados, verificación OpenPGP y API REST.',
+				'Referencia para desarrolladores de CorePay: requisitos para proveedores, reenvío de datos, generador de incrustación, webhooks firmados, verificación JOSE (EdDSA) y API REST.',
 			title: 'Información del sistema',
 			lead: 'Visión técnica de este despliegue: requisitos para proveedores, reenvío de datos entre servidores, generador de incrustación, firma de webhooks y APIs JSON.',
 			toc: 'En esta página',
@@ -200,7 +201,7 @@ const esPartial: DeepPartial<Translation> = {
 			overviewP1:
 				'CorePay es un sitio SvelteKit que envía pagadores a proveedores configurados (exchanges e integraciones similares), notifica opcionalmente a su servidor mediante webhooks firmados y expone pequeñas APIs JSON para listados y reenvío servidor a servidor.',
 			overviewP2:
-				'Los integradores suelen crear enlaces o formularios que llaman a GET /link, usan GET /api/v1/providers para listas en la interfaz y verifican los cuerpos de webhook con las claves públicas OpenPGP publicadas.',
+				'Los integradores suelen crear enlaces o formularios que llaman a GET /link, usan GET /api/v1/providers para listas en la interfaz y verifican los cuerpos de webhook con /.well-known/signing-keys.json.',
 			stackTitle: 'Stack y configuración',
 			stackP1:
 				'La aplicación usa el stack MOTA ĐApp (SvelteKit). Idiomas y navegación provienen de la configuración del sitio (p. ej. vite-plugin-config); los proveedores de pago están definidos en src/data/providers.ts (ids, URLs, dataUrl opcional, refCode, remapKeys opcional, suspensión, caducidad).',
@@ -337,9 +338,9 @@ const esPartial: DeepPartial<Translation> = {
 			webhooksBodyDescCustomData:
 				'Presente solo si el GET /link del pagador incluyó <code>data</code> válido. Objeto JSON canónico del enlace (claves ordenadas, minificado al guardar); la carga completa del webhook se vuelve a canonizar al enviar.',
 			webhooksP3:
-				'Cabecera <code>X-Signature</code>: firma OpenPGP separada codificada en Base64 sobre los bytes UTF-8 exactos del cuerpo JSON.',
+				'Cabecera <code>X-Signature</code>: JWS compacto separado (JOSE, EdDSA / Ed25519, RFC 7797 <code>b64:false</code>) sobre los bytes UTF-8 exactos del cuerpo JSON—forma <code>protected..signature</code> (dos puntos).',
 			webhooksP4:
-				'La entrega usa hasta tres intentos (inmediato, luego a los 10 s, luego a los 60 s). Verifique las firmas con las claves públicas bajo /keys (GPG).',
+				'La entrega usa hasta tres intentos (inmediato, luego a los 10 s, luego a los 60 s). Verifique las firmas con las claves en <code>/.well-known/signing-keys.json</code>.',
 			webhooksExampleTitle:
 				'Ejemplo de cuerpo JSON POST que recibe su webhook (customData solo si el enlace del pagador incluyó data):',
 			dataApiTitle: 'Reenvío de datos del proveedor — POST /api/v1/data',
@@ -393,8 +394,8 @@ const esPartial: DeepPartial<Translation> = {
 		keysPage: {
 			metaTitle: 'Registro de claves — CorePay',
 			metaDescription:
-				'Claves públicas OpenPGP para verificar firmas de webhooks de CorePay (X-Signature) y otras cargas firmadas.',
-			lead: 'Use estas claves para verificar firmas OpenPGP separadas en solicitudes HTTP de webhook (cabecera X-Signature). Corresponden a la identidad de firma de este despliegue CorePay.'
+				'Claves de firma tipo JWKS para verificar firmas de webhooks de CorePay (X-Signature, JOSE EdDSA) y otras cargas firmadas.',
+			lead: 'Use /.well-known/signing-keys.json para verificar JWS compactos separados en solicitudes HTTP de webhook (cabecera X-Signature). Corresponden a la identidad de firma de este despliegue CorePay.'
 		},
 		generatorPage: {
 			metaTitle: 'Incrustación de pago — CorePay',
@@ -462,8 +463,9 @@ const esPartial: DeepPartial<Translation> = {
 			fieldItemPhoto: 'URL de foto del artículo',
 			fieldWh: 'URL de webhook',
 			fieldWhHintBefore:
-				'Cada entrega está firmada con OpenPGP (cabecera HTTP X-Signature). Verifique las cargas con las claves públicas del ',
-			fieldWhHintAfter: '.',
+				'Cada entrega está firmada con JOSE EdDSA (cabecera HTTP X-Signature: JWS compacto separado sobre el cuerpo JSON en bruto). Verifique con ',
+			fieldWhSigningKeysLink: 'signing-keys.json',
+			fieldWhHintAfter: ' (emisor y claves Ed25519 en forma JWKS).',
 			optionalLegend: 'Campos opcionales',
 			sectionAdvancedSettings: 'Ajustes avanzados',
 			requiredNote: 'Al menos una dirección de proveedor. La divisa es obligatoria.',

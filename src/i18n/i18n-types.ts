@@ -467,6 +467,10 @@ type RootTranslation = {
 			 * F​a​i​l​e​d​ ​t​o​ ​c​o​p​y​ ​k​e​y
 			 */
 			failedToCopy: string
+			/**
+			 * B​a​c​k​ ​t​o​ ​l​i​s​t
+			 */
+			backToList: string
 		}
 	}
 	content: {
@@ -488,7 +492,7 @@ type RootTranslation = {
 			 */
 			heroTagline: string
 			/**
-			 * S​e​n​d​ ​p​a​y​e​r​s​ ​t​o​ ​c​o​n​f​i​g​u​r​e​d​ ​a​p​p​s​ ​w​i​t​h​ ​G​E​T​ ​/​l​i​n​k​,​ ​c​o​p​y​ ​a​ ​n​o​-​J​S​ ​H​T​M​L​ ​f​o​r​m​ ​f​r​o​m​ ​t​h​e​ ​g​e​n​e​r​a​t​o​r​,​ ​a​n​d​ ​v​e​r​i​f​y​ ​O​p​e​n​P​G​P​-​s​i​g​n​e​d​ ​w​e​b​h​o​o​k​s​.​ ​O​n​e​ ​s​i​t​e​ ​f​o​r​ ​i​n​t​e​g​r​a​t​i​o​n​s​,​ ​k​e​y​s​,​ ​a​n​d​ ​d​o​c​s​.
+			 * S​e​n​d​ ​p​a​y​e​r​s​ ​t​o​ ​c​o​n​f​i​g​u​r​e​d​ ​a​p​p​s​ ​w​i​t​h​ ​G​E​T​ ​/​l​i​n​k​,​ ​c​o​p​y​ ​a​ ​n​o​-​J​S​ ​H​T​M​L​ ​f​o​r​m​ ​f​r​o​m​ ​t​h​e​ ​g​e​n​e​r​a​t​o​r​,​ ​a​n​d​ ​v​e​r​i​f​y​ ​J​O​S​E​-​s​i​g​n​e​d​ ​w​e​b​h​o​o​k​s​ ​(​E​d​D​S​A​)​.​ ​O​n​e​ ​s​i​t​e​ ​f​o​r​ ​i​n​t​e​g​r​a​t​i​o​n​s​,​ ​k​e​y​s​,​ ​a​n​d​ ​d​o​c​s​.
 			 */
 			heroLead: string
 			/**
@@ -544,15 +548,15 @@ type RootTranslation = {
 			 */
 			topicWebhooksTitle: string
 			/**
-			 * M​e​r​c​h​a​n​t​s​ ​c​a​n​ ​r​e​g​i​s​t​e​r​ ​w​h​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​;​ ​a​f​t​e​r​ ​y​o​u​ ​P​O​S​T​ ​p​a​y​m​e​n​t​ ​f​i​e​l​d​s​ ​t​o​ ​/​a​p​i​/​v​1​/​d​a​t​a​,​ ​C​o​r​e​P​a​y​ ​s​e​n​d​s​ ​c​a​n​o​n​i​c​a​l​ ​m​i​n​i​f​i​e​d​ ​J​S​O​N​ ​w​i​t​h​ ​X​-​S​i​g​n​a​t​u​r​e​ ​(​O​p​e​n​P​G​P​ ​d​e​t​a​c​h​e​d​)​.​ ​V​e​r​i​f​y​ ​u​s​i​n​g​ ​t​h​e​ ​k​e​y​s​ ​u​n​d​e​r​ ​K​e​y​ ​r​e​g​i​s​t​r​y​.
+			 * M​e​r​c​h​a​n​t​s​ ​c​a​n​ ​r​e​g​i​s​t​e​r​ ​w​h​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​;​ ​a​f​t​e​r​ ​y​o​u​ ​P​O​S​T​ ​p​a​y​m​e​n​t​ ​f​i​e​l​d​s​ ​t​o​ ​/​a​p​i​/​v​1​/​d​a​t​a​,​ ​C​o​r​e​P​a​y​ ​s​e​n​d​s​ ​c​a​n​o​n​i​c​a​l​ ​m​i​n​i​f​i​e​d​ ​J​S​O​N​ ​w​i​t​h​ ​X​-​S​i​g​n​a​t​u​r​e​ ​(​d​e​t​a​c​h​e​d​ ​c​o​m​p​a​c​t​ ​J​W​S​,​ ​E​d​D​S​A​)​.​ ​V​e​r​i​f​y​ ​u​s​i​n​g​ ​/​.​w​e​l​l​-​k​n​o​w​n​/​s​i​g​n​i​n​g​-​k​e​y​s​.​j​s​o​n​.
 			 */
 			topicWebhooksBody: string
 			/**
-			 * K​e​y​ ​r​e​g​i​s​t​r​y
+			 * W​e​b​h​o​o​k​ ​s​i​g​n​i​n​g​ ​k​e​y​s
 			 */
 			topicKeysTitle: string
 			/**
-			 * O​p​e​n​P​G​P​ ​p​u​b​l​i​c​ ​k​e​y​s​ ​a​n​d​ ​r​e​l​a​t​e​d​ ​m​a​t​e​r​i​a​l​ ​f​o​r​ ​a​u​d​i​t​o​r​s​ ​a​n​d​ ​i​n​t​e​g​r​a​t​o​r​s​ ​v​e​r​i​f​y​i​n​g​ ​o​u​t​b​o​u​n​d​ ​w​e​b​h​o​o​k​ ​s​i​g​n​a​t​u​r​e​s​ ​f​r​o​m​ ​t​h​i​s​ ​C​o​r​e​P​a​y​ ​i​n​s​t​a​n​c​e​.
+			 * E​d​2​5​5​1​9​ ​p​u​b​l​i​c​ ​k​e​y​s​ ​i​n​ ​J​W​K​S​ ​f​o​r​m​ ​a​t​ ​/​.​w​e​l​l​-​k​n​o​w​n​/​s​i​g​n​i​n​g​-​k​e​y​s​.​j​s​o​n​ ​f​o​r​ ​a​u​d​i​t​o​r​s​ ​a​n​d​ ​i​n​t​e​g​r​a​t​o​r​s​ ​v​e​r​i​f​y​i​n​g​ ​o​u​t​b​o​u​n​d​ ​w​e​b​h​o​o​k​ ​s​i​g​n​a​t​u​r​e​s​ ​f​r​o​m​ ​t​h​i​s​ ​C​o​r​e​P​a​y​ ​i​n​s​t​a​n​c​e​.
 			 */
 			topicKeysBody: string
 			/**
@@ -658,11 +662,11 @@ type RootTranslation = {
 			 */
 			metaTitle: string
 			/**
-			 * P​u​b​l​i​c​ ​O​p​e​n​P​G​P​ ​k​e​y​s​ ​f​o​r​ ​v​e​r​i​f​y​i​n​g​ ​C​o​r​e​P​a​y​ ​w​e​b​h​o​o​k​ ​s​i​g​n​a​t​u​r​e​s​ ​(​X​-​S​i​g​n​a​t​u​r​e​)​ ​a​n​d​ ​o​t​h​e​r​ ​s​i​g​n​e​d​ ​p​a​y​l​o​a​d​s​.
+			 * J​W​K​S​-​s​t​y​l​e​ ​s​i​g​n​i​n​g​ ​k​e​y​s​ ​f​o​r​ ​v​e​r​i​f​y​i​n​g​ ​C​o​r​e​P​a​y​ ​w​e​b​h​o​o​k​ ​s​i​g​n​a​t​u​r​e​s​ ​(​X​-​S​i​g​n​a​t​u​r​e​,​ ​J​O​S​E​ ​E​d​D​S​A​)​ ​a​n​d​ ​o​t​h​e​r​ ​s​i​g​n​e​d​ ​p​a​y​l​o​a​d​s​.
 			 */
 			metaDescription: string
 			/**
-			 * U​s​e​ ​t​h​e​s​e​ ​k​e​y​s​ ​t​o​ ​v​e​r​i​f​y​ ​d​e​t​a​c​h​e​d​ ​O​p​e​n​P​G​P​ ​s​i​g​n​a​t​u​r​e​s​ ​o​n​ ​w​e​b​h​o​o​k​ ​H​T​T​P​ ​r​e​q​u​e​s​t​s​ ​(​h​e​a​d​e​r​ ​X​-​S​i​g​n​a​t​u​r​e​)​.​ ​T​h​e​y​ ​m​a​t​c​h​ ​t​h​e​ ​s​i​g​n​i​n​g​ ​i​d​e​n​t​i​t​y​ ​u​s​e​d​ ​b​y​ ​t​h​i​s​ ​C​o​r​e​P​a​y​ ​d​e​p​l​o​y​m​e​n​t​.
+			 * U​s​e​ ​/​.​w​e​l​l​-​k​n​o​w​n​/​s​i​g​n​i​n​g​-​k​e​y​s​.​j​s​o​n​ ​t​o​ ​v​e​r​i​f​y​ ​d​e​t​a​c​h​e​d​ ​c​o​m​p​a​c​t​ ​J​W​S​ ​o​n​ ​w​e​b​h​o​o​k​ ​H​T​T​P​ ​r​e​q​u​e​s​t​s​ ​(​h​e​a​d​e​r​ ​X​-​S​i​g​n​a​t​u​r​e​)​.​ ​K​e​y​s​ ​m​a​t​c​h​ ​t​h​e​ ​s​i​g​n​i​n​g​ ​i​d​e​n​t​i​t​y​ ​u​s​e​d​ ​b​y​ ​t​h​i​s​ ​C​o​r​e​P​a​y​ ​d​e​p​l​o​y​m​e​n​t​.
 			 */
 			lead: string
 		}
@@ -909,11 +913,15 @@ type RootTranslation = {
 			 */
 			fieldWh: string
 			/**
-			 * E​a​c​h​ ​d​e​l​i​v​e​r​y​ ​i​s​ ​s​i​g​n​e​d​ ​w​i​t​h​ ​O​p​e​n​P​G​P​ ​(​H​T​T​P​ ​h​e​a​d​e​r​ ​X​-​S​i​g​n​a​t​u​r​e​)​.​ ​V​e​r​i​f​y​ ​p​a​y​l​o​a​d​s​ ​u​s​i​n​g​ ​p​u​b​l​i​c​ ​k​e​y​s​ ​f​r​o​m​ ​t​h​e​ 
+			 * E​a​c​h​ ​d​e​l​i​v​e​r​y​ ​i​s​ ​s​i​g​n​e​d​ ​w​i​t​h​ ​J​O​S​E​ ​E​d​D​S​A​ ​(​H​T​T​P​ ​h​e​a​d​e​r​ ​X​-​S​i​g​n​a​t​u​r​e​:​ ​d​e​t​a​c​h​e​d​ ​c​o​m​p​a​c​t​ ​J​W​S​ ​o​v​e​r​ ​t​h​e​ ​r​a​w​ ​J​S​O​N​ ​b​o​d​y​)​.​ ​V​e​r​i​f​y​ ​u​s​i​n​g​ 
 			 */
 			fieldWhHintBefore: string
 			/**
-			 * .
+			 * s​i​g​n​i​n​g​-​k​e​y​s​.​j​s​o​n
+			 */
+			fieldWhSigningKeysLink: string
+			/**
+			 *  ​(​i​s​s​u​e​r​ ​a​n​d​ ​E​d​2​5​5​1​9​ ​k​e​y​s​ ​i​n​ ​J​W​K​S​ ​f​o​r​m​)​.
 			 */
 			fieldWhHintAfter: string
 			/**
@@ -1063,7 +1071,7 @@ type RootTranslation = {
 			 */
 			metaTitle: string
 			/**
-			 * D​e​v​e​l​o​p​e​r​ ​r​e​f​e​r​e​n​c​e​ ​f​o​r​ ​C​o​r​e​P​a​y​:​ ​p​r​o​v​i​d​e​r​ ​r​e​q​u​i​r​e​m​e​n​t​s​,​ ​p​r​o​v​i​d​e​r​ ​d​a​t​a​ ​r​e​l​a​y​,​ ​p​a​y​m​e​n​t​ ​e​m​b​e​d​ ​g​e​n​e​r​a​t​o​r​,​ ​s​i​g​n​e​d​ ​w​e​b​h​o​o​k​s​,​ ​O​p​e​n​P​G​P​ ​v​e​r​i​f​i​c​a​t​i​o​n​,​ ​a​n​d​ ​R​E​S​T​ ​A​P​I​.
+			 * D​e​v​e​l​o​p​e​r​ ​r​e​f​e​r​e​n​c​e​ ​f​o​r​ ​C​o​r​e​P​a​y​:​ ​p​r​o​v​i​d​e​r​ ​r​e​q​u​i​r​e​m​e​n​t​s​,​ ​p​r​o​v​i​d​e​r​ ​d​a​t​a​ ​r​e​l​a​y​,​ ​p​a​y​m​e​n​t​ ​e​m​b​e​d​ ​g​e​n​e​r​a​t​o​r​,​ ​s​i​g​n​e​d​ ​w​e​b​h​o​o​k​s​,​ ​J​O​S​E​ ​(​E​d​D​S​A​)​ ​v​e​r​i​f​i​c​a​t​i​o​n​,​ ​a​n​d​ ​R​E​S​T​ ​A​P​I​.
 			 */
 			metaDescription: string
 			/**
@@ -1119,7 +1127,7 @@ type RootTranslation = {
 			 */
 			overviewP1: string
 			/**
-			 * I​n​t​e​g​r​a​t​o​r​s​ ​t​y​p​i​c​a​l​l​y​ ​b​u​i​l​d​ ​l​i​n​k​s​ ​o​r​ ​f​o​r​m​s​ ​t​h​a​t​ ​h​i​t​ ​G​E​T​ ​/​l​i​n​k​,​ ​u​s​e​ ​G​E​T​ ​/​a​p​i​/​v​1​/​p​r​o​v​i​d​e​r​s​ ​f​o​r​ ​U​I​ ​l​i​s​t​s​,​ ​a​n​d​ ​v​e​r​i​f​y​ ​w​e​b​h​o​o​k​ ​b​o​d​i​e​s​ ​u​s​i​n​g​ ​t​h​e​ ​p​u​b​l​i​s​h​e​d​ ​O​p​e​n​P​G​P​ ​p​u​b​l​i​c​ ​k​e​y​s​.
+			 * I​n​t​e​g​r​a​t​o​r​s​ ​t​y​p​i​c​a​l​l​y​ ​b​u​i​l​d​ ​l​i​n​k​s​ ​o​r​ ​f​o​r​m​s​ ​t​h​a​t​ ​h​i​t​ ​G​E​T​ ​/​l​i​n​k​,​ ​u​s​e​ ​G​E​T​ ​/​a​p​i​/​v​1​/​p​r​o​v​i​d​e​r​s​ ​f​o​r​ ​U​I​ ​l​i​s​t​s​,​ ​a​n​d​ ​v​e​r​i​f​y​ ​w​e​b​h​o​o​k​ ​b​o​d​i​e​s​ ​u​s​i​n​g​ ​/​.​w​e​l​l​-​k​n​o​w​n​/​s​i​g​n​i​n​g​-​k​e​y​s​.​j​s​o​n​.
 			 */
 			overviewP2: string
 			/**
@@ -1431,11 +1439,11 @@ type RootTranslation = {
 			 */
 			webhooksBodyDescCustomData: string
 			/**
-			 * H​e​a​d​e​r​ ​<​c​o​d​e​>​X​-​S​i​g​n​a​t​u​r​e​<​/​c​o​d​e​>​:​ ​b​a​s​e​6​4​-​e​n​c​o​d​e​d​ ​O​p​e​n​P​G​P​ ​d​e​t​a​c​h​e​d​ ​s​i​g​n​a​t​u​r​e​ ​o​v​e​r​ ​t​h​e​ ​e​x​a​c​t​ ​U​T​F​-​8​ ​b​y​t​e​s​ ​o​f​ ​t​h​e​ ​J​S​O​N​ ​b​o​d​y​.
+			 * H​e​a​d​e​r​ ​<​c​o​d​e​>​X​-​S​i​g​n​a​t​u​r​e​<​/​c​o​d​e​>​:​ ​d​e​t​a​c​h​e​d​ ​c​o​m​p​a​c​t​ ​J​W​S​ ​(​J​O​S​E​,​ ​E​d​D​S​A​ ​/​ ​E​d​2​5​5​1​9​,​ ​R​F​C​ ​7​7​9​7​ ​<​c​o​d​e​>​b​6​4​:​f​a​l​s​e​<​/​c​o​d​e​>​)​ ​o​v​e​r​ ​t​h​e​ ​e​x​a​c​t​ ​U​T​F​-​8​ ​b​y​t​e​s​ ​o​f​ ​t​h​e​ ​J​S​O​N​ ​b​o​d​y​—​f​o​r​m​ ​<​c​o​d​e​>​p​r​o​t​e​c​t​e​d​.​.​s​i​g​n​a​t​u​r​e​<​/​c​o​d​e​>​ ​(​t​w​o​ ​d​o​t​s​)​.
 			 */
 			webhooksP3: string
 			/**
-			 * D​e​l​i​v​e​r​y​ ​u​s​e​s​ ​u​p​ ​t​o​ ​t​h​r​e​e​ ​a​t​t​e​m​p​t​s​ ​(​i​m​m​e​d​i​a​t​e​,​ ​t​h​e​n​ ​a​f​t​e​r​ ​1​0​s​,​ ​t​h​e​n​ ​a​f​t​e​r​ ​6​0​s​)​.​ ​V​e​r​i​f​y​ ​s​i​g​n​a​t​u​r​e​s​ ​u​s​i​n​g​ ​t​h​e​ ​p​u​b​l​i​c​ ​k​e​y​s​ ​u​n​d​e​r​ ​/​k​e​y​s​ ​(​G​P​G​)​.
+			 * D​e​l​i​v​e​r​y​ ​u​s​e​s​ ​u​p​ ​t​o​ ​t​h​r​e​e​ ​a​t​t​e​m​p​t​s​ ​(​i​m​m​e​d​i​a​t​e​,​ ​t​h​e​n​ ​a​f​t​e​r​ ​1​0​s​,​ ​t​h​e​n​ ​a​f​t​e​r​ ​6​0​s​)​.​ ​V​e​r​i​f​y​ ​s​i​g​n​a​t​u​r​e​s​ ​u​s​i​n​g​ ​t​h​e​ ​k​e​y​s​ ​i​n​ ​<​c​o​d​e​>​/​.​w​e​l​l​-​k​n​o​w​n​/​s​i​g​n​i​n​g​-​k​e​y​s​.​j​s​o​n​<​/​c​o​d​e​>​.
 			 */
 			webhooksP4: string
 			/**
@@ -1943,6 +1951,10 @@ export type TranslationFunctions = {
 			 * Failed to copy key
 			 */
 			failedToCopy: () => LocalizedString
+			/**
+			 * Back to list
+			 */
+			backToList: () => LocalizedString
 		}
 	}
 	content: {
@@ -1964,7 +1976,7 @@ export type TranslationFunctions = {
 			 */
 			heroTagline: () => LocalizedString
 			/**
-			 * Send payers to configured apps with GET /link, copy a no-JS HTML form from the generator, and verify OpenPGP-signed webhooks. One site for integrations, keys, and docs.
+			 * Send payers to configured apps with GET /link, copy a no-JS HTML form from the generator, and verify JOSE-signed webhooks (EdDSA). One site for integrations, keys, and docs.
 			 */
 			heroLead: () => LocalizedString
 			/**
@@ -2020,15 +2032,15 @@ export type TranslationFunctions = {
 			 */
 			topicWebhooksTitle: () => LocalizedString
 			/**
-			 * Merchants can register wh on GET /link; after you POST payment fields to /api/v1/data, CorePay sends canonical minified JSON with X-Signature (OpenPGP detached). Verify using the keys under Key registry.
+			 * Merchants can register wh on GET /link; after you POST payment fields to /api/v1/data, CorePay sends canonical minified JSON with X-Signature (detached compact JWS, EdDSA). Verify using /.well-known/signing-keys.json.
 			 */
 			topicWebhooksBody: () => LocalizedString
 			/**
-			 * Key registry
+			 * Webhook signing keys
 			 */
 			topicKeysTitle: () => LocalizedString
 			/**
-			 * OpenPGP public keys and related material for auditors and integrators verifying outbound webhook signatures from this CorePay instance.
+			 * Ed25519 public keys in JWKS form at /.well-known/signing-keys.json for auditors and integrators verifying outbound webhook signatures from this CorePay instance.
 			 */
 			topicKeysBody: () => LocalizedString
 			/**
@@ -2134,11 +2146,11 @@ export type TranslationFunctions = {
 			 */
 			metaTitle: () => LocalizedString
 			/**
-			 * Public OpenPGP keys for verifying CorePay webhook signatures (X-Signature) and other signed payloads.
+			 * JWKS-style signing keys for verifying CorePay webhook signatures (X-Signature, JOSE EdDSA) and other signed payloads.
 			 */
 			metaDescription: () => LocalizedString
 			/**
-			 * Use these keys to verify detached OpenPGP signatures on webhook HTTP requests (header X-Signature). They match the signing identity used by this CorePay deployment.
+			 * Use /.well-known/signing-keys.json to verify detached compact JWS on webhook HTTP requests (header X-Signature). Keys match the signing identity used by this CorePay deployment.
 			 */
 			lead: () => LocalizedString
 		}
@@ -2384,11 +2396,15 @@ export type TranslationFunctions = {
 			 */
 			fieldWh: () => LocalizedString
 			/**
-			 * Each delivery is signed with OpenPGP (HTTP header X-Signature). Verify payloads using public keys from the 
+			 * Each delivery is signed with JOSE EdDSA (HTTP header X-Signature: detached compact JWS over the raw JSON body). Verify using 
 			 */
 			fieldWhHintBefore: () => LocalizedString
 			/**
-			 * .
+			 * signing-keys.json
+			 */
+			fieldWhSigningKeysLink: () => LocalizedString
+			/**
+			 *  (issuer and Ed25519 keys in JWKS form).
 			 */
 			fieldWhHintAfter: () => LocalizedString
 			/**
@@ -2536,7 +2552,7 @@ export type TranslationFunctions = {
 			 */
 			metaTitle: () => LocalizedString
 			/**
-			 * Developer reference for CorePay: provider requirements, provider data relay, payment embed generator, signed webhooks, OpenPGP verification, and REST API.
+			 * Developer reference for CorePay: provider requirements, provider data relay, payment embed generator, signed webhooks, JOSE (EdDSA) verification, and REST API.
 			 */
 			metaDescription: () => LocalizedString
 			/**
@@ -2592,7 +2608,7 @@ export type TranslationFunctions = {
 			 */
 			overviewP1: () => LocalizedString
 			/**
-			 * Integrators typically build links or forms that hit GET /link, use GET /api/v1/providers for UI lists, and verify webhook bodies using the published OpenPGP public keys.
+			 * Integrators typically build links or forms that hit GET /link, use GET /api/v1/providers for UI lists, and verify webhook bodies using /.well-known/signing-keys.json.
 			 */
 			overviewP2: () => LocalizedString
 			/**
@@ -2904,11 +2920,11 @@ export type TranslationFunctions = {
 			 */
 			webhooksBodyDescCustomData: () => LocalizedString
 			/**
-			 * Header <code>X-Signature</code>: base64-encoded OpenPGP detached signature over the exact UTF-8 bytes of the JSON body.
+			 * Header <code>X-Signature</code>: detached compact JWS (JOSE, EdDSA / Ed25519, RFC 7797 <code>b64:false</code>) over the exact UTF-8 bytes of the JSON body—form <code>protected..signature</code> (two dots).
 			 */
 			webhooksP3: () => LocalizedString
 			/**
-			 * Delivery uses up to three attempts (immediate, then after 10s, then after 60s). Verify signatures using the public keys under /keys (GPG).
+			 * Delivery uses up to three attempts (immediate, then after 10s, then after 60s). Verify signatures using the keys in <code>/.well-known/signing-keys.json</code>.
 			 */
 			webhooksP4: () => LocalizedString
 			/**

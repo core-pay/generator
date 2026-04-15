@@ -136,7 +136,8 @@ const en: Translation = {
 			downloadKey: "Download {keyName}",
 			viewOnKeyServer: "View on Key Server",
 			copiedToClipboard: "Key copied to clipboard",
-			failedToCopy: "Failed to copy key"
+			failedToCopy: "Failed to copy key",
+			backToList: "Back to list"
 		}
 	},
 
@@ -148,7 +149,7 @@ const en: Translation = {
 			heroTitle: "CorePay",
 			heroTagline: "Payment links, static embeds, and APIs for ₡ore and partner providers.",
 			heroLead:
-				"Send payers to configured apps with GET /link, copy a no-JS HTML form from the generator, and verify OpenPGP-signed webhooks. One site for integrations, keys, and docs.",
+				"Send payers to configured apps with GET /link, copy a no-JS HTML form from the generator, and verify JOSE-signed webhooks (EdDSA). One site for integrations, keys, and docs.",
 			ctaBuildEmbed: "Build payment embed",
 			ctaSystemInfo: "System information",
 			ctaProviders: "Providers",
@@ -166,10 +167,10 @@ const en: Translation = {
 				"GET /api/v1/providers for active integrations; GET health and ping for ops; POST /api/v1/data from a provider backend to trigger signed delivery to the webhook URL stored with the payment-id at link time.",
 			topicWebhooksTitle: "Signed webhooks",
 			topicWebhooksBody:
-				"Merchants can register wh on GET /link; after you POST payment fields to /api/v1/data, CorePay sends canonical minified JSON with X-Signature (OpenPGP detached). Verify using the keys under Key registry.",
-			topicKeysTitle: "Key registry",
+				"Merchants can register wh on GET /link; after you POST payment fields to /api/v1/data, CorePay sends canonical minified JSON with X-Signature (detached compact JWS, EdDSA). Verify using /.well-known/signing-keys.json.",
+			topicKeysTitle: "Webhook signing keys",
 			topicKeysBody:
-				"OpenPGP public keys and related material for auditors and integrators verifying outbound webhook signatures from this CorePay instance.",
+				"Ed25519 public keys in JWKS form at /.well-known/signing-keys.json for auditors and integrators verifying outbound webhook signatures from this CorePay instance.",
 			topicProvidersTitle: "Provider directory",
 			topicProvidersBody:
 				"Browse supported exchanges and apps, outbound URLs, and status. JSON listing for your own UI comes from the providers API.",
@@ -209,8 +210,8 @@ const en: Translation = {
 		keysPage: {
 			metaTitle: "Key registry — CorePay",
 			metaDescription:
-				"Public OpenPGP keys for verifying CorePay webhook signatures (X-Signature) and other signed payloads.",
-			lead: "Use these keys to verify detached OpenPGP signatures on webhook HTTP requests (header X-Signature). They match the signing identity used by this CorePay deployment."
+				"JWKS-style signing keys for verifying CorePay webhook signatures (X-Signature, JOSE EdDSA) and other signed payloads.",
+			lead: "Use /.well-known/signing-keys.json to verify detached compact JWS on webhook HTTP requests (header X-Signature). Keys match the signing identity used by this CorePay deployment."
 		},
 		generatorPage: {
 			metaTitle: "Payment embed — CorePay",
@@ -277,8 +278,9 @@ const en: Translation = {
 			fieldItemPhoto: "Item photo URL",
 			fieldWh: "Webhook URL",
 			fieldWhHintBefore:
-				"Each delivery is signed with OpenPGP (HTTP header X-Signature). Verify payloads using public keys from the ",
-			fieldWhHintAfter: ".",
+				"Each delivery is signed with JOSE EdDSA (HTTP header X-Signature: detached compact JWS over the raw JSON body). Verify using ",
+			fieldWhSigningKeysLink: "signing-keys.json",
+			fieldWhHintAfter: " (issuer and Ed25519 keys in JWKS form).",
 			optionalLegend: "Optional fields",
 			sectionAdvancedSettings: "Advanced settings",
 			requiredNote: "Add at least one provider address. Currency is required.",
@@ -320,7 +322,7 @@ const en: Translation = {
 		infoPage: {
 			metaTitle: "System information — CorePay",
 			metaDescription:
-				"Developer reference for CorePay: provider requirements, provider data relay, payment embed generator, signed webhooks, OpenPGP verification, and REST API.",
+				"Developer reference for CorePay: provider requirements, provider data relay, payment embed generator, signed webhooks, JOSE (EdDSA) verification, and REST API.",
 			title: "System information",
 			lead: "Technical overview of this deployment—provider requirements, server-to-server data relay, the embed generator, webhook signing, and JSON APIs.",
 			toc: "On this page",
@@ -336,7 +338,7 @@ const en: Translation = {
 			overviewP1:
 				"CorePay is a SvelteKit site that sends payers to configured providers (exchanges and similar integrations), can register a signed webhook per payment link (stored until the provider confirms), and exposes small JSON APIs for listings and server-to-server relay.",
 			overviewP2:
-				"Integrators typically build links or forms that hit GET /link, use GET /api/v1/providers for UI lists, and verify webhook bodies using the published OpenPGP public keys.",
+				"Integrators typically build links or forms that hit GET /link, use GET /api/v1/providers for UI lists, and verify webhook bodies using /.well-known/signing-keys.json.",
 			stackTitle: "Stack and configuration",
 			stackP1:
 				"The app uses the MOTA ĐApp stack (SvelteKit). Locales and navigation come from site config (e.g. vite-plugin-config); payment providers are defined in src/data/providers.ts (ids, URLs, optional dataUrl, optional refCode, optional remapKeys, suspension, expiration).",
@@ -473,9 +475,9 @@ const en: Translation = {
 			webhooksBodyDescCustomData:
 				"Present only if the payer’s GET /link included valid <code>data</code>. Canonical JSON object from the link (keys sorted, minified when stored); the full webhook payload is canonicalized again at send time.",
 			webhooksP3:
-				"Header <code>X-Signature</code>: base64-encoded OpenPGP detached signature over the exact UTF-8 bytes of the JSON body.",
+				"Header <code>X-Signature</code>: detached compact JWS (JOSE, EdDSA / Ed25519, RFC 7797 <code>b64:false</code>) over the exact UTF-8 bytes of the JSON body—form <code>protected..signature</code> (two dots).",
 			webhooksP4:
-				"Delivery uses up to three attempts (immediate, then after 10s, then after 60s). Verify signatures using the public keys under /keys (GPG).",
+				"Delivery uses up to three attempts (immediate, then after 10s, then after 60s). Verify signatures using the keys in <code>/.well-known/signing-keys.json</code>.",
 			webhooksExampleTitle:
 				"Example JSON POST body your webhook receives (customData only if the payer’s link included data):",
 			dataApiTitle: "Provider data relay — POST /api/v1/data",
