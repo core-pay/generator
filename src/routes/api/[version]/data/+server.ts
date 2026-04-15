@@ -69,7 +69,7 @@ export const POST: RequestHandler = async (event) => {
 			json(
 				{
 					error:
-						'Signing is not configured. Set PRIVATE_WEBHOOK_GPG_PRIVATE_KEY (and optional passphrase).'
+						'Signing is not configured. Set PRIVATE_WEBHOOK_JWK (Ed25519 JWK with d) and optional WEBHOOK_SIGNING_KID if kid is not in the JWK.'
 				},
 				{ status: 503 }
 			)

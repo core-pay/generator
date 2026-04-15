@@ -1,4 +1,4 @@
-/** Shared with /link server and client-side generator (no openpgp). */
+/** Shared with /link server and client-side generator. */
 
 export function canonicalize(value: unknown): unknown {
 	if (Array.isArray(value)) {

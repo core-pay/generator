@@ -1,0 +1,13 @@
+{
+  "issuer": "corepay.money",
+  "keys": [
+    {
+      "kid": "corepay-key-1",
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "alg": "EdDSA",
+      "use": "sig",
+      "x": "base64url-public-key"
+    }
+  ]
+}

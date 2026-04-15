@@ -47,7 +47,15 @@ declare module 'vite-plugin-config' {
 				 * logo
 				 * @description Logo paths for light and dark theme, plus alt text.
 				 */
-				logo?: { src: string; srcDark?: string; alt?: string };
+				logo?: {
+					src: string;
+					srcDark?: string;
+					alt?: string;
+					/** When true, appends the site `title` brand segment only (text before the first `|`, trimmed) after the image inside the same home link. */
+					attachTitle?: boolean;
+					/** Tailwind/classes for the whole logo link (image + optional title), e.g. text color. */
+					className?: string;
+				};
 				/**
 				 * items
 				 * @description Nav items: use `to` for internal, `href` for external; action keys: manualConnect, disconnectWallet, signin, signout.
@@ -129,9 +137,9 @@ declare module 'vite-plugin-config' {
 			};
 			/**
 			 * metadata
-			 * @description HTML meta tags: name?, content, property? (for SEO, OG, etc.).
+			 * @description HTML `<meta>` tags (`name` / `property` + `content`) or `<link>` (`rel` + `href`).
 			 */
-			metadata?: { name?: string; content: string; property?: string }[];
+			metadata?: ({ name?: string; content: string; property?: string } | { rel?: string; href?: string })[];
 			/**
 			 * colorMode
 			 * @description Color / dark mode: default, toggle visibility, system preference.
@@ -828,19 +836,4 @@ declare module '$env/dynamic/private' {
 	 * @description Banking API key (secret). Use when calling banking API from server.
 	 */
 	export const BANKING_API_KEY: string | undefined;
-	/**
-	 * PRIVATE_WEBHOOK_GPG_PRIVATE_KEY
-	 * @description OpenPGP armored private key for /link webhook X-Signature (detached, base64). Same as coreport.
-	 */
-	export const PRIVATE_WEBHOOK_GPG_PRIVATE_KEY: string | undefined;
-	/**
-	 * PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE
-	 * @description Passphrase for the GPG key when encrypted.
-	 */
-	export const PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE: string | undefined;
-	/**
-	 * DB_BINDING_NAME
-	 * @description Workers D1 binding **property name** on `event.platform.env` (e.g. `COREPAY_DB`). Apply SQL from `_migrations/` to that database.
-	 */
-	export const DB_BINDING_NAME: string | undefined;
 }

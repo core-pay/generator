@@ -1,85 +1,86 @@
 /**
- * Matches coreport `src/lib/server/webhookSignature.ts`: canonical JSON + OpenPGP detached signature (base64) for X-Signature.
- * Base64 uses Web APIs so this module runs on Cloudflare Workers (no node:buffer).
+ * Canonical JSON body + JOSE detached compact JWS (EdDSA / Ed25519) for X-Signature.
+ * Serialization: BASE64URL(protected) + ".." + BASE64URL(signature) with RFC 7797 b64:false (payload is raw UTF-8 of the body, not embedded).
  */
-import {
-	createMessage,
-	readPrivateKey as openpgpReadPrivateKey,
-	decryptKey as openpgpDecryptKey,
-	sign as openpgpSign,
-	type PrivateKey
-} from 'openpgp';
+import { FlattenedSign, importJWK, type JWK } from 'jose';
 
-const keyCache = new Map<string, PrivateKey | null>();
+export type WebhookSignEnv = {
+	PRIVATE_WEBHOOK_JWK?: string;
+	WEBHOOK_SIGNING_KID?: string;
+};
 
-function uint8ToBase64(bytes: Uint8Array): string {
-	let binary = '';
-	for (let i = 0; i < bytes.byteLength; i++) {
-		binary += String.fromCharCode(bytes[i]!);
-	}
-	return btoa(binary);
-}
+type ResolvedSigner = { key: CryptoKey; kid: string };
 
-async function getPrivateKey(
-	armoredKey: string | undefined,
-	passphrase: string | undefined
-): Promise<PrivateKey | null> {
-	if (!armoredKey) {
-		console.warn('[link/webhook] PRIVATE_WEBHOOK_GPG_PRIVATE_KEY is not configured; skipping signature.');
+const signerCache = new Map<string, ResolvedSigner | null>();
+
+async function resolveSigner(env: WebhookSignEnv): Promise<ResolvedSigner | null> {
+	const normalized = env.PRIVATE_WEBHOOK_JWK?.trim();
+	if (!normalized) {
+		console.warn('[link/webhook] PRIVATE_WEBHOOK_JWK is not configured; skipping signature.');
 		return null;
 	}
 
-	const normalizedKey = armoredKey.replace(/\\n/g, '\n');
-	const cacheKey = `${normalizedKey}:${passphrase || ''}`;
-	if (keyCache.has(cacheKey)) {
-		return keyCache.get(cacheKey)!;
+	const cacheKey = `${normalized}:${env.WEBHOOK_SIGNING_KID ?? ''}`;
+	if (signerCache.has(cacheKey)) {
+		return signerCache.get(cacheKey)!;
 	}
 
 	try {
-		let privateKey = await openpgpReadPrivateKey({ armoredKey: normalizedKey });
-		if (passphrase) {
-			privateKey = await openpgpDecryptKey({ privateKey, passphrase });
+		const jwk = JSON.parse(normalized) as JWK;
+		if (jwk.kty !== 'OKP' || jwk.crv !== 'Ed25519' || typeof jwk.d !== 'string') {
+			console.error('[link/webhook] PRIVATE_WEBHOOK_JWK must be an Ed25519 OKP JWK including d');
+			signerCache.set(cacheKey, null);
+			return null;
 		}
-		keyCache.set(cacheKey, privateKey);
-		return privateKey;
+
+		const kid =
+			typeof env.WEBHOOK_SIGNING_KID === 'string' && env.WEBHOOK_SIGNING_KID.trim()
+				? env.WEBHOOK_SIGNING_KID.trim()
+				: typeof jwk.kid === 'string'
+					? jwk.kid
+					: null;
+
+		if (!kid) {
+			console.error('[link/webhook] Set kid on the JWK or WEBHOOK_SIGNING_KID');
+			signerCache.set(cacheKey, null);
+			return null;
+		}
+
+		const withKid = { ...jwk, kid };
+		const keyMaterial = await importJWK(withKid, 'EdDSA');
+		if (!(keyMaterial instanceof CryptoKey)) {
+			console.error('[link/webhook] PRIVATE_WEBHOOK_JWK must resolve to a CryptoKey');
+			signerCache.set(cacheKey, null);
+			return null;
+		}
+		const result: ResolvedSigner = { key: keyMaterial, kid };
+		signerCache.set(cacheKey, result);
+		return result;
 	} catch (error) {
-		const errorMessage = error instanceof Error ? error.message : String(error);
-		console.error('[link/webhook] Failed to read GPG private key:', {
-			error: errorMessage,
-			keyPrefix: normalizedKey?.substring(0, 50),
-			keyLength: normalizedKey?.length,
-			hasPassphrase: !!passphrase
-		});
-		keyCache.set(cacheKey, null);
+		const message = error instanceof Error ? error.message : String(error);
+		console.error('[link/webhook] Failed to load PRIVATE_WEBHOOK_JWK:', message);
+		signerCache.set(cacheKey, null);
 		return null;
 	}
 }
 
 export async function signEd25519Payload(
 	message: string,
-	env?: { PRIVATE_WEBHOOK_GPG_PRIVATE_KEY?: string; PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE?: string }
+	env?: WebhookSignEnv
 ): Promise<string | null> {
-	const armoredKey = env?.PRIVATE_WEBHOOK_GPG_PRIVATE_KEY;
-	const passphrase = env?.PRIVATE_WEBHOOK_GPG_PRIVATE_KEY_PASSPHRASE;
-
-	const privateKey = await getPrivateKey(armoredKey, passphrase);
-	if (!privateKey) {
+	const signer = await resolveSigner(env ?? {});
+	if (!signer) {
 		return null;
 	}
 
 	try {
-		const msg = await createMessage({ text: message });
-		const signature = await openpgpSign({
-			message: msg,
-			signingKeys: privateKey,
-			format: 'binary',
-			detached: true
-		});
-
-		const signatureBytes = signature as Uint8Array;
-		return uint8ToBase64(signatureBytes);
+		const payloadBytes = new TextEncoder().encode(message);
+		const jws = await new FlattenedSign(payloadBytes)
+			.setProtectedHeader({ alg: 'EdDSA', b64: false, kid: signer.kid })
+			.sign(signer.key);
+		return `${jws.protected}..${jws.signature}`;
 	} catch (error) {
-		console.error('[link/webhook] Failed to sign payload with GPG key:', error);
+		console.error('[link/webhook] Failed to sign payload with EdDSA JWK:', error);
 		return null;
 	}
 }
