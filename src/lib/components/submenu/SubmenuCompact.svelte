@@ -112,22 +112,25 @@
 							<li class="flex justify-center w-full border-b border-slate-600/30">
 								{#if item.to}
 									<!-- Internal Link -->
-									<button
-										onclick={(e) => { e.stopPropagation(); selectItem(item); }}
-										class="flex items-center justify-center w-full text-center text-white hover:text-indigo-400 transition-colors duration-200 px-4 py-8 {item.active ? 'text-indigo-400' : '' } {item.className}"
-									>
-										<div class="flex items-center">
-											{#if item.icon}
-												{#if typeof item.icon === 'string'}
-													<Icon name={item.icon} className="h-5 w-5 mr-1.5" />
-												{:else}
-													{@const IconC = asDynamicIcon(item.icon)}
-													<IconC class="h-5 w-5 mr-1.5" />
-												{/if}
+								<a
+									href={item.to}
+									target={item.target ? item.target : undefined}
+									rel={item.rel ? item.rel : undefined}
+									onclick={(e) => { e.stopPropagation(); selectItem(item); }}
+									class="flex items-center justify-center w-full text-center text-white hover:text-indigo-400 transition-colors duration-200 px-4 py-8 {item.active ? 'text-indigo-400' : '' } {item.className}"
+								>
+									<div class="flex items-center">
+										{#if item.icon}
+											{#if typeof item.icon === 'string'}
+												<Icon name={item.icon} className="h-5 w-5 mr-1.5" />
+											{:else}
+												{@const IconC = asDynamicIcon(item.icon)}
+												<IconC class="h-5 w-5 mr-1.5" />
 											{/if}
-											<span>{item.label}</span>
-										</div>
-									</button>
+										{/if}
+										<span>{item.label}</span>
+									</div>
+								</a>
 								{:else if item.href}
 									<!-- External Link -->
 									<button

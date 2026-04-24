@@ -39,6 +39,7 @@
 	let dropdownRef: HTMLDivElement;
 
 	const handleItemClick = (item: any) => {
+		isOpen = false;
 		onselect?.(item);
 		onback?.();
 	};
@@ -97,22 +98,25 @@
 				{#each items as item}
 					{#if item.to}
 						<!-- Internal Link -->
-						<button
-							onclick={(e) => { e.stopPropagation(); handleItemClick(item); }}
-							class="w-full flex items-center justify-start px-4 py-2 text-left hover:bg-slate-700 transition-colors text-slate-300 {item.active ? 'bg-slate-700' : ''} {item.className}"
-						>
-							{#if item.icon}
-								{#if typeof item.icon === 'string'}
-									<Icon name={item.icon} className="h-5 w-5 {item.label ? 'mr-1.5' : ''}" />
-								{:else}
-									{@const IconC = asDynamicIcon(item.icon)}
-									<IconC class="h-5 w-5 {item.label ? 'mr-1.5' : ''}" />
-								{/if}
+					<a
+						href={item.to}
+						target={item.target ? item.target : undefined}
+						rel={item.rel ? item.rel : undefined}
+						onclick={(e) => { e.stopPropagation(); handleItemClick(item); }}
+						class="w-full flex items-center justify-start px-4 py-2 text-left hover:bg-slate-700 transition-colors text-slate-300 {item.active ? 'bg-slate-700' : ''} {item.className}"
+					>
+						{#if item.icon}
+							{#if typeof item.icon === 'string'}
+								<Icon name={item.icon} className="h-5 w-5 {item.label ? 'mr-1.5' : ''}" />
+							{:else}
+								{@const IconC = asDynamicIcon(item.icon)}
+								<IconC class="h-5 w-5 {item.label ? 'mr-1.5' : ''}" />
 							{/if}
-							{#if item.label}
-								<span class="whitespace-nowrap">{item.label}</span>
-							{/if}
-						</button>
+						{/if}
+						{#if item.label}
+							<span class="whitespace-nowrap">{item.label}</span>
+						{/if}
+					</a>
 					{:else if item.href}
 						<!-- External Link -->
 						<button
