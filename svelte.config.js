@@ -13,7 +13,9 @@ const config = {
 			$components: 'src/lib/components',
 			$modules: 'src/lib/modules'
 		},
-		adapter: adapter()
+		adapter: adapter({
+			config: 'wrangler.jsonc'
+		})
 	}
 };
 

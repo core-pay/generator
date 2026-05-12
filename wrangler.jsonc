@@ -1,0 +1,37 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "generator",
+	"main": "src/cloudflare/worker.ts",
+	"compatibility_date": "2026-05-12",
+	"assets": {
+		"directory": ".svelte-kit/cloudflare",
+		"binding": "ASSETS"
+	},
+	"build": {
+		"command": "npm run build",
+		"watch_dir": [
+			"src",
+			"static",
+			"svelte.config.js",
+			"vite.config.ts",
+			"wrangler.jsonc"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "COREPAY_DB",
+			"database_name": "corepay-prod",
+			"database_id": "c7bf4608-0390-4534-926c-86c03bb4bd74",
+			"preview_database_id": "c7bf4608-0390-4534-926c-86c03bb4bd74"
+		}
+	],
+	"vars": {
+		"DB_BINDING_NAME": "COREPAY_DB",
+		"LINK_WEBHOOK_PENDING_RETENTION_DAYS": "7"
+	},
+	"triggers": {
+		"crons": [
+			"17 3 * * *"
+		]
+	}
+}

@@ -179,7 +179,7 @@ export default defineConfig({
 			},
 			manifest: {
 				name: 'CorePay',
-				short_name: 'CPG',
+				short_name: 'CP',
 				description: 'CorePay Generator',
 				theme_color: '#25c19f',
 				icons: [
