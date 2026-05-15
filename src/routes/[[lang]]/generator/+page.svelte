@@ -700,7 +700,7 @@
 										class="mt-1.5 text-xs leading-relaxed text-gray-500 dark:text-gray-400"
 									>
 										{t('content.generatorPage.fieldWhHintBefore', $LL)}<a
-											href="/.well-known/signing-keys.json"
+											href="/.well-known/jwks.json"
 											class="font-medium text-indigo-600 underline decoration-indigo-600/30 underline-offset-2 hover:text-indigo-500 dark:text-indigo-400 dark:decoration-indigo-400/30">{t(
 												'content.generatorPage.fieldWhSigningKeysLink',
 												$LL

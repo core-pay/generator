@@ -56,7 +56,7 @@
 		const out: KeysRegistryDoc = {};
 
 		const paths = [
-			'/.well-known/signing-keys.json',
+			'/.well-known/jwks.json',
 			'/.well-known/oric.json',
 			'/.well-known/fintag.json'
 		] as const;
@@ -74,10 +74,10 @@
 							: {})
 					};
 				} else {
-					w.push('signing-keys.json: expected an object with keys[] (each entry needs kid)');
+					w.push('jwks.json: expected an object with keys[] (each entry needs kid)');
 				}
 			} catch {
-				w.push('signing-keys.json: invalid JSON');
+				w.push('jwks.json: invalid JSON');
 			}
 		}
 
@@ -292,7 +292,7 @@
 			<p class="text-gray-600 dark:text-gray-400 mb-4">
 				No registry content to show. Add optional files under
 				<code class="text-xs">static/.well-known/</code>:
-				<code class="text-xs">signing-keys.json</code>,
+				<code class="text-xs">jwks.json</code>,
 				<code class="text-xs">oric.json</code>,
 				<code class="text-xs">fintag.json</code>
 				— missing files are ignored; empty or invalid files may be skipped (see messages above).
@@ -314,7 +314,7 @@
 					{$LL.modules.keyRegistry.welcomeTypeRegistry({ key: 'JOSE / JWK' })}
 				</p>
 				<p class="mb-2 text-xs text-gray-500 dark:text-gray-500">
-					Source: <code>/.well-known/signing-keys.json</code>
+					Source: <code>/.well-known/jwks.json</code>
 				</p>
 
 				{#if selectedSigningKey}
