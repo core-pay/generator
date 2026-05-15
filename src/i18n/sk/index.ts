@@ -263,7 +263,7 @@ const skPartial: DeepPartial<Translation> = {
 			linkParamDescItemPhoto:
 				'Voliteľná URL obrázka položky (rovnaké pravidlá ako photo), vrátane prepisu <code>ipfs://</code> na <code>https://ipf.sk/</code> pri potrebe https.',
 			linkParamDescWh:
-				'Voliteľná URL webhooku (https, ipfs alebo http na localhost—ako pri photo). Ak je nastavená, CorePay ju overí, uloží v D1 s vygenerovaným payment-id a nepripojí ju k presmerovaniu na poskytovateľa. Doručenie nasleduje, keď váš backend odošle údaje platby POSTom na /api/v1/data.',
+				'Voliteľná URL webhooku (iba https). Ak je nastavená, CorePay ju overí, uloží v D1 s vygenerovaným payment-id a nepripojí ju k presmerovaniu na poskytovateľa. Doručenie nasleduje, keď váš backend odošle údaje platby POSTom na /api/v1/data.',
 			linkParamDescData:
 				'Voliteľný JSON objekt (URL-kódovaný); povolené len ak je wh. Pred uložením sa kanonizuje (zoradené kľúče, minifikované). Neposiela sa na platobnú URL poskytovateľa. Ak je prítomné, na odchádzajúcom webhooku je <code>customData</code>.',
 			linkParamsOutboundTitle: 'Čo dostane platobná URL koncového poskytovateľa',
@@ -504,8 +504,7 @@ const skPartial: DeepPartial<Translation> = {
 				itemPhotoUrlScheme:
 					'URL fotky položky musí byť https, ipfs alebo http na localhost.',
 				itemPhotoUrlInvalid: 'Neplatná URL fotky položky.',
-				webhookUrlScheme:
-					'URL webhooku musí byť https, ipfs alebo http na localhost.',
+				webhookUrlScheme: 'URL webhooku musí používať iba https.',
 				webhookUrlInvalid: 'Neplatná URL webhooku.',
 				addressBookTooLong:
 					'Reťazec adries príjemcu presahuje {max} znakov.',

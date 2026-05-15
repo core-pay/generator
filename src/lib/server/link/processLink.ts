@@ -28,12 +28,24 @@ function parseDl(dl: string | null): { expired: boolean; forward: string | null;
 
 const RC_RE = /^([1-9]\d*)?[ymwd]$/;
 
+function isIpHostname(hostname: string): boolean {
+	return (
+		hostname === 'localhost' ||
+		hostname === '::1' ||
+		/^\d{1,3}(?:\.\d{1,3}){3}$/.test(hostname) ||
+		hostname.includes(':')
+	);
+}
+
 function parseOptionalUrl(label: string, value: string | null, { allowHttpLocalhost }: { allowHttpLocalhost: boolean }): string | null {
 	if (value === null || value.trim() === '') return null;
 	const t = value.trim();
 	try {
 		const u = new URL(t);
-		if (u.protocol === 'https:') return t;
+		if (u.protocol === 'https:') {
+			if (!isIpHostname(u.hostname)) return t;
+			throw new Error(`${label} must be a secure https website URL.`);
+		}
 		if (u.protocol === 'http:') {
 			if (allowHttpLocalhost && (u.hostname === 'localhost' || u.hostname === '127.0.0.1')) return t;
 			throw new Error(`${label} must use https.`);

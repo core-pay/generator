@@ -263,7 +263,7 @@ const ruPartial: DeepPartial<Translation> = {
 			linkParamDescItemPhoto:
 				"Необязательный URL изображения товара (те же правила, что у photo), включая перепись <code>ipfs://</code> в <code>https://ipf.sk/</code> при необходимости https.",
 			linkParamDescWh:
-				"Необязательный URL вебхука (https, ipfs или http на localhost — как у photo). Если задан, CorePay проверяет его, сохраняет в D1 с сгенерированным payment-id и не добавляет к редиректу провайдера. Доставка позже, когда ваш бэкенд POSTит детали платежа на /api/v1/data.",
+				"Необязательный URL вебхука (только https). Если задан, CorePay проверяет его, сохраняет в D1 с сгенерированным payment-id и не добавляет к редиректу провайдера. Доставка позже, когда ваш бэкенд POSTит детали платежа на /api/v1/data.",
 			linkParamDescData:
 				"Необязательный JSON-объект (URL-кодирование); разрешён только при заданном wh. Перед сохранением канонизируется (сортировка ключей, minify). Не отправляется на URL оплаты провайдера. При наличии становится <code>customData</code> в исходящем вебхуке.",
 			linkParamsOutboundTitle: "Что получает URL оплаты конечного провайдера",
@@ -504,8 +504,7 @@ const ruPartial: DeepPartial<Translation> = {
 				itemPhotoUrlScheme:
 					'URL фото товара — только https, ipfs или http на localhost.',
 				itemPhotoUrlInvalid: 'Неверный URL фото товара.',
-				webhookUrlScheme:
-					'URL вебхука — только https, ipfs или http на localhost.',
+				webhookUrlScheme: 'URL вебхука должен использовать только https.',
 				webhookUrlInvalid: 'Неверный URL вебхука.',
 				addressBookTooLong:
 					'Строка адресов получения длиннее {max} символов.',

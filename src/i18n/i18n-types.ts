@@ -2525,7 +2525,7 @@ export type TranslationFunctions = {
 				 */
 				itemPhotoUrlInvalid: () => LocalizedString
 				/**
-				 * Webhook URL must be https, ipfs, or http on localhost only.
+				 * Webhook URL must be a secure https website URL.
 				 */
 				webhookUrlScheme: () => LocalizedString
 				/**
@@ -2744,7 +2744,7 @@ export type TranslationFunctions = {
 			 */
 			linkParamDescItemPhoto: () => LocalizedString
 			/**
-			 * Optional webhook URL (https, ipfs, or http on localhost — same rules as photo). If set, CorePay validates it, stores it in D1 with the generated payment-id, and does not append it to the provider redirect. Delivery happens later when your backend POSTs payment details to /api/v1/data.
+			 * Optional webhook URL (secure https website only; no localhost or IP-literal targets). If set, CorePay validates it, stores it in D1 with the generated payment-id, and does not append it to the provider redirect. Delivery happens later when your backend POSTs payment details to /api/v1/data.
 			 */
 			linkParamDescWh: () => LocalizedString
 			/**

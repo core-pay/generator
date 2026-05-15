@@ -258,7 +258,7 @@ const thPartial: DeepPartial<Translation> = {
 			linkParamDescItemPhoto:
 				'URL รูปรายการตัวเลือก (กฎ URL เดียวกับ photo) รวมการเขียน <code>ipfs://</code> เป็น <code>https://ipf.sk/</code> เมื่อต้องการ https',
 			linkParamDescWh:
-				'URL webhook ตัวเลือก (https ipfs หรือ http บน localhost—กฎเดียวกับ photo) หากตั้ง CorePay ตรวจ เก็บใน D1 กับ payment-id ที่สร้าง และไม่แนบกับการเปลี่ยนเส้นทางไปผู้ให้บริการ การส่งเกิดเมื่อแบ็กเอนด์ของคุณ POST รายละเอียดการชำระไป /api/v1/data',
+				'URL webhook ตัวเลือก (เฉพาะ https) หากตั้ง CorePay ตรวจ เก็บใน D1 กับ payment-id ที่สร้าง และไม่แนบกับการเปลี่ยนเส้นทางไปผู้ให้บริการ การส่งเกิดเมื่อแบ็กเอนด์ของคุณ POST รายละเอียดการชำระไป /api/v1/data',
 			linkParamDescData:
 				'อ็อบเจ็กต์ JSON ตัวเลือก (เข้ารหัส URL) อนุญาตเฉพาะเมื่อมี wh ก่อนเก็บจะทำให้เป็นมาตรฐาน (เรียงคีย์ ย่อ) ไม่ส่งบน URL ชำระเงินของผู้ให้บริการ หากมีจะกลายเป็น <code>customData</code> ใน webhook ขาออก',
 			linkParamsOutboundTitle: 'สิ่งที่ URL ชำระเงินของผู้ให้บริการปลายทางได้รับ',
@@ -499,8 +499,7 @@ const thPartial: DeepPartial<Translation> = {
 				itemPhotoUrlScheme:
 					'URL รูปสินค้าต้องเป็น https, ipfs หรือ http บน localhost เท่านั้น',
 				itemPhotoUrlInvalid: 'URL รูปสินค้าไม่ถูกต้อง',
-				webhookUrlScheme:
-					'URL เว็บฮุกต้องเป็น https, ipfs หรือ http บน localhost เท่านั้น',
+				webhookUrlScheme: 'URL เว็บฮุกต้องใช้ https เท่านั้น',
 				webhookUrlInvalid: 'URL เว็บฮุกไม่ถูกต้อง',
 				addressBookTooLong:
 					'สตริงที่อยู่รับเงินเกิน {max} ตัวอักษร',

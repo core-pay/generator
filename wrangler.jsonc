@@ -27,7 +27,8 @@
 	],
 	"vars": {
 		"DB_BINDING_NAME": "COREPAY_DB",
-		"LINK_WEBHOOK_PENDING_RETENTION_DAYS": "7"
+		"LINK_WEBHOOK_PENDING_RETENTION_DAYS": "7",
+		"WEBHOOK_SIGNING_KID": "corepay-key-1"
 	},
 	"triggers": {
 		"crons": [

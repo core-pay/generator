@@ -30,22 +30,43 @@ export type LinkEmbedValidationMessages = Record<
 	string
 >;
 
+function isIpHostname(hostname: string): boolean {
+	return (
+		hostname === 'localhost' ||
+		hostname === '::1' ||
+		/^\d{1,3}(?:\.\d{1,3}){3}$/.test(hostname) ||
+		hostname.includes(':')
+	);
+}
+
 function checkOptionalUrl(
 	s: string | undefined,
 	schemeMsg: string,
 	invalidMsg: string,
 	ctx: z.RefinementCtx,
-	path: (string | number)[]
+	path: (string | number)[],
+	options?: {
+		allowHttpLocalhost?: boolean;
+		allowIpfs?: boolean;
+	}
 ) {
 	if (!s?.trim()) return;
 	const raw = s.trim();
 	try {
 		const u = new URL(raw);
-		if (u.protocol === 'https:') return;
-		if (u.protocol === 'http:') {
+		if (u.protocol === 'https:') {
+			if (!isIpHostname(u.hostname)) return;
+			ctx.addIssue({
+				code: 'custom',
+				path,
+				message: schemeMsg
+			});
+			return;
+		}
+		if (options?.allowHttpLocalhost && u.protocol === 'http:') {
 			if (u.hostname === 'localhost' || u.hostname === '127.0.0.1') return;
 		}
-		if (u.protocol === 'ipfs:') return;
+		if (options?.allowIpfs && u.protocol === 'ipfs:') return;
 		ctx.addIssue({
 			code: 'custom',
 			path,
@@ -173,10 +194,16 @@ export function createLinkEmbedFormSchema(m: LinkEmbedValidationMessages) {
 				}
 			}
 
-			checkOptionalUrl(val.photo, m.photoUrlScheme, m.photoUrlInvalid, ctx, ['photo']);
+			checkOptionalUrl(val.photo, m.photoUrlScheme, m.photoUrlInvalid, ctx, ['photo'], {
+				allowHttpLocalhost: true,
+				allowIpfs: true
+			});
 			checkOptionalUrl(val.itemPhoto, m.itemPhotoUrlScheme, m.itemPhotoUrlInvalid, ctx, [
 				'itemPhoto'
-			]);
+			], {
+				allowHttpLocalhost: true,
+				allowIpfs: true
+			});
 			checkOptionalUrl(val.wh, m.webhookUrlScheme, m.webhookUrlInvalid, ctx, ['wh']);
 
 			if (val.dataJson?.trim() && !val.wh?.trim()) {

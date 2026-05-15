@@ -232,7 +232,7 @@ const dePartial: DeepPartial<Translation> = {
 			linkParamDescItemPhoto:
 				'Optionale Artikel-Bild-URL (gleiche URL-Regeln wie photo), inkl. Umschreiben von <code>ipfs://</code> zu <code>https://ipf.sk/</code> bei Bedarf.',
 			linkParamDescWh:
-				'Optionale Webhook-URL (https, ipfs oder http auf localhost—wie bei photo). Wenn gesetzt, validiert CorePay sie, speichert sie in D1 mit der generierten payment-id und hängt sie nicht an die Anbieter-Weiterleitung. Zustellung erfolgt später, wenn Ihr Backend Zahlungsdaten per /api/v1/data sendet.',
+				'Optionale Webhook-URL (nur https). Wenn gesetzt, validiert CorePay sie, speichert sie in D1 mit der generierten payment-id und hängt sie nicht an die Anbieter-Weiterleitung. Zustellung erfolgt später, wenn Ihr Backend Zahlungsdaten per /api/v1/data sendet.',
 			linkParamDescData:
 				'Optionales JSON-Objekt (URL-kodiert); nur erlaubt, wenn wh gesetzt ist. Vor Speicherung kanonisiert (Schlüssel sortiert, minifiziert). Wird nicht an die Zahlungs-URL des Anbieters gesendet. Wird bei Vorhandensein zu <code>customData</code> im ausgehenden Webhook.',
 			linkParamsOutboundTitle: 'Was die Zahlungs-URL des Anbieters erhält',
@@ -474,8 +474,7 @@ const dePartial: DeepPartial<Translation> = {
 				itemPhotoUrlScheme:
 					'Artikel-Foto-URL muss https, ipfs oder http auf localhost sein.',
 				itemPhotoUrlInvalid: 'Ungültige Artikel-Foto-URL.',
-				webhookUrlScheme:
-					'Webhook-URL muss https, ipfs oder http auf localhost sein.',
+				webhookUrlScheme: 'Webhook-URL muss nur https verwenden.',
 				webhookUrlInvalid: 'Ungültige Webhook-URL.',
 				addressBookTooLong:
 					'Empfängeradressen-String überschreitet {max} Zeichen.',
