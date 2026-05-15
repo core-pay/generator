@@ -2032,7 +2032,7 @@ export type TranslationFunctions = {
 			 */
 			topicWebhooksTitle: () => LocalizedString
 			/**
-			 * Merchants can register wh on GET /link; after you POST payment fields to /api/v1/data, CorePay sends canonical minified JSON with X-Signature (detached compact JWS, EdDSA). Verify using /.well-known/signing-keys.json.
+			 * Merchants can register wh on GET /link; after you POST payment fields to /api/v1/data, CorePay sends canonical minified JSON with X-Signature (detached compact JWS, EdDSA). Verify using /.well-known/jwks.json.
 			 */
 			topicWebhooksBody: () => LocalizedString
 			/**
@@ -2040,7 +2040,7 @@ export type TranslationFunctions = {
 			 */
 			topicKeysTitle: () => LocalizedString
 			/**
-			 * Ed25519 public keys in JWKS form at /.well-known/signing-keys.json for auditors and integrators verifying outbound webhook signatures from this CorePay instance.
+			 * Ed25519 public keys in JWKS form at /.well-known/jwks.json for auditors and integrators verifying outbound webhook signatures from this CorePay instance.
 			 */
 			topicKeysBody: () => LocalizedString
 			/**
@@ -2150,7 +2150,7 @@ export type TranslationFunctions = {
 			 */
 			metaDescription: () => LocalizedString
 			/**
-			 * Use /.well-known/signing-keys.json to verify detached compact JWS on webhook HTTP requests (header X-Signature). Keys match the signing identity used by this CorePay deployment.
+			 * Use /.well-known/jwks.json to verify detached compact JWS on webhook HTTP requests (header X-Signature). Keys match the signing identity used by this CorePay deployment.
 			 */
 			lead: () => LocalizedString
 		}
@@ -2400,7 +2400,7 @@ export type TranslationFunctions = {
 			 */
 			fieldWhHintBefore: () => LocalizedString
 			/**
-			 * signing-keys.json
+			 * jwks.json
 			 */
 			fieldWhSigningKeysLink: () => LocalizedString
 			/**
@@ -2608,7 +2608,7 @@ export type TranslationFunctions = {
 			 */
 			overviewP1: () => LocalizedString
 			/**
-			 * Integrators typically build links or forms that hit GET /link, use GET /api/v1/providers for UI lists, and verify webhook bodies using /.well-known/signing-keys.json.
+			 * Integrators typically build links or forms that hit GET /link, use GET /api/v1/providers for UI lists, and verify webhook bodies using /.well-known/jwks.json.
 			 */
 			overviewP2: () => LocalizedString
 			/**
@@ -2924,7 +2924,7 @@ export type TranslationFunctions = {
 			 */
 			webhooksP3: () => LocalizedString
 			/**
-			 * Delivery uses up to three attempts (immediate, then after 10s, then after 60s). Verify signatures using the keys in <code>/.well-known/signing-keys.json</code>.
+			 * Delivery uses up to three attempts (immediate, then after 10s, then after 60s). Verify signatures using the keys in <code>/.well-known/jwks.json</code>.
 			 */
 			webhooksP4: () => LocalizedString
 			/**

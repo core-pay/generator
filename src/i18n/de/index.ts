@@ -138,10 +138,10 @@ const dePartial: DeepPartial<Translation> = {
 				'GET /api/v1/providers für aktive Integrationen; GET health und ping für den Betrieb; POST /api/v1/data leitet signiertes JSON an HTTPS-Endpunkte auf den dataUrl-Hosts der Anbieter weiter, wenn aktiviert.',
 			topicWebhooksTitle: 'Signierte Webhooks',
 			topicWebhooksBody:
-				'Händler können wh bei GET /link registrieren; nach POST der Zahlungsfelder an /api/v1/data sendet CorePay kanonischen JSON mit X-Signature (abgetrennter kompakter JWS, EdDSA). Prüfen Sie mit /.well-known/signing-keys.json.',
+				'Händler können wh bei GET /link registrieren; nach POST der Zahlungsfelder an /api/v1/data sendet CorePay kanonischen JSON mit X-Signature (abgetrennter kompakter JWS, EdDSA). Prüfen Sie mit /.well-known/jwks.json.',
 			topicKeysTitle: 'Webhook-Signierschlüssel',
 			topicKeysBody:
-				'Ed25519-Öffentliche Schlüssel im JWKS-Format unter /.well-known/signing-keys.json für Prüfer und Integratoren zur Verifizierung ausgehender Webhook-Signaturen dieser CorePay-Instanz.',
+				'Ed25519-Öffentliche Schlüssel im JWKS-Format unter /.well-known/jwks.json für Prüfer und Integratoren zur Verifizierung ausgehender Webhook-Signaturen dieser CorePay-Instanz.',
 			topicProvidersTitle: 'Anbieterverzeichnis',
 			topicProvidersBody:
 				'Unterstützte Börsen und Apps, ausgehende URLs und Status. JSON-Liste für Ihre UI über die Providers-API.',
@@ -175,7 +175,7 @@ const dePartial: DeepPartial<Translation> = {
 			overviewP1:
 				'CorePay ist eine SvelteKit-Site, die Zahler zu konfigurierten Anbietern (Börsen und ähnliche Integrationen) leitet, optional Ihren Server per signierten Webhooks benachrichtigt und kleine JSON-APIs für Listings und Server-zu-Server-Weiterleitung bereitstellt.',
 			overviewP2:
-				'Integratoren erstellen typischerweise Links oder Formulare für GET /link, nutzen GET /api/v1/providers für UI-Listen und prüfen Webhook-Bodies mit /.well-known/signing-keys.json.',
+				'Integratoren erstellen typischerweise Links oder Formulare für GET /link, nutzen GET /api/v1/providers für UI-Listen und prüfen Webhook-Bodies mit /.well-known/jwks.json.',
 			stackTitle: 'Stack und Konfiguration',
 			stackP1:
 				'Die App nutzt den MOTA-ĐApp-Stack (SvelteKit). Locales und Navigation kommen aus der Site-Konfiguration (z. B. vite-plugin-config); Zahlungsanbieter sind in src/data/providers.ts definiert (IDs, URLs, optionales dataUrl, refCode, optionales remapKeys, Sperre, Ablauf).',
@@ -314,7 +314,7 @@ const dePartial: DeepPartial<Translation> = {
 			webhooksP3:
 				'Header <code>X-Signature</code>: abgetrennter kompakter JWS (JOSE, EdDSA / Ed25519, RFC 7797 <code>b64:false</code>) über die exakten UTF-8-Bytes des JSON-Bodys—Form <code>protected..signature</code> (zwei Punkte).',
 			webhooksP4:
-				'Zustellung mit bis zu drei Versuchen (sofort, dann nach 10 s, dann nach 60 s). Signaturen mit den Schlüsseln in <code>/.well-known/signing-keys.json</code> prüfen.',
+				'Zustellung mit bis zu drei Versuchen (sofort, dann nach 10 s, dann nach 60 s). Signaturen mit den Schlüsseln in <code>/.well-known/jwks.json</code> prüfen.',
 			webhooksExampleTitle:
 				'Beispiel-JSON-POST-Body, den Ihr Webhook erhält (customData nur wenn der Link des Zahlers data enthielt):',
 			dataApiTitle: 'Anbieter-Datenweiterleitung — POST /api/v1/data',
@@ -369,7 +369,7 @@ const dePartial: DeepPartial<Translation> = {
 			metaTitle: 'Schlüsselregister — CorePay',
 			metaDescription:
 				'JWKS-ähnliche Signierschlüssel zur Verifizierung von CorePay-Webhook-Signaturen (X-Signature, JOSE EdDSA) und anderer signierter Nutzlasten.',
-			lead: 'Nutzen Sie /.well-known/signing-keys.json, um abgetrennte kompakte JWS auf Webhook-HTTP-Anfragen (Header X-Signature) zu prüfen. Die Schlüssel passen zur Signaturidentität dieses CorePay-Deployments.'
+			lead: 'Nutzen Sie /.well-known/jwks.json, um abgetrennte kompakte JWS auf Webhook-HTTP-Anfragen (Header X-Signature) zu prüfen. Die Schlüssel passen zur Signaturidentität dieses CorePay-Deployments.'
 		},
 		generatorPage: {
 			metaTitle: 'Zahlungseinbettung — CorePay',
@@ -438,7 +438,7 @@ const dePartial: DeepPartial<Translation> = {
 			fieldWh: 'Webhook-URL',
 			fieldWhHintBefore:
 				'Jede Zustellung ist mit JOSE EdDSA signiert (HTTP-Header X-Signature: abgetrennter kompakter JWS über den rohen JSON-Body). Prüfen Sie mit ',
-			fieldWhSigningKeysLink: 'signing-keys.json',
+			fieldWhSigningKeysLink: 'jwks.json',
 			fieldWhHintAfter: ' (Issuer und Ed25519-Schlüssel im JWKS-Format).',
 			optionalLegend: 'Optionale Felder',
 			sectionAdvancedSettings: 'Erweiterte Einstellungen',

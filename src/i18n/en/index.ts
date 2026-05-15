@@ -167,10 +167,10 @@ const en: Translation = {
 				"GET /api/v1/providers for active integrations; GET health and ping for ops; POST /api/v1/data from a provider backend to trigger signed delivery to the webhook URL stored with the payment-id at link time.",
 			topicWebhooksTitle: "Signed webhooks",
 			topicWebhooksBody:
-				"Merchants can register wh on GET /link; after you POST payment fields to /api/v1/data, CorePay sends canonical minified JSON with X-Signature (detached compact JWS, EdDSA). Verify using /.well-known/signing-keys.json.",
+				"Merchants can register wh on GET /link; after you POST payment fields to /api/v1/data, CorePay sends canonical minified JSON with X-Signature (detached compact JWS, EdDSA). Verify using /.well-known/jwks.json.",
 			topicKeysTitle: "Webhook signing keys",
 			topicKeysBody:
-				"Ed25519 public keys in JWKS form at /.well-known/signing-keys.json for auditors and integrators verifying outbound webhook signatures from this CorePay instance.",
+				"Ed25519 public keys in JWKS form at /.well-known/jwks.json for auditors and integrators verifying outbound webhook signatures from this CorePay instance.",
 			topicProvidersTitle: "Provider directory",
 			topicProvidersBody:
 				"Browse supported exchanges and apps, outbound URLs, and status. JSON listing for your own UI comes from the providers API.",
@@ -211,7 +211,7 @@ const en: Translation = {
 			metaTitle: "Key registry — CorePay",
 			metaDescription:
 				"JWKS-style signing keys for verifying CorePay webhook signatures (X-Signature, JOSE EdDSA) and other signed payloads.",
-			lead: "Use /.well-known/signing-keys.json to verify detached compact JWS on webhook HTTP requests (header X-Signature). Keys match the signing identity used by this CorePay deployment."
+			lead: "Use /.well-known/jwks.json to verify detached compact JWS on webhook HTTP requests (header X-Signature). Keys match the signing identity used by this CorePay deployment."
 		},
 		generatorPage: {
 			metaTitle: "Payment embed — CorePay",
@@ -279,7 +279,7 @@ const en: Translation = {
 			fieldWh: "Webhook URL",
 			fieldWhHintBefore:
 				"Each delivery is signed with JOSE EdDSA (HTTP header X-Signature: detached compact JWS over the raw JSON body). Verify using ",
-			fieldWhSigningKeysLink: "signing-keys.json",
+			fieldWhSigningKeysLink: "jwks.json",
 			fieldWhHintAfter: " (issuer and Ed25519 keys in JWKS form).",
 			optionalLegend: "Optional fields",
 			sectionAdvancedSettings: "Advanced settings",
@@ -338,7 +338,7 @@ const en: Translation = {
 			overviewP1:
 				"CorePay is a SvelteKit site that sends payers to configured providers (exchanges and similar integrations), can register a signed webhook per payment link (stored until the provider confirms), and exposes small JSON APIs for listings and server-to-server relay.",
 			overviewP2:
-				"Integrators typically build links or forms that hit GET /link, use GET /api/v1/providers for UI lists, and verify webhook bodies using /.well-known/signing-keys.json.",
+				"Integrators typically build links or forms that hit GET /link, use GET /api/v1/providers for UI lists, and verify webhook bodies using /.well-known/jwks.json.",
 			stackTitle: "Stack and configuration",
 			stackP1:
 				"The app uses the MOTA ĐApp stack (SvelteKit). Locales and navigation come from site config (e.g. vite-plugin-config); payment providers are defined in src/data/providers.ts (ids, URLs, optional dataUrl, optional refCode, optional remapKeys, suspension, expiration).",
@@ -477,7 +477,7 @@ const en: Translation = {
 			webhooksP3:
 				"Header <code>X-Signature</code>: detached compact JWS (JOSE, EdDSA / Ed25519, RFC 7797 <code>b64:false</code>) over the exact UTF-8 bytes of the JSON body—form <code>protected..signature</code> (two dots).",
 			webhooksP4:
-				"Delivery uses up to three attempts (immediate, then after 10s, then after 60s). Verify signatures using the keys in <code>/.well-known/signing-keys.json</code>.",
+				"Delivery uses up to three attempts (immediate, then after 10s, then after 60s). Verify signatures using the keys in <code>/.well-known/jwks.json</code>.",
 			webhooksExampleTitle:
 				"Example JSON POST body your webhook receives (customData only if the payer’s link included data):",
 			dataApiTitle: "Provider data relay — POST /api/v1/data",
