@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-svelte';
+	import { ChevronLeft, ChevronRight, ArrowUpRight } from '@lucide/svelte';
 	import { Icon } from '$components';
 	import { asDynamicIcon } from '$lib/helpers/icon';
 

@@ -11,7 +11,7 @@
 		MessageCircleQuestionMark,
 		ShieldCheck,
 		Zap
-	} from 'lucide-svelte';
+	} from '@lucide/svelte';
 	import { LL } from '$lib/helpers/i18n';
 	import { t, pathWithLocale } from '$lib/helpers/i18n';
 	import { getSiteConfig } from '$lib/helpers/siteConfig';

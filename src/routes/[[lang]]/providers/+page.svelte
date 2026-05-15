@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowUpRight } from 'lucide-svelte';
+	import { ArrowUpRight } from '@lucide/svelte';
 	import { page } from '$app/state';
 	import { providers, type Provider } from '$data/providers';
 	import { outboundQueryKey } from '$lib/helpers/outboundQueryKey';
