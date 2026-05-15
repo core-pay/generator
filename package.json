@@ -1,53 +1,53 @@
 {
-  "name": "generator",
-  "private": true,
-  "version": "0.0.1",
-  "type": "module",
-  "scripts": {
-    "dev": "vite dev",
-    "build": "vite build",
-    "preview": "vite preview",
-    "prepare": "svelte-kit sync || echo ''",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-    "typesafe-i18n": "typesafe-i18n",
-    "i18n:extract": "typesafe-i18n --no-watch",
-    "i18n:watch": "typesafe-i18n"
-  },
-  "devDependencies": {
-    "@sveltejs/adapter-cloudflare": "^7.2.8",
-    "@sveltejs/kit": "^2.60.1",
-    "@sveltejs/vite-plugin-svelte": "^7.1.2",
-    "@types/node": "^25.8.0",
-    "ejs": "^5.0.2",
-    "hygen": "^6.2.11",
-    "json5": "^2.2.3",
-    "prompts": "^2.4.2",
-    "svelte": "^5.55.7",
-    "svelte-check": "^4.4.8",
-    "tiged": "^2.12.7",
-    "typescript": "^6.0.3",
-    "vite": "^8.0.13",
-    "wrangler": "^4.92.0"
-  },
-  "dependencies": {
-    "@blockchainhub/blo": "^1.2.7",
-    "@blockchainhub/ican": "^0.4.3",
-    "@tailwindcss/vite": "^4.3.0",
-    "blockchain-wallet-validator": "^1.2.1",
-    "device-sherlock": "^0.2.1",
-    "exchange-rounding": "^1.1.8",
-    "jose": "^6.2.3",
-    "lucide-svelte": "^1.0.1",
-    "payto-rl": "^1.1.3",
-    "tailwindcss": "^4.3.0",
-    "txms.js": "^1.3.1",
-    "typesafe-i18n": "^5.27.1",
-    "vite-plugin-pwa": "^1.3.0",
-    "zod": "^4.4.3"
-  },
-  "bin": {
-    "addon": "./bin/addon.mjs"
-  },
-  "license": "SEE LICENSE IN LICENSE"
+	"name": "generator",
+	"private": true,
+	"version": "0.0.1",
+	"type": "module",
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"typesafe-i18n": "typesafe-i18n",
+		"i18n:extract": "typesafe-i18n --no-watch",
+		"i18n:watch": "typesafe-i18n"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-cloudflare": "^7.2.8",
+		"@sveltejs/kit": "^2.60.1",
+		"@sveltejs/vite-plugin-svelte": "^7.1.2",
+		"@types/node": "^25.8.0",
+		"ejs": "^5.0.2",
+		"hygen": "^6.2.11",
+		"json5": "^2.2.3",
+		"prompts": "^2.4.2",
+		"svelte": "^5.55.7",
+		"svelte-check": "^4.4.8",
+		"tiged": "^2.12.7",
+		"typescript": "^6.0.3",
+		"vite": "^8.0.13",
+		"wrangler": "^4.92.0"
+	},
+	"dependencies": {
+		"@blockchainhub/blo": "^1.2.7",
+		"@blockchainhub/ican": "^0.4.3",
+		"@tailwindcss/vite": "^4.3.0",
+		"blockchain-wallet-validator": "^1.2.1",
+		"device-sherlock": "^0.2.1",
+		"exchange-rounding": "^1.1.8",
+		"jose": "^6.2.3",
+		"@lucide/svelte": "^1.0.1",
+		"payto-rl": "^1.1.3",
+		"tailwindcss": "^4.3.0",
+		"txms.js": "^1.3.1",
+		"typesafe-i18n": "^5.27.1",
+		"vite-plugin-pwa": "^1.3.0",
+		"zod": "^4.4.3"
+	},
+	"bin": {
+		"addon": "./bin/addon.mjs"
+	},
+	"license": "SEE LICENSE IN LICENSE"
 }

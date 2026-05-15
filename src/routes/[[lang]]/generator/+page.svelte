@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { browser } from '$app/environment';
-	import { ChevronDown, ChevronUp, Copy, Plus, Trash2 } from 'lucide-svelte';
+	import { ChevronDown, ChevronUp, Copy, Plus, Trash2 } from '@lucide/svelte';
 	import { page } from '$app/state';
 	import type { PageData } from './$types';
 	import { canonicalJson } from '$lib/helpers/linkCanonicalJson';

@@ -1,6 +1,6 @@
 /**
  * Vite plugin helper: resolve extensionless ESM imports in node_modules for Deno/Node SSR.
- * e.g. lucide-svelte imports ./icons/index without .js; this resolves to ./icons/index.js.
+ * e.g. @lucide/svelte imports ./icons/index without .js; this resolves to ./icons/index.js.
  */
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,17 +24,17 @@ export function resolveExtensionlessPlugin(): Plugin {
 			// then fails to resolve. Point it at the real dist file.
 			if (id === '../Icon.svelte') {
 				const p = stripVirtualAndQuery(importer);
-				const iconsSeg = `${path.sep}lucide-svelte${path.sep}dist${path.sep}icons${path.sep}`;
+				const iconsSeg = `${path.sep}@lucide${path.sep}svelte${path.sep}dist${path.sep}icons${path.sep}`;
 				const inLucideIcons =
 					p.includes(iconsSeg) ||
-					p.includes('/lucide-svelte/dist/icons/') ||
-					p.includes('\\lucide-svelte\\dist\\icons\\');
+					p.includes('/@lucide/svelte/dist/icons/') ||
+					p.includes('\\@lucide\\svelte\\dist\\icons\\');
 				if (inLucideIcons && p.endsWith('.svelte')) {
 					return path.normalize(path.join(path.dirname(p), '..', 'Icon.svelte'));
 				}
 			}
 			const norm = importer.startsWith('file:') ? fileURLToPath(importer) : importer;
-			if (!norm.includes('lucide-svelte')) return null;
+			if (!norm.includes('@lucide/svelte')) return null;
 			if (id !== './icons/index' && id !== 'icons/index') return null;
 			const dir = path.dirname(norm);
 			const resolved = path.join(dir, id.startsWith('.') ? id : './' + id);

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Copy, Download } from 'lucide-svelte';
+	import { Copy, Download } from '@lucide/svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/stores';
 	import { copyToClipboard } from '$lib/helpers/keys';

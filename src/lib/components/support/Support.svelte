@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { z } from 'zod';
 	import ICAN from '@blockchainhub/ican';
-	import { Send, Sparkles } from 'lucide-svelte';
+	import { Send, Sparkles } from '@lucide/svelte';
 	import { page } from '$app/state';
 	import { ListBox } from '$components';
 	import { LL, type LLType } from '$lib/helpers/i18n';
