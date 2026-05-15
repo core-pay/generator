@@ -216,7 +216,7 @@ const zhCNPartial: DeepPartial<Translation> = {
 			linkParamDescItemPhoto:
 				"可选商品图片 URL（与 photo 相同 URL 规则），需要 https 时需将 <code>ipfs://</code> 改写为 <code>https://ipf.sk/</code>。",
 			linkParamDescWh:
-				"可选 Webhook URL（https、ipfs 或 localhost 上的 http—与 photo 相同规则）。若设置，CorePay 会校验它，与生成的 payment-id 一并存入 D1，且不会附加到提供商重定向。待您的后端向 /api/v1/data POST 支付详情后再投递。",
+				"可选 Webhook URL（仅限 https）。若设置，CorePay 会校验它，与生成的 payment-id 一并存入 D1，且不会附加到提供商重定向。待您的后端向 /api/v1/data POST 支付详情后再投递。",
 			linkParamDescData:
 				"可选 JSON 对象（URL 编码）；仅当设置了 wh 时允许。存储前会规范化（键排序、压缩）。不会出现在提供商支付 URL 上。若存在，则在发出的 Webhook 中成为 <code>customData</code>。",
 			linkParamsOutboundTitle: "最终提供商支付 URL 会收到什么",
@@ -449,7 +449,7 @@ const zhCNPartial: DeepPartial<Translation> = {
 				photoUrlInvalid: '商户图片 URL 无效。',
 				itemPhotoUrlScheme: '商品图片 URL 须为 https、ipfs 或 localhost 上的 http。',
 				itemPhotoUrlInvalid: '商品图片 URL 无效。',
-				webhookUrlScheme: 'Webhook URL 须为 https、ipfs 或 localhost 上的 http。',
+				webhookUrlScheme: 'Webhook URL 必须仅使用 https。',
 				webhookUrlInvalid: 'Webhook URL 无效。',
 				addressBookTooLong: '收款地址串超过 {max} 个字符。',
 				providerUnknown: '未知或未启用的提供商。',

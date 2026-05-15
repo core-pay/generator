@@ -16,19 +16,19 @@
   },
   "devDependencies": {
     "@sveltejs/adapter-cloudflare": "^7.2.8",
-    "@sveltejs/kit": "^2.59.1",
+    "@sveltejs/kit": "^2.60.1",
     "@sveltejs/vite-plugin-svelte": "^7.1.2",
-    "@types/node": "^25.7.0",
+    "@types/node": "^25.8.0",
     "ejs": "^5.0.2",
     "hygen": "^6.2.11",
     "json5": "^2.2.3",
     "prompts": "^2.4.2",
-    "svelte": "^5.55.5",
+    "svelte": "^5.55.7",
     "svelte-check": "^4.4.8",
     "tiged": "^2.12.7",
     "typescript": "^6.0.3",
-    "vite": "^8.0.12",
-    "wrangler": "^4.90.1"
+    "vite": "^8.0.13",
+    "wrangler": "^4.92.0"
   },
   "dependencies": {
     "@blockchainhub/blo": "^1.2.7",

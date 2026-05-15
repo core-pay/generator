@@ -312,7 +312,7 @@ const en: Translation = {
 				photoUrlInvalid: "Invalid photo URL.",
 				itemPhotoUrlScheme: "Item photo URL must be https, ipfs, or http on localhost only.",
 				itemPhotoUrlInvalid: "Invalid item photo URL.",
-				webhookUrlScheme: "Webhook URL must be https, ipfs, or http on localhost only.",
+				webhookUrlScheme: "Webhook URL must be a secure https website URL.",
 				webhookUrlInvalid: "Invalid webhook URL.",
 				addressBookTooLong: "Receiving addresses string exceeds {max} characters.",
 				providerUnknown: "Unknown or inactive provider.",
@@ -395,7 +395,7 @@ const en: Translation = {
 			linkParamDescItemPhoto:
 				"Optional item image URL (same URL rules as photo), including rewriting <code>ipfs://</code> to <code>https://ipf.sk/</code> when you need https.",
 			linkParamDescWh:
-				"Optional webhook URL (https, ipfs, or http on localhost — same rules as photo). If set, CorePay validates it, stores it in D1 with the generated payment-id, and does not append it to the provider redirect. Delivery happens later when your backend POSTs payment details to /api/v1/data.",
+				"Optional webhook URL (secure https website only; no localhost or IP-literal targets). If set, CorePay validates it, stores it in D1 with the generated payment-id, and does not append it to the provider redirect. Delivery happens later when your backend POSTs payment details to /api/v1/data.",
 			linkParamDescData:
 				"Optional JSON object (URL-encoded); only allowed when wh is set. Canonicalized (keys sorted, minified) before storage. Not sent on the provider payment URL. Becomes <code>customData</code> on the outgoing webhook when present.",
 			linkParamsOutboundTitle: "What the end provider’s payment URL receives",

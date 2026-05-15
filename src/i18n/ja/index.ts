@@ -258,7 +258,7 @@ const jaPartial: DeepPartial<Translation> = {
 			linkParamDescItemPhoto:
 				'任意の品目画像 URL（photo と同じ URL ルール）。https が必要なら <code>ipfs://</code> を <code>https://ipf.sk/</code> に書き換え。',
 			linkParamDescWh:
-				'任意の Webhook URL（https、ipfs、または localhost の http—photo と同じルール）。指定時、CorePay は検証し生成された payment-id とともに D1 に保存し、プロバイダーへのリダイレクトには付けません。配信はバックエンドが /api/v1/data に POST したときに行われます。',
+				'任意の Webhook URL（https のみ）。指定時、CorePay は検証し生成された payment-id とともに D1 に保存し、プロバイダーへのリダイレクトには付けません。配信はバックエンドが /api/v1/data に POST したときに行われます。',
 			linkParamDescData:
 				'任意の JSON オブジェクト（URL エンコード）。wh がある場合のみ許可。保存前に正規化（キー順序付け・最小化）。プロバイダーの決済 URL には送られません。ある場合は送信 Webhook 上で <code>customData</code> になります。',
 			linkParamsOutboundTitle: '最終プロバイダーの決済 URL が受け取るもの',
@@ -499,8 +499,7 @@ const jaPartial: DeepPartial<Translation> = {
 				itemPhotoUrlScheme:
 					'品目写真 URL は https、ipfs、または localhost 上の http である必要があります。',
 				itemPhotoUrlInvalid: '品目写真 URL が無効です。',
-				webhookUrlScheme:
-					'Webhook URL は https、ipfs、または localhost 上の http である必要があります。',
+				webhookUrlScheme: 'Webhook URL は https のみ使用できます。',
 				webhookUrlInvalid: 'Webhook URL が無効です。',
 				addressBookTooLong:
 					'受取アドレス文字列が {max} 文字を超えています。',
