@@ -482,9 +482,9 @@ const en: Translation = {
 				"Example JSON POST body your webhook receives (customData only if the payer’s link included data):",
 			dataApiTitle: "Provider data relay — POST /api/v1/data",
 			dataApiP1:
-				"Called by the provider’s servers (not the payer’s browser). Body must be a JSON object with only the required webhook keys in the table above, optional <code>swap</code> (boolean), and no <code>customData</code> or <code>wh</code>—the target URL was set on the original GET /link.",
+				"Called by the provider’s servers (not the payer’s browser). Body must be a JSON object with only the required webhook keys in the table above, optional <code>swap</code> (boolean), and no <code>customData</code> or <code>wh</code>—the target URL was set on the original GET /link. When the provider has a configured JWKS, sign the exact UTF-8 body and send the detached compact JWS in <code>X-Signature</code>.",
 			dataApiP2:
-				'If no row exists for paymentId, the response is still HTTP 200 with <code>{{ "status": "ok", "wh": "notFound" }}</code>. If a row exists, CorePay signs and POSTs to the registered wh; the response is <code>{{ "status": "ok", "wh": "found", "delivered": &lt;boolean&gt; }}</code> after attempts complete. If signing is not configured, env DB_BINDING_NAME is unset, or D1 is unavailable, you may receive 503.',
+				'If no row exists for paymentId, the response is still HTTP 200 with <code>{{ "status": "ok", "wh": "notFound" }}</code>. If a row exists, CorePay first verifies <code>X-Signature</code> against the provider JWKS resolved from the stored payment link, then signs and POSTs to the registered wh; the response is <code>{{ "status": "ok", "wh": "found", "delivered": &lt;boolean&gt; }}</code> after attempts complete. Missing or invalid provider signatures return 401. If signing is not configured, env DB_BINDING_NAME is unset, D1 is unavailable, or the provider metadata migration is missing, you may receive 503.',
 			providerRequirementsTitle: "Provider requirements",
 			providerRequirementsIntro:
 				"Expectations for payment providers integrating with CorePay: provide a payment link that prefills transfer details in your portal, accept our payment ID, confirm settlements to us, and give us a referral code for users we send.",
@@ -495,9 +495,26 @@ const en: Translation = {
 			providerRequirementsDescPaymentId: "Integrate the payment ID variable we send you—use it in your flow and keep it consistent end to end.",
 			providerRequirementsReqWebhook: "Webhook after successful transfer",
 			providerRequirementsDescWebhook:
-				"After you know the payment state, POST JSON to our /api/v1/data with paymentId, amount, currency, status (sent or completed), addressTo, and addressFrom (and optional boolean swap if you changed the asset) so we can deliver the signed webhook to the merchant’s registered URL.",
+				"After you know the payment state, POST JSON to our /api/v1/data with paymentId, amount, currency, status (sent or completed), addressTo, and addressFrom (and optional boolean swap if you changed the asset). If your provider signs callbacks, publish a JWKS and sign the exact body in <code>X-Signature</code> so CorePay can verify it before delivering the merchant webhook.",
 			providerRequirementsReqReferral: "Referral code",
 			providerRequirementsDescReferral: "Create a referral code for us so users we send are attributed correctly.",
+			providerSignatureTitle: "Signed provider callback",
+			providerSignatureBody:
+				"When the selected provider has a configured JWKS URL in <code>src/data/providers.ts</code>, <code>POST /api/v1/data</code> must include a detached compact JWS in <code>X-Signature</code> over the exact UTF-8 request body. CorePay resolves the provider from the stored <code>paymentId</code>, fetches that provider’s <code>jwks.json</code>, and returns <code>401</code> when the signature is missing, malformed, or signed by the wrong key.",
+			jwksTitle: "Generate Ed25519 keys and JWKS",
+			jwksStep1:
+				"Generate an Ed25519 keypair and keep the private JWK on your server only.",
+			jwksStep2:
+				"Assign a stable <code>kid</code> such as <code>signing-key-01</code>.",
+			jwksStep3:
+				"Publish only the public part at an HTTPS endpoint like <code>https://your-domain/.well-known/jwks.json</code>.",
+			jwksStep4:
+				"Sign the exact UTF-8 JSON body of <code>POST /api/v1/data</code> as a detached compact JWS with <code>alg=EdDSA</code> and <code>b64=false</code>, then send it in <code>X-Signature</code>.",
+			jwksStep5:
+				"Set <code>keyFile</code> to your JWKS URL and optionally <code>keyId</code> in <code>src/data/providers.ts</code> so CorePay can verify the callback.",
+			jwksPrivateLabel: "Private JWK kept on the provider backend",
+			jwksPublicLabel:
+				"Public JWKS published at <code>/.well-known/jwks.json</code>",
 			versionNote:
 				"API responses may include the X-APP-Version header (from VITE_APP_VERSION at build time)."
 		}

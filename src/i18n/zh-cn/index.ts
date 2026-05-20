@@ -319,6 +319,23 @@ const zhCNPartial: DeepPartial<Translation> = {
 				'获知支付状态后，向我们的 /api/v1/data POST JSON，包含 paymentId、amount、currency、status（sent 或 completed）、addressTo、addressFrom（若更换资产则加可选布尔 swap），以便我们将签名 Webhook 投递到商户登记的 URL。',
 			providerRequirementsReqReferral: '推荐码',
 			providerRequirementsDescReferral: '为我们创建推荐码，以便正确归因我们发送的用户。',
+			providerSignatureTitle: '提供商签名回调',
+			providerSignatureBody:
+				'当所选提供商在 <code>src/data/providers.ts</code> 中配置了 JWKS URL 时，<code>POST /api/v1/data</code> 必须在 <code>X-Signature</code> 中携带针对精确 UTF-8 请求正文的 detached compact JWS。CorePay 会根据已存储的 <code>paymentId</code> 解析提供商，拉取该提供商的 <code>jwks.json</code>，并在签名缺失、格式错误或使用错误密钥签名时返回 <code>401</code>。',
+			jwksTitle: '生成 Ed25519 密钥和 JWKS',
+			jwksStep1:
+				'生成一对 Ed25519 密钥，并仅在您的服务器上保存私有 JWK。',
+			jwksStep2:
+				'分配一个稳定的 <code>kid</code>，例如 <code>signing-key-01</code>。',
+			jwksStep3:
+				'仅通过 HTTPS 端点发布公开部分，例如 <code>https://your-domain/.well-known/jwks.json</code>。',
+			jwksStep4:
+				'将 <code>POST /api/v1/data</code> 的精确 UTF-8 JSON 正文签名为 detached compact JWS，并使用 <code>alg=EdDSA</code> 与 <code>b64=false</code>，然后放入 <code>X-Signature</code> 发送。',
+			jwksStep5:
+				'在 <code>src/data/providers.ts</code> 中把 <code>keyFile</code> 设为您的 JWKS URL，并可选设置 <code>keyId</code>，这样 CorePay 就能验证 callback。',
+			jwksPrivateLabel: '保存在提供商后端的私有 JWK',
+			jwksPublicLabel:
+				'发布在 <code>/.well-known/jwks.json</code> 的公开 JWKS',
 			versionNote:
 				'API 响应可包含 X-APP-Version 头（来自构建时 VITE_APP_VERSION）。'
 		},

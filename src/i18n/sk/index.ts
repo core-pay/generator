@@ -368,6 +368,23 @@ const skPartial: DeepPartial<Translation> = {
 			providerRequirementsReqReferral: 'Referenčný kód',
 			providerRequirementsDescReferral:
 				'Vytvorte pre nás referenčný kód, aby sa používatelia, ktorých k vám posielame, správne priradili.',
+			providerSignatureTitle: 'Podpísaný callback poskytovateľa',
+			providerSignatureBody:
+				'Ak má vybraný poskytovateľ v <code>src/data/providers.ts</code> nakonfigurovanú JWKS URL, <code>POST /api/v1/data</code> musí obsahovať detached compact JWS v <code>X-Signature</code> nad presným UTF-8 telom požiadavky. CorePay určí poskytovateľa zo uloženej <code>paymentId</code>, načíta jeho <code>jwks.json</code> a vráti <code>401</code>, ak podpis chýba, je poškodený alebo bol vytvorený nesprávnym kľúčom.',
+			jwksTitle: 'Vygenerovanie Ed25519 kľúčov a JWKS',
+			jwksStep1:
+				'Vygenerujte pár kľúčov Ed25519 a súkromný JWK uchovávajte iba na svojom serveri.',
+			jwksStep2:
+				'Priraďte stabilné <code>kid</code>, napríklad <code>signing-key-01</code>.',
+			jwksStep3:
+				'Zverejnite iba verejnú časť na HTTPS adrese ako <code>https://your-domain/.well-known/jwks.json</code>.',
+			jwksStep4:
+				'Presné UTF-8 JSON telo <code>POST /api/v1/data</code> podpíšte ako detached compact JWS s <code>alg=EdDSA</code> a <code>b64=false</code> a pošlite ho v <code>X-Signature</code>.',
+			jwksStep5:
+				'Nastavte <code>keyFile</code> na URL vášho JWKS a voliteľne <code>keyId</code> v <code>src/data/providers.ts</code>, aby CorePay mohol callback overiť.',
+			jwksPrivateLabel: 'Súkromný JWK uložený na backend-e poskytovateľa',
+			jwksPublicLabel:
+				'Verejný JWKS zverejnený na <code>/.well-known/jwks.json</code>',
 			versionNote:
 				'API odpovede môžu obsahovať hlavičku X-APP-Version (z VITE_APP_VERSION pri zostavení).'
 		},

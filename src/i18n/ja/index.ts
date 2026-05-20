@@ -363,6 +363,23 @@ const jaPartial: DeepPartial<Translation> = {
 			providerRequirementsReqReferral: '紹介コード',
 			providerRequirementsDescReferral:
 				'当方から送る利用者が正しく紐づくよう、当社向けの紹介コードを作成する。',
+			providerSignatureTitle: '署名付きプロバイダーコールバック',
+			providerSignatureBody:
+				'選択されたプロバイダーに <code>src/data/providers.ts</code> で JWKS URL が設定されている場合、<code>POST /api/v1/data</code> にはリクエスト本文の正確な UTF-8 バイト列に対する detached compact JWS を <code>X-Signature</code> に含める必要があります。CorePay は保存済みの <code>paymentId</code> からプロバイダーを特定し、その <code>jwks.json</code> を取得して、署名がない・壊れている・誤った鍵で署名されている場合は <code>401</code> を返します。',
+			jwksTitle: 'Ed25519 鍵と JWKS を生成する',
+			jwksStep1:
+				'Ed25519 の鍵ペアを生成し、秘密 JWK はプロバイダー側サーバーにのみ保管してください。',
+			jwksStep2:
+				'<code>signing-key-01</code> のような安定した <code>kid</code> を割り当ててください。',
+			jwksStep3:
+				'公開部分のみを <code>https://your-domain/.well-known/jwks.json</code> のような HTTPS エンドポイントで公開してください。',
+			jwksStep4:
+				'<code>POST /api/v1/data</code> の正確な UTF-8 JSON 本文を、<code>alg=EdDSA</code> と <code>b64=false</code> を使う detached compact JWS として署名し、<code>X-Signature</code> で送信してください。',
+			jwksStep5:
+				'CorePay がコールバックを検証できるように、<code>src/data/providers.ts</code> で <code>keyFile</code> に JWKS URL を設定し、必要に応じて <code>keyId</code> も設定してください。',
+			jwksPrivateLabel: 'プロバイダーのバックエンドに保持する秘密 JWK',
+			jwksPublicLabel:
+				'<code>/.well-known/jwks.json</code> で公開する公開 JWKS',
 			versionNote:
 				'API 応答に X-APP-Version ヘッダーが付く場合があります（ビルド時 VITE_APP_VERSION）。'
 		},

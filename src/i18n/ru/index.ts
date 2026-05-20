@@ -368,6 +368,23 @@ const ruPartial: DeepPartial<Translation> = {
 			providerRequirementsReqReferral: 'Реферальный код',
 			providerRequirementsDescReferral:
 				'Создать для нас реферальный код, чтобы пользователи, которых мы отправляем, корректно учитывались.',
+			providerSignatureTitle: 'Подписанный callback провайдера',
+			providerSignatureBody:
+				'Если для выбранного провайдера в <code>src/data/providers.ts</code> настроен URL JWKS, то <code>POST /api/v1/data</code> должен включать detached compact JWS в заголовке <code>X-Signature</code> поверх точного UTF-8 тела запроса. CorePay определяет провайдера по сохранённому <code>paymentId</code>, загружает его <code>jwks.json</code> и возвращает <code>401</code>, если подпись отсутствует, повреждена или создана неправильным ключом.',
+			jwksTitle: 'Создание ключей Ed25519 и JWKS',
+			jwksStep1:
+				'Сгенерируйте пару ключей Ed25519 и храните приватный JWK только на своём сервере.',
+			jwksStep2:
+				'Назначьте стабильный <code>kid</code>, например <code>signing-key-01</code>.',
+			jwksStep3:
+				'Публикуйте только публичную часть по HTTPS-адресу, например <code>https://your-domain/.well-known/jwks.json</code>.',
+			jwksStep4:
+				'Подписывайте точное UTF-8 JSON-тело <code>POST /api/v1/data</code> как detached compact JWS с <code>alg=EdDSA</code> и <code>b64=false</code>, затем передавайте его в <code>X-Signature</code>.',
+			jwksStep5:
+				'Укажите <code>keyFile</code> с URL вашего JWKS и при необходимости <code>keyId</code> в <code>src/data/providers.ts</code>, чтобы CorePay мог проверить callback.',
+			jwksPrivateLabel: 'Приватный JWK, хранимый на backend провайдера',
+			jwksPublicLabel:
+				'Публичный JWKS, опубликованный по адресу <code>/.well-known/jwks.json</code>',
 			versionNote:
 				'Ответы API могут содержать заголовок X-APP-Version (из VITE_APP_VERSION при сборке).'
 		},

@@ -13,6 +13,36 @@
 
 	const merchantWebhookExample =
 		'{"addressFrom":"user_wallet_or_id","addressTo":"merchant_recv_id","amount":"100","currency":"xcb","customData":{"orderId":"42"},"paymentId":"a1b2c3d4e5f6789012345678abcdef","status":"completed","swap":false}';
+	const providerDataSignatureExample =
+		'X-Signature: eyJhbGciOiJFZERTQSIsImI2NCI6ZmFsc2UsImtpZCI6InNpZ25pbmcta2V5LTAxIn0..BASE64URL_SIGNATURE';
+	const providerJwksExample = `{
+	"keys": [
+		{
+			"kty": "OKP",
+			"crv": "Ed25519",
+			"kid": "signing-key-01",
+			"use": "sig",
+			"alg": "EdDSA",
+			"x": "BASE64URL_PUBLIC_KEY"
+		}
+	]
+}`;
+	const providerJwkPrivateExample = `{
+	"kty": "OKP",
+	"crv": "Ed25519",
+	"kid": "signing-key-01",
+	"use": "sig",
+	"alg": "EdDSA",
+	"x": "BASE64URL_PUBLIC_KEY",
+	"d": "BASE64URL_PRIVATE_KEY"
+	}`;
+	const jwksStepKeys = [
+		'content.infoPage.jwksStep1',
+		'content.infoPage.jwksStep2',
+		'content.infoPage.jwksStep3',
+		'content.infoPage.jwksStep4',
+		'content.infoPage.jwksStep5'
+	] as const;
 
 	/** Illustrative URLs (labels are translated; paths are technical). */
 	const linkExampleInbound =
@@ -218,6 +248,44 @@
 					<p>{@html t('content.infoPage.dataApiP1', $LL)}</p>
 					<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted i18n copy only -->
 					<p>{@html t('content.infoPage.dataApiP2', $LL)}</p>
+				</div>
+					<div class="mt-6 rounded-2xl border border-slate-200/90 bg-slate-50/90 p-4 dark:border-slate-600/60 dark:bg-slate-900/35">
+						<p class="text-sm font-semibold text-slate-900 dark:text-white">
+							{t('content.infoPage.providerSignatureTitle', $LL)}
+						</p>
+						<p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+							<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted i18n copy only -->
+							{@html t('content.infoPage.providerSignatureBody', $LL)}
+						</p>
+					<pre
+						class="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-800 dark:border-slate-600/60 dark:bg-slate-950/60 dark:text-slate-200"
+					><code>{providerDataSignatureExample}</code></pre>
+				</div>
+				<div class="mt-6 rounded-2xl border border-slate-200/90 bg-white/90 p-4 dark:border-slate-600/60 dark:bg-slate-950/35">
+					<h3 class="text-sm font-semibold text-slate-900 dark:text-white">
+						{t('content.infoPage.jwksTitle', $LL)}
+					</h3>
+					<ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+						{#each jwksStepKeys as key}
+							<li>
+								<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted i18n copy only -->
+								{@html t(key, $LL)}
+							</li>
+						{/each}
+					</ol>
+					<p class="mt-4 text-sm font-medium text-slate-800 dark:text-slate-100">
+						{t('content.infoPage.jwksPrivateLabel', $LL)}
+					</p>
+					<pre
+						class="mt-2 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-800 dark:border-slate-600/60 dark:bg-slate-900/60 dark:text-slate-200"
+					><code>{providerJwkPrivateExample}</code></pre>
+					<p class="mt-4 text-sm font-medium text-slate-800 dark:text-slate-100">
+						<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted i18n copy only -->
+						{@html t('content.infoPage.jwksPublicLabel', $LL)}
+					</p>
+					<pre
+						class="mt-2 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-800 dark:border-slate-600/60 dark:bg-slate-900/60 dark:text-slate-200"
+					><code>{providerJwksExample}</code></pre>
 				</div>
 			</section>
 
