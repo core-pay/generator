@@ -14,6 +14,12 @@ export type Provider = {
 	paymentUrl?: string;
 	/** Optional data URL - for providing data for webhooks (https) */
 	dataUrl?: string;
+	/** Remote JWKS URL used to verify signed POSTs sent by this provider to `/api/v1/data` */
+	keyFile?: string;
+	/** Expected JWK kid for signed provider payloads; when omitted, any matching key in the JWKS may verify */
+	keyId?: string;
+	/** Header carrying the detached compact JWS for signed provider payloads. Default `X-Signature`. */
+	signatureHeader?: string;
 	/** When true, listing is shown as inactive (default false if omitted) */
 	suspended?: boolean;
 	/** ISO date `YYYY-MM-DD`; inactive after that calendar day (local). Omit or `null` for no expiry */
@@ -40,6 +46,9 @@ export const providers: Provider[] = [
 		url: 'https://app.ping.exchange',
 		paymentUrl: 'https://app.ping.exchange',
 		dataUrl: 'https://app.ping.exchange',
-		refCode: 'spjSUXQo'
+		refCode: 'spjSUXQo',
+		keyFile: 'https://ping.exchange/.well-known/jwks.json',
+		keyId: 'signing-key-01',
+		signatureHeader: 'X-Signature'
 	}
 ];

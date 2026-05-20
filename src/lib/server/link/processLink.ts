@@ -299,6 +299,7 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 				id: paymentId,
 				wh,
 				data: dataStr,
+				providerId: provider.id,
 				createdAtIso
 			});
 		} catch (e) {

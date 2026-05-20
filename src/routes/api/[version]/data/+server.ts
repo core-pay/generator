@@ -1,5 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from '@sveltejs/kit';
+import { providers } from '$data/providers';
 import { handleOptions, withCorsHeaders } from '$lib/server/apiHandler';
 import {
 	deleteLinkWebhookPending,
@@ -10,6 +11,7 @@ import {
 	buildPortalWebhookBody,
 	parsePortalDataObject
 } from '$lib/server/link/portalDataPayload';
+import { verifyProviderSignedPayload } from '$lib/server/link/providerDataSignature';
 import { deliverWebhookWithRetriesSuccess } from '$lib/server/link/webhookDeliver';
 import { signLinkWebhookBody } from '$lib/server/link/webhookPayload';
 
@@ -53,6 +55,42 @@ export const POST: RequestHandler = async (event) => {
 	const row = await selectLinkWebhookPending(db, parsedObj.fields.normalizedPaymentId);
 	if (!row) {
 		return withCorsHeaders(json({ status: 'ok', wh: 'notFound' }));
+	}
+
+	if (!row.provider_id?.trim()) {
+		console.error('[api/data] Pending webhook row is missing provider_id. Apply migration 0002.');
+		return withCorsHeaders(
+			json(
+				{
+					error:
+						'Webhook storage is missing provider metadata. Apply migration 0002_link_webhook_pending_provider_id.sql and recreate pending payment links.'
+				},
+				{ status: 503 }
+			)
+		);
+	}
+
+	const provider = providers.find((entry) => entry.id === row.provider_id);
+	if (!provider) {
+		console.error(`[api/data] Unknown provider_id on pending webhook row: ${row.provider_id}`);
+		return withCorsHeaders(
+			json(
+				{ error: `Unknown provider configuration for provider_id ${row.provider_id}.` },
+				{ status: 503 }
+			)
+		);
+	}
+
+	const verifiedInbound = await verifyProviderSignedPayload({
+		provider,
+		rawBody: raw,
+		headers: event.request.headers,
+		fetchImpl: event.fetch
+	});
+	if (!verifiedInbound.ok) {
+		return withCorsHeaders(
+			json({ error: verifiedInbound.error }, { status: verifiedInbound.status })
+		);
 	}
 
 	let body: string;

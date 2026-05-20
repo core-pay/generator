@@ -363,6 +363,23 @@ const thPartial: DeepPartial<Translation> = {
 			providerRequirementsReqReferral: 'รหัสแนะนำ',
 			providerRequirementsDescReferral:
 				'สร้างรหัสแนะนำสำหรับเรา เพื่อให้ผู้ใช้ที่เราส่งไปถูกระบุแหล่งที่มาอย่างถูกต้อง',
+			providerSignatureTitle: 'Callback ที่ผู้ให้บริการลงลายเซ็น',
+			providerSignatureBody:
+				'เมื่อผู้ให้บริการที่เลือกมีการตั้งค่า URL ของ JWKS ใน <code>src/data/providers.ts</code>, <code>POST /api/v1/data</code> ต้องมี detached compact JWS ใน <code>X-Signature</code> ครอบคลุมเนื้อคำขอ UTF-8 ที่ตรงกันทั้งหมด CorePay จะระบุผู้ให้บริการจาก <code>paymentId</code> ที่เก็บไว้, ดึง <code>jwks.json</code> ของผู้ให้บริการนั้น และตอบกลับ <code>401</code> หากลายเซ็นหายไป, รูปแบบไม่ถูกต้อง หรือเซ็นด้วยคีย์ผิดชุด',
+			jwksTitle: 'สร้างคีย์ Ed25519 และ JWKS',
+			jwksStep1:
+				'สร้างคู่คีย์ Ed25519 และเก็บ JWK ส่วนตัวไว้บนเซิร์ฟเวอร์ของคุณเท่านั้น',
+			jwksStep2:
+				'กำหนด <code>kid</code> ที่คงที่ เช่น <code>signing-key-01</code>',
+			jwksStep3:
+				'เผยแพร่เฉพาะส่วนสาธารณะผ่านปลายทาง HTTPS เช่น <code>https://your-domain/.well-known/jwks.json</code>',
+			jwksStep4:
+				'ลงลายเซ็นเนื้อ JSON แบบ UTF-8 ที่ตรงกันของ <code>POST /api/v1/data</code> เป็น detached compact JWS ด้วย <code>alg=EdDSA</code> และ <code>b64=false</code> แล้วส่งใน <code>X-Signature</code>',
+			jwksStep5:
+				'ตั้งค่า <code>keyFile</code> เป็น URL ของ JWKS ของคุณ และเลือกตั้ง <code>keyId</code> ใน <code>src/data/providers.ts</code> เพื่อให้ CorePay ตรวจสอบ callback ได้',
+			jwksPrivateLabel: 'JWK ส่วนตัวที่เก็บไว้บนแบ็กเอนด์ของผู้ให้บริการ',
+			jwksPublicLabel:
+				'JWKS สาธารณะที่เผยแพร่ที่ <code>/.well-known/jwks.json</code>',
 			versionNote:
 				'การตอบกลับ API อาจมีหัวข้อ X-APP-Version (จาก VITE_APP_VERSION ตอนบิลด์)'
 		},
