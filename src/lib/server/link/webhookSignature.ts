@@ -76,7 +76,7 @@ export async function signEd25519Payload(
 	try {
 		const payloadBytes = new TextEncoder().encode(message);
 		const jws = await new FlattenedSign(payloadBytes)
-			.setProtectedHeader({ alg: 'EdDSA', b64: false, kid: signer.kid })
+			.setProtectedHeader({ alg: 'EdDSA', b64: false, crit: ['b64'], kid: signer.kid })
 			.sign(signer.key);
 		return `${jws.protected}..${jws.signature}`;
 	} catch (error) {
