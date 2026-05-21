@@ -47,7 +47,7 @@ export const providers: Provider[] = [
 		paymentUrl: 'https://app.ping.exchange',
 		dataUrl: 'https://app.ping.exchange',
 		refCode: 'spjSUXQo',
-		keyFile: 'https://ping.exchange/.well-known/jwks.json',
+		keyFile: 'https://api-develop.tearsoftraders.com/frontoffice/.well-known/jwks.json',
 		keyId: 'signing-key-01',
 		signatureHeader: 'X-Signature'
 	}
