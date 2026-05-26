@@ -17,7 +17,7 @@ const languageConfig = {
 	icon: 'languages',
 	showName: true,
 	// Order: en first, then alphabetical by each locale's language.descriptiveName (src/i18n/*/index.ts)
-	availableLocales: ['en', 'es', 'pt-br', 'sk', 'ru', 'th', 'zh-cn', 'ja'],
+	availableLocales: ['en', 'ar', 'de', 'es', 'fa', 'fil', 'fr', 'hi', 'ja', 'pt-br', 'ru', 'sk', 'th', 'tr', 'vi', 'zh-cn'],
 	defaultLocale: 'en',
 	autoDetect: true,
 	addIcons: true

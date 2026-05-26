@@ -11,14 +11,21 @@ import type { Formatters, Locales, Translations, TranslationFunctions } from './
 export const baseLocale: Locales = 'en'
 
 export const locales: Locales[] = [
+	'ar',
 	'de',
 	'en',
 	'es',
+	'fa',
+	'fil',
+	'fr',
+	'hi',
 	'ja',
 	'pt-br',
 	'ru',
 	'sk',
 	'th',
+	'tr',
+	'vi',
 	'zh-cn'
 ]
 

@@ -44,9 +44,9 @@ export const providers: Provider[] = [
 			'🇨🇭 Swiss-based hybrid exchange for cryptocurrencies and traditional payment methods.',
 		icon: 'https://corecdn.info/mark/64/ping.svg',
 		url: 'https://app.ping.exchange',
-		paymentUrl: 'https://app.ping.exchange',
+		paymentUrl: 'https://app.ping.exchange/pay',
 		dataUrl: 'https://app.ping.exchange',
-		refCode: 'spjSUXQo',
+		refCode: '0Ho4Hx5J',
 		keyFile: 'https://api-develop.tearsoftraders.com/frontoffice/.well-known/jwks.json',
 		keyId: 'signing-key-01',
 		signatureHeader: 'X-Signature'
