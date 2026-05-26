@@ -5,25 +5,39 @@ import { initFormatters } from './formatters'
 import type { Locales, Translations } from './i18n-types'
 import { loadedFormatters, loadedLocales, locales } from './i18n-util'
 
+import ar from './ar'
 import de from './de'
 import en from './en'
 import es from './es'
+import fa from './fa'
+import fil from './fil'
+import fr from './fr'
+import hi from './hi'
 import ja from './ja'
 import pt_br from './pt-br'
 import ru from './ru'
 import sk from './sk'
 import th from './th'
+import tr from './tr'
+import vi from './vi'
 import zh_cn from './zh-cn'
 
 const localeTranslations = {
+	ar,
 	de,
 	en,
 	es,
+	fa,
+	fil,
+	fr,
+	hi,
 	ja,
 	'pt-br': pt_br,
 	ru,
 	sk,
 	th,
+	tr,
+	vi,
 	'zh-cn': zh_cn,
 }
 

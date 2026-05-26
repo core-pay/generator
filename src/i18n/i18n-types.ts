@@ -6,14 +6,21 @@ export type BaseTranslation = BaseTranslationType
 export type BaseLocale = 'en'
 
 export type Locales =
+	| 'ar'
 	| 'de'
 	| 'en'
 	| 'es'
+	| 'fa'
+	| 'fil'
+	| 'fr'
+	| 'hi'
 	| 'ja'
 	| 'pt-br'
 	| 'ru'
 	| 'sk'
 	| 'th'
+	| 'tr'
+	| 'vi'
 	| 'zh-cn'
 
 export type Translation = RootTranslation

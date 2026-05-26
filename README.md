@@ -96,9 +96,32 @@ sequenceDiagram
 
 ### Query parameters
 
-(URL-decoded by the server.) **`address`** (required compact book **`providerId:receiver,providerId:receiver,…`** — comma-separated entries, first **`:`** in each entry splits id and receiver). **`portal`** or **`provider`** (same meaning, provider id): **required** when **`address`** lists **more than one** provider; **optional** when there is only one pair (e.g. `ping:receiverId`)—if present with a single pair, it must match that provider id. **`currency`** (required, lowercased). Optional **`lang`**, **`amount`**, **`digitize`** (`true` / `1` / `yes` → forwarded as **`digitize=true`**; `false` / `0` / `no` or omit → not sent, provider treats as false), **`dl`**, **`fiat`**, **`donate`**, **`rc`**, **`swap`**, **`org`** (≤25 chars), **`item`** (≤40 chars), **`wh`**, **`data`**, **`photo`**, **`item-photo`**. On the **redirect**, the compact book, **`portal`**, **`provider`**, **`wh`**, and **`data`** are not forwarded; validated optional fields (except **`data`**) are forwarded to the payment app; the payee is sent as **`address=<single receiver>`** (same parameter name, different meaning).
+All parameters are URL-decoded by the server before validation.
 
-The handler **does not** read or forward **`network`** or **`chain`**; extra unknown query keys are ignored. Use **`currency`**, optional **`refCode`** (emitted as **`ref-code`** unless remapped), and **`remapKeys`** in [`providers.ts`](src/data/providers.ts) when the payment app expects different parameter names.
+| Parameter | Required | Meaning | Validation / normalization | Forwarded to provider redirect? |
+| --- | --- | --- | --- | --- |
+| **`address`** | Yes | Compact address book in the form **`providerId:receiver,providerId:receiver,…`**. On `GET /link` this is the provider-to-payee map; on the final provider URL the same key name becomes a single resolved receiver id. | Must be non-empty. Entries are comma-separated; the first `:` in each entry splits provider id and receiver. | **Yes, but transformed** to **`address=<resolved receiver>`** for the selected provider only. |
+| **`portal`** | Conditional | Provider selector when the compact book contains multiple providers. | Required when `address` contains more than one provider. Optional when there is only one pair, but if present it must match that provider id. | No |
+| **`provider`** | Conditional | Synonym for `portal`. | Same rules as `portal`. If both `portal` and `provider` are sent, they must match. | No |
+| **`currency`** | Yes | Requested asset / currency code for the payment app. | Lowercased by CorePay. Must match `^[a-z0-9._-]+$`. | Yes |
+| **`lang`** | No | UI / payment-app language hint. | Resolved against this site’s enabled locales. Missing or unknown values fall back to `en`. | Yes, but only when the resolved value is **not** `en`. |
+| **`amount`** | No | Requested payment amount. | Must be a decimal string such as `3` or `3.14`. | Yes |
+| **`digitize`** | No | Asks the provider to offer digitized/alternative assets when supported. | Truthy inputs `true`, `1`, `yes` are normalized to **`digitize=true`**. Falsey inputs `false`, `0`, `no` are accepted but omitted from the redirect. | Yes, only when truthy. |
+| **`dl`** | No | Deadline hint or expiry check. | Numeric only. `<= 400` means minutes-from-now and is forwarded unchanged. `> 400` is treated as a Unix timestamp (`seconds` if `< 1e12`, else `ms`) and the link is rejected if already expired. | Yes, when valid and not expired. |
+| **`fiat`** | No | Optional fiat hint for the provider app. | Trimmed and lowercased. | Yes |
+| **`donate`** | No | Donation mode hint. | Only `1` or `true` are accepted and normalized to `1`. Other values are ignored. | Yes, only when normalized to `1`. |
+| **`rc`** | No | Recurring-payment hint. | Lowercased and must match `y`, `m`, `w`, `d` or a prefixed count such as `3d`, `2w`. | Yes |
+| **`swap`** | No | Optional provider-specific swap hint. | Trimmed; no additional normalization. | Yes |
+| **`org`** | No | Short organization / merchant label. | Maximum 25 characters. | Yes |
+| **`item`** | No | Short item / purpose label. | Maximum 40 characters. | Yes |
+| **`photo`** | No | Merchant or payment image URL. | Must be `https://`, `ipfs://`, or `http://localhost` / `http://127.0.0.1`. `https` URLs cannot use localhost or IP-literal hosts. | Yes |
+| **`item-photo`** | No | Item-specific image URL. | Same validation as `photo`. | Yes |
+| **`wh`** | No | Merchant webhook URL for asynchronous payment updates. | Must be a valid URL. Accepted forms are `https://` websites and local `http://localhost` / `http://127.0.0.1` during development. Stored in D1 under the generated `payment-id`. | No |
+| **`data`** | No | Custom JSON object to attach to the later webhook payload as `customData`. | Allowed only when `wh` is set. Must be a JSON object, not an array. Canonicalized to minified sorted JSON and limited by `LINK_DATA_JSON_MAX_LENGTH`. | No |
+| **`payment-id`** | Generated | Unique payment-link id used for reconciliation and webhook lookup. | Generated by CorePay as a lowercase UUID v4 hex string with hyphens removed. | Yes |
+| **`ref-code`** | Generated / provider config | Referral code configured per provider in [`providers.ts`](src/data/providers.ts). | Added only when that provider has `refCode` configured. May be renamed by `remapKeys`. | Yes |
+
+The handler **does not** read or forward **`network`** or **`chain`**. Unknown extra query keys are ignored. Providers can rename outbound keys with **`remapKeys`** in [`providers.ts`](src/data/providers.ts), so the provider may receive a different final parameter name such as `affiliate` instead of `ref-code` or `txn` instead of `payment-id`.
 
 ### `dl` and webhook
 
