@@ -940,10 +940,17 @@
 											></span>
 										</div>
 									{:else if portalOptionsForPreview[0]}
-										<div class="flex flex-wrap items-center gap-2 {embedPreviewRtl ? 'justify-end' : ''}">
-											<span class="whitespace-nowrap text-sm">{t('content.generatorPage.paymentVia', embedPreviewLL)}</span>
-											<span class="whitespace-nowrap text-sm font-medium" dir="auto">{portalOptionsForPreview[0].title}</span>
-										</div>
+										{#if embedPreviewRtl}
+											<div class="flex w-full flex-col items-end text-right">
+												<span class="whitespace-nowrap text-sm">{t('content.generatorPage.paymentVia', embedPreviewLL)}</span>
+												<span class="whitespace-nowrap text-sm font-medium" dir="auto">{portalOptionsForPreview[0].title}</span>
+											</div>
+										{:else}
+											<div class="flex flex-wrap items-center gap-2">
+												<span class="whitespace-nowrap text-sm">{t('content.generatorPage.paymentVia', embedPreviewLL)}</span>
+												<span class="whitespace-nowrap text-sm font-medium" dir="auto">{portalOptionsForPreview[0].title}</span>
+											</div>
+										{/if}
 									{/if}
 								</div>
 							</div>
