@@ -165,15 +165,15 @@ const viPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'Mỗi hàng gắn một nhà cung cấp đang hoạt động với ví nhận hoặc ID khách hàng. Hãy sắp xếp lại các hàng để đặt thứ tự dropdown khi bạn có nhiều nhà cung cấp; một hàng duy nhất thì không cần portal trong embed.',
 			addressBookPickProvider: 'Nhà cung cấp',
-			addressBookReceiverPlaceholder: 'Ví hoặc ID khách hàng',
-			addressBookReceiverColumn: 'Core ID / Ví nhận / ID',
+			addressBookReceiverPlaceholder: 'Core ID hoặc ID',
+			addressBookReceiverColumn: 'Core ID / ID',
 			addressBookProviderColumn: 'Nhà cung cấp',
 			addressBookAdd: 'Thêm',
 			addressBookMoveUp: 'Chuyển lên',
 			addressBookMoveDown: 'Chuyển xuống',
 			addressBookDelete: 'Xóa',
 			addressBookEmpty: 'Chưa có địa chỉ nào — hãy chọn nhà cung cấp, nhập người nhận, rồi thêm.',
-			fieldCurrency: 'Tiền tệ',
+			fieldCurrency: 'Tài sản',
 			fieldAmount: 'Số tiền',
 			fieldDigitize: 'Số hóa tài sản',
 			fieldDigitizeHint:
@@ -187,7 +187,7 @@ const viPartial: DeepPartial<Translation> = {
 			rcPeriodWeek: 'Tuần',
 			rcPeriodYear: 'Năm',
 			fieldWh: 'URL webhook',
-			requiredNote: 'Thêm ít nhất một địa chỉ nhà cung cấp. Tiền tệ là bắt buộc.',
+			requiredNote: 'Thêm ít nhất một địa chỉ nhà cung cấp. Tài sản là bắt buộc.',
 			snippetEmpty: 'Chạy “Tạo HTML” để tạo mã nhúng.'
 		},
 		infoPage: {

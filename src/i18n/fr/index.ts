@@ -202,15 +202,15 @@ const frPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'Chaque ligne associe un fournisseur actif à un portefeuille de réception ou à un identifiant client. Réorganisez les lignes pour définir l’ordre du menu déroulant.',
 			addressBookPickProvider: 'Fournisseur',
-			addressBookReceiverPlaceholder: 'Portefeuille ou ID client',
-			addressBookReceiverColumn: 'Core ID / Portefeuille destinataire / ID',
+			addressBookReceiverPlaceholder: 'Core ID ou ID',
+			addressBookReceiverColumn: 'Core ID / ID',
 			addressBookProviderColumn: 'Fournisseur',
 			addressBookAdd: 'Ajouter',
 			addressBookMoveUp: 'Monter',
 			addressBookMoveDown: 'Descendre',
 			addressBookDelete: 'Supprimer',
 			addressBookEmpty: 'Aucune adresse pour le moment — choisissez un fournisseur, saisissez un destinataire puis ajoutez.',
-			fieldCurrency: 'Devise',
+			fieldCurrency: 'Actif',
 			fieldNetwork: 'Réseau',
 			fieldNetworkOtherOption: 'Autre…',
 			fieldNetworkCustomPlaceholder: 'Entrez le ticker, ex. btc',
@@ -242,7 +242,7 @@ const frPartial: DeepPartial<Translation> = {
 			fieldWh: 'URL du webhook',
 			optionalLegend: 'Champs facultatifs',
 			sectionAdvancedSettings: 'Paramètres avancés',
-			requiredNote: 'Ajoutez au moins une adresse fournisseur. La devise est obligatoire.',
+			requiredNote: 'Ajoutez au moins une adresse fournisseur. L’actif est obligatoire.',
 			snippetEmpty: 'Exécutez « Générer le HTML » pour produire le code d’intégration.',
 			embedNote:
 				'Le formulaire envoie vers l’URL /link de ce site. Remplacez l’origine par votre domaine de production lors de la mise en ligne.'

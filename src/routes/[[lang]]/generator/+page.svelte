@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { browser } from '$app/environment';
 	import { ChevronDown, ChevronUp, Copy, Plus, Trash2 } from '@lucide/svelte';
+	import ICAN from '@blockchainhub/ican';
 	import { page } from '$app/state';
 	import type { PageData } from './$types';
 	import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
@@ -32,6 +33,9 @@
 		'inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium leading-none text-gray-800 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700';
 
 	type AddressRow = { providerId: string; receiver: string };
+	const CORE_ID_RE = /^(CB|CE|AB)[0-9]{2}[A-F0-9]{40}$/i;
+	const CORE_ID_LIKE_RE = /^(CB|CE|AB)[0-9A-F]*$/i;
+	const BREAKING_CHAR_RE = /[\s\u00A0\u1680\u2000-\u200D\u2028\u2029\u202F\u205F\u3000\uFEFF]+/g;
 
 	let addressRows: AddressRow[] = [];
 	let addProviderId = '';
@@ -61,6 +65,53 @@
 	let embedPreviewLL: LLType = get(LL) as LLType;
 	let embedPreviewSeq = 0;
 	const embedLocaleModules = import.meta.glob('../../../i18n/*/index.ts');
+
+	function stripBreakingCharacters(value: string): string {
+		return value.replace(BREAKING_CHAR_RE, '');
+	}
+
+	function sanitizeReceiverInput(value: string): string {
+		const cleaned = stripBreakingCharacters(value);
+		return CORE_ID_LIKE_RE.test(cleaned) ? cleaned.toUpperCase() : cleaned;
+	}
+
+	function sanitizeTokenInput(value: string): string {
+		return stripBreakingCharacters(value);
+	}
+
+	function sanitizeIntegerInput(value: string): string {
+		return stripBreakingCharacters(value).replace(/[^0-9]/g, '');
+	}
+
+	function sanitizeDecimalInput(value: string): string {
+		const cleaned = stripBreakingCharacters(value).replace(/[^0-9.]/g, '');
+		const firstDot = cleaned.indexOf('.');
+		if (firstDot === -1) return cleaned;
+		return `${cleaned.slice(0, firstDot + 1)}${cleaned.slice(firstDot + 1).replace(/\./g, '')}`;
+	}
+
+	function isCoreIdCandidate(value: string): boolean {
+		return CORE_ID_RE.test(value);
+	}
+
+	function isValidCoreId(value: string): boolean {
+		if (!isCoreIdCandidate(value)) return false;
+		try {
+			return ICAN.isValid(value, true);
+		} catch {
+			return false;
+		}
+	}
+
+	function formatReceiverDisplay(value: string): string {
+		const trimmed = value.trim();
+		if (!trimmed) return trimmed;
+		if (isValidCoreId(trimmed)) {
+			return ICAN.shortFormat(trimmed, '…', 4, 4, 3);
+		}
+		if (trimmed.length <= 12) return trimmed;
+		return `${trimmed.slice(0, 6)}…${trimmed.slice(-6)}`;
+	}
 
 	function llIsRtl(ll: LLType): boolean {
 		const rtl = (ll as Record<string, any>)?.language?.rtl;
@@ -150,6 +201,41 @@
 		a.title.localeCompare(b.title, undefined, { sensitivity: 'base' })
 	);
 
+	$: {
+		const next = sanitizeReceiverInput(addReceiver);
+		if (next !== addReceiver) addReceiver = next;
+	}
+
+	$: {
+		const next = sanitizeTokenInput(currency);
+		if (next !== currency) currency = next;
+	}
+
+	$: {
+		const next = sanitizeDecimalInput(amount);
+		if (next !== amount) amount = next;
+	}
+
+	$: {
+		const next = sanitizeIntegerInput(rcCount);
+		if (next !== rcCount) rcCount = next;
+	}
+
+	$: {
+		const next = sanitizeTokenInput(fiat);
+		if (next !== fiat) fiat = next;
+	}
+
+	$: {
+		const next = sanitizeIntegerInput(dl);
+		if (next !== dl) dl = next;
+	}
+
+	$: {
+		const next = sanitizeTokenInput(swap);
+		if (next !== swap) swap = next;
+	}
+
 	$: providersAvailableToAdd = providersSorted.filter(
 		(p) => !addressRows.some((r) => r.providerId === p.id)
 	);
@@ -172,6 +258,22 @@
 		currency.trim().length > 0 &&
 		/^[a-z0-9._-]+$/i.test(currency.trim());
 
+	$: addReceiverCoreIdCandidate = isCoreIdCandidate(addReceiver);
+	$: addReceiverCoreIdValid = addReceiverCoreIdCandidate && isValidCoreId(addReceiver);
+	$: addReceiverInputStateClass = addReceiverCoreIdCandidate
+		? addReceiverCoreIdValid
+			? 'border-green-500 focus:border-green-500 dark:border-green-500'
+			: 'border-red-500 focus:border-red-500 dark:border-red-500'
+		: '';
+	$: addReceiverCoreIdError = addReceiverCoreIdCandidate && !addReceiverCoreIdValid
+		? t('helpers.coreIdValidation.error', $LL)
+		: '';
+	$: canAddAddressRow =
+		!!addProviderId &&
+		!!addReceiver.trim() &&
+		!!providersAvailableToAdd.length &&
+		(!addReceiverCoreIdCandidate || addReceiverCoreIdValid);
+
 	$: {
 		addressRows;
 		const ids = portalOptionsForPreview.map((p) => p.id);
@@ -186,10 +288,17 @@
 
 	function addAddressRow() {
 		const pid = addProviderId.trim();
-		const rec = addReceiver.trim();
+		const rec = sanitizeReceiverInput(addReceiver.trim());
 		if (!pid || !rec) return;
+		if (isCoreIdCandidate(rec) && !isValidCoreId(rec)) return;
 		if (addressRows.some((r) => r.providerId === pid)) return;
-		addressRows = [...addressRows, { providerId: pid, receiver: rec }];
+		addressRows = [
+			...addressRows,
+			{
+				providerId: pid,
+				receiver: isCoreIdCandidate(rec) ? ICAN.electronicFormat(rec) : rec
+			}
+		];
 		addReceiver = '';
 	}
 
@@ -440,8 +549,8 @@
 												<td class="px-3 py-2 align-middle font-medium text-gray-900 dark:text-white">
 													{capitalizeProviderId(row.providerId)}
 												</td>
-												<td class="max-w-[200px] truncate px-3 py-2 align-middle text-gray-800 dark:text-gray-200" title={row.receiver}>
-													{row.receiver}
+												<td class="px-3 py-2 align-middle text-gray-800 dark:text-gray-200 font-zephirum" title={row.receiver}>
+													{formatReceiverDisplay(row.receiver)}
 												</td>
 												<td class="px-1 py-1 align-middle">
 													<div class="flex flex-wrap items-center justify-end gap-0.5">
@@ -511,13 +620,16 @@
 										type="text"
 										autocomplete="off"
 										placeholder={t('content.generatorPage.addressBookReceiverPlaceholder', $LL)}
-										class="{genControl} w-full min-w-0 font-zephirum"
+										class="{genControl} {addReceiverInputStateClass} w-full min-w-0 font-zephirum"
 									/>
+									{#if addReceiverCoreIdError}
+										<p class="mt-1 text-sm text-red-600 dark:text-red-400">{addReceiverCoreIdError}</p>
+									{/if}
 								</div>
 								<button
 									type="button"
 									class={genBtnSecondary}
-									disabled={!addProviderId || !addReceiver.trim() || !providersAvailableToAdd.length}
+									disabled={!canAddAddressRow}
 									onclick={addAddressRow}
 								>
 									<Plus class="size-4" aria-hidden="true" />
@@ -536,6 +648,7 @@
 							type="text"
 							placeholder="xcb"
 							autocomplete="off"
+							inputmode="text"
 							class="{genControl} w-full font-zephirum"
 						/>
 						{#if err('currency')}
@@ -553,7 +666,7 @@
 						<label for="gen-amount" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
 							>{t('content.generatorPage.fieldAmount', $LL)}</label
 						>
-						<input id="gen-amount" bind:value={amount} type="text" class="{genControl} w-full" />
+						<input id="gen-amount" bind:value={amount} type="text" inputmode="decimal" class="{genControl} w-full" />
 						{#if err('amount')}
 							<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('amount')}</p>
 						{/if}
@@ -618,6 +731,7 @@
 							bind:value={fiat}
 							type="text"
 							placeholder="usd"
+							inputmode="text"
 							class="{genControl} w-full font-zephirum"
 						/>
 						{#if err('fiat')}
@@ -664,7 +778,7 @@
 									<p class="mb-1 text-xs text-gray-500 dark:text-gray-400">
 										{t('content.generatorPage.fieldDlHint', $LL)}
 									</p>
-									<input id="gen-dl" bind:value={dl} type="text" class="{genControl} w-full" />
+									<input id="gen-dl" bind:value={dl} type="text" inputmode="numeric" class="{genControl} w-full" />
 									{#if err('dl')}
 										<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('dl')}</p>
 									{/if}
@@ -673,7 +787,7 @@
 									<label for="gen-swap" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
 										>{t('content.generatorPage.fieldSwap', $LL)}</label
 									>
-									<input id="gen-swap" bind:value={swap} type="text" class="{genControl} w-full" />
+									<input id="gen-swap" bind:value={swap} type="text" inputmode="text" class="{genControl} w-full" />
 									{#if err('swap')}
 										<p class="mt-1 text-sm text-red-600 dark:text-red-400">{err('swap')}</p>
 									{/if}
@@ -791,20 +905,20 @@
 						class="max-w-[420px] rounded-2xl border border-[#b45309] bg-[#fde6d8] p-4 text-slate-900"
 						dir={embedPreviewRtl ? 'rtl' : 'ltr'}
 					>
-						<div class="flex items-start gap-3.5 {embedPreviewRtl ? 'flex-row-reverse' : ''}">
+						<div class="flex items-start gap-3.5">
 							<img
 								src="https://corecdn.info/mark/64/corepay.svg"
 								alt=""
 								width="48"
 								height="48"
-								class="size-12 shrink-0 rounded-[10px] object-contain"
+								class="size-12 shrink-0 rounded-[10px] object-contain {embedPreviewRtl ? 'order-2' : ''}"
 								decoding="async"
 							/>
-							<div class="min-w-0 flex-1 {embedPreviewRtl ? 'text-right' : 'text-left'}">
+							<div class="min-w-0 flex-1 {embedPreviewRtl ? 'order-1 text-right' : 'text-left'}">
 								<div class="mb-0.5 text-lg font-bold leading-tight tracking-tight">
 									{t('content.generatorPage.brandName', embedPreviewLL)}
 								</div>
-								<div class="flex flex-wrap items-center gap-2 {embedPreviewRtl ? 'flex-row-reverse' : ''}">
+								<div class="flex flex-wrap items-center gap-2 {embedPreviewRtl ? 'justify-end' : ''}">
 									{#if portalOptionsForPreview.length > 1}
 										<span class="whitespace-nowrap text-sm">{t('content.generatorPage.paymentVia', embedPreviewLL)}</span>
 										<div class="relative min-w-[140px] flex-1">
@@ -826,10 +940,10 @@
 											></span>
 										</div>
 									{:else if portalOptionsForPreview[0]}
-										<span class="text-sm">
-											{t('content.generatorPage.paymentVia', embedPreviewLL)}
-											<span dir="auto">{portalOptionsForPreview[0].title}</span>
-										</span>
+										<div class="flex flex-wrap items-center gap-2 {embedPreviewRtl ? 'justify-end' : ''}">
+											<span class="whitespace-nowrap text-sm">{t('content.generatorPage.paymentVia', embedPreviewLL)}</span>
+											<span class="whitespace-nowrap text-sm font-medium" dir="auto">{portalOptionsForPreview[0].title}</span>
+										</div>
 									{/if}
 								</div>
 							</div>

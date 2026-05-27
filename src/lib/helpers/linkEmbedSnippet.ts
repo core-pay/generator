@@ -109,7 +109,8 @@ export function buildLinkEmbedFormHtml(opts: {
                     <div class="cp-embed-select-wrap">
                         <select id="cp-embed-portal" class="cp-embed-select" name="portal" required aria-label="${escapeHtmlAttr(labels.paymentVia)}" dir="${rtl ? 'rtl' : 'ltr'}">${options}</select>
                     </div>`
-			: `<span class="cp-embed-paylabel">${escapeHtmlText(labels.paymentVia)} <span dir="auto">${escapeHtmlText(plist[0]!.title)}</span></span>`;
+			: `<span class="cp-embed-paylabel">${escapeHtmlText(labels.paymentVia)}</span>
+                    <span class="cp-embed-provider-title" dir="auto">${escapeHtmlText(plist[0]!.title)}</span>`;
 
 	const hiddenBlock = hidden.join('\n    ');
 
@@ -124,6 +125,7 @@ export function buildLinkEmbedFormHtml(opts: {
 .cp-embed-brand{font-size:1.125rem;font-weight:700;color:#0f172a;margin:0 0 2px;letter-spacing:-0.02em;line-height:1.25}
 .cp-embed-payline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%}
 .cp-embed-paylabel{font-size:0.875rem;color:#0f172a;font-weight:400;white-space:nowrap}
+.cp-embed-provider-title{font-size:0.875rem;color:#0f172a;font-weight:700;white-space:nowrap}
 .cp-embed-select-wrap{position:relative;flex:1;min-width:140px}
 .cp-embed-select{width:100%;appearance:none;-webkit-appearance:none;background:transparent;border:none;font-size:0.875rem;font-weight:700;color:#0f172a;padding:4px 28px 4px 0;cursor:context-menu;text-align:start}
 .cp-embed-select-wrap::after{content:"";position:absolute;right:4px;top:50%;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #1e293b;transform:translateY(-50%);pointer-events:none}
@@ -131,8 +133,9 @@ export function buildLinkEmbedFormHtml(opts: {
 .cp-embed-submit:hover{background:#dc5900}
 .cp-embed-submit:active{transform:scale(0.98)}
 .cp-embed-root[dir="rtl"] .cp-embed-card{text-align:right}
-.cp-embed-root[dir="rtl"] .cp-embed-head{flex-direction:row-reverse}
-.cp-embed-root[dir="rtl"] .cp-embed-payline{flex-direction:row-reverse}
+.cp-embed-root[dir="rtl"] .cp-embed-logo{order:2}
+.cp-embed-root[dir="rtl"] .cp-embed-body{order:1}
+.cp-embed-root[dir="rtl"] .cp-embed-payline{justify-content:flex-end}
 .cp-embed-root[dir="rtl"] .cp-embed-body{text-align:right}
 .cp-embed-root[dir="rtl"] .cp-embed-select{padding:4px 0 4px 28px}
 .cp-embed-root[dir="rtl"] .cp-embed-select-wrap::after{left:4px;right:auto}
