@@ -57,12 +57,20 @@
 	let advancedOpen = false;
 	let snippet = '';
 	let previewPortal = '';
-	let embedLang = data.defaultEmbedLang;
+	let embedLang = data.defaultEmbedLang || 'en';
 	let embedPreviewLL: LLType = get(LL) as LLType;
 	let embedPreviewSeq = 0;
 
 	function llIsRtl(ll: LLType): boolean {
 		return Boolean((ll as Record<string, any>)?.language?.rtl?.());
+	}
+
+	async function getEmbedLL(code: string): Promise<LLType> {
+		const requested = await getLLForLocale(code);
+		if (t('content.generatorPage.brandName', requested) !== 'content.generatorPage.brandName') {
+			return requested;
+		}
+		return await getLLForLocale('en');
 	}
 
 	function buildLinkEmbedValidationMessages(ll: LLType) {
@@ -107,16 +115,14 @@
 
 	function resolveEmbedLangCode(): string {
 		const allowedCodes = data.localeOptions.map((o) => o.code);
-		return (
-			allowedCodes.find((c) => c.toLowerCase() === embedLang.trim().toLowerCase()) ??
-			data.defaultEmbedLang
-		);
+		const normalized = embedLang.trim().toLowerCase();
+		return allowedCodes.find((c) => c.toLowerCase() === normalized) ?? 'en';
 	}
 
 	async function syncEmbedPreviewLL() {
 		const seq = ++embedPreviewSeq;
 		const code = resolveEmbedLangCode();
-		const ll = await getLLForLocale(code);
+		const ll = await getEmbedLL(code);
 		if (seq !== embedPreviewSeq) return;
 		embedPreviewLL = ll;
 	}
@@ -264,7 +270,7 @@
 		const dataCanonical = d.dataJson ? canonicalJson(JSON.parse(d.dataJson)) : undefined;
 
 		const resolvedLang = resolveEmbedLangCode();
-		const ll = await getLLForLocale(resolvedLang);
+		const ll = await getEmbedLL(resolvedLang);
 		const linkAction = new URL('/link', data.linkBaseUrl).href;
 
 		snippet = buildLinkEmbedFormHtml({
@@ -768,7 +774,7 @@
 						class="max-w-[420px] rounded-2xl border border-[#b45309] bg-[#fde6d8] p-4 text-slate-900"
 						dir={embedPreviewRtl ? 'rtl' : 'ltr'}
 					>
-						<div class="flex gap-3.5 rtl:flex-row-reverse">
+						<div class="flex justify-between gap-3.5 rtl:flex-row-reverse">
 							<img
 								src="https://corecdn.info/mark/64/corepay.svg"
 								alt=""
@@ -777,7 +783,7 @@
 								class="size-12 shrink-0 rounded-[10px] object-contain"
 								decoding="async"
 							/>
-							<div class="min-w-0 flex-1">
+							<div class="min-w-0 flex-1 rtl:text-right">
 								<div class="mb-0.5 text-lg font-bold leading-tight tracking-tight">
 									{t('content.generatorPage.brandName', embedPreviewLL)}
 								</div>

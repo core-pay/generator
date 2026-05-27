@@ -118,8 +118,9 @@ export function buildLinkEmbedFormHtml(opts: {
 .cp-embed-root{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box}
 .cp-embed-root *,.cp-embed-root *::before,.cp-embed-root *::after{box-sizing:inherit}
 .cp-embed-card{max-width:420px;border:1px solid #b45309;border-radius:16px;background:#fde6d8;padding:16px 18px}
-.cp-embed-head{display:flex;align-items:flex-start;gap:14px}
+.cp-embed-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
 .cp-embed-logo{width:48px;height:48px;border-radius:10px;flex-shrink:0;object-fit:contain}
+.cp-embed-body{flex:1;min-width:0}
 .cp-embed-brand{font-size:1.125rem;font-weight:700;color:#0f172a;margin:0 0 2px;letter-spacing:-0.02em;line-height:1.25}
 .cp-embed-payline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%}
 .cp-embed-paylabel{font-size:0.875rem;color:#0f172a;font-weight:400;white-space:nowrap}
@@ -132,6 +133,7 @@ export function buildLinkEmbedFormHtml(opts: {
 .cp-embed-root[dir="rtl"] .cp-embed-card{text-align:right}
 .cp-embed-root[dir="rtl"] .cp-embed-head{flex-direction:row-reverse}
 .cp-embed-root[dir="rtl"] .cp-embed-payline{flex-direction:row-reverse}
+.cp-embed-root[dir="rtl"] .cp-embed-body{text-align:right}
 .cp-embed-root[dir="rtl"] .cp-embed-select{padding:4px 0 4px 28px}
 .cp-embed-root[dir="rtl"] .cp-embed-select-wrap::after{left:4px;right:auto}
 </style>
@@ -140,7 +142,7 @@ export function buildLinkEmbedFormHtml(opts: {
     <div class="cp-embed-card">
         <div class="cp-embed-head">
             <img class="cp-embed-logo" src="${escapeHtmlAttr(logoUrl)}" alt="" width="48" height="48" decoding="async" />
-            <div style="flex:1;min-width:0">
+            <div class="cp-embed-body">
                 <div class="cp-embed-brand">${escapeHtmlText(labels.brandName)}</div>
                 <div class="cp-embed-payline">
                     ${payViaInner}
