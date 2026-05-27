@@ -21,7 +21,7 @@ export type LinkEmbedFieldValues = {
 	 */
 	lang?: string;
 	amount?: string;
-	/** When true, embed includes <code>digitize=true</code>; when false, omitted (default false at provider). */
+	/** When true, embed includes <code>digitize=1</code>; when false, omitted (default false at provider). */
 	digitize?: boolean;
 	dl?: string;
 	fiat?: string;
@@ -75,7 +75,7 @@ export function buildLinkEmbedFormHtml(opts: {
 	add('currency', fields.currency);
 	if (fields.lang?.trim()) add('lang', fields.lang.trim());
 	if (fields.amount) add('amount', fields.amount);
-	if (fields.digitize) add('digitize', 'true');
+	if (fields.digitize) add('digitize', '1');
 	if (fields.dl) add('dl', fields.dl);
 	if (fields.fiat) add('fiat', fields.fiat);
 	if (fields.donate) add('donate', '1');

@@ -41,13 +41,13 @@ export const providers: Provider[] = [
 		id: 'ping',
 		title: 'Ping Exchange',
 		description:
-			'🇨🇭 Swiss-based hybrid exchange for cryptocurrencies and traditional payment methods.',
+			'🇨🇭 Swiss-based hybrid exchange for cryptocurrencies and digitized assets.',
 		icon: 'https://corecdn.info/mark/64/ping.svg',
-		url: 'https://app.ping.exchange',
-		paymentUrl: 'https://app.ping.exchange/pay',
-		dataUrl: 'https://app.ping.exchange',
+		url: 'https://app.hextestnet.eu',
+		paymentUrl: 'https://app.hextestnet.eu/pay',
+		dataUrl: 'https://app.hextestnet.eu',
 		refCode: '0Ho4Hx5J',
-		keyFile: 'https://api-develop.tearsoftraders.com/frontoffice/.well-known/jwks.json',
+		keyFile: 'https://app.hextestnet.eu/frontoffice/.well-known/jwks.json',
 		keyId: 'signing-key-01',
 		signatureHeader: 'X-Signature'
 	}

@@ -189,7 +189,7 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 		if (digitizeRaw) {
 			const d = digitizeRaw.toLowerCase();
 			if (d === 'true' || d === '1' || d === 'yes') {
-				digitizeForward = 'true';
+				digitizeForward = '1';
 			} else if (d === 'false' || d === '0' || d === 'no') {
 				// Omit from redirect — provider treats absent digitize as false
 			} else {
