@@ -8,7 +8,7 @@
 	import { buildLinkGatewayHref } from '$lib/helpers/linkGatewayQuery';
 	import { buildLinkEmbedFormHtml } from '$lib/helpers/linkEmbedSnippet';
 	import { get } from 'svelte/store';
-	import { getLLForLocale, LL, pathWithLocale, t, type LLType } from '$lib/helpers/i18n';
+	import { getLocaleDictionaryAsync, LL, pathWithLocale, t, type LLType } from '$lib/helpers/i18n';
 	import { formatPaymentEmbedButtonLabel } from '$lib/helpers/paymentButtonLabel';
 	import { getSiteConfig } from '$lib/helpers/siteConfig';
 	import { LINK_ADDRESS_BOOK_COMPACT_MAX_LENGTH } from '$lib/helpers/linkAddressBookFormat';
@@ -66,11 +66,15 @@
 	}
 
 	async function getEmbedLL(code: string): Promise<LLType> {
-		const requested = await getLLForLocale(code);
-		if (t('content.generatorPage.brandName', requested) !== 'content.generatorPage.brandName') {
+		const requested = await getLocaleDictionaryAsync(code);
+		if (requested && t('content.generatorPage.brandName', requested) !== 'content.generatorPage.brandName') {
 			return requested;
 		}
-		return await getLLForLocale('en');
+		const english = await getLocaleDictionaryAsync('en');
+		if (english) {
+			return english;
+		}
+		return get(LL) as LLType;
 	}
 
 	function buildLinkEmbedValidationMessages(ll: LLType) {
@@ -269,48 +273,52 @@
 		const d = r.data;
 		const dataCanonical = d.dataJson ? canonicalJson(JSON.parse(d.dataJson)) : undefined;
 
-		const resolvedLang = resolveEmbedLangCode();
-		const ll = await getEmbedLL(resolvedLang);
-		const linkAction = new URL('/link', data.linkBaseUrl).href;
+		try {
+			const resolvedLang = resolveEmbedLangCode();
+			const ll = await getEmbedLL(resolvedLang);
+			const linkAction = new URL('/link', data.linkBaseUrl).href;
 
-		snippet = buildLinkEmbedFormHtml({
-			linkAction,
-			portalOptions: addressRows.map((r) => ({
-				id: r.providerId,
-				title: data.activeProviders.find((p) => p.id === r.providerId)?.title ?? r.providerId
-			})),
-			fields: {
-				address: d.address,
-				currency: d.currency,
-				...(resolvedLang.toLowerCase() !== 'en' ? { lang: resolvedLang } : {}),
-				amount: d.amount,
-				digitize: d.digitize,
-				dl: d.dl,
-				fiat: d.fiat,
-				donate: d.donate,
-				rc: d.rc,
-				swap: d.swap,
-				org: d.org,
-				item: d.item,
-				dataCanonical,
-				photo: d.photo,
-				itemPhoto: d.itemPhoto,
-				wh: d.wh
-			},
-			labels: {
-				brandName: t('content.generatorPage.brandName', ll),
-				paymentVia: t('content.generatorPage.paymentVia', ll),
-				buttonLabel: embedButtonLabel(
-					ll,
-					!!d.donate,
-					d.amount ?? '',
-					d.currency,
-					d.fiat ?? '',
-					resolvedLang
-				)
-			},
-			rtl: llIsRtl(ll)
-		});
+			snippet = buildLinkEmbedFormHtml({
+				linkAction,
+				portalOptions: addressRows.map((r) => ({
+					id: r.providerId,
+					title: data.activeProviders.find((p) => p.id === r.providerId)?.title ?? r.providerId
+				})),
+				fields: {
+					address: d.address,
+					currency: d.currency,
+					...(resolvedLang.toLowerCase() !== 'en' ? { lang: resolvedLang } : {}),
+					amount: d.amount,
+					digitize: d.digitize,
+					dl: d.dl,
+					fiat: d.fiat,
+					donate: d.donate,
+					rc: d.rc,
+					swap: d.swap,
+					org: d.org,
+					item: d.item,
+					dataCanonical,
+					photo: d.photo,
+					itemPhoto: d.itemPhoto,
+					wh: d.wh
+				},
+				labels: {
+					brandName: t('content.generatorPage.brandName', ll),
+					paymentVia: t('content.generatorPage.paymentVia', ll),
+					buttonLabel: embedButtonLabel(
+						ll,
+						!!d.donate,
+						d.amount ?? '',
+						d.currency,
+						d.fiat ?? '',
+						resolvedLang
+					)
+				},
+				rtl: llIsRtl(ll)
+			});
+		} catch {
+			formError = t('common.error', $LL);
+		}
 	}
 
 	function copySnippet() {
