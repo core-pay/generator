@@ -54,9 +54,17 @@ export function buildLinkEmbedFormHtml(opts: {
 	portalOptions: Pick<Provider, 'id' | 'title'>[];
 	fields: LinkEmbedFieldValues;
 	labels: LinkEmbedSnippetLabels;
+	rtl?: boolean;
 	logoUrl?: string;
 }): string {
-	const { linkAction, portalOptions: plist, fields, labels, logoUrl = 'https://corecdn.info/mark/64/corepay.svg' } =
+	const {
+		linkAction,
+		portalOptions: plist,
+		fields,
+		labels,
+		rtl = false,
+		logoUrl = 'https://corecdn.info/mark/64/corepay.svg'
+	} =
 		opts;
 
 	if (plist.length === 0) {
@@ -99,13 +107,13 @@ export function buildLinkEmbedFormHtml(opts: {
 		plist.length > 1
 			? `<span class="cp-embed-paylabel">${escapeHtmlText(labels.paymentVia)}</span>
                     <div class="cp-embed-select-wrap">
-                        <select id="cp-embed-portal" class="cp-embed-select" name="portal" required aria-label="${escapeHtmlAttr(labels.paymentVia)}">${options}</select>
+                        <select id="cp-embed-portal" class="cp-embed-select" name="portal" required aria-label="${escapeHtmlAttr(labels.paymentVia)}" dir="${rtl ? 'rtl' : 'ltr'}">${options}</select>
                     </div>`
-			: `<span class="cp-embed-paylabel">${escapeHtmlText(labels.paymentVia)} ${escapeHtmlText(plist[0]!.title)}</span>`;
+			: `<span class="cp-embed-paylabel">${escapeHtmlText(labels.paymentVia)} <span dir="auto">${escapeHtmlText(plist[0]!.title)}</span></span>`;
 
 	const hiddenBlock = hidden.join('\n    ');
 
-	return `<div class="cp-embed-root">
+	return `<div class="cp-embed-root" dir="${rtl ? 'rtl' : 'ltr'}">
 <style>
 .cp-embed-root{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box}
 .cp-embed-root *,.cp-embed-root *::before,.cp-embed-root *::after{box-sizing:inherit}
@@ -116,11 +124,16 @@ export function buildLinkEmbedFormHtml(opts: {
 .cp-embed-payline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%}
 .cp-embed-paylabel{font-size:0.875rem;color:#0f172a;font-weight:400;white-space:nowrap}
 .cp-embed-select-wrap{position:relative;flex:1;min-width:140px}
-.cp-embed-select{width:100%;appearance:none;-webkit-appearance:none;background:transparent;border:none;font-size:0.875rem;font-weight:700;color:#0f172a;padding:4px 28px 4px 0;cursor:context-menu}
+.cp-embed-select{width:100%;appearance:none;-webkit-appearance:none;background:transparent;border:none;font-size:0.875rem;font-weight:700;color:#0f172a;padding:4px 28px 4px 0;cursor:context-menu;text-align:start}
 .cp-embed-select-wrap::after{content:"";position:absolute;right:4px;top:50%;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #1e293b;transform:translateY(-50%);pointer-events:none}
 .cp-embed-submit{margin-top:12px;width:100%;padding:10px 16px;border-radius:9999px;border:none;background:#ef6100;color:#fff;font-weight:600;font-size:0.875rem;cursor:pointer;box-shadow:0 4px 14px rgba(239,97,0,0.35)}
 .cp-embed-submit:hover{background:#dc5900}
 .cp-embed-submit:active{transform:scale(0.98)}
+.cp-embed-root[dir="rtl"] .cp-embed-card{text-align:right}
+.cp-embed-root[dir="rtl"] .cp-embed-head{flex-direction:row-reverse}
+.cp-embed-root[dir="rtl"] .cp-embed-payline{flex-direction:row-reverse}
+.cp-embed-root[dir="rtl"] .cp-embed-select{padding:4px 0 4px 28px}
+.cp-embed-root[dir="rtl"] .cp-embed-select-wrap::after{left:4px;right:auto}
 </style>
 <form method="get" action="${escapeHtmlAttr(linkAction)}">
     ${hiddenBlock}

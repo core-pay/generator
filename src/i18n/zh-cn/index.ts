@@ -354,7 +354,7 @@ const zhCNPartial: DeepPartial<Translation> = {
 			badgeExpired: '已过期',
 			providers: {
 				ping: {
-					description: '🇨🇭 总部位于瑞士的混合交易所，支持加密货币与传统支付方式。'
+					description: '🇨🇭 总部位于瑞士的混合交易所，支持加密货币与数字化资产。'
 				}
 			}
 		},

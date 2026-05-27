@@ -198,7 +198,7 @@ const en: Translation = {
 			badgeExpired: "Expired",
 			providers: {
 				ping: {
-					description: "🇨🇭 Swiss-based hybrid exchange for cryptocurrencies and traditional payment methods."
+					description: "🇨🇭 Swiss-based hybrid exchange for cryptocurrencies and digitized assets."
 				}
 			}
 		},
