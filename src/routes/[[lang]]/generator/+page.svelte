@@ -941,7 +941,7 @@
 										</div>
 									{:else if portalOptionsForPreview[0]}
 										<div
-											class="flex w-full flex-wrap items-center gap-2 {embedPreviewRtl ? 'justify-end' : ''}"
+											class="flex w-full flex-wrap items-center gap-2 {embedPreviewRtl ? 'justify-start' : ''}"
 											dir={embedPreviewRtl ? 'rtl' : 'ltr'}
 										>
 											<span class="whitespace-nowrap text-sm">{t('content.generatorPage.paymentVia', embedPreviewLL)}</span>
