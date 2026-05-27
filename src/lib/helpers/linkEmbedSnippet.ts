@@ -109,7 +109,12 @@ export function buildLinkEmbedFormHtml(opts: {
                     <div class="cp-embed-select-wrap">
                         <select id="cp-embed-portal" class="cp-embed-select" name="portal" required aria-label="${escapeHtmlAttr(labels.paymentVia)}" dir="${rtl ? 'rtl' : 'ltr'}">${options}</select>
                     </div>`
-			: `<span class="cp-embed-paylabel">${escapeHtmlText(labels.paymentVia)}</span>
+			: rtl
+				? `<div class="cp-embed-paystack">
+                        <span class="cp-embed-paylabel">${escapeHtmlText(labels.paymentVia)}</span>
+                        <span class="cp-embed-provider-title" dir="auto">${escapeHtmlText(plist[0]!.title)}</span>
+                    </div>`
+				: `<span class="cp-embed-paylabel">${escapeHtmlText(labels.paymentVia)}</span>
                     <span class="cp-embed-provider-title" dir="auto">${escapeHtmlText(plist[0]!.title)}</span>`;
 
 	const hiddenBlock = hidden.join('\n    ');
@@ -126,6 +131,7 @@ export function buildLinkEmbedFormHtml(opts: {
 .cp-embed-payline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%}
 .cp-embed-paylabel{font-size:0.875rem;color:#0f172a;font-weight:400;white-space:nowrap}
 .cp-embed-provider-title{font-size:0.875rem;color:#0f172a;font-weight:700;white-space:nowrap}
+.cp-embed-paystack{display:flex;flex-direction:column;align-items:flex-end;text-align:right;width:100%}
 .cp-embed-select-wrap{position:relative;flex:1;min-width:140px}
 .cp-embed-select{width:100%;appearance:none;-webkit-appearance:none;background:transparent;border:none;font-size:0.875rem;font-weight:700;color:#0f172a;padding:4px 28px 4px 0;cursor:context-menu;text-align:start}
 .cp-embed-select-wrap::after{content:"";position:absolute;right:4px;top:50%;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #1e293b;transform:translateY(-50%);pointer-events:none}
