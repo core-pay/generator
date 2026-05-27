@@ -46,7 +46,7 @@ export const providers: Provider[] = [
 		url: 'https://app.hextestnet.eu',
 		paymentUrl: 'https://app.hextestnet.eu/pay',
 		dataUrl: 'https://app.hextestnet.eu',
-		refCode: '0Ho4Hx5J',
+		refCode: 'c3nBSzDn',
 		keyFile: 'https://app.hextestnet.eu/frontoffice/.well-known/jwks.json',
 		keyId: 'signing-key-01',
 		signatureHeader: 'X-Signature'
