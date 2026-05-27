@@ -791,7 +791,7 @@
 						class="max-w-[420px] rounded-2xl border border-[#b45309] bg-[#fde6d8] p-4 text-slate-900"
 						dir={embedPreviewRtl ? 'rtl' : 'ltr'}
 					>
-						<div class="flex justify-between gap-3.5 {embedPreviewRtl ? 'flex-row-reverse' : ''}">
+						<div class="flex items-start gap-3.5 {embedPreviewRtl ? 'flex-row-reverse' : ''}">
 							<img
 								src="https://corecdn.info/mark/64/corepay.svg"
 								alt=""
