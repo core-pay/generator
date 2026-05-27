@@ -106,7 +106,7 @@ export function createLinkEmbedFormSchema(m: LinkEmbedValidationMessages) {
 				.trim()
 				.refine((s) => !s || /^\d+(\.\d+)?$/.test(s), m.amountInvalid)
 				.transform((s) => (s === '' ? undefined : s)),
-			/** Default true: forward <code>digitize=true</code> to the provider; when false, omit (provider treats as false). */
+			/** Default true: forward <code>digitize=1</code> to the provider; when false, omit (provider treats as false). */
 			digitize: z.boolean().default(true),
 			dl: z
 				.string()

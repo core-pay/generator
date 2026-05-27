@@ -194,6 +194,7 @@
 			})),
 			currency,
 			amount,
+			digitize,
 			dl,
 			fiat,
 			donate,

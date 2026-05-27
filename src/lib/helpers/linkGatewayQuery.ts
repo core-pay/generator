@@ -23,7 +23,7 @@ export function buildLinkGatewayHref(
 		params.set('portal', portal);
 	}
 	if (fields.amount) params.set('amount', fields.amount);
-	if (fields.digitize) params.set('digitize', 'true');
+	if (fields.digitize) params.set('digitize', '1');
 	if (fields.dl) params.set('dl', fields.dl);
 	if (fields.fiat) params.set('fiat', fields.fiat);
 	if (fields.donate) params.set('donate', '1');
