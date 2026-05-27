@@ -204,6 +204,20 @@ export async function getLocaleDisplayAsync(code: string): Promise<LocaleDisplay
 	}
 }
 
+export async function getLocaleDictionaryAsync(code: string): Promise<LLType | null> {
+	const key = `../../i18n/${code}/index.ts`;
+	const loader = localeModules[key];
+	if (!loader) return null;
+	try {
+		const mod = await loader();
+		const d = mod?.default as { language?: { code?: string } } | undefined;
+		if (!d || d.language?.code !== code) return null;
+		return d as unknown as LLType;
+	} catch {
+		return null;
+	}
+}
+
 /** Sync fallback when locale was already loaded; otherwise returns code as name. Use getLocaleDisplayAsync for names from translation files. */
 export function getLocaleDisplay(code: string): LocaleDisplay {
 	return localeDisplayCache[code] ?? { name: code };
