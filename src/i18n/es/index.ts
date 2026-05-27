@@ -399,7 +399,7 @@ const esPartial: DeepPartial<Translation> = {
 			providers: {
 				ping: {
 					description:
-						'🇨🇭 Exchange híbrido suizo para criptomonedas y métodos de pago tradicionales.'
+						'🇨🇭 Exchange híbrido suizo para criptomonedas y activos digitalizados.'
 				}
 			}
 		},

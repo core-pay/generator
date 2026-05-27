@@ -61,6 +61,10 @@
 	let embedPreviewLL: LLType = get(LL) as LLType;
 	let embedPreviewSeq = 0;
 
+	function llIsRtl(ll: LLType): boolean {
+		return Boolean((ll as Record<string, any>)?.language?.rtl?.());
+	}
+
 	function buildLinkEmbedValidationMessages(ll: LLType) {
 		return {
 			addressBookMin: t('content.generatorPage.validation.addressBookMin', ll),
@@ -298,7 +302,8 @@
 					d.fiat ?? '',
 					resolvedLang
 				)
-			}
+			},
+			rtl: llIsRtl(ll)
 		});
 	}
 
@@ -346,6 +351,7 @@
 		fiat,
 		resolveEmbedLangCode()
 	);
+	$: embedPreviewRtl = llIsRtl(embedPreviewLL);
 </script>
 
 <svelte:head>
@@ -760,8 +766,9 @@
 					</h2>
 					<div
 						class="max-w-[420px] rounded-2xl border border-[#b45309] bg-[#fde6d8] p-4 text-slate-900"
+						dir={embedPreviewRtl ? 'rtl' : 'ltr'}
 					>
-						<div class="flex gap-3.5">
+						<div class="flex gap-3.5 rtl:flex-row-reverse">
 							<img
 								src="https://corecdn.info/mark/64/corepay.svg"
 								alt=""
@@ -774,25 +781,33 @@
 								<div class="mb-0.5 text-lg font-bold leading-tight tracking-tight">
 									{t('content.generatorPage.brandName', embedPreviewLL)}
 								</div>
-								<div class="flex flex-wrap items-center gap-2">
-									<span class="whitespace-nowrap text-sm">{t('content.generatorPage.paymentVia', embedPreviewLL)}</span>
-									<div class="relative min-w-[140px] flex-1">
-										<select
-											id="gen-preview-portal"
-											name="portal"
-											bind:value={previewPortal}
-											class="w-full cursor-context-menu appearance-none border-0 bg-transparent py-1 pr-7 text-sm font-bold text-slate-900 focus:outline-none focus:ring-0"
-											aria-label={t('content.generatorPage.paymentVia', embedPreviewLL)}
-										>
-											{#each portalOptionsForPreview as p (p.id)}
-												<option value={p.id}>{p.title}</option>
-											{/each}
-										</select>
-										<span
-											class="pointer-events-none absolute right-1 top-1/2 -mt-0.5 border-x-[5px] border-x-transparent border-t-[6px] border-t-slate-800"
-											aria-hidden="true"
-										></span>
-									</div>
+								<div class="flex flex-wrap items-center gap-2 rtl:flex-row-reverse">
+									{#if portalOptionsForPreview.length > 1}
+										<span class="whitespace-nowrap text-sm">{t('content.generatorPage.paymentVia', embedPreviewLL)}</span>
+										<div class="relative min-w-[140px] flex-1">
+											<select
+												id="gen-preview-portal"
+												name="portal"
+												bind:value={previewPortal}
+												dir={embedPreviewRtl ? 'rtl' : 'ltr'}
+												class="w-full cursor-context-menu appearance-none border-0 bg-transparent py-1 text-sm font-bold text-slate-900 focus:outline-none focus:ring-0 ltr:pr-7 rtl:pl-7 rtl:text-right"
+												aria-label={t('content.generatorPage.paymentVia', embedPreviewLL)}
+											>
+												{#each portalOptionsForPreview as p (p.id)}
+													<option value={p.id}>{p.title}</option>
+												{/each}
+											</select>
+											<span
+												class="pointer-events-none absolute top-1/2 -mt-0.5 border-x-[5px] border-x-transparent border-t-[6px] border-t-slate-800 ltr:right-1 rtl:left-1"
+												aria-hidden="true"
+											></span>
+										</div>
+									{:else if portalOptionsForPreview[0]}
+										<span class="text-sm">
+											{t('content.generatorPage.paymentVia', embedPreviewLL)}
+											<span dir="auto">{portalOptionsForPreview[0].title}</span>
+										</span>
+									{/if}
 								</div>
 							</div>
 						</div>

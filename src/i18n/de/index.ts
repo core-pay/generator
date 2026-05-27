@@ -373,7 +373,7 @@ const dePartial: DeepPartial<Translation> = {
 			providers: {
 				ping: {
 					description:
-						'🇨🇭 Schweizer Hybridbörse für Kryptowährungen und traditionelle Zahlungsmethoden.'
+						'🇨🇭 Schweizer Hybridbörse für Kryptowährungen und digitalisierte Vermögenswerte.'
 				}
 			}
 		},

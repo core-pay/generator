@@ -12,6 +12,10 @@ export function embedLocaleToBcp47(code: string): string {
 
 const AMOUNT_RE = /^\d+(\.\d+)?$/;
 
+function bidiIsolate(value: string): string {
+	return value ? `\u2068${value}\u2069` : value;
+}
+
 /**
  * Embed / preview submit button: base “Pay” or “Donate” only when amount is missing or invalid;
  * otherwise append amount formatted with `exchange-rounding`. If `fiat` is set, format the numeric amount as
@@ -46,10 +50,10 @@ export function formatPaymentEmbedButtonLabel(input: {
 			roundingMode: 'halfFloor'
 		});
 		if (!recv) {
-			return `${input.baseLabel} ${fmt.format(num)}`.replace(/\s+/g, ' ').trim();
+			return `${input.baseLabel} ${bidiIsolate(fmt.format(num))}`.replace(/\s+/g, ' ').trim();
 		}
-		const suffix = input.withReceivingCurrency(recv);
-		return `${input.baseLabel} ${fmt.format(num)} ${suffix}`.replace(/\s+/g, ' ').trim();
+		const suffix = input.withReceivingCurrency(bidiIsolate(recv));
+		return `${input.baseLabel} ${bidiIsolate(fmt.format(num))} ${suffix}`.replace(/\s+/g, ' ').trim();
 	}
 
 	if (!recv) {
@@ -59,7 +63,7 @@ export function formatPaymentEmbedButtonLabel(input: {
 			maximumFractionDigits: 8,
 			roundingMode: 'halfFloor'
 		});
-		return `${input.baseLabel} ${dec.format(num)}`.replace(/\s+/g, ' ').trim();
+		return `${input.baseLabel} ${bidiIsolate(dec.format(num))}`.replace(/\s+/g, ' ').trim();
 	}
 
 	const fmt = new ExchNumberFormat(intlLocale, {
@@ -68,5 +72,5 @@ export function formatPaymentEmbedButtonLabel(input: {
 		roundingMode: 'halfFloor',
 		useCustomCurrency: true
 	});
-	return `${input.baseLabel} ${fmt.format(num)}`.replace(/\s+/g, ' ').trim();
+	return `${input.baseLabel} ${bidiIsolate(fmt.format(num))}`.replace(/\s+/g, ' ').trim();
 }

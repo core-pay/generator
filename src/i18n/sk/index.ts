@@ -404,7 +404,7 @@ const skPartial: DeepPartial<Translation> = {
 			providers: {
 				ping: {
 					description:
-						'🇨🇭 Švajčiarska hybridná burza pre kryptomeny a tradičné platobné metódy.'
+						'🇨🇭 Švajčiarska hybridná burza pre kryptomeny a digitalizované aktíva.'
 				}
 			}
 		},

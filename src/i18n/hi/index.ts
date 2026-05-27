@@ -18,17 +18,61 @@ const hiPartial: DeepPartial<Translation> = {
 		providers: 'प्रदाता',
 		support: 'सहायता'
 	},
+	common: {
+		online: 'ऑनलाइन',
+		offline: 'ऑफ़लाइन'
+	},
 	footer: {
 		ecosystem: 'इकोसिस्टम',
 		developers: 'डेवलपर',
 		contact: 'संपर्क',
 		generator: 'जनरेटर',
 		info: 'जानकारी',
+		github: 'गिटहब',
+		payto: 'पे-टू',
 		providers: 'प्रदाता',
 		support: 'सहायता',
+		coretalk: 'कोरटॉक',
 		termsOfService: 'सेवा की शर्तें',
 		privacyPolicy: 'गोपनीयता नीति',
-		keyRegistry: 'कुंजी रजिस्ट्री'
+		keyRegistry: 'कुंजी रजिस्ट्री',
+		poweredBy: 'MOTA द्वारा संचालित'
+	},
+	modules: {
+		support: {
+			title: 'सहायता',
+			askAI: 'AI से पूछें',
+			createTicket: 'टिकट बनाएँ',
+			coreId: 'Core ID',
+			followUpQuestion: 'अगला प्रश्न',
+			askYourQuestion: 'अपना प्रश्न पूछें…',
+			processing: 'प्रसंस्करण हो रहा है…',
+			sendTicketByEmail: 'ईमेल द्वारा टिकट भेजें',
+			aiResponse: 'AI उत्तर',
+			subjects: {
+				general: 'सामान्य पूछताछ',
+				account: 'खाता संबंधी पूछताछ',
+				technical: 'तकनीकी प्रश्न',
+				providerListing: 'प्रदाता सूचीकरण',
+				other: 'अन्य'
+			}
+		},
+		keyRegistry: {
+			keyRegistry: 'कुंजी रजिस्ट्री',
+			welcome: 'कुंजी रजिस्ट्री में आपका स्वागत है। यहाँ आप हमारी सेवाओं के लिए सभी प्रकार की कुंजियाँ पा सकते हैं।',
+			keyTypes: 'कुंजी प्रकार',
+			keyTypeRegistry: '{key} कुंजी रजिस्ट्री',
+			welcomeTypeRegistry: '{key} कुंजियों की रजिस्ट्री। यहाँ आप हमारी सेवाओं में प्रयुक्त सभी कुंजियाँ पा सकते हैं।',
+			keyTypeInfo: 'कुंजी प्रकार',
+			publicKeyFor: '{keyName} के लिए सार्वजनिक कुंजी',
+			keyId: 'कुंजी आईडी: {keyId}',
+			copyKey: 'कुंजी कॉपी करें',
+			downloadKey: '{keyName} डाउनलोड करें',
+			viewOnKeyServer: 'कुंजी सर्वर पर देखें',
+			copiedToClipboard: 'कुंजी क्लिपबोर्ड पर कॉपी की गई',
+			failedToCopy: 'कुंजी कॉपी नहीं हो सकी',
+			backToList: 'सूची पर वापस जाएँ'
+		}
 	},
 	content: {
 		homePage: {
@@ -86,7 +130,7 @@ const hiPartial: DeepPartial<Translation> = {
 			badgeExpired: 'समाप्त',
 			providers: {
 				ping: {
-					description: '🇨🇭 क्रिप्टोकरेंसी और पारंपरिक भुगतान विधियों के लिए स्विट्ज़रलैंड-आधारित हाइब्रिड एक्सचेंज।'
+					description: '🇨🇭 क्रिप्टोकरेंसी और डिजिटाइज़्ड एसेट्स के लिए स्विट्ज़रलैंड-आधारित हाइब्रिड एक्सचेंज।'
 				}
 			}
 		},
@@ -111,28 +155,238 @@ const hiPartial: DeepPartial<Translation> = {
 			generate: 'HTML बनाएँ',
 			copy: 'HTML कॉपी करें',
 			copied: 'कॉपी हो गया',
+			copyFailed: 'क्लिपबोर्ड में कॉपी नहीं किया जा सका।',
 			paymentVia: 'भुगतान माध्यम',
 			buttonPayment: 'भुगतान करें',
+			buttonDonation: 'दान करें',
+			buttonPayWithReceiving: '{currency} के साथ',
 			fieldAddress: 'रिसीविंग पते',
+			fieldAddressHint:
+				'हर पंक्ति एक सक्रिय प्रदाता को रिसीवर वॉलेट या क्लाइंट ID से जोड़ती है। यदि आपके पास कई प्रदाता हैं तो ड्रॉपडाउन क्रम तय करने के लिए पंक्तियों को पुनर्व्यवस्थित करें; एकल पंक्ति के लिए portal field की आवश्यकता नहीं होती।',
 			addressBookPickProvider: 'प्रदाता',
+			addressBookReceiverPlaceholder: 'वॉलेट या क्लाइंट ID',
+			addressBookReceiverColumn: 'Core ID / रिसीवर वॉलेट / ID',
+			addressBookProviderColumn: 'प्रदाता',
 			addressBookAdd: 'जोड़ें',
+			addressBookMoveUp: 'ऊपर ले जाएँ',
+			addressBookMoveDown: 'नीचे ले जाएँ',
 			addressBookDelete: 'हटाएँ',
+			addressBookEmpty: 'अभी कोई पता नहीं है—प्रदाता चुनें, रिसीवर दर्ज करें, फिर जोड़ें।',
 			fieldCurrency: 'मुद्रा',
 			fieldAmount: 'राशि',
+			fieldDigitize: 'डिजिटाइज़्ड एसेट्स',
+			fieldDigitizeHint:
+				'यदि प्रदाता के पास संबंधित fiat उपलब्ध नहीं है, तो digitized alternative (USDX, USDC, RUBX, …) की अनुमति दें। Preference exchange या आपकी settings तय करती हैं।',
+			fieldDonate: 'दान',
+			fieldRc: 'आवर्ती',
+			fieldRcHint: 'हर अवधि में दोहराने के लिए संख्या खाली छोड़ दें (जैसे हर दिन)।',
+			rcPeriodNone: 'कोई नहीं',
+			rcPeriodDay: 'दिन',
+			rcPeriodMonth: 'महीना',
+			rcPeriodWeek: 'सप्ताह',
+			rcPeriodYear: 'वर्ष',
 			fieldWh: 'Webhook URL',
-			requiredNote: 'कम से कम एक प्रदाता पता जोड़ें। मुद्रा आवश्यक है।'
+			requiredNote: 'कम से कम एक प्रदाता पता जोड़ें। मुद्रा आवश्यक है।',
+			snippetEmpty: 'एम्बेड कोड बनाने के लिए “HTML बनाएँ” चलाएँ।'
 		},
 		infoPage: {
 			metaTitle: 'सिस्टम जानकारी — CorePay',
+			metaDescription:
+				'CorePay के लिए डेवलपर संदर्भ: provider requirements, provider data relay, embed generator, signed webhooks, JOSE (EdDSA) verification और REST API।',
 			title: 'सिस्टम जानकारी',
 			lead: 'इस डिप्लॉयमेंट का तकनीकी अवलोकन — प्रदाता आवश्यकताएँ, server-to-server relay, embed generator, webhook signing और JSON API.',
 			toc: 'इस पेज पर',
 			navOverview: 'अवलोकन',
+			navStack: 'स्टैक',
 			navGenerator: 'जनरेटर',
 			navLinkParams: 'पेमेंट लिंक पैरामीटर',
 			navApi: 'REST API',
 			navWebhooks: 'Webhook और हस्ताक्षर',
-			navProviderRequirements: 'प्रदाता आवश्यकताएँ'
+			navDataApi: 'प्रदाता डेटा रिले',
+			navProviderRequirements: 'प्रदाता आवश्यकताएँ',
+			overviewTitle: 'अवलोकन',
+			overviewP1:
+				'CorePay एक SvelteKit साइट है जो payer को configured providers (exchange और समान integrations) की ओर भेजती है, हर payment link के लिए signed webhook register कर सकती है, और listing तथा server-to-server relay के लिए छोटे JSON API प्रदान करती है।',
+			overviewP2:
+				'Integrator आम तौर पर ऐसे links या forms बनाते हैं जो GET /link को hit करें, UI lists के लिए GET /api/v1/providers उपयोग करें, और webhook body को /.well-known/jwks.json से verify करें।',
+			stackTitle: 'स्टैक और configuration',
+			stackP1:
+				'यह app MOTA ĐApp stack (SvelteKit) का उपयोग करती है। Locales और navigation site config (जैसे vite-plugin-config) से आते हैं; payment providers को src/data/providers.ts में define किया गया है (ids, URLs, optional dataUrl, optional refCode, optional remapKeys, suspension, expiration)।',
+			stackP2:
+				'Payment link handler src/lib/server/link के अंतर्गत है; GET /link पर optional wh + data को env DB_BINDING_NAME नाम वाले Workers binding के जरिए Cloudflare D1 में store किया जाता है। _migrations/ का SQL उसी database पर apply करें। Provider से आने वाला POST /api/v1/data signed webhook body बनाकर stored URL पर deliver करता है।',
+			tableColRequirement: 'आवश्यकता',
+			tableColDesc: 'विवरण',
+			generatorTitle: 'पेमेंट embed generator',
+			generatorP1:
+				'/generator पेज एक static HTML form (बिना JavaScript) बनाता है जिसका action इस साइट का /link URL होता है। Fields payment link gateway के समान rules का पालन करते हैं (currency required है)। Live होने पर snippet में अपना production origin उपयोग करें।',
+			linkParamsTitle: 'पेमेंट लिंक संरचना (GET /link)',
+			linkParamsIntro1:
+				'यह flow एक साफ किया गया payment link है: CorePay आपके parameters normalize करता है और payer को सीधे provider की payment app पर forward करता है। यह provider के अपने merchant या marketing link जैसा नहीं है; वे अलग products हैं।',
+			linkParamsIntro2:
+				'आप अपने CorePay origin पर GET /link call करते हैं। Gateway query को validate करता है, provider और payee resolve करता है, फिर provider के configured payment URL (providers.ts में paymentUrl या url) पर HTTP 302 भेजता है। यदि wh set हो, तो CorePay wh और optional data को validate करता है, उन्हें नई payment-id के तहत D1 में store करता है, और redirect URL पर wh या data कभी नहीं जोड़ता।',
+			linkParamsIntro3:
+				'Embed generator पहले table के parameter names का उपयोग करता है। Orange preview वर्तमान values को नए tab में खोलता है। Compact address book (और multi-provider embeds में internal portal selector) केवल CorePay request पर मौजूद होता है। GET /link पर आप provider parameter को portal के synonym की तरह उपयोग कर सकते हैं; दोनों में से कोई भी payment app को नहीं भेजा जाता। Provider URL पर address का अर्थ केवल एक resolved receiver id होता है, comma-separated book नहीं।',
+			linkParamsInboundTitle: 'CorePay /link request के parameters',
+			linkTableColParameter: 'पैरामीटर',
+			linkTableColReq: 'आवश्यक / वैकल्पिक',
+			linkTableColDesc: 'विवरण',
+			linkReqBadgeRequired: 'आवश्यक',
+			linkReqBadgeOptional: 'वैकल्पिक',
+			linkParamDescAddress:
+				'केवल GET /link पर required: comma-separated providerId:receiver compact book। CorePay इसे एक provider और एक payee id में resolve करता है। Redirect में वही id address= query value के रूप में भेजी जाती है, पूरा book string नहीं। हर provider id यहाँ registered और active होना चाहिए।',
+			linkParamDescCurrency:
+				'Receiving asset code (server इसे lowercase करता है)। केवल letters, digits, ".", "_" और "-".',
+			linkParamDescPortal:
+				'जब <code>address</code> में कई <code>providerId:receiver</code> pairs हों, यह required है: वही provider id payee row चुनता है। एक pair होने पर optional है (यदि मौजूद हो तो उसी id से match होना चाहिए)। यह CorePay-only है; redirect में नहीं भेजा जाता।',
+			linkParamDescProvider:
+				'<code>portal</code> का synonym है (same rules)। हर request में <code>portal</code> या <code>provider</code> में से केवल एक भेजें। यह CorePay-only है; payment app को कभी forward नहीं होता।',
+			linkParamDescLang:
+				'UI / payment app language; यह इस साइट पर enabled locale होना चाहिए। Default en के लिए इसे omit करें।',
+			linkParamDescAmount:
+				'Optional positive decimal amount जो payment app को forward होता है।',
+			linkParamDescDigitize:
+				'वैकल्पिक। जब value <code>true</code>, <code>1</code> या <code>yes</code> हो, तो इसे <code>digitize=true</code> के रूप में forward किया जाता है ताकि संबंधित fiat उपलब्ध न होने पर provider digitized alternatives (USDX, USDC, RUBX, …) दिखा सके। Preference exchange या आपकी settings से तय होती है। <code>false</code>, <code>0</code>, <code>no</code> या omission की स्थिति में parameter नहीं भेजा जाता।',
+			linkParamDescDonate:
+				'जब provider support करे, donation flow चिह्नित करने के लिए donate=1 भेजें।',
+			linkParamDescRc:
+				'Optional recurring pattern (जैसे d, m, 3d, 2w) जिसे gateway validate करता है।',
+			linkParamDescFiat:
+				'Optional fiat quote ticker (forward होने पर lowercase किया जाता है)।',
+			linkParamDescDl:
+				'Optional deadline: ≤400 values को अभी से minutes माना जाता है; बड़े values Unix time माने जाते हैं (यदि &lt;1e12 तो seconds, अन्यथा ms)। Past deadlines reject हो जाते हैं।',
+			linkParamDescSwap:
+				'Payment app के लिए optional delivered-currency hint.',
+			linkParamDescOrg:
+				'Optional organization label, अधिकतम 25 Unicode characters.',
+			linkParamDescItem:
+				'Optional item या purpose label, अधिकतम 40 Unicode characters.',
+			linkParamDescPhoto:
+				'Optional merchant image URL (https, ipfs, या localhost पर http)। यदि payment app केवल https स्वीकार करती है, तो <code>ipfs://</code> को उसी path layout के साथ <code>https://ipf.sk/</code> से बदलें।',
+			linkParamDescItemPhoto:
+				'Optional item image URL (photo के समान rules), आवश्यकता होने पर <code>ipfs://</code> को <code>https://ipf.sk/</code> में rewrite करना शामिल है।',
+			linkParamDescWh:
+				'Optional webhook URL (केवल secure https website; localhost या IP-literal target नहीं)। यदि set हो, तो CorePay इसे validate कर generated payment-id के साथ D1 में store करता है और provider redirect में append नहीं करता। Delivery बाद में तब होती है जब आपका backend /api/v1/data पर payment details POST करता है।',
+			linkParamDescData:
+				'Optional JSON object (URL-encoded); केवल wh set होने पर मान्य। Store करने से पहले canonicalize किया जाता है (keys sorted, minified)। Provider payment URL पर नहीं भेजा जाता। उपस्थित होने पर outgoing webhook में <code>customData</code> बनता है।',
+			linkParamsOutboundTitle: 'अंतिम provider के payment URL को क्या मिलता है',
+			linkParamsOutboundIntro:
+				'Browser redirect का अनुसरण provider के वास्तविक payment entry तक करता है, जहाँ payer transfer पूरा करता है। CorePay address= (resolved payee id), currency= (lowercased), और payment-id (हर redirect के लिए नया) भेजता है। providers.ts में refCode होने पर ref-code शामिल होता है। यदि resolved UI language English नहीं है तो lang= शामिल होता है; English के लिए omitted रहता है। नीचे के optional rows केवल तभी भेजे जाते हैं जब वे GET /link पर present और valid हों। data और wh parameters provider को कभी नहीं भेजे जाते। Compact book, portal और provider selector भी इस URL पर नहीं आते।',
+			linkParamsOutboundRemapNote:
+				'providers.ts में optional per-provider remapKeys default query keys का नाम बदल सकते हैं (जैसे ref-code → affiliate, payment-id → txn, amount → amt)। Map की keys CorePay के canonical names हैं; जो नहीं दिए गए, वे default ही रहते हैं। यही नियम table के सभी optional forwarded parameters पर लागू होता है।',
+			linkOutDescAddress: 'Selected provider के लिए आपके book से एक single payee id.',
+			linkOutDescCurrency: 'Request से आया lowercase currency value.',
+			linkOutDescLang:
+				'यदि payment language English हो तो omitted। यदि request किसी enabled non-English locale पर resolve हो, तो lang= के रूप में शामिल।',
+			linkOutDescRefCode:
+				'यदि इस provider के लिए providers.ts में refCode set है तो optional; remapKeys rename न करे तो ref-code के रूप में भेजा जाता है।',
+			linkOutDescPaymentId:
+				'Required. इस redirect के लिए CorePay द्वारा बनाया गया UUID v4 (hyphen हटाकर, lowercase hexadecimal)। Webhooks और reconciliation में इसका उपयोग करें।',
+			linkOutDescAmount:
+				'Optional. GET /link पर valid positive decimal amount होने पर शामिल।',
+			linkOutDescDigitize:
+				'Optional. केवल तभी शामिल जब GET /link पर <code>digitize</code> truthy हो; value <code>true</code> रहती है।',
+			linkOutDescDl:
+				'Optional. Valid deadline होने पर शामिल (≤400 = अब से minutes; अन्यथा Unix time)।',
+			linkOutDescFiat:
+				'Optional. GET /link पर भेजे जाने पर outbound URL में lowercase करके शामिल।',
+			linkOutDescDonate:
+				'Optional. GET /link पर donate=1 या true होने पर शामिल।',
+			linkOutDescRc:
+				'Optional. Valid recurring pattern होने पर lowercase करके शामिल।',
+			linkOutDescSwap:
+				'Optional. GET /link पर भेजे जाने पर delivered-currency hint के रूप में शामिल।',
+			linkOutDescOrg:
+				'Optional. Valid organization label होने पर शामिल।',
+			linkOutDescItem:
+				'Optional. Valid item या purpose label होने पर शामिल।',
+			linkOutDescPhoto:
+				'Optional. Valid merchant image URL होने पर शामिल।',
+			linkOutDescItemPhoto:
+				'Optional. Valid item image URL होने पर शामिल।',
+			linkExampleInboundTitle: 'उदाहरण GET /link (CorePay gateway)',
+			linkExampleInboundNote:
+				'यह पहले आपके CorePay deployment पर जाता है, फिर payer को provider के host और path पर redirect किया जाता है।',
+			linkExampleOutboundTitle: 'Provider पर उदाहरण URL',
+			linkParamsProviderCustomizationNote:
+				'Payer का browser यह URL अंतिम provider पर load करता है। यदि आप पहले से किसी अलग payment-link layout पर निर्भर हैं, तो customization के लिए हमसे संपर्क करें।',
+			apiTitle: 'REST API — /api/v1/…',
+			apiP1:
+				'Responses JSON में हैं। OPTIONS supported है; responses में CORS headers और X-APP-Version शामिल हैं।',
+			apiLiProviders:
+				'GET /api/v1/providers — हर active provider के लिए id, title, url, icon वाले providers array के साथ JSON object।',
+			apiLiData:
+				'POST /api/v1/data — provider backend payment report भेजता है: required paymentId, amount, currency, status, addressTo, addressFrom और optional boolean <code>swap</code> के साथ strict JSON। यदि payment-id D1 में नहीं मिले, तो HTTP 200 के साथ {{ "status": "ok", "wh": "notFound" }} लौटता है। यदि मिल जाए, तो CorePay canonical JSON बनाकर sign करता है, stored wh पर POST करता है, retry करता है, और फिर delivery status लौटाता है।',
+			apiLiHealth:
+				'GET /api/v1/health — status, timestamp, environment और version fields वाला JSON।',
+			apiLiPing:
+				'GET /api/v1/ping — status, message और timestamp वाला simple JSON।',
+			webhooksTitle: 'Webhook और X-Signature',
+			webhooksP1:
+				'जब payer GET /link को wh के साथ खोलता है, CorePay webhook URL और optional data को generated payment-id के तहत D1 में store करता है, फिर browser को provider पर redirect करता है। Redirect के समय आपके server पर कोई POST नहीं होता।',
+			webhooksP2:
+				'Provider backend <code>POST /api/v1/data</code> को नीचे दिए गए required keys के साथ call करता है और optional <code>swap</code> जोड़ सकता है। CorePay इसे optional <code>customData</code> के साथ merge कर canonicalize करता है, sign करता है, और registered <code>wh</code> पर <code>Content-Type: application/json</code> के साथ POST करता है।',
+			webhooksTableTitle: 'आपके webhook URL पर POST होने वाला JSON body',
+			webhooksTableColKey: 'JSON key',
+			webhooksBodyDescPaymentId:
+				'Payment link के <code>payment-id</code> के समान value।',
+			webhooksBodyDescAmount:
+				'Decimal amount string या JSON number; outgoing body में decimal string में normalize होता है।',
+			webhooksBodyDescCurrency:
+				'Asset code; CorePay इसे lowercase करता है।',
+			webhooksBodyDescSwap:
+				'Optional boolean जो दर्शाता है कि provider ने asset swap किया या नहीं।',
+			webhooksBodyDescStatus:
+				'<code>sent</code> या <code>completed</code> payment status।',
+			webhooksBodyDescAddressTo:
+				'Provider द्वारा रिपोर्ट किया गया receiving-side identifier।',
+			webhooksBodyDescAddressFrom:
+				'Provider द्वारा रिपोर्ट किया गया sending-side identifier।',
+			webhooksBodyDescCustomData:
+				'केवल तब उपस्थित जब payer की GET /link request में valid <code>data</code> शामिल हो।',
+			webhooksP3:
+				'<code>X-Signature</code> header detached compact JWS है जो JSON body के exact UTF-8 bytes पर लागू होता है।',
+			webhooksP4:
+				'Delivery अधिकतम तीन attempts का उपयोग करती है। Signatures को <code>/.well-known/jwks.json</code> की keys से verify करें।',
+			webhooksExampleTitle:
+				'आपके webhook को मिलने वाला example JSON POST body:',
+			dataApiTitle: 'प्रदाता डेटा रिले — POST /api/v1/data',
+			dataApiP1:
+				'इसे provider के servers call करते हैं, payer का browser नहीं। Body में केवल required webhook keys, optional <code>swap</code> और बिना <code>customData</code> या <code>wh</code> वाला JSON object होना चाहिए। यदि provider के पास JWKS है, तो exact UTF-8 body को sign करके detached compact JWS को <code>X-Signature</code> में भेजें।',
+			dataApiP2:
+				'यदि paymentId के लिए row नहीं मिलती, तो response फिर भी HTTP 200 और <code>{{ "status": "ok", "wh": "notFound" }}</code> होता है। यदि row मौजूद हो, तो CorePay provider JWKS के खिलाफ <code>X-Signature</code> verify करता है, registered wh पर sign करके POST करता है, और अंत में delivery result देता है।',
+			providerRequirementsTitle: 'प्रदाता आवश्यकताएँ',
+			providerRequirementsIntro:
+				'CorePay के साथ integrate करने वाले payment providers से अपेक्षा है कि वे ऐसा payment link दें जो आपके portal में transfer details को prefill करे, हमारा payment ID स्वीकार करे, settlement की पुष्टि हमें भेजे, और हमारे भेजे गए users के लिए referral code दे।',
+			providerRequirementsReqPaymentLink: 'पेमेंट लिंक',
+			providerRequirementsDescPaymentLink:
+				'ऐसा payment link बनाएँ जो payer के portal खोलने पर transfer information को prefill करे।',
+			providerRequirementsReqPaymentId: 'Payment ID variable',
+			providerRequirementsDescPaymentId:
+				'हमारे भेजे गए payment ID variable को अपने flow में integrate करें और end to end consistent रखें।',
+			providerRequirementsReqWebhook: 'सफल transfer के बाद webhook',
+			providerRequirementsDescWebhook:
+				'Payment state पता चलने पर paymentId, amount, currency, status, addressTo और addressFrom के साथ हमारे /api/v1/data पर JSON POST करें। यदि आपका provider callbacks sign करता है, तो JWKS publish करें और exact body को <code>X-Signature</code> में sign करें ताकि CorePay merchant webhook भेजने से पहले verify कर सके।',
+			providerRequirementsReqReferral: 'Referral code',
+			providerRequirementsDescReferral:
+				'हमारे लिए referral code बनाएँ ताकि हम जिन users को भेजते हैं वे सही तरह attributed हों।',
+			providerSignatureTitle: 'Signed provider callback',
+			providerSignatureBody:
+				'जब selected provider के पास <code>src/data/providers.ts</code> में configured JWKS URL हो, तो <code>POST /api/v1/data</code> में exact UTF-8 request body पर detached compact JWS को <code>X-Signature</code> में शामिल करना चाहिए।',
+			jwksTitle: 'Ed25519 keys और JWKS बनाएँ',
+			jwksStep1:
+				'Ed25519 keypair बनाएँ और private JWK केवल अपने server पर रखें।',
+			jwksStep2:
+				'<code>signing-key-01</code> जैसा stable <code>kid</code> assign करें।',
+			jwksStep3:
+				'केवल public part को <code>https://your-domain/.well-known/jwks.json</code> जैसे HTTPS endpoint पर publish करें।',
+			jwksStep4:
+				'<code>POST /api/v1/data</code> की exact UTF-8 JSON body को <code>alg=EdDSA</code> और <code>b64=false</code> के साथ detached compact JWS के रूप में sign करें और इसे <code>X-Signature</code> में भेजें।',
+			jwksStep5:
+				'CorePay callback verify कर सके, इसके लिए <code>src/data/providers.ts</code> में <code>keyFile</code> को अपने JWKS URL पर set करें और optional रूप से <code>keyId</code> भी दें।',
+			jwksPrivateLabel: 'Provider backend पर रखी जाने वाली private JWK',
+			jwksPublicLabel: '<code>/.well-known/jwks.json</code> पर प्रकाशित public JWKS',
+			versionNote:
+				'API responses में X-APP-Version header शामिल हो सकता है (build time पर VITE_APP_VERSION से)।'
 		}
 	}
 };

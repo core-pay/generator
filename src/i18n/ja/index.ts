@@ -399,7 +399,7 @@ const jaPartial: DeepPartial<Translation> = {
 			providers: {
 				ping: {
 					description:
-						'🇨🇭 暗号資産と従来の決済手段に対応するスイス拠点のハイブリッド取引所。'
+						'🇨🇭 暗号資産とデジタル化資産に対応するスイス拠点のハイブリッド取引所。'
 				}
 			}
 		},

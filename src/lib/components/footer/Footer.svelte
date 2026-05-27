@@ -113,6 +113,9 @@
 		});
 		return result;
 	});
+	const isRtl = $derived($LL.language.rtl());
+	const breadcrumbSegments = $derived(isRtl ? [...pathSegments].reverse() : pathSegments);
+	const footerSections = $derived(isRtl ? [...visibleLinks].reverse() : visibleLinks);
 
 	onMount(() => {
 		const updateConnectionStatus = () => {
@@ -135,7 +138,7 @@
 	<div class="container mx-auto py-4">
 		<nav aria-label="breadcrumb" class="hidden sm:block">
 			<ol class="inline-flex items-center rounded text-sm font-medium">
-				{#each pathSegments as segment, index}
+				{#each breadcrumbSegments as segment, index}
 					<li class="inline-flex items-center" aria-current={segment.current ? 'page' : undefined}>
 						{#if index > 0}
 							<ChevronRight
@@ -159,11 +162,11 @@
 		<hr class="my-2 !border-gray-500/50" />
 
 		<!-- Footer Links Section -->
-		{#if visibleLinks && visibleLinks.length > 0}
+		{#if footerSections && footerSections.length > 0}
 			<div
-				class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-4 mb-8 text-center sm:text-start"
+				class="grid grid-cols-1 gap-4 mt-4 mb-8 text-center sm:grid-cols-2 sm:text-start md:grid-cols-3 lg:grid-cols-4 rtl:[direction:rtl]"
 			>
-				{#each visibleLinks as section}
+				{#each footerSections as section}
 					<div class="text-center sm:text-start">
 						<h4 class="text-lg font-semibold mb-2">
 							{t(section.title, $LL)}
@@ -209,8 +212,8 @@
 												<span class="min-w-0 text-start">{t(item.label, $LL)}</span>
 											{/if}
 											{#if typeof iconExternal === 'undefined' || iconExternal === true}
-												<ArrowUpRight class="h-4 w-4 shrink-0 rtl:hidden" aria-hidden="true" />
-												<ArrowUpLeft class="hidden h-4 w-4 shrink-0 rtl:inline" aria-hidden="true" />
+												<ArrowUpRight class="h-4 w-4 shrink-0 rtl:order-first rtl:hidden" aria-hidden="true" />
+												<ArrowUpLeft class="hidden h-4 w-4 shrink-0 rtl:order-first rtl:inline" aria-hidden="true" />
 											{/if}
 										</a>
 									{/if}
@@ -223,10 +226,10 @@
 		{/if}
 
 		<div
-			class="mb-2 mt-4 flex w-full flex-col items-center gap-4 md:flex-row md:items-center md:justify-between"
+			class="mb-2 mt-4 flex w-full flex-col items-center gap-4 md:flex-row md:items-center md:justify-between rtl:md:flex-row-reverse"
 		>
 			<div
-				class="flex min-w-0 flex-1 flex-col flex-wrap items-center gap-4 sm:flex-row sm:items-center"
+				class="flex min-w-0 flex-1 flex-col flex-wrap items-center gap-4 sm:flex-row sm:items-center rtl:sm:flex-row-reverse"
 			>
 			{#if logo}
 				<a href="/" class="flex items-center mb-4 md:mb-0">
@@ -245,7 +248,7 @@
 			</div>
 			{#if visibleLiner && visibleLiner.length > 0}
 				<div
-					class="flex flex-wrap justify-center text-sm md:justify-start md:ms-4 gap-4"
+					class="flex flex-wrap justify-center gap-4 text-sm md:justify-start md:ms-4 rtl:flex-row-reverse rtl:md:justify-end rtl:md:ms-0 rtl:md:me-4"
 				>
 					{#each visibleLiner as { label, to, href, target, rel, className, icon, action }}
 						<div class="flex items-center">
@@ -287,8 +290,8 @@
 										<span class="min-w-0 whitespace-nowrap">{t(label, $LL)}</span>
 									{/if}
 									{#if typeof iconExternal === 'undefined' || iconExternal === true}
-										<ArrowUpRight class="h-4 w-4 shrink-0 rtl:hidden" aria-hidden="true" />
-										<ArrowUpLeft class="hidden h-4 w-4 shrink-0 rtl:inline" aria-hidden="true" />
+										<ArrowUpRight class="h-4 w-4 shrink-0 rtl:order-first rtl:hidden" aria-hidden="true" />
+										<ArrowUpLeft class="hidden h-4 w-4 shrink-0 rtl:order-first rtl:inline" aria-hidden="true" />
 									{/if}
 								</a>
 							{:else if action}
