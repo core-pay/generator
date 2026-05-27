@@ -394,7 +394,7 @@ const zhCNPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'每一行将活跃提供商与收款钱包或客户 ID 关联。可调整行序以设置多提供商时的下拉顺序；单行嵌入无需 portal。',
 			addressBookPickProvider: '提供商',
-			addressBookReceiverPlaceholder: 'Core ID 或 ID',
+			addressBookReceiverPlaceholder: 'CB…',
 			addressBookReceiverColumn: 'Core ID / ID',
 			addressBookProviderColumn: '提供商',
 			addressBookAdd: '添加',

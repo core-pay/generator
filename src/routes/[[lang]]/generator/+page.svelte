@@ -911,10 +911,10 @@
 								alt=""
 								width="48"
 								height="48"
-								class="size-12 shrink-0 rounded-[10px] object-contain {embedPreviewRtl ? 'order-2' : ''}"
+								class="size-12 shrink-0 rounded-[10px] object-contain"
 								decoding="async"
 							/>
-							<div class="min-w-0 flex-1 {embedPreviewRtl ? 'order-1 text-right' : 'text-left'}">
+							<div class="min-w-0 flex-1 {embedPreviewRtl ? 'text-right' : 'text-left'}">
 								<div class="mb-0.5 text-lg font-bold leading-tight tracking-tight">
 									{t('content.generatorPage.brandName', embedPreviewLL)}
 								</div>

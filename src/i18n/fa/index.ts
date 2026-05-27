@@ -174,7 +174,7 @@ const faPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'هر ردیف یک ارائه‌دهنده فعال را به یک کیف پول دریافت یا شناسه مشتری متصل می‌کند. اگر چند ارائه‌دهنده دارید، با جابه‌جایی ردیف‌ها ترتیب فهرست کشویی را مشخص کنید؛ یک ردیف تکی در فرم به portal نیاز ندارد.',
 			addressBookPickProvider: 'ارائه‌دهنده',
-			addressBookReceiverPlaceholder: 'شناسه Core یا شناسه',
+			addressBookReceiverPlaceholder: 'CB…',
 			addressBookReceiverColumn: 'شناسه Core / شناسه',
 			addressBookProviderColumn: 'ارائه‌دهنده',
 			addressBookAdd: 'افزودن',

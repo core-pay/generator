@@ -440,7 +440,7 @@ const thPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'แต่ละแถวเชื่อมผู้ให้บริการที่ใช้งานกับกระเป๋าผู้รับหรือรหัสลูกค้า เรียงแถวใหม่เพื่อกำหนดลำดับดรอปดาวน์เมื่อมีหลายผู้ให้บริการ แถวเดียวไม่ต้องมี portal ในการฝัง',
 			addressBookPickProvider: 'ผู้ให้บริการ',
-			addressBookReceiverPlaceholder: 'Core ID หรือ ID',
+			addressBookReceiverPlaceholder: 'CB…',
 			addressBookReceiverColumn: 'Core ID / ID',
 			addressBookProviderColumn: 'ผู้ให้บริการ',
 			addressBookAdd: 'เพิ่ม',

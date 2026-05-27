@@ -445,7 +445,7 @@ const skPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'Každý riadok spája aktívneho poskytovateľa s peňaženkou alebo ID klienta. Zmeňte poradie riadkov pre poradie v rozbaľovačke pri viacerých poskytovateľoch; jeden riadok nepotrebuje portal vo vložení.',
 			addressBookPickProvider: 'Poskytovateľ',
-			addressBookReceiverPlaceholder: 'Core ID alebo ID',
+			addressBookReceiverPlaceholder: 'CB…',
 			addressBookReceiverColumn: 'Core ID / ID',
 			addressBookProviderColumn: 'Poskytovateľ',
 			addressBookAdd: 'Pridať',

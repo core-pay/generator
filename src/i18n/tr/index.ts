@@ -194,7 +194,7 @@ const trPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'Her satır bir etkin sağlayıcıyı bir alıcı cüzdanına veya istemci kimliğine bağlar. Birden fazla sağlayıcınız varsa açılır liste sırasını belirlemek için satırları yeniden düzenleyin; tek satırda embed içinde portal alanı gerekmez.',
 			addressBookPickProvider: 'Sağlayıcı',
-			addressBookReceiverPlaceholder: 'Core ID veya ID',
+			addressBookReceiverPlaceholder: 'CB…',
 			addressBookReceiverColumn: 'Core ID / ID',
 			addressBookProviderColumn: 'Sağlayıcı',
 			addressBookAdd: 'Ekle',

@@ -403,7 +403,7 @@ const ptBRPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'Cada linha associa um provedor ativo a uma carteira ou ID de cliente. Reordene as linhas para a ordem do menu com vários provedores; uma única linha não precisa de portal na incorporação.',
 			addressBookPickProvider: 'Provedor',
-			addressBookReceiverPlaceholder: 'Core ID ou ID',
+			addressBookReceiverPlaceholder: 'CB…',
 			addressBookReceiverColumn: 'Core ID / ID',
 			addressBookProviderColumn: 'Provedor',
 			addressBookAdd: 'Adicionar',

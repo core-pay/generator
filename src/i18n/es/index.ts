@@ -440,7 +440,7 @@ const esPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'Cada fila enlaza un proveedor activo con una cartera receptora o id de cliente. Reordene las filas para el orden del desplegable con varios proveedores; una sola fila no necesita portal en la incrustación.',
 			addressBookPickProvider: 'Proveedor',
-			addressBookReceiverPlaceholder: 'Core ID o ID',
+			addressBookReceiverPlaceholder: 'CB…',
 			addressBookReceiverColumn: 'Core ID / ID',
 			addressBookProviderColumn: 'Proveedor',
 			addressBookAdd: 'Añadir',

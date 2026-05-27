@@ -133,8 +133,6 @@ export function buildLinkEmbedFormHtml(opts: {
 .cp-embed-submit:hover{background:#dc5900}
 .cp-embed-submit:active{transform:scale(0.98)}
 .cp-embed-root[dir="rtl"] .cp-embed-card{text-align:right}
-.cp-embed-root[dir="rtl"] .cp-embed-logo{order:2}
-.cp-embed-root[dir="rtl"] .cp-embed-body{order:1}
 .cp-embed-root[dir="rtl"] .cp-embed-payline{justify-content:flex-end}
 .cp-embed-root[dir="rtl"] .cp-embed-body{text-align:right}
 .cp-embed-root[dir="rtl"] .cp-embed-select{padding:4px 0 4px 28px}

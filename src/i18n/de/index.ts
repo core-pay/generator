@@ -414,7 +414,7 @@ const dePartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'Jede Zeile verknüpft einen aktiven Anbieter mit einer Empfänger-Wallet oder Kunden-ID. Reihenfolge für Dropdown und Standard bei mehreren Anbietern; eine einzelne Zeile braucht im Embed kein portal.',
 			addressBookPickProvider: 'Anbieter',
-			addressBookReceiverPlaceholder: 'Core ID oder ID',
+			addressBookReceiverPlaceholder: 'CB…',
 			addressBookReceiverColumn: 'Core ID / ID',
 			addressBookProviderColumn: 'Anbieter',
 			addressBookAdd: 'Hinzufügen',

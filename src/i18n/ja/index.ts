@@ -437,7 +437,7 @@ const jaPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'各行で有効なプロバイダーと受取ウォレットまたはクライアント ID を紐づけます。複数プロバイダー時は行の並びがドロップダウン順とデフォルトになります。1行だけのときは埋め込みに portal は不要です。',
 			addressBookPickProvider: 'プロバイダー',
-			addressBookReceiverPlaceholder: 'Core ID または ID',
+			addressBookReceiverPlaceholder: 'CB…',
 			addressBookReceiverColumn: 'Core ID / ID',
 			addressBookProviderColumn: 'プロバイダー',
 			addressBookAdd: '追加',

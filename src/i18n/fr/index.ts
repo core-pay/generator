@@ -202,7 +202,7 @@ const frPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'Chaque ligne associe un fournisseur actif à un portefeuille de réception ou à un identifiant client. Réorganisez les lignes pour définir l’ordre du menu déroulant.',
 			addressBookPickProvider: 'Fournisseur',
-			addressBookReceiverPlaceholder: 'Core ID ou ID',
+			addressBookReceiverPlaceholder: 'CB…',
 			addressBookReceiverColumn: 'Core ID / ID',
 			addressBookProviderColumn: 'Fournisseur',
 			addressBookAdd: 'Ajouter',
