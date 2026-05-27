@@ -164,15 +164,15 @@ const filPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'Bawat row ay nag-uugnay ng isang aktibong provider sa receiving wallet o client ID. Ayusin ang pagkakasunod-sunod ng mga row para sa dropdown kapag marami kang provider; kapag isang row lang, walang portal field sa embed.',
 			addressBookPickProvider: 'Provider',
-			addressBookReceiverPlaceholder: 'Wallet o client ID',
-			addressBookReceiverColumn: 'Core ID / Receiving wallet / ID',
+			addressBookReceiverPlaceholder: 'Core ID o ID',
+			addressBookReceiverColumn: 'Core ID / ID',
 			addressBookProviderColumn: 'Provider',
 			addressBookAdd: 'Idagdag',
 			addressBookMoveUp: 'Ilipat pataas',
 			addressBookMoveDown: 'Ilipat pababa',
 			addressBookDelete: 'Alisin',
 			addressBookEmpty: 'Wala pang address—pumili ng provider, ilagay ang receiver, at pagkatapos ay idagdag.',
-			fieldCurrency: 'Currency',
+			fieldCurrency: 'Asset',
 			fieldAmount: 'Halaga',
 			fieldDigitize: 'I-digitize ang mga asset',
 			fieldDigitizeHint:
@@ -186,7 +186,7 @@ const filPartial: DeepPartial<Translation> = {
 			rcPeriodWeek: 'Linggo',
 			rcPeriodYear: 'Taon',
 			fieldWh: 'Webhook URL',
-			requiredNote: 'Magdagdag ng kahit isang provider address. Kinakailangan ang currency.',
+			requiredNote: 'Magdagdag ng kahit isang provider address. Kinakailangan ang asset.',
 			snippetEmpty: 'Patakbuhin ang “Gumawa ng HTML” para malikha ang embed code.'
 		},
 		infoPage: {

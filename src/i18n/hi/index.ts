@@ -164,15 +164,15 @@ const hiPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'हर पंक्ति एक सक्रिय प्रदाता को रिसीवर वॉलेट या क्लाइंट ID से जोड़ती है। यदि आपके पास कई प्रदाता हैं तो ड्रॉपडाउन क्रम तय करने के लिए पंक्तियों को पुनर्व्यवस्थित करें; एकल पंक्ति के लिए portal field की आवश्यकता नहीं होती।',
 			addressBookPickProvider: 'प्रदाता',
-			addressBookReceiverPlaceholder: 'वॉलेट या क्लाइंट ID',
-			addressBookReceiverColumn: 'Core ID / रिसीवर वॉलेट / ID',
+			addressBookReceiverPlaceholder: 'Core ID या ID',
+			addressBookReceiverColumn: 'Core ID / ID',
 			addressBookProviderColumn: 'प्रदाता',
 			addressBookAdd: 'जोड़ें',
 			addressBookMoveUp: 'ऊपर ले जाएँ',
 			addressBookMoveDown: 'नीचे ले जाएँ',
 			addressBookDelete: 'हटाएँ',
 			addressBookEmpty: 'अभी कोई पता नहीं है—प्रदाता चुनें, रिसीवर दर्ज करें, फिर जोड़ें।',
-			fieldCurrency: 'मुद्रा',
+			fieldCurrency: 'एसेट',
 			fieldAmount: 'राशि',
 			fieldDigitize: 'डिजिटाइज़्ड एसेट्स',
 			fieldDigitizeHint:
@@ -186,7 +186,7 @@ const hiPartial: DeepPartial<Translation> = {
 			rcPeriodWeek: 'सप्ताह',
 			rcPeriodYear: 'वर्ष',
 			fieldWh: 'Webhook URL',
-			requiredNote: 'कम से कम एक प्रदाता पता जोड़ें। मुद्रा आवश्यक है।',
+			requiredNote: 'कम से कम एक प्रदाता पता जोड़ें। एसेट आवश्यक है।',
 			snippetEmpty: 'एम्बेड कोड बनाने के लिए “HTML बनाएँ” चलाएँ।'
 		},
 		infoPage: {

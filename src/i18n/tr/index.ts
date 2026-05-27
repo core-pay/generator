@@ -194,15 +194,15 @@ const trPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'Her satır bir etkin sağlayıcıyı bir alıcı cüzdanına veya istemci kimliğine bağlar. Birden fazla sağlayıcınız varsa açılır liste sırasını belirlemek için satırları yeniden düzenleyin; tek satırda embed içinde portal alanı gerekmez.',
 			addressBookPickProvider: 'Sağlayıcı',
-			addressBookReceiverPlaceholder: 'Cüzdan veya istemci kimliği',
-			addressBookReceiverColumn: 'Core ID / Alıcı cüzdan / ID',
+			addressBookReceiverPlaceholder: 'Core ID veya ID',
+			addressBookReceiverColumn: 'Core ID / ID',
 			addressBookProviderColumn: 'Sağlayıcı',
 			addressBookAdd: 'Ekle',
 			addressBookMoveUp: 'Yukarı taşı',
 			addressBookMoveDown: 'Aşağı taşı',
 			addressBookDelete: 'Kaldır',
 			addressBookEmpty: 'Henüz adres yok — bir sağlayıcı seçin, alıcıyı girin, sonra ekleyin.',
-			fieldCurrency: 'Para birimi',
+			fieldCurrency: 'Varlık',
 			fieldAmount: 'Tutar',
 			fieldDigitize: 'Varlıkları dijitalleştir',
 			fieldDigitizeHint:
@@ -226,7 +226,7 @@ const trPartial: DeepPartial<Translation> = {
 			fieldWh: 'Webhook URL’si',
 			optionalLegend: 'İsteğe bağlı alanlar',
 			sectionAdvancedSettings: 'Gelişmiş ayarlar',
-			requiredNote: 'En az bir sağlayıcı adresi ekleyin. Para birimi zorunludur.',
+			requiredNote: 'En az bir sağlayıcı adresi ekleyin. Varlık zorunludur.',
 			snippetEmpty: 'Gömme kodu üretmek için “HTML üret” seçeneğini çalıştırın.'
 		},
 		infoPage: {

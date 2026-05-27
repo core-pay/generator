@@ -174,15 +174,15 @@ const faPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'هر ردیف یک ارائه‌دهنده فعال را به یک کیف پول دریافت یا شناسه مشتری متصل می‌کند. اگر چند ارائه‌دهنده دارید، با جابه‌جایی ردیف‌ها ترتیب فهرست کشویی را مشخص کنید؛ یک ردیف تکی در فرم به portal نیاز ندارد.',
 			addressBookPickProvider: 'ارائه‌دهنده',
-			addressBookReceiverPlaceholder: 'کیف پول یا شناسه مشتری',
-			addressBookReceiverColumn: 'شناسه Core / کیف پول گیرنده / شناسه',
+			addressBookReceiverPlaceholder: 'شناسه Core یا شناسه',
+			addressBookReceiverColumn: 'شناسه Core / شناسه',
 			addressBookProviderColumn: 'ارائه‌دهنده',
 			addressBookAdd: 'افزودن',
 			addressBookMoveUp: 'انتقال به بالا',
 			addressBookMoveDown: 'انتقال به پایین',
 			addressBookDelete: 'حذف',
 			addressBookEmpty: 'هنوز آدرسی وجود ندارد — یک ارائه‌دهنده انتخاب کنید، گیرنده را وارد کنید، سپس اضافه کنید.',
-			fieldCurrency: 'ارز',
+			fieldCurrency: 'دارایی',
 			fieldAmount: 'مقدار',
 			fieldDigitize: 'دیجیتالی‌سازی دارایی‌ها',
 			fieldDigitizeHint:
@@ -202,7 +202,7 @@ const faPartial: DeepPartial<Translation> = {
 			fieldItem: 'مورد / هدف (حداکثر ۴۰ کاراکتر)',
 			fieldWh: 'آدرس webhook',
 			optionalLegend: 'فیلدهای اختیاری',
-			requiredNote: 'حداقل یک آدرس ارائه‌دهنده اضافه کنید. ارز الزامی است.',
+			requiredNote: 'حداقل یک آدرس ارائه‌دهنده اضافه کنید. دارایی الزامی است.',
 			snippetEmpty: 'برای تولید کد فرم، «تولید HTML» را اجرا کنید.'
 		},
 		infoPage: {

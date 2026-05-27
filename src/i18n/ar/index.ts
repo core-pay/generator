@@ -165,15 +165,15 @@ const arPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'يربط كل صف مزوّداً نشطاً واحداً بمحفظة استلام أو معرّف عميل. أعد ترتيب الصفوف لتحديد ترتيب القائمة المنسدلة عندما يكون لديك أكثر من مزوّد؛ ولا يحتاج الصف الواحد إلى حقل portal في التضمين.',
 			addressBookPickProvider: 'المزوّد',
-			addressBookReceiverPlaceholder: 'المحفظة أو معرّف العميل',
-			addressBookReceiverColumn: 'معرّف Core / محفظة الاستلام / المعرّف',
+			addressBookReceiverPlaceholder: 'معرّف Core أو المعرّف',
+			addressBookReceiverColumn: 'معرّف Core / المعرّف',
 			addressBookProviderColumn: 'المزوّد',
 			addressBookAdd: 'إضافة',
 			addressBookMoveUp: 'انقل للأعلى',
 			addressBookMoveDown: 'انقل للأسفل',
 			addressBookDelete: 'إزالة',
 			addressBookEmpty: 'لا توجد عناوين بعد — اختر مزوّداً، وأدخل المستلم، ثم أضف.',
-			fieldCurrency: 'العملة',
+			fieldCurrency: 'الأصل',
 			fieldAmount: 'المبلغ',
 			fieldDigitize: 'رقمنة الأصول',
 			fieldDigitizeHint:
@@ -187,7 +187,7 @@ const arPartial: DeepPartial<Translation> = {
 			rcPeriodWeek: 'أسبوع',
 			rcPeriodYear: 'سنة',
 			fieldWh: 'رابط webhook',
-			requiredNote: 'أضف عنوان مزوّد واحداً على الأقل. العملة مطلوبة.',
+			requiredNote: 'أضف عنوان مزوّد واحداً على الأقل. الأصل مطلوب.',
 			snippetEmpty: 'شغّل «إنشاء HTML» لإنتاج كود التضمين.'
 		},
 		infoPage: {
