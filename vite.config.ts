@@ -101,8 +101,7 @@ const siteConfigClient: Config = {
 					title: 'footer.contact',
 					items: [
 						{ label: 'footer.support', to: '/support' },
-						{ label: 'footer.coretalk', href: 'https://coretalk.space/@corepay', target: '_blank' },
-						{ label: 'footer.x', href: 'https://x.com/corepay', target: '_blank' }
+						{ label: 'footer.coretalk', href: 'https://coretalk.space/@corepay', target: '_blank' }
 					]
 				}
 			],
