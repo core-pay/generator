@@ -164,7 +164,7 @@ const hiPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'हर पंक्ति एक सक्रिय प्रदाता को रिसीवर वॉलेट या क्लाइंट ID से जोड़ती है। यदि आपके पास कई प्रदाता हैं तो ड्रॉपडाउन क्रम तय करने के लिए पंक्तियों को पुनर्व्यवस्थित करें; एकल पंक्ति के लिए portal field की आवश्यकता नहीं होती।',
 			addressBookPickProvider: 'प्रदाता',
-			addressBookReceiverPlaceholder: 'Core ID या ID',
+			addressBookReceiverPlaceholder: 'CB…',
 			addressBookReceiverColumn: 'Core ID / ID',
 			addressBookProviderColumn: 'प्रदाता',
 			addressBookAdd: 'जोड़ें',

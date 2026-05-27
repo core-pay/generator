@@ -239,7 +239,7 @@ const en: Translation = {
 			fieldAddressHint:
 				"Each row ties one active provider to a receiver wallet or client ID. Reorder rows to set dropdown order when you have multiple providers; a single row needs no portal in the embed.",
 			addressBookPickProvider: "Provider",
-			addressBookReceiverPlaceholder: "Core ID or ID",
+			addressBookReceiverPlaceholder: "CB…",
 			addressBookReceiverColumn: "Core ID / ID",
 			addressBookProviderColumn: "Provider",
 			addressBookAdd: "Add",

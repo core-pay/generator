@@ -440,7 +440,7 @@ const ruPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'Каждая строка связывает активного провайдера с кошельком получателя или id клиента. Меняйте порядок строк для порядка в списке при нескольких провайдерах; одна строка не требует portal во врезке.',
 			addressBookPickProvider: 'Провайдер',
-			addressBookReceiverPlaceholder: 'Core ID или ID',
+			addressBookReceiverPlaceholder: 'CB…',
 			addressBookProviderColumn: 'Провайдер',
 			addressBookAdd: 'Добавить',
 			addressBookMoveUp: 'Вверх',

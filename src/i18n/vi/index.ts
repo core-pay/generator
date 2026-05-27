@@ -165,7 +165,7 @@ const viPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'Mỗi hàng gắn một nhà cung cấp đang hoạt động với ví nhận hoặc ID khách hàng. Hãy sắp xếp lại các hàng để đặt thứ tự dropdown khi bạn có nhiều nhà cung cấp; một hàng duy nhất thì không cần portal trong embed.',
 			addressBookPickProvider: 'Nhà cung cấp',
-			addressBookReceiverPlaceholder: 'Core ID hoặc ID',
+			addressBookReceiverPlaceholder: 'CB…',
 			addressBookReceiverColumn: 'Core ID / ID',
 			addressBookProviderColumn: 'Nhà cung cấp',
 			addressBookAdd: 'Thêm',

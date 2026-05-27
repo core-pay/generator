@@ -164,7 +164,7 @@ const filPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'Bawat row ay nag-uugnay ng isang aktibong provider sa receiving wallet o client ID. Ayusin ang pagkakasunod-sunod ng mga row para sa dropdown kapag marami kang provider; kapag isang row lang, walang portal field sa embed.',
 			addressBookPickProvider: 'Provider',
-			addressBookReceiverPlaceholder: 'Core ID o ID',
+			addressBookReceiverPlaceholder: 'CB…',
 			addressBookReceiverColumn: 'Core ID / ID',
 			addressBookProviderColumn: 'Provider',
 			addressBookAdd: 'Idagdag',

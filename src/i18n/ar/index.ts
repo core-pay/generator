@@ -165,7 +165,7 @@ const arPartial: DeepPartial<Translation> = {
 			fieldAddressHint:
 				'يربط كل صف مزوّداً نشطاً واحداً بمحفظة استلام أو معرّف عميل. أعد ترتيب الصفوف لتحديد ترتيب القائمة المنسدلة عندما يكون لديك أكثر من مزوّد؛ ولا يحتاج الصف الواحد إلى حقل portal في التضمين.',
 			addressBookPickProvider: 'المزوّد',
-			addressBookReceiverPlaceholder: 'معرّف Core أو المعرّف',
+			addressBookReceiverPlaceholder: 'CB…',
 			addressBookReceiverColumn: 'معرّف Core / المعرّف',
 			addressBookProviderColumn: 'المزوّد',
 			addressBookAdd: 'إضافة',
