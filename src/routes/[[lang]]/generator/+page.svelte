@@ -8,7 +8,7 @@
 	import { buildLinkGatewayHref } from '$lib/helpers/linkGatewayQuery';
 	import { buildLinkEmbedFormHtml } from '$lib/helpers/linkEmbedSnippet';
 	import { get } from 'svelte/store';
-	import { getLocaleDictionaryAsync, LL, pathWithLocale, t, type LLType } from '$lib/helpers/i18n';
+	import { LL, pathWithLocale, t, type LLType } from '$lib/helpers/i18n';
 	import { formatPaymentEmbedButtonLabel } from '$lib/helpers/paymentButtonLabel';
 	import { getSiteConfig } from '$lib/helpers/siteConfig';
 	import { LINK_ADDRESS_BOOK_COMPACT_MAX_LENGTH } from '$lib/helpers/linkAddressBookFormat';
@@ -60,21 +60,30 @@
 	let embedLang = data.defaultEmbedLang || 'en';
 	let embedPreviewLL: LLType = get(LL) as LLType;
 	let embedPreviewSeq = 0;
+	const embedLocaleModules = import.meta.glob('../../../i18n/*/index.ts');
 
 	function llIsRtl(ll: LLType): boolean {
-		return Boolean((ll as Record<string, any>)?.language?.rtl?.());
+		const rtl = (ll as Record<string, any>)?.language?.rtl;
+		return typeof rtl === 'function' ? Boolean(rtl()) : Boolean(rtl);
 	}
 
 	async function getEmbedLL(code: string): Promise<LLType> {
-		const requested = await getLocaleDictionaryAsync(code);
-		if (requested && t('content.generatorPage.brandName', requested) !== 'content.generatorPage.brandName') {
-			return requested;
-		}
-		const english = await getLocaleDictionaryAsync('en');
-		if (english) {
-			return english;
-		}
-		return get(LL) as LLType;
+		const loadDict = async (localeCode: string): Promise<LLType | null> => {
+			const key = `../../../i18n/${localeCode}/index.ts`;
+			const loader = embedLocaleModules[key];
+			if (!loader) return null;
+			try {
+				const mod = await loader();
+				const dict = (mod as { default?: unknown }).default as LLType | undefined;
+				if (!dict) return null;
+				if (t('content.generatorPage.brandName', dict) === 'content.generatorPage.brandName') return null;
+				return dict;
+			} catch {
+				return null;
+			}
+		};
+
+		return (await loadDict(code)) ?? (await loadDict('en')) ?? (get(LL) as LLType);
 	}
 
 	function buildLinkEmbedValidationMessages(ll: LLType) {
@@ -316,8 +325,8 @@
 				},
 				rtl: llIsRtl(ll)
 			});
-		} catch {
-			formError = t('common.error', $LL);
+		} catch (error) {
+			formError = error instanceof Error && error.message ? error.message : t('common.error', $LL);
 		}
 	}
 
@@ -782,7 +791,7 @@
 						class="max-w-[420px] rounded-2xl border border-[#b45309] bg-[#fde6d8] p-4 text-slate-900"
 						dir={embedPreviewRtl ? 'rtl' : 'ltr'}
 					>
-						<div class="flex justify-between gap-3.5 rtl:flex-row-reverse">
+						<div class="flex justify-between gap-3.5 {embedPreviewRtl ? 'flex-row-reverse' : ''}">
 							<img
 								src="https://corecdn.info/mark/64/corepay.svg"
 								alt=""
@@ -791,11 +800,11 @@
 								class="size-12 shrink-0 rounded-[10px] object-contain"
 								decoding="async"
 							/>
-							<div class="min-w-0 flex-1 rtl:text-right">
+							<div class="min-w-0 flex-1 {embedPreviewRtl ? 'text-right' : 'text-left'}">
 								<div class="mb-0.5 text-lg font-bold leading-tight tracking-tight">
 									{t('content.generatorPage.brandName', embedPreviewLL)}
 								</div>
-								<div class="flex flex-wrap items-center gap-2 rtl:flex-row-reverse">
+								<div class="flex flex-wrap items-center gap-2 {embedPreviewRtl ? 'flex-row-reverse' : ''}">
 									{#if portalOptionsForPreview.length > 1}
 										<span class="whitespace-nowrap text-sm">{t('content.generatorPage.paymentVia', embedPreviewLL)}</span>
 										<div class="relative min-w-[140px] flex-1">
@@ -804,7 +813,7 @@
 												name="portal"
 												bind:value={previewPortal}
 												dir={embedPreviewRtl ? 'rtl' : 'ltr'}
-												class="w-full cursor-context-menu appearance-none border-0 bg-transparent py-1 text-sm font-bold text-slate-900 focus:outline-none focus:ring-0 ltr:pr-7 rtl:pl-7 rtl:text-right"
+												class="w-full cursor-context-menu appearance-none border-0 bg-transparent py-1 text-sm font-bold text-slate-900 focus:outline-none focus:ring-0 {embedPreviewRtl ? 'pl-7 text-right' : 'pr-7 text-left'}"
 												aria-label={t('content.generatorPage.paymentVia', embedPreviewLL)}
 											>
 												{#each portalOptionsForPreview as p (p.id)}
@@ -812,7 +821,7 @@
 												{/each}
 											</select>
 											<span
-												class="pointer-events-none absolute top-1/2 -mt-0.5 border-x-[5px] border-x-transparent border-t-[6px] border-t-slate-800 ltr:right-1 rtl:left-1"
+												class="pointer-events-none absolute top-1/2 -mt-0.5 border-x-[5px] border-x-transparent border-t-[6px] border-t-slate-800 {embedPreviewRtl ? 'left-1' : 'right-1'}"
 												aria-hidden="true"
 											></span>
 										</div>
