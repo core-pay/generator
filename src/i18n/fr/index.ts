@@ -240,6 +240,10 @@ const frPartial: DeepPartial<Translation> = {
 			fieldPhoto: 'URL de la photo du marchand',
 			fieldItemPhoto: 'URL de la photo de l’article',
 			fieldWh: 'URL du webhook',
+			fieldWhHintBefore:
+				'Chaque livraison est signée avec JOSE EdDSA (en-tête HTTP X-Signature : JWS compact détaché sur le corps JSON brut). Vérifiez avec ',
+			fieldWhSigningKeysLink: 'jwks.json',
+			fieldWhHintAfter: ' (issuer et clés Ed25519 au format JWKS).',
 			optionalLegend: 'Champs facultatifs',
 			sectionAdvancedSettings: 'Paramètres avancés',
 			requiredNote: 'Ajoutez au moins une adresse fournisseur. L’actif est obligatoire.',

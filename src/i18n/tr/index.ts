@@ -224,6 +224,10 @@ const trPartial: DeepPartial<Translation> = {
 			fieldPhoto: 'Satıcı fotoğraf URL’si',
 			fieldItemPhoto: 'Öğe fotoğraf URL’si',
 			fieldWh: 'Webhook URL’si',
+			fieldWhHintBefore:
+				'Her teslimat JOSE EdDSA ile imzalanır (HTTP başlığı X-Signature: ham JSON gövdesi üzerinde detached compact JWS). Şununla doğrulayın: ',
+			fieldWhSigningKeysLink: 'jwks.json',
+			fieldWhHintAfter: ' (issuer ve Ed25519 anahtarları JWKS biçiminde).',
 			optionalLegend: 'İsteğe bağlı alanlar',
 			sectionAdvancedSettings: 'Gelişmiş ayarlar',
 			requiredNote: 'En az bir sağlayıcı adresi ekleyin. Varlık zorunludur.',
