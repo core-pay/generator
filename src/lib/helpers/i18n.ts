@@ -218,6 +218,22 @@ export async function getLocaleDictionaryAsync(code: string): Promise<LLType | n
 	}
 }
 
+let documentLocaleSeq = 0;
+
+function resolveLocaleRtl(dict: LLType | null): boolean {
+	const rtl = (dict as { language?: { rtl?: boolean | (() => boolean) } } | null)?.language?.rtl;
+	return typeof rtl === 'function' ? Boolean(rtl()) : Boolean(rtl);
+}
+
+export async function applyDocumentLocaleAttrs(localeToApply: string): Promise<void> {
+	if (!browser) return;
+	const seq = ++documentLocaleSeq;
+	document.documentElement.setAttribute('lang', localeToApply);
+	const dict = await getLocaleDictionaryAsync(localeToApply);
+	if (seq !== documentLocaleSeq) return;
+	document.documentElement.setAttribute('dir', resolveLocaleRtl(dict) ? 'rtl' : 'ltr');
+}
+
 /** Sync fallback when locale was already loaded; otherwise returns code as name. Use getLocaleDisplayAsync for names from translation files. */
 export function getLocaleDisplay(code: string): LocaleDisplay {
 	return localeDisplayCache[code] ?? { name: code };
@@ -257,6 +273,7 @@ export const applyLocale = async (localeToApply: string) => {
 
 	if (browser) setStoredLocale(localeToApply);
 	setLocale(localeToApply);
+	void applyDocumentLocaleAttrs(localeToApply);
 
 	if (!browser) return;
 	await initLLForSsr(localeToApply);

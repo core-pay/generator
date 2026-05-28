@@ -8,8 +8,7 @@
 		applyLocale,
 		detectLocale,
 		getAvailableLocales,
-		getFirstSegmentLocale,
-		getLocaleDictionaryAsync
+		getFirstSegmentLocale
 	} from '$lib/helpers/i18n';
 	import { getStoredLocale, setStoredLocale } from '$lib/helpers/storageKeys';
 	import { getSiteConfig } from '$lib/helpers/siteConfig';
@@ -29,19 +28,6 @@
 	)[];
 
 	const enabled = language?.enabled || false;
-	let documentLocaleSeq = 0;
-
-	async function setDocumentLocaleAttrs(finalLocale: string) {
-		const seq = ++documentLocaleSeq;
-		document.documentElement.setAttribute('lang', finalLocale);
-		const localeDict = await getLocaleDictionaryAsync(finalLocale);
-		if (seq !== documentLocaleSeq) return;
-		const rtl = (localeDict as { language?: { rtl?: boolean | (() => boolean) } } | null)?.language?.rtl;
-		document.documentElement.setAttribute(
-			'dir',
-			(typeof rtl === 'function' ? Boolean(rtl()) : Boolean(rtl)) ? 'rtl' : 'ltr'
-		);
-	}
 
 	// Apply locale: explicit path segment wins (stable during link prefetch), then URL flag + data, then stored, …
 	$: if (enabled && browser) {
@@ -57,20 +43,17 @@
 		if (pathLocaleValid && segmentLocale) {
 			const finalLocale = segmentLocale;
 			setStoredLocale(finalLocale);
-			void setDocumentLocaleAttrs(finalLocale);
 			applyLocale(finalLocale);
 		}
 		// Priority 1b: server said locale came from param (same as 1a when segment exists; covers edge cases)
 		else if (urlLocaleValid) {
 			const finalLocale = data.locale;
 			setStoredLocale(finalLocale);
-			void setDocumentLocaleAttrs(finalLocale);
 			applyLocale(finalLocale);
 		}
 		// Priority 2: stored locale (mota.locale)
 		else if (storedValid) {
 			const finalLocale = storedLocale!;
-			void setDocumentLocaleAttrs(finalLocale);
 			applyLocale(finalLocale);
 		}
 		// Priority 3: Auto-detect
@@ -82,19 +65,16 @@
 							? detectedLocale
 							: language?.defaultLocale || 'en';
 					setStoredLocale(finalLocale);
-					void setDocumentLocaleAttrs(finalLocale);
 					applyLocale(finalLocale);
 				})
 				.catch(() => {
 					const finalLocale = language?.defaultLocale || 'en';
-					void setDocumentLocaleAttrs(finalLocale);
 					applyLocale(finalLocale);
 				});
 		}
 		// Priority 4: Default
 		else {
 			const finalLocale = language?.defaultLocale || 'en';
-			void setDocumentLocaleAttrs(finalLocale);
 			applyLocale(finalLocale);
 		}
 	}
