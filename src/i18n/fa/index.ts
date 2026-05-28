@@ -188,6 +188,7 @@ const faPartial: DeepPartial<Translation> = {
 			fieldDigitizeHint:
 				'اگر ارائه‌دهنده fiat متناظر را نداشته باشد، یک جایگزین دیجیتالی (USDX، USDC، RUBX و …) مجاز شود. اولویت را صرافی یا تنظیمات شما تعیین می‌کند.',
 			fieldDl: 'مهلت',
+			fieldDlHint: '≤400 = دقیقه از زمان پرداخت؛ مقدار بالاتر = زمان Unix (ثانیه اگر <1e12، وگرنه ms).',
 			fieldFiat: 'نرخ فیات',
 			fieldDonate: 'اهدا',
 			fieldRc: 'تکرارشونده',
@@ -200,8 +201,16 @@ const faPartial: DeepPartial<Translation> = {
 			fieldSwap: 'تعویض (ارز تحویل‌شده)',
 			fieldOrg: 'سازمان (حداکثر ۲۵ کاراکتر)',
 			fieldItem: 'مورد / هدف (حداکثر ۴۰ کاراکتر)',
+			fieldDataJson: 'داده اضافی (شیء JSON، حداکثر ۲۵۰ کاراکتر canonical)',
+			fieldPhoto: 'آدرس عکس پذیرنده',
+			fieldItemPhoto: 'آدرس عکس مورد',
 			fieldWh: 'آدرس webhook',
+			fieldWhHintBefore:
+				'هر ارسال با JOSE EdDSA امضا می‌شود (هدر HTTP X-Signature: ‏JWS compact جداشده روی بدنه خام JSON). برای بررسی از ',
+			fieldWhSigningKeysLink: 'jwks.json',
+			fieldWhHintAfter: ' استفاده کنید (issuer و کلیدهای Ed25519 در قالب JWKS).',
 			optionalLegend: 'فیلدهای اختیاری',
+			sectionAdvancedSettings: 'تنظیمات پیشرفته',
 			requiredNote: 'حداقل یک آدرس ارائه‌دهنده اضافه کنید. دارایی الزامی است.',
 			snippetEmpty: 'برای تولید کد فرم، «تولید HTML» را اجرا کنید.'
 		},

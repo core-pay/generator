@@ -136,13 +136,13 @@
 
 <footer class={`footer px-4 xl:px-0 ${footerClass}`}>
 	<div class="container mx-auto py-4">
-		<nav aria-label="breadcrumb" class="hidden sm:block">
-			<ol class="inline-flex items-center rounded text-sm font-medium">
+		<nav aria-label="breadcrumb" class="hidden sm:flex {isRtl ? 'justify-end' : 'justify-start'}">
+			<ol class="inline-flex items-center rounded text-sm font-medium" dir="ltr">
 				{#each breadcrumbSegments as segment, index}
 					<li class="inline-flex items-center" aria-current={segment.current ? 'page' : undefined}>
 						{#if index > 0}
 							<ChevronRight
-								class="h-5 w-5 shrink-0 text-gray-400 mx-2 rtl:rotate-180"
+								class="h-5 w-5 shrink-0 text-gray-400 mx-2 {isRtl ? 'rotate-180' : ''}"
 								aria-hidden="true"
 							/>
 						{/if}
@@ -212,8 +212,8 @@
 												<span class="min-w-0 text-start">{t(item.label, $LL)}</span>
 											{/if}
 											{#if typeof iconExternal === 'undefined' || iconExternal === true}
-												<ArrowUpRight class="h-4 w-4 shrink-0 rtl:order-first rtl:hidden" aria-hidden="true" />
-												<ArrowUpLeft class="hidden h-4 w-4 shrink-0 rtl:order-first rtl:inline" aria-hidden="true" />
+												<ArrowUpRight class="h-4 w-4 shrink-0 rtl:hidden" aria-hidden="true" />
+												<ArrowUpLeft class="hidden h-4 w-4 shrink-0 rtl:inline" aria-hidden="true" />
 											{/if}
 										</a>
 									{/if}
