@@ -6,7 +6,7 @@
 	import { Icon, Tooltip } from '$components';
 	import { Key } from '@lucide/svelte';
 	import { asDynamicIcon } from '$lib/helpers/icon';
-	import { getLocaleDictionaryAsync, LL } from '$lib/helpers/i18n';
+	import { getLocaleDictionaryAsync, LL, locale as localeStore } from '$lib/helpers/i18n';
 	import { t } from '$lib/helpers/i18n';
 	import { walletAddress } from '$modules/auth/web3';
 	import {
@@ -88,13 +88,19 @@
 	let connectionStatus = $state(false);
 	let localeRtl = $state(false);
 	let localeRtlSeq = 0;
+	const activeLocale = $derived(
+		$localeStore ??
+			(page.data as { locale?: string }).locale ??
+			(_cfg?.language as { defaultLocale?: string } | undefined)?.defaultLocale ??
+			'en'
+	);
 
 	function resolveRtlValue(value: boolean | (() => boolean) | undefined): boolean {
 		return typeof value === 'function' ? Boolean(value()) : Boolean(value);
 	}
 
 	$effect(() => {
-		const locale = (page.data as { locale?: string }).locale;
+		const locale = activeLocale;
 		const seq = ++localeRtlSeq;
 		if (!locale) {
 			localeRtl = browser ? document.documentElement.dir === 'rtl' : false;
@@ -135,7 +141,7 @@
 		});
 		return result;
 	});
-	const isRtl = $derived(localeRtl || resolveRtlValue($LL.language?.rtl));
+	const isRtl = $derived(localeRtl);
 	const breadcrumbSegments = $derived(isRtl ? [...pathSegments].reverse() : pathSegments);
 	const footerSections = $derived(isRtl ? [...visibleLinks].reverse() : visibleLinks);
 
