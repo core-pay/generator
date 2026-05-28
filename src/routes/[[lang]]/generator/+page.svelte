@@ -62,6 +62,7 @@
 	let snippet = '';
 	let previewPortal = '';
 	let embedLang = data.defaultEmbedLang || 'en';
+	let embedLangTouched = false;
 	let embedPreviewLL: LLType = get(LL) as LLType;
 	let embedPreviewSeq = 0;
 	const embedLocaleModules = import.meta.glob('../../../i18n/*/index.ts');
@@ -183,6 +184,13 @@
 		return allowedCodes.find((c) => c.toLowerCase() === normalized) ?? 'en';
 	}
 
+	function getPreferredEmbedLang(pageLocale: string): string {
+		const allowedCodes = data.localeOptions.map((o) => o.code);
+		const pageMatch = allowedCodes.find((c) => c.toLowerCase() === pageLocale.toLowerCase());
+		if (pageMatch) return pageMatch;
+		return data.defaultEmbedLang || 'en';
+	}
+
 	async function syncEmbedPreviewLL() {
 		const seq = ++embedPreviewSeq;
 		const code = resolveEmbedLangCode();
@@ -195,6 +203,14 @@
 		embedLang;
 		data;
 		void syncEmbedPreviewLL();
+	}
+
+	$: {
+		locale;
+		data;
+		if (!embedLangTouched) {
+			embedLang = getPreferredEmbedLang(locale);
+		}
 	}
 
 	$: providersSorted = [...data.activeProviders].sort((a, b) =>
@@ -742,7 +758,12 @@
 						<label for="gen-embed-lang" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
 							>{t('content.generatorPage.fieldLanguage', $LL)}</label
 						>
-						<select id="gen-embed-lang" bind:value={embedLang} class="{genControl} w-full">
+						<select
+							id="gen-embed-lang"
+							bind:value={embedLang}
+							class="{genControl} w-full"
+							onchange={() => (embedLangTouched = true)}
+						>
 							{#each data.localeOptions as lo (lo.code)}
 								<option value={lo.code}>{lo.name}</option>
 							{/each}
