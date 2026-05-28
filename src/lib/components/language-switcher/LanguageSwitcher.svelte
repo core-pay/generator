@@ -2,10 +2,10 @@
 	import { browser } from '$app/environment';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
-	import { ChevronDown, ChevronRight } from '@lucide/svelte';
+	import { ChevronDown, ChevronLeft, ChevronRight } from '@lucide/svelte';
 	import { Icon } from '$lib/components';
 	import { onMount } from 'svelte';
-	import { applyLocale } from '$lib/helpers/i18n';
+	import { applyLocale, getLocaleDictionaryAsync } from '$lib/helpers/i18n';
 	import { getStoredLocale } from '$lib/helpers/storageKeys';
 	import { getSiteConfig } from '$lib/helpers/siteConfig';
 
@@ -36,6 +36,12 @@
 
 	/** Mutable UI locale; syncs from prop + localStorage when `currentLocale` changes (no prop in $state initializer). */
 	let actualCurrentLocale = $state('');
+	let localeRtl = $state(false);
+	let localeRtlSeq = 0;
+
+	function resolveRtlValue(value: boolean | (() => boolean) | undefined): boolean {
+		return typeof value === 'function' ? Boolean(value()) : Boolean(value);
+	}
 
 	$effect.pre(() => {
 		if (!browser) {
@@ -63,6 +69,22 @@
 		...availableLocales.filter((locale) => locale.code === actualCurrentLocale),
 		...availableLocales.filter((locale) => locale.code !== actualCurrentLocale)
 	]);
+	const isRtl = $derived(localeRtl);
+
+	$effect(() => {
+		const locale = actualCurrentLocale;
+		const seq = ++localeRtlSeq;
+		if (!locale) {
+			localeRtl = browser ? document.documentElement.dir === 'rtl' : false;
+			return;
+		}
+		getLocaleDictionaryAsync(locale).then((dict) => {
+			if (seq !== localeRtlSeq) return;
+			localeRtl = resolveRtlValue(
+				(dict as { language?: { rtl?: boolean | (() => boolean) } } | null)?.language?.rtl
+			);
+		});
+	});
 
 	// Handle language change
 	async function changeLanguage(locale: string) {
@@ -134,7 +156,11 @@
 			<span class="whitespace-nowrap">{currentLanguageName}</span>
 		{/if}
 		{#if orientation === 'vertical'}
-			<ChevronRight class="w-3 h-3 transition-transform duration-200 {isOpen ? 'rotate-180' : ''}" />
+			{#if isRtl}
+				<ChevronLeft class="w-3 h-3 transition-transform duration-200 {isOpen ? 'rotate-180' : ''}" />
+			{:else}
+				<ChevronRight class="w-3 h-3 transition-transform duration-200 {isOpen ? 'rotate-180' : ''}" />
+			{/if}
 		{:else}
 			<ChevronDown class="w-3 h-3 transition-transform duration-200 {isOpen ? 'rotate-180' : ''}" />
 		{/if}
@@ -144,7 +170,7 @@
 	{#if isOpen}
 		<div
 			class="absolute w-56 bg-slate-800 rounded-lg shadow-lg border border-slate-700 z-50 max-h-80 overflow-hidden {orientation === 'vertical'
-				? 'left-full top-0 ml-2'
+				? 'left-full top-0 ml-2 rtl:left-auto rtl:right-full rtl:ml-0 rtl:mr-2'
 				: dropdownPosition === 'above'
 					? 'end-0 bottom-full mb-2'
 					: 'end-0 mt-2'}"

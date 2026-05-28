@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { browser } from '$app/environment';
 	import { page } from '$app/state';
-	import { ArrowUpLeft, ArrowUpRight, ChevronRight } from '@lucide/svelte';
+	import { ArrowUpLeft, ArrowUpRight, ChevronLeft, ChevronRight } from '@lucide/svelte';
 	import { Icon, Tooltip } from '$components';
 	import { Key } from '@lucide/svelte';
 	import { asDynamicIcon } from '$lib/helpers/icon';
-	import { LL } from '$lib/helpers/i18n';
+	import { getLocaleDictionaryAsync, LL } from '$lib/helpers/i18n';
 	import { t } from '$lib/helpers/i18n';
 	import { walletAddress } from '$modules/auth/web3';
 	import {
@@ -85,6 +86,27 @@
 	});
 
 	let connectionStatus = $state(false);
+	let localeRtl = $state(false);
+	let localeRtlSeq = 0;
+
+	function resolveRtlValue(value: boolean | (() => boolean) | undefined): boolean {
+		return typeof value === 'function' ? Boolean(value()) : Boolean(value);
+	}
+
+	$effect(() => {
+		const locale = (page.data as { locale?: string }).locale;
+		const seq = ++localeRtlSeq;
+		if (!locale) {
+			localeRtl = browser ? document.documentElement.dir === 'rtl' : false;
+			return;
+		}
+		getLocaleDictionaryAsync(locale).then((dict) => {
+			if (seq !== localeRtlSeq) return;
+			localeRtl = resolveRtlValue(
+				(dict as { language?: { rtl?: boolean | (() => boolean) } } | null)?.language?.rtl
+			);
+		});
+	});
 
 	// Function to convert kebab-case to capitalized words with spaces
 	function kebabToCapitalized(str: string): string {
@@ -113,7 +135,7 @@
 		});
 		return result;
 	});
-	const isRtl = $derived($LL.language.rtl());
+	const isRtl = $derived(localeRtl || resolveRtlValue($LL.language?.rtl));
 	const breadcrumbSegments = $derived(isRtl ? [...pathSegments].reverse() : pathSegments);
 	const footerSections = $derived(isRtl ? [...visibleLinks].reverse() : visibleLinks);
 
@@ -141,10 +163,11 @@
 				{#each breadcrumbSegments as segment, index}
 					<li class="inline-flex items-center" aria-current={segment.current ? 'page' : undefined}>
 						{#if index > 0}
-							<ChevronRight
-								class="h-5 w-5 shrink-0 text-gray-400 mx-2 {isRtl ? 'rotate-180' : ''}"
-								aria-hidden="true"
-							/>
+							{#if isRtl}
+								<ChevronLeft class="h-5 w-5 shrink-0 text-gray-400 mx-2" aria-hidden="true" />
+							{:else}
+								<ChevronRight class="h-5 w-5 shrink-0 text-gray-400 mx-2" aria-hidden="true" />
+							{/if}
 						{/if}
 						<a
 							href={segment.url}
@@ -226,10 +249,11 @@
 		{/if}
 
 		<div
-			class="mb-2 mt-4 flex w-full flex-col items-center gap-4 md:flex-row md:items-center md:justify-between rtl:md:flex-row-reverse"
+			class="mb-2 mt-4 flex w-full flex-col items-center gap-4 md:flex-row md:items-center md:justify-between"
+			dir={isRtl ? 'rtl' : 'ltr'}
 		>
 			<div
-				class="flex min-w-0 flex-1 flex-col flex-wrap items-center gap-4 sm:flex-row sm:items-center rtl:sm:flex-row-reverse"
+				class="flex min-w-0 flex-1 flex-col flex-wrap items-center gap-4 sm:flex-row sm:items-center"
 			>
 			{#if logo}
 				<a href="/" class="flex items-center mb-4 md:mb-0">
@@ -248,7 +272,7 @@
 			</div>
 			{#if visibleLiner && visibleLiner.length > 0}
 				<div
-					class="flex flex-wrap justify-center gap-4 text-sm md:justify-start md:ms-4 rtl:flex-row-reverse rtl:md:justify-end rtl:md:ms-0 rtl:md:me-4"
+					class="flex flex-wrap justify-center gap-4 text-sm md:justify-start md:ms-4 rtl:md:ms-0 rtl:md:me-4"
 				>
 					{#each visibleLiner as { label, to, href, target, rel, className, icon, action }}
 						<div class="flex items-center">
@@ -290,8 +314,8 @@
 										<span class="min-w-0 whitespace-nowrap">{t(label, $LL)}</span>
 									{/if}
 									{#if typeof iconExternal === 'undefined' || iconExternal === true}
-										<ArrowUpRight class="h-4 w-4 shrink-0 rtl:order-first rtl:hidden" aria-hidden="true" />
-										<ArrowUpLeft class="hidden h-4 w-4 shrink-0 rtl:order-first rtl:inline" aria-hidden="true" />
+										<ArrowUpRight class="h-4 w-4 shrink-0 rtl:hidden" aria-hidden="true" />
+										<ArrowUpLeft class="hidden h-4 w-4 shrink-0 rtl:inline" aria-hidden="true" />
 									{/if}
 								</a>
 							{:else if action}
