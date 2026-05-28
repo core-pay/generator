@@ -158,7 +158,11 @@
 
 <footer class={`footer px-4 xl:px-0 ${footerClass}`}>
 	<div class="container mx-auto py-4">
-		<nav aria-label="breadcrumb" class="hidden sm:flex {isRtl ? 'justify-end' : 'justify-start'}">
+		<nav
+			aria-label="breadcrumb"
+			dir="ltr"
+			class="hidden w-full sm:flex {isRtl ? 'justify-end' : 'justify-start'}"
+		>
 			<ol class="inline-flex items-center rounded text-sm font-medium" dir="ltr">
 				{#each breadcrumbSegments as segment, index}
 					<li class="inline-flex items-center" aria-current={segment.current ? 'page' : undefined}>
