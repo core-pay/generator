@@ -72,7 +72,7 @@ const frPartial: DeepPartial<Translation> = {
 		support: {
 			title: 'Support',
 			supportType: 'Type de support',
-			askAI: "Demander à l’IA",
+			askAI: 'Demander à l’IA',
 			createTicket: 'Créer un ticket',
 			subject: 'Sujet',
 			question: 'Question',
@@ -82,10 +82,19 @@ const frPartial: DeepPartial<Translation> = {
 			send: 'Envoyer',
 			processing: 'Traitement…',
 			sendTicketByEmail: 'Envoyer le ticket par e-mail',
-			aiResponse: "Réponse de l’IA",
+			aiResponse: 'Réponse de l’IA',
+			errors: {
+				pleaseEnterYourQuestion: 'Veuillez saisir votre question',
+				aiServiceNotAvailable: 'Le service d’IA n’est pas disponible',
+				supportEmailNotConfigured: 'L’e-mail de support n’est pas configuré',
+				anErrorOccurredWhileAskingAI: 'Une erreur est survenue lors de la demande à l’IA',
+				failedToGetAIResponse: 'Impossible d’obtenir la réponse de l’IA',
+				supportIsNotAvailable: 'Le support n’est pas disponible',
+				coreIdError: 'Veuillez saisir un Core ID valide'
+			},
 			subjects: {
-				general: 'Question générale',
-				account: 'Question sur le compte',
+				general: 'Demande générale',
+				account: 'Demande de compte',
 				technical: 'Question technique',
 				providerListing: 'Référencement fournisseur',
 				other: 'Autre'
@@ -254,7 +263,7 @@ const frPartial: DeepPartial<Translation> = {
 		infoPage: {
 			metaTitle: 'Informations système — CorePay',
 			metaDescription:
-				'Référence développeur pour CorePay : exigences fournisseur, relais de données, générateur d’intégration, webhooks signés et API REST.',
+				'Référence développeur pour CorePay : exigences fournisseur, relais des données fournisseur, générateur d’intégration de paiement, webhooks signés, vérification JOSE (EdDSA) et API REST.',
 			title: 'Informations système',
 			lead: 'Vue technique de ce déploiement : exigences fournisseur, relais serveur à serveur, générateur d’intégration, signature des webhooks et API JSON.',
 			toc: 'Sur cette page',

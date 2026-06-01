@@ -41,14 +41,27 @@ const filPartial: DeepPartial<Translation> = {
 	modules: {
 		support: {
 			title: 'Suporta',
+			supportType: 'Uri ng suporta',
 			askAI: 'Magtanong sa AI',
 			createTicket: 'Gumawa ng ticket',
+			subject: 'Paksa',
+			question: 'Tanong',
 			coreId: 'Core ID',
 			followUpQuestion: 'Karagdagang tanong',
 			askYourQuestion: 'Ilagay ang tanong mo…',
+			send: 'Ipadala',
 			processing: 'Pinoproseso…',
 			sendTicketByEmail: 'Ipadala ang ticket sa email',
 			aiResponse: 'Sagot ng AI',
+			errors: {
+				pleaseEnterYourQuestion: 'Pakilagay ang tanong mo',
+				aiServiceNotAvailable: 'Hindi available ang AI service',
+				supportEmailNotConfigured: 'Hindi naka-configure ang support email',
+				anErrorOccurredWhileAskingAI: 'Nagkaroon ng error habang nagtatanong sa AI',
+				failedToGetAIResponse: 'Hindi nakuha ang sagot ng AI',
+				supportIsNotAvailable: 'Hindi available ang suporta',
+				coreIdError: 'Maglagay ng valid na Core ID'
+			},
 			subjects: {
 				general: 'Pangkalahatang tanong',
 				account: 'Tanong sa account',
@@ -207,7 +220,7 @@ const filPartial: DeepPartial<Translation> = {
 		infoPage: {
 			metaTitle: 'Impormasyon ng system — CorePay',
 			metaDescription:
-				'Developer reference para sa CorePay: mga requirement ng provider, relay ng provider data, embed generator, mga pinirmahang webhook, JOSE (EdDSA) verification, at REST API.',
+				'Developer reference para sa CorePay: mga requirement ng provider, relay ng provider data, payment embed generator, mga pinirmahang webhook, JOSE (EdDSA) verification, at REST API.',
 			title: 'Impormasyon ng system',
 			lead: 'Teknikal na pangkalahatang-ideya ng deployment na ito — mga requirement ng provider, server-to-server relay, embed generator, webhook signing, at JSON API.',
 			toc: 'Sa pahinang ito',

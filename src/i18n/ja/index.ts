@@ -90,34 +90,34 @@ const jaPartial: DeepPartial<Translation> = {
 
 	modules: {
 		support: {
-			title: "サポート",
-			supportType: "サポートの種類",
-			askAI: "AIに質問",
-			createTicket: "チケットを作成",
-			subject: "件名",
-			question: "質問",
-			coreId: "Core ID",
-			followUpQuestion: "フォローアップの質問",
-			askYourQuestion: "質問を入力してください…",
-			send: "送信",
-			processing: "処理中…",
-			sendTicketByEmail: "メールでチケットを送る",
-			aiResponse: "AIの回答",
+			title: 'サポート',
+			supportType: 'サポートの種類',
+			askAI: 'AIに質問',
+			createTicket: 'チケットを作成',
+			subject: '件名',
+			question: '質問',
+			coreId: 'Core ID',
+			followUpQuestion: 'フォローアップの質問',
+			askYourQuestion: '質問を入力してください…',
+			send: '送信',
+			processing: '処理中…',
+			sendTicketByEmail: 'メールでチケットを送信',
+			aiResponse: 'AIの回答',
 			errors: {
-				pleaseEnterYourQuestion: "質問を入力してください",
-				aiServiceNotAvailable: "AIサービスは利用できません",
-				supportEmailNotConfigured: "サポート用メールが設定されていません",
-				anErrorOccurredWhileAskingAI: "AIへの問い合わせ中にエラーが発生しました",
-				failedToGetAIResponse: "AIからの応答を取得できませんでした",
-				supportIsNotAvailable: "サポートは利用できません",
-				coreIdError: "有効なCore IDを入力してください"
+				pleaseEnterYourQuestion: '質問を入力してください',
+				aiServiceNotAvailable: 'AIサービスは利用できません',
+				supportEmailNotConfigured: 'サポート用メールが設定されていません',
+				anErrorOccurredWhileAskingAI: 'AIへの問い合わせ中にエラーが発生しました',
+				failedToGetAIResponse: 'AIからの応答を取得できませんでした',
+				supportIsNotAvailable: 'サポートは利用できません',
+				coreIdError: '有効なCore IDを入力してください'
 			},
 			subjects: {
-				general: "一般的なお問い合わせ",
-				account: "アカウントに関するお問い合わせ",
-				technical: "技術的な質問",
-				providerListing: "プロバイダー掲載",
-				other: "その他"
+				general: '一般的なお問い合わせ',
+				account: 'アカウントに関するお問い合わせ',
+				technical: '技術的な質問',
+				providerListing: 'プロバイダー掲載',
+				other: 'その他'
 			}
 		},
 		keyRegistry: {
@@ -185,7 +185,7 @@ const jaPartial: DeepPartial<Translation> = {
 		infoPage: {
 			metaTitle: 'システム情報 — CorePay',
 			metaDescription:
-				'CorePay 開発者向けリファレンス：プロバイダー要件、データ中継、埋め込みジェネレーター、署名付き Webhook、OpenPGP 検証、REST API。',
+				'CorePay 開発者向けリファレンス：プロバイダー要件、プロバイダーデータ中継、決済埋め込みジェネレーター、署名付き Webhook、JOSE（EdDSA）検証、REST API。',
 			title: 'システム情報',
 			lead: '本デプロイの技術概要—プロバイダー要件、サーバー間データ中継、埋め込みジェネレーター、Webhook の署名、JSON API。',
 			toc: 'このページの内容',

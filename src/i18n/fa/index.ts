@@ -46,6 +46,7 @@ const faPartial: DeepPartial<Translation> = {
 	modules: {
 		support: {
 			title: 'پشتیبانی',
+			supportType: 'نوع پشتیبانی',
 			askAI: 'از هوش مصنوعی بپرسید',
 			createTicket: 'ایجاد تیکت',
 			subject: 'موضوع',
@@ -58,12 +59,18 @@ const faPartial: DeepPartial<Translation> = {
 			sendTicketByEmail: 'ارسال تیکت با ایمیل',
 			aiResponse: 'پاسخ هوش مصنوعی',
 			errors: {
+				pleaseEnterYourQuestion: 'لطفاً پرسش خود را وارد کنید',
+				aiServiceNotAvailable: 'سرویس هوش مصنوعی در دسترس نیست',
+				supportEmailNotConfigured: 'ایمیل پشتیبانی پیکربندی نشده است',
+				anErrorOccurredWhileAskingAI: 'هنگام پرسش از هوش مصنوعی خطایی رخ داد',
+				failedToGetAIResponse: 'دریافت پاسخ از هوش مصنوعی ناموفق بود',
+				supportIsNotAvailable: 'پشتیبانی در دسترس نیست',
 				coreIdError: 'لطفاً یک شناسه Core معتبر وارد کنید'
 			},
 			subjects: {
 				general: 'درخواست عمومی',
 				account: 'درخواست حساب',
-				technical: 'سؤال فنی',
+				technical: 'پرسش فنی',
 				providerListing: 'فهرست ارائه‌دهنده',
 				other: 'سایر'
 			}
@@ -217,7 +224,7 @@ const faPartial: DeepPartial<Translation> = {
 		infoPage: {
 			metaTitle: 'اطلاعات سیستم — CorePay',
 			metaDescription:
-				'مرجع توسعه‌دهندگان برای CorePay: الزامات ارائه‌دهنده، انتقال داده ارائه‌دهنده، سازنده فرم، webhookهای امضاشده، راستی‌آزمایی JOSE (EdDSA) و REST API.',
+				'مرجع توسعه‌دهندگان برای CorePay: الزامات ارائه‌دهنده، انتقال داده ارائه‌دهنده، سازنده پرداخت تعبیه‌شده، webhookهای امضاشده، راستی‌آزمایی JOSE (EdDSA) و REST API.',
 			title: 'اطلاعات سیستم',
 			lead: 'نمای فنی این استقرار: الزامات ارائه‌دهنده، انتقال داده سرور به سرور، سازنده فرم، امضای webhook و APIهای JSON.',
 			toc: 'در این صفحه',

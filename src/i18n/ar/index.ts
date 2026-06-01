@@ -42,14 +42,27 @@ const arPartial: DeepPartial<Translation> = {
 	modules: {
 		support: {
 			title: 'الدعم',
+			supportType: 'نوع الدعم',
 			askAI: 'اسأل الذكاء الاصطناعي',
 			createTicket: 'إنشاء تذكرة',
+			subject: 'الموضوع',
+			question: 'السؤال',
 			coreId: 'معرّف Core',
 			followUpQuestion: 'سؤال متابعة',
 			askYourQuestion: 'اكتب سؤالك…',
+			send: 'إرسال',
 			processing: 'جارٍ المعالجة…',
-			sendTicketByEmail: 'أرسل التذكرة عبر البريد الإلكتروني',
+			sendTicketByEmail: 'إرسال التذكرة عبر البريد الإلكتروني',
 			aiResponse: 'رد الذكاء الاصطناعي',
+			errors: {
+				pleaseEnterYourQuestion: 'يرجى إدخال سؤالك',
+				aiServiceNotAvailable: 'خدمة الذكاء الاصطناعي غير متاحة',
+				supportEmailNotConfigured: 'لم يتم إعداد بريد الدعم الإلكتروني',
+				anErrorOccurredWhileAskingAI: 'حدث خطأ أثناء سؤال الذكاء الاصطناعي',
+				failedToGetAIResponse: 'تعذّر الحصول على رد من الذكاء الاصطناعي',
+				supportIsNotAvailable: 'الدعم غير متاح',
+				coreIdError: 'يرجى إدخال معرّف Core صالح'
+			},
 			subjects: {
 				general: 'استفسار عام',
 				account: 'استفسار عن الحساب',
@@ -208,7 +221,7 @@ const arPartial: DeepPartial<Translation> = {
 		infoPage: {
 			metaTitle: 'معلومات النظام — CorePay',
 			metaDescription:
-				'مرجع المطورين لـ CorePay: متطلبات المزوّد، ترحيل بيانات المزوّد، منشئ التضمين، webhooks الموقّعة، التحقق عبر JOSE (EdDSA)، وواجهة REST API.',
+				'مرجع المطورين لـ CorePay: متطلبات المزوّد، ترحيل بيانات المزوّد، منشئ تضمين الدفع، webhooks الموقّعة، التحقق عبر JOSE (EdDSA)، وواجهة REST API.',
 			title: 'معلومات النظام',
 			lead: 'نظرة تقنية عامة على هذا النشر — متطلبات المزوّد، ترحيل البيانات بين الخوادم، منشئ التضمين، توقيع webhook، وواجهات JSON API.',
 			toc: 'في هذه الصفحة',

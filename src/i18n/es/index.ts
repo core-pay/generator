@@ -90,34 +90,34 @@ const esPartial: DeepPartial<Translation> = {
 
 	modules: {
 		support: {
-			title: "Soporte",
-			supportType: "Tipo de soporte",
-			askAI: "Preguntar a la IA",
-			createTicket: "Crear ticket",
-			subject: "Asunto",
-			question: "Pregunta",
-			coreId: "Core ID",
-			followUpQuestion: "Pregunta de seguimiento",
-			askYourQuestion: "Escribe tu pregunta…",
-			send: "Enviar",
-			processing: "Procesando…",
-			sendTicketByEmail: "Enviar ticket por correo",
-			aiResponse: "Respuesta de la IA",
+			title: 'Soporte',
+			supportType: 'Tipo de soporte',
+			askAI: 'Preguntar a la IA',
+			createTicket: 'Crear ticket',
+			subject: 'Asunto',
+			question: 'Pregunta',
+			coreId: 'Core ID',
+			followUpQuestion: 'Pregunta de seguimiento',
+			askYourQuestion: 'Escribe tu pregunta…',
+			send: 'Enviar',
+			processing: 'Procesando…',
+			sendTicketByEmail: 'Enviar ticket por correo',
+			aiResponse: 'Respuesta de la IA',
 			errors: {
-				pleaseEnterYourQuestion: "Introduce tu pregunta",
-				aiServiceNotAvailable: "El servicio de IA no está disponible",
-				supportEmailNotConfigured: "El correo de soporte no está configurado",
-				anErrorOccurredWhileAskingAI: "Se produjo un error al consultar la IA",
-				failedToGetAIResponse: "No se pudo obtener la respuesta de la IA",
-				supportIsNotAvailable: "El soporte no está disponible",
-				coreIdError: "Introduce un Core ID válido"
+				pleaseEnterYourQuestion: 'Introduce tu pregunta',
+				aiServiceNotAvailable: 'El servicio de IA no está disponible',
+				supportEmailNotConfigured: 'El correo de soporte no está configurado',
+				anErrorOccurredWhileAskingAI: 'Se produjo un error al consultar la IA',
+				failedToGetAIResponse: 'No se pudo obtener la respuesta de la IA',
+				supportIsNotAvailable: 'El soporte no está disponible',
+				coreIdError: 'Introduce un Core ID válido'
 			},
 			subjects: {
-				general: "Consulta general",
-				account: "Consulta de cuenta",
-				technical: "Pregunta técnica",
-				providerListing: "Listado de proveedores",
-				other: "Otro"
+				general: 'Consulta general',
+				account: 'Consulta de cuenta',
+				technical: 'Pregunta técnica',
+				providerListing: 'Listado de proveedores',
+				other: 'Otro'
 			}
 		},
 		keyRegistry: {
@@ -185,7 +185,7 @@ const esPartial: DeepPartial<Translation> = {
 		infoPage: {
 			metaTitle: 'Información del sistema — CorePay',
 			metaDescription:
-				'Referencia para desarrolladores de CorePay: requisitos para proveedores, reenvío de datos, generador de incrustación, webhooks firmados, verificación JOSE (EdDSA) y API REST.',
+				'Referencia para desarrolladores de CorePay: requisitos para proveedores, retransmisión de datos de proveedores, generador de incrustación de pagos, webhooks firmados, verificación JOSE (EdDSA) y API REST.',
 			title: 'Información del sistema',
 			lead: 'Visión técnica de este despliegue: requisitos para proveedores, reenvío de datos entre servidores, generador de incrustación, firma de webhooks y APIs JSON.',
 			toc: 'En esta página',

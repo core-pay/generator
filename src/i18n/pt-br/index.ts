@@ -95,11 +95,52 @@ const ptBRPartial: DeepPartial<Translation> = {
 
 	modules: {
 		support: {
+			title: 'Suporte',
+			supportType: 'Tipo de suporte',
+			askAI: 'Perguntar à IA',
+			createTicket: 'Criar ticket',
+			subject: 'Assunto',
+			question: 'Pergunta',
+			coreId: 'Core ID',
+			followUpQuestion: 'Pergunta de acompanhamento',
+			askYourQuestion: 'Faça sua pergunta…',
+			send: 'Enviar',
+			processing: 'Processando…',
+			sendTicketByEmail: 'Enviar ticket por e-mail',
+			aiResponse: 'Resposta da IA',
+			errors: {
+				pleaseEnterYourQuestion: 'Digite sua pergunta',
+				aiServiceNotAvailable: 'O serviço de IA não está disponível',
+				supportEmailNotConfigured: 'O e-mail de suporte não está configurado',
+				anErrorOccurredWhileAskingAI: 'Ocorreu um erro ao perguntar à IA',
+				failedToGetAIResponse: 'Não foi possível obter a resposta da IA',
+				supportIsNotAvailable: 'O suporte não está disponível',
+				coreIdError: 'Digite um Core ID válido'
+			},
 			subjects: {
-				providerListing: "Listagem de provedores"
+				general: 'Consulta geral',
+				account: 'Consulta sobre conta',
+				technical: 'Pergunta técnica',
+				providerListing: 'Listagem de provedores',
+				other: 'Outro'
 			}
-		}
-	},
+		},
+		keyRegistry: {
+			keyRegistry: 'Registro de chaves',
+			welcome: 'Boas-vindas ao Registro de chaves. Aqui você encontra todos os tipos de chaves dos nossos serviços.',
+			keyTypes: 'Tipos de chave',
+			keyTypeRegistry: 'Registro de chaves {key}',
+			welcomeTypeRegistry: 'Registro das chaves {key}. Aqui você encontra todas as chaves usadas em nossos serviços.',
+			keyTypeInfo: 'Tipos de chave',
+			publicKeyFor: 'Chave pública de {keyName}',
+			keyId: 'ID da chave: {keyId}',
+			copyKey: 'Copiar chave',
+			downloadKey: 'Baixar {keyName}',
+			viewOnKeyServer: 'Ver no servidor de chaves',
+			copiedToClipboard: 'Chave copiada para a área de transferência',
+			failedToCopy: 'Não foi possível copiar a chave',
+			backToList: 'Voltar para a lista'
+		}},
 
 	content: {
 		homePage: {
@@ -148,7 +189,7 @@ const ptBRPartial: DeepPartial<Translation> = {
 		infoPage: {
 			metaTitle: 'Informações do sistema — CorePay',
 			metaDescription:
-				'Referência para desenvolvedores CorePay: requisitos para provedores, reencaminhamento de dados, gerador de incorporação, webhooks assinados, verificação JOSE (EdDSA) e API REST.',
+				'Referência para desenvolvedores CorePay: requisitos para provedores, retransmissão de dados de provedores, gerador de incorporação de pagamento, webhooks assinados, verificação JOSE (EdDSA) e API REST.',
 			title: 'Informações do sistema',
 			lead: 'Visão técnica desta implantação — requisitos para provedores, reencaminhamento servidor a servidor, gerador de incorporação, assinatura de webhooks e APIs JSON.',
 			toc: 'Nesta página',
