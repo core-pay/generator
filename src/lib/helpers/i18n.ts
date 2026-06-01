@@ -81,18 +81,29 @@ export function deepMergeDict<T>(base: T, overlay: DeepPartial<T> | undefined): 
 // Locale utilities
 // -----------------------------
 
-/**
- * Matches the first path segment if it looks like a BCP 47 locale (e.g. en, pt-br, zh-Hans).
- * Language 2–3 letters; optional subtags 2–8 alphanumeric. Locale is always first in URL.
- */
-const FIRST_SEGMENT_LOCALE_REGEX = /^\/[a-z]{2,3}(-[a-z0-9]{2,8})*(?=\/|$)/;
+const LOCALE_LIKE_SEGMENT_REGEX = /^[a-z]{2,3}(-[a-z0-9]{2,8})*$/i;
+
+function getConfiguredLocaleCodes(): string[] {
+	const locales = config?.availableLocales as string[] | Array<{ code: string }> | undefined;
+	if (!locales?.length) return [];
+	return (typeof locales[0] === 'string'
+		? (locales as string[])
+		: (locales as Array<{ code: string }>).map((loc) => loc.code)
+	).map((code) => code.toLowerCase());
+}
+
+function isLocaleSegment(segment: string): boolean {
+	const configured = getConfiguredLocaleCodes();
+	if (configured.length) return configured.includes(segment.toLowerCase());
+	return LOCALE_LIKE_SEGMENT_REGEX.test(segment);
+}
 
 /**
  * Returns the first path segment if it looks like a locale, else null.
  */
 export function getFirstSegmentLocale(pathname: string): string | null {
-	const m = pathname.match(/^\/([a-z]{2,3}(-[a-z0-9]{2,8})*)(?=\/|$)/);
-	return m ? m[1] : null;
+	const m = pathname.match(/^\/([^/]+)(?=\/|$)/);
+	return m && isLocaleSegment(m[1]) ? m[1] : null;
 }
 
 /**
@@ -100,7 +111,25 @@ export function getFirstSegmentLocale(pathname: string): string | null {
  * Use to remove any leading locale segment before prepending a new one.
  */
 export function pathWithoutFirstLocale(pathname: string): string {
-	return pathname.replace(FIRST_SEGMENT_LOCALE_REGEX, '') || '/';
+	const firstSegment = getFirstSegmentLocale(pathname);
+	if (!firstSegment) return pathname;
+	return pathname.slice(firstSegment.length + 1) || '/';
+}
+
+/**
+ * Removes all leading configured locale segments.
+ * This also cleans up previously malformed paths like /de/pt-br/generator.
+ */
+export function pathWithoutLeadingLocales(pathname: string): string {
+	let nextPath = pathname || '/';
+	let previousPath = '';
+
+	while (nextPath !== previousPath) {
+		previousPath = nextPath;
+		nextPath = pathWithoutFirstLocale(nextPath);
+	}
+
+	return nextPath;
 }
 
 /**
@@ -108,7 +137,7 @@ export function pathWithoutFirstLocale(pathname: string): string {
  * Ensures the locale is only in the first position (no …/th/pt-br/…).
  */
 export function pathWithLocale(pathname: string, newLocale: string, defaultLocale: string): string {
-	const without = pathWithoutFirstLocale(pathname);
+	const without = pathWithoutLeadingLocales(pathname);
 	if (newLocale === defaultLocale) return without;
 	return without === '/' ? `/${newLocale}` : `/${newLocale}${without}`;
 }

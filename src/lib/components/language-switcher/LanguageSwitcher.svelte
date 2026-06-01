@@ -5,7 +5,7 @@
 	import { ChevronDown, ChevronLeft, ChevronRight } from '@lucide/svelte';
 	import { Icon } from '$lib/components';
 	import { onMount } from 'svelte';
-	import { applyLocale, getLocaleDictionaryAsync } from '$lib/helpers/i18n';
+	import { applyLocale, getLocaleDictionaryAsync, pathWithLocale } from '$lib/helpers/i18n';
 	import { getStoredLocale } from '$lib/helpers/storageKeys';
 	import { getSiteConfig } from '$lib/helpers/siteConfig';
 
@@ -96,20 +96,8 @@
 		// Update current locale immediately
 		actualCurrentLocale = locale;
 
-		// Update URL
-		const currentPath = page.url.pathname;
-		let newPath: string = currentPath;
-
-		// Remove current locale from path if it exists
-		const pathHasLocale = currentPath.match(/^\/[a-z]{2}(?:\/|$)/);
-		if (pathHasLocale) {
-			newPath = currentPath.replace(/^\/[a-z]{2}/, '') || '/';
-		}
-
-		// Add new locale to path if it's not the default
-		if (locale !== defaultLocale) {
-			newPath = `/${locale}${newPath}`;
-		}
+		// Update URL: strip any locale in the first segment, then prepend the new locale.
+		const newPath = pathWithLocale(page.url.pathname, locale, defaultLocale);
 
 		// Navigate to new path
 		await goto(newPath as any, { replaceState: true });
