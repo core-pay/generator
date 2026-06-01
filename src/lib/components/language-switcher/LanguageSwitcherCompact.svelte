@@ -157,7 +157,7 @@
 							<li class="flex justify-center w-full border-b border-slate-600/30">
 								<button
 									onclick={(e) => { e.stopPropagation(); selectItem(item); }}
-									class="flex cursor-context-menu items-center justify-center w-full text-center text-white hover:text-indigo-400 transition-colors duration-200 px-4 py-8 {item.active ? 'text-indigo-400' : ''}"
+									class="flex cursor-pointer items-center justify-center w-full text-center text-white hover:text-indigo-400 transition-colors duration-200 px-4 py-8 {item.active ? 'text-indigo-400' : ''}"
 								>
 									<div class="flex items-center gap-2">
 										{#if item.icon}
