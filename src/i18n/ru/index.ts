@@ -95,34 +95,34 @@ const ruPartial: DeepPartial<Translation> = {
 
 	modules: {
 		support: {
-			title: "Поддержка",
-			supportType: "Тип поддержки",
-			askAI: "Спросить ИИ",
-			createTicket: "Создать тикет",
-			subject: "Тема",
-			question: "Вопрос",
-			coreId: "Core ID",
-			followUpQuestion: "Дополнительный вопрос",
-			askYourQuestion: "Задайте свой вопрос…",
-			send: "Отправить",
-			processing: "Обработка…",
-			sendTicketByEmail: "Отправить тикет по электронной почте",
-			aiResponse: "Ответ ИИ",
+			title: 'Поддержка',
+			supportType: 'Тип поддержки',
+			askAI: 'Спросить ИИ',
+			createTicket: 'Создать тикет',
+			subject: 'Тема',
+			question: 'Вопрос',
+			coreId: 'Core ID',
+			followUpQuestion: 'Дополнительный вопрос',
+			askYourQuestion: 'Задайте свой вопрос…',
+			send: 'Отправить',
+			processing: 'Обработка…',
+			sendTicketByEmail: 'Отправить тикет по электронной почте',
+			aiResponse: 'Ответ ИИ',
 			errors: {
-				pleaseEnterYourQuestion: "Пожалуйста, введите ваш вопрос",
-				aiServiceNotAvailable: "Сервис ИИ недоступен",
-				supportEmailNotConfigured: "Электронная почта поддержки не настроена",
-				anErrorOccurredWhileAskingAI: "Произошла ошибка при обращении к ИИ",
-				failedToGetAIResponse: "Не удалось получить ответ от ИИ",
-				supportIsNotAvailable: "Поддержка недоступна",
-				coreIdError: "Пожалуйста, введите корректный Core ID"
+				pleaseEnterYourQuestion: 'Пожалуйста, введите ваш вопрос',
+				aiServiceNotAvailable: 'Сервис ИИ недоступен',
+				supportEmailNotConfigured: 'Электронная почта поддержки не настроена',
+				anErrorOccurredWhileAskingAI: 'Произошла ошибка при обращении к ИИ',
+				failedToGetAIResponse: 'Не удалось получить ответ от ИИ',
+				supportIsNotAvailable: 'Поддержка недоступна',
+				coreIdError: 'Пожалуйста, введите корректный Core ID'
 			},
 			subjects: {
-				general: "Общий запрос",
-				account: "Вопрос по аккаунту",
-				technical: "Технический вопрос",
-				providerListing: "Размещение в списке провайдеров",
-				other: "Другое"
+				general: 'Общий запрос',
+				account: 'Вопрос по аккаунту',
+				technical: 'Технический вопрос',
+				providerListing: 'Размещение провайдера',
+				other: 'Другое'
 			}
 		},
 		keyRegistry: {
@@ -190,7 +190,7 @@ const ruPartial: DeepPartial<Translation> = {
 		infoPage: {
 			metaTitle: 'Системная информация — CorePay',
 			metaDescription:
-				'Справка для разработчиков CorePay: требования к провайдерам, пересылка данных, генератор встраивания, подписанные вебхуки, проверка OpenPGP и REST API.',
+				'Справка для разработчиков CorePay: требования к провайдерам, ретрансляция данных провайдера, генератор платёжного встраивания, подписанные вебхуки, проверка JOSE (EdDSA) и REST API.',
 			title: 'Системная информация',
 			lead: 'Технический обзор этого развёртывания—требования к провайдерам, пересылка данных между серверами, генератор встраивания, подпись вебхуков и JSON API.',
 			toc: 'На этой странице',

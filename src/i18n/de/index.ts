@@ -90,8 +90,34 @@ const dePartial: DeepPartial<Translation> = {
 
 	modules: {
 		support: {
+			title: 'Support',
+			supportType: 'Support-Typ',
+			askAI: 'KI fragen',
+			createTicket: 'Ticket erstellen',
+			subject: 'Betreff',
+			question: 'Frage',
+			coreId: 'Core ID',
+			followUpQuestion: 'Rückfrage',
+			askYourQuestion: 'Stellen Sie Ihre Frage…',
+			send: 'Senden',
+			processing: 'Wird verarbeitet…',
+			sendTicketByEmail: 'Ticket per E-Mail senden',
+			aiResponse: 'KI-Antwort',
+			errors: {
+				pleaseEnterYourQuestion: 'Bitte geben Sie Ihre Frage ein',
+				aiServiceNotAvailable: 'Der KI-Dienst ist nicht verfügbar',
+				supportEmailNotConfigured: 'Die Support-E-Mail ist nicht konfiguriert',
+				anErrorOccurredWhileAskingAI: 'Beim Fragen der KI ist ein Fehler aufgetreten',
+				failedToGetAIResponse: 'Die KI-Antwort konnte nicht abgerufen werden',
+				supportIsNotAvailable: 'Support ist nicht verfügbar',
+				coreIdError: 'Bitte geben Sie eine gültige Core ID ein'
+			},
 			subjects: {
-				providerListing: "Anbieterliste"
+				general: 'Allgemeine Anfrage',
+				account: 'Kontoanfrage',
+				technical: 'Technische Frage',
+				providerListing: 'Anbieterliste',
+				other: 'Sonstiges'
 			}
 		},
 		keyRegistry: {
@@ -159,7 +185,7 @@ const dePartial: DeepPartial<Translation> = {
 		infoPage: {
 			metaTitle: 'Systeminformationen — CorePay',
 			metaDescription:
-				'Entwicklerreferenz für CorePay: Anbieteranforderungen, Datenweiterleitung, Einbettungsgenerator, signierte Webhooks, JOSE- (EdDSA-)Prüfung und REST-API.',
+				'Entwicklerreferenz für CorePay: Anbieteranforderungen, Anbieter-Datenweiterleitung, Zahlungs-Einbettungsgenerator, signierte Webhooks, JOSE- (EdDSA-)Prüfung und REST-API.',
 			title: 'Systeminformationen',
 			lead: 'Technischer Überblick über dieses Deployment—Anbieteranforderungen, Server-zu-Server-Datenweiterleitung, Einbettungsgenerator, Webhook-Signierung und JSON-APIs.',
 			toc: 'Auf dieser Seite',

@@ -74,8 +74,17 @@ const trPartial: DeepPartial<Translation> = {
 			askYourQuestion: 'Sorunuzu sorun…',
 			send: 'Gönder',
 			processing: 'İşleniyor…',
-			sendTicketByEmail: 'Bileti e-postayla gönder',
+			sendTicketByEmail: 'Talebi e-postayla gönder',
 			aiResponse: 'Yapay zekâ yanıtı',
+			errors: {
+				pleaseEnterYourQuestion: 'Lütfen sorunuzu girin',
+				aiServiceNotAvailable: 'Yapay zekâ servisi kullanılamıyor',
+				supportEmailNotConfigured: 'Destek e-postası yapılandırılmamış',
+				anErrorOccurredWhileAskingAI: 'Yapay zekâya sorarken bir hata oluştu',
+				failedToGetAIResponse: 'Yapay zekâ yanıtı alınamadı',
+				supportIsNotAvailable: 'Destek kullanılamıyor',
+				coreIdError: 'Lütfen geçerli bir Core ID girin'
+			},
 			subjects: {
 				general: 'Genel soru',
 				account: 'Hesap sorusu',
@@ -236,7 +245,7 @@ const trPartial: DeepPartial<Translation> = {
 		infoPage: {
 			metaTitle: 'Sistem bilgisi — CorePay',
 			metaDescription:
-				'CorePay için geliştirici referansı: sağlayıcı gereksinimleri, veri aktarımı, gömme oluşturucu, imzalı webhook’lar ve REST API’ler.',
+				'CorePay için geliştirici referansı: sağlayıcı gereksinimleri, sağlayıcı veri aktarımı, ödeme yerleştirme oluşturucu, imzalı webhook’lar, JOSE (EdDSA) doğrulaması ve REST API.',
 			title: 'Sistem bilgisi',
 			lead: 'Bu dağıtımın teknik özeti — sağlayıcı gereksinimleri, sunucudan sunucuya veri aktarımı, gömme oluşturucu, webhook imzalama ve JSON API’leri.',
 			toc: 'Bu sayfada',

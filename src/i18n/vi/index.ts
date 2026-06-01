@@ -42,14 +42,27 @@ const viPartial: DeepPartial<Translation> = {
 	modules: {
 		support: {
 			title: 'Hỗ trợ',
+			supportType: 'Loại hỗ trợ',
 			askAI: 'Hỏi AI',
 			createTicket: 'Tạo ticket',
+			subject: 'Chủ đề',
+			question: 'Câu hỏi',
 			coreId: 'Core ID',
 			followUpQuestion: 'Câu hỏi tiếp theo',
 			askYourQuestion: 'Hãy đặt câu hỏi của bạn…',
+			send: 'Gửi',
 			processing: 'Đang xử lý…',
 			sendTicketByEmail: 'Gửi ticket qua email',
 			aiResponse: 'Phản hồi từ AI',
+			errors: {
+				pleaseEnterYourQuestion: 'Vui lòng nhập câu hỏi của bạn',
+				aiServiceNotAvailable: 'Dịch vụ AI không khả dụng',
+				supportEmailNotConfigured: 'Email hỗ trợ chưa được cấu hình',
+				anErrorOccurredWhileAskingAI: 'Đã xảy ra lỗi khi hỏi AI',
+				failedToGetAIResponse: 'Không thể nhận phản hồi từ AI',
+				supportIsNotAvailable: 'Hỗ trợ không khả dụng',
+				coreIdError: 'Vui lòng nhập Core ID hợp lệ'
+			},
 			subjects: {
 				general: 'Yêu cầu chung',
 				account: 'Yêu cầu về tài khoản',
@@ -208,7 +221,7 @@ const viPartial: DeepPartial<Translation> = {
 		infoPage: {
 			metaTitle: 'Thông tin hệ thống — CorePay',
 			metaDescription:
-				'Tài liệu dành cho nhà phát triển CorePay: yêu cầu nhà cung cấp, relay dữ liệu nhà cung cấp, trình tạo embed, webhook đã ký, xác minh JOSE (EdDSA) và REST API.',
+				'Tài liệu dành cho nhà phát triển CorePay: yêu cầu nhà cung cấp, relay dữ liệu nhà cung cấp, trình tạo nhúng thanh toán, webhook đã ký, xác minh JOSE (EdDSA) và REST API.',
 			title: 'Thông tin hệ thống',
 			lead: 'Tổng quan kỹ thuật về triển khai này — yêu cầu nhà cung cấp, chuyển tiếp dữ liệu máy chủ với máy chủ, trình tạo biểu mẫu và API JSON.',
 			toc: 'Trong trang này',

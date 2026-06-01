@@ -41,14 +41,27 @@ const hiPartial: DeepPartial<Translation> = {
 	modules: {
 		support: {
 			title: 'सहायता',
+			supportType: 'सहायता प्रकार',
 			askAI: 'AI से पूछें',
 			createTicket: 'टिकट बनाएँ',
+			subject: 'विषय',
+			question: 'प्रश्न',
 			coreId: 'Core ID',
 			followUpQuestion: 'अगला प्रश्न',
 			askYourQuestion: 'अपना प्रश्न पूछें…',
+			send: 'भेजें',
 			processing: 'प्रसंस्करण हो रहा है…',
 			sendTicketByEmail: 'ईमेल द्वारा टिकट भेजें',
 			aiResponse: 'AI उत्तर',
+			errors: {
+				pleaseEnterYourQuestion: 'कृपया अपना प्रश्न दर्ज करें',
+				aiServiceNotAvailable: 'AI सेवा उपलब्ध नहीं है',
+				supportEmailNotConfigured: 'सहायता ईमेल कॉन्फ़िगर नहीं है',
+				anErrorOccurredWhileAskingAI: 'AI से पूछते समय त्रुटि हुई',
+				failedToGetAIResponse: 'AI उत्तर प्राप्त नहीं हो सका',
+				supportIsNotAvailable: 'सहायता उपलब्ध नहीं है',
+				coreIdError: 'कृपया मान्य Core ID दर्ज करें'
+			},
 			subjects: {
 				general: 'सामान्य पूछताछ',
 				account: 'खाता संबंधी पूछताछ',
@@ -207,7 +220,7 @@ const hiPartial: DeepPartial<Translation> = {
 		infoPage: {
 			metaTitle: 'सिस्टम जानकारी — CorePay',
 			metaDescription:
-				'CorePay के लिए डेवलपर संदर्भ: provider requirements, provider data relay, embed generator, signed webhooks, JOSE (EdDSA) verification और REST API।',
+				'CorePay के लिए डेवलपर संदर्भ: प्रदाता आवश्यकताएँ, प्रदाता डेटा रिले, भुगतान एम्बेड जनरेटर, हस्ताक्षरित webhooks, JOSE (EdDSA) सत्यापन और REST API।',
 			title: 'सिस्टम जानकारी',
 			lead: 'इस डिप्लॉयमेंट का तकनीकी अवलोकन — प्रदाता आवश्यकताएँ, server-to-server relay, embed generator, webhook signing और JSON API.',
 			toc: 'इस पेज पर',

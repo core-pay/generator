@@ -90,34 +90,34 @@ const thPartial: DeepPartial<Translation> = {
 
 	modules: {
 		support: {
-			title: "การสนับสนุน",
-			supportType: "ประเภทการสนับสนุน",
-			askAI: "ถาม AI",
-			createTicket: "สร้างตั๋ว",
-			subject: "หัวข้อ",
-			question: "คำถาม",
-			coreId: "Core ID",
-			followUpQuestion: "คำถามติดตาม",
-			askYourQuestion: "พิมพ์คำถามของคุณ…",
-			send: "ส่ง",
-			processing: "กำลังดำเนินการ…",
-			sendTicketByEmail: "ส่งตั๋วทางอีเมล",
-			aiResponse: "คำตอบจาก AI",
+			title: 'ฝ่ายสนับสนุน',
+			supportType: 'ประเภทการสนับสนุน',
+			askAI: 'ถาม AI',
+			createTicket: 'สร้างตั๋ว',
+			subject: 'หัวข้อ',
+			question: 'คำถาม',
+			coreId: 'Core ID',
+			followUpQuestion: 'คำถามติดตาม',
+			askYourQuestion: 'พิมพ์คำถามของคุณ…',
+			send: 'ส่ง',
+			processing: 'กำลังดำเนินการ…',
+			sendTicketByEmail: 'ส่งตั๋วทางอีเมล',
+			aiResponse: 'คำตอบจาก AI',
 			errors: {
-				pleaseEnterYourQuestion: "กรุณากรอกคำถามของคุณ",
-				aiServiceNotAvailable: "บริการ AI ไม่พร้อมใช้งาน",
-				supportEmailNotConfigured: "ยังไม่ได้ตั้งค่าอีเมลฝ่ายสนับสนุน",
-				anErrorOccurredWhileAskingAI: "เกิดข้อผิดพลาดขณะสอบถาม AI",
-				failedToGetAIResponse: "ไม่สามารถรับคำตอบจาก AI ได้",
-				supportIsNotAvailable: "การสนับสนุนไม่พร้อมใช้งาน",
-				coreIdError: "กรุณากรอก Core ID ที่ถูกต้อง"
+				pleaseEnterYourQuestion: 'กรุณากรอกคำถามของคุณ',
+				aiServiceNotAvailable: 'บริการ AI ไม่พร้อมใช้งาน',
+				supportEmailNotConfigured: 'ยังไม่ได้ตั้งค่าอีเมลฝ่ายสนับสนุน',
+				anErrorOccurredWhileAskingAI: 'เกิดข้อผิดพลาดขณะสอบถาม AI',
+				failedToGetAIResponse: 'ไม่สามารถรับคำตอบจาก AI ได้',
+				supportIsNotAvailable: 'ฝ่ายสนับสนุนไม่พร้อมใช้งาน',
+				coreIdError: 'กรุณากรอก Core ID ที่ถูกต้อง'
 			},
 			subjects: {
-				general: "สอบถามทั่วไป",
-				account: "สอบถามบัญชี",
-				technical: "คำถามด้านเทคนิค",
-				providerListing: "รายชื่อผู้ให้บริการ",
-				other: "อื่นๆ"
+				general: 'สอบถามทั่วไป',
+				account: 'สอบถามเกี่ยวกับบัญชี',
+				technical: 'คำถามทางเทคนิค',
+				providerListing: 'รายชื่อผู้ให้บริการ',
+				other: 'อื่น ๆ'
 			}
 		},
 		keyRegistry: {
@@ -185,7 +185,7 @@ const thPartial: DeepPartial<Translation> = {
 		infoPage: {
 			metaTitle: 'ข้อมูลระบบ — CorePay',
 			metaDescription:
-				'เอกสารอ้างอิงสำหรับนักพัฒนา CorePay: ข้อกำหนดผู้ให้บริการ การส่งต่อข้อมูล ตัวสร้างการฝัง เว็บฮุกที่ลงชื่อ การตรวจสอบ OpenPGP และ REST API',
+				'เอกสารอ้างอิงสำหรับนักพัฒนา CorePay: ข้อกำหนดของผู้ให้บริการ การส่งต่อข้อมูลผู้ให้บริการ ตัวสร้างการฝังการชำระเงิน เว็บฮุกที่ลงชื่อ การตรวจสอบ JOSE (EdDSA) และ REST API',
 			title: 'ข้อมูลระบบ',
 			lead: 'ภาพรวมทางเทคนิคของการใช้งานนี้—ข้อกำหนดผู้ให้บริการ การส่งต่อข้อมูลระหว่างเซิร์ฟเวอร์ ตัวสร้างการฝัง การลงชื่อเว็บฮุก และ API แบบ JSON',
 			toc: 'ในหน้านี้',

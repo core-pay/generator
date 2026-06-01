@@ -95,34 +95,34 @@ const skPartial: DeepPartial<Translation> = {
 
 	modules: {
 		support: {
-			title: "Podpora",
-			supportType: "Typ podpory",
-			askAI: "Opýtať sa AI",
-			createTicket: "Vytvoriť tiket",
-			subject: "Predmet",
-			question: "Otázka",
-			coreId: "Core ID",
-			followUpQuestion: "Doplňujúca otázka",
-			askYourQuestion: "Zadajte svoju otázku…",
-			send: "Odoslať",
-			processing: "Spracováva sa…",
-			sendTicketByEmail: "Odoslať tiket e-mailom",
-			aiResponse: "Odpoveď AI",
+			title: 'Podpora',
+			supportType: 'Typ podpory',
+			askAI: 'Opýtať sa AI',
+			createTicket: 'Vytvoriť tiket',
+			subject: 'Predmet',
+			question: 'Otázka',
+			coreId: 'Core ID',
+			followUpQuestion: 'Doplňujúca otázka',
+			askYourQuestion: 'Zadajte svoju otázku…',
+			send: 'Odoslať',
+			processing: 'Spracováva sa…',
+			sendTicketByEmail: 'Odoslať tiket e-mailom',
+			aiResponse: 'Odpoveď AI',
 			errors: {
-				pleaseEnterYourQuestion: "Prosím, zadajte svoju otázku",
-				aiServiceNotAvailable: "Služba AI nie je dostupná",
-				supportEmailNotConfigured: "Podporný e-mail nie je nakonfigurovaný",
-				anErrorOccurredWhileAskingAI: "Pri komunikácii s AI sa vyskytla chyba",
-				failedToGetAIResponse: "Nepodarilo sa získať odpoveď od AI",
-				supportIsNotAvailable: "Podpora nie je dostupná",
-				coreIdError: "Prosím, zadajte platné Core ID"
+				pleaseEnterYourQuestion: 'Prosím, zadajte svoju otázku',
+				aiServiceNotAvailable: 'Služba AI nie je dostupná',
+				supportEmailNotConfigured: 'Podporný e-mail nie je nakonfigurovaný',
+				anErrorOccurredWhileAskingAI: 'Pri komunikácii s AI sa vyskytla chyba',
+				failedToGetAIResponse: 'Nepodarilo sa získať odpoveď od AI',
+				supportIsNotAvailable: 'Podpora nie je dostupná',
+				coreIdError: 'Prosím, zadajte platné Core ID'
 			},
 			subjects: {
-				general: "Všeobecný dopyt",
-				account: "Otázka k účtu",
-				technical: "Technická otázka",
-				providerListing: "Zoznam poskytovateľov",
-				other: "Iné"
+				general: 'Všeobecná otázka',
+				account: 'Otázka k účtu',
+				technical: 'Technická otázka',
+				providerListing: 'Zaradenie poskytovateľa',
+				other: 'Iné'
 			}
 		},
 		keyRegistry: {
@@ -190,7 +190,7 @@ const skPartial: DeepPartial<Translation> = {
 		infoPage: {
 			metaTitle: 'Systémové informácie — CorePay',
 			metaDescription:
-				'Referencia pre vývojárov CorePay: požiadavky na poskytovateľa, presmerovanie dát, generátor vloženia, podpísané webhooky, overenie OpenPGP a REST API.',
+				'Referencia pre vývojárov CorePay: požiadavky na poskytovateľov, prenos dát poskytovateľa, generátor platobného vloženia, podpísané webhooky, overenie JOSE (EdDSA) a REST API.',
 			title: 'Systémové informácie',
 			lead: 'Technický prehľad tohto nasadenia—požiadavky na poskytovateľa, presmerovanie dát server-server, generátor vloženia, podpisovanie webhookov a JSON API.',
 			toc: 'Na tejto stránke',
