@@ -111,9 +111,9 @@ const frPartial: DeepPartial<Translation> = {
 
 	content: {
 		homePage: {
-			metaTitle: 'CorePay — Liens de paiement, intégrations et API',
+			metaTitle: 'CorePay — Liens de paiement mondiaux décentralisés',
 			metaDescription:
-				'Créez des URL de paiement /link et des intégrations HTML statiques, parcourez les fournisseurs, vérifiez les signatures de webhook et consultez la référence système CorePay.',
+				'Créez des liens de paiement et des intégrations HTML statiques pour des paiements mondiaux décentralisés en un clic.',
 			heroTagline: 'Liens de paiement, intégrations statiques et API pour ₡ore et les fournisseurs partenaires.',
 			heroLead:
 				'Envoyez les payeurs vers des applications configurées avec GET /link, copiez un formulaire HTML sans JavaScript depuis le générateur et vérifiez les webhooks signés JOSE (EdDSA).',
@@ -221,7 +221,7 @@ const frPartial: DeepPartial<Translation> = {
 			fieldAmount: 'Montant',
 			fieldDigitize: 'Numériser les actifs',
 			fieldDigitizeHint:
-				'Si le fournisseur ne dispose pas du fiat correspondant, autorisez une alternative numérisée (USDX, USDC, RUBX, …).',
+				'Si le fournisseur ne dispose pas du fiat correspondant, autorisez une alternative numérisée (USDX, USDC, RUBX, …). La préférence est définie par le fournisseur ou les réglages de l’utilisateur.',
 			fieldDl: 'Date limite',
 			fieldDlHint: '≤400 = minutes après le paiement ; valeur supérieure = horodatage Unix (secondes si <1e12, sinon ms).',
 			fieldFiat: 'Cotisation fiat',
@@ -307,7 +307,7 @@ const frPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'Montant décimal positif facultatif transmis à l’application de paiement.',
 			linkParamDescDigitize:
-				'Facultatif. Quand la valeur est <code>true</code>, <code>1</code> ou <code>yes</code>, elle est transmise comme <code>digitize=true</code> afin que le fournisseur puisse proposer des alternatives numérisées (USDX, USDC, RUBX, …) lorsque le fiat correspondant n’est pas disponible. La priorité est définie par la plateforme ou par vos réglages. Avec <code>false</code>, <code>0</code>, <code>no</code> ou en l’absence du paramètre, celui-ci n’est pas envoyé ; les fournisseurs interprètent l’absence comme false.',
+				'Facultatif. Quand la valeur est <code>true</code>, <code>1</code> ou <code>yes</code>, elle est transmise comme <code>digitize=true</code> afin que le fournisseur puisse proposer des alternatives numérisées (USDX, USDC, RUBX, …) lorsque le fiat correspondant n’est pas disponible. La préférence est définie par le fournisseur ou les réglages de l’utilisateur. Avec <code>false</code>, <code>0</code>, <code>no</code> ou en l’absence du paramètre, celui-ci n’est pas envoyé ; les fournisseurs interprètent l’absence comme false.',
 			linkParamDescDonate:
 				'Envoyez donate=1 pour marquer un flux de don lorsque le fournisseur le prend en charge.',
 			linkParamDescRc:

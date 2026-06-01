@@ -140,9 +140,9 @@ const esPartial: DeepPartial<Translation> = {
 
 	content: {
 		homePage: {
-			metaTitle: 'CorePay — Enlaces de pago, incrustaciones y APIs',
+			metaTitle: 'CorePay — Enlaces de pago globales descentralizados',
 			metaDescription:
-				'Cree URLs de pago /link e incrustaciones HTML estáticas, explore proveedores, verifique firmas de webhooks y consulte la referencia del sistema CorePay: integraciones ₡ore y de socios.',
+				'Cree enlaces de pago e incrustaciones HTML estáticas para pagos globales descentralizados con un clic.',
 			heroTitle: 'CorePay',
 			heroTagline: 'Enlaces de pago, incrustaciones estáticas y APIs para ₡ore y proveedores asociados.',
 			heroLead:
@@ -238,7 +238,7 @@ const esPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'Importe decimal positivo opcional reenviado a la app de pago.',
 			linkParamDescDigitize:
-				'Opcional. Con <code>true</code>, <code>1</code> o <code>yes</code>, se reenvía como <code>digitize=true</code> para que el proveedor pueda ofrecer alternativas digitalizadas (USDX, USDC, RUBX, …) cuando el fiat correspondiente no esté disponible. La preferencia la fija el exchange o su configuración. Con <code>false</code>, <code>0</code>, <code>no</code> u omitido, el parámetro no se envía—los proveedores interpretan la ausencia como false.',
+				'Opcional. Con <code>true</code>, <code>1</code> o <code>yes</code>, se reenvía como <code>digitize=true</code> para que el proveedor pueda ofrecer alternativas digitalizadas (USDX, USDC, RUBX, …) cuando el fiat correspondiente no esté disponible. La preferencia la fija el proveedor o la configuración del usuario. Con <code>false</code>, <code>0</code>, <code>no</code> u omitido, el parámetro no se envía—los proveedores interpretan la ausencia como false.',
 			linkParamDescDonate:
 				'Envíe donate=1 para marcar un flujo de donación si el proveedor lo admite.',
 			linkParamDescRc:
@@ -459,7 +459,7 @@ const esPartial: DeepPartial<Translation> = {
 			fieldAmount: 'Importe',
 			fieldDigitize: 'Digitalizar activos',
 			fieldDigitizeHint:
-				'Si el proveedor no ofrece el fiat correspondiente, permitir una alternativa digitalizada (p. ej. USD→USDC, RUB→RUBX). La preferencia la fija el exchange o su configuración.',
+				'Si el proveedor no ofrece el fiat correspondiente, permitir una alternativa digitalizada (p. ej. USD→USDC, RUB→RUBX). La preferencia la fija el proveedor o la configuración del usuario.',
 			fieldDl: 'Plazo',
 			fieldDlHint:
 				'≤400 = minutos desde el pago; mayor = marca de tiempo Unix (segundos si <1e12, si no ms).',

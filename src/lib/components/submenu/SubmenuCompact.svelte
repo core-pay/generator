@@ -71,7 +71,7 @@
 <!-- Submenu Button -->
 <button
 	onclick={toggleSubmenu}
-	class="flex items-center justify-between w-full text-center text-white hover:text-indigo-400 transition-colors duration-200 px-4 py-8"
+	class="flex cursor-context-menu items-center justify-between w-full text-center text-white hover:text-indigo-400 transition-colors duration-200 px-4 py-8"
 >
 	<div class="w-5"></div> <!-- Left spacer to balance the chevron -->
 	<div class="flex items-center justify-center flex-1">
@@ -98,7 +98,7 @@
 					<li class="sticky top-0 z-20 bg-slate-900 flex justify-center border-b border-slate-600/30">
 						<button
 							onclick={(e) => { e.stopPropagation(); goBackToMainMenu(); }}
-							class="flex items-center justify-between w-full text-center text-white hover:text-indigo-400 transition-colors duration-200 px-4 py-8"
+							class="flex cursor-context-menu items-center justify-between w-full text-center text-white hover:text-indigo-400 transition-colors duration-200 px-4 py-8"
 						>
 							<ChevronLeft className="h-5 w-5" />
 							<span>Back</span>
@@ -117,7 +117,7 @@
 									target={item.target ? item.target : undefined}
 									rel={item.rel ? item.rel : undefined}
 									onclick={(e) => { e.stopPropagation(); selectItem(item); }}
-									class="flex items-center justify-center w-full text-center text-white hover:text-indigo-400 transition-colors duration-200 px-4 py-8 {item.active ? 'text-indigo-400' : '' } {item.className}"
+									class="flex cursor-context-menu items-center justify-center w-full text-center text-white hover:text-indigo-400 transition-colors duration-200 px-4 py-8 {item.active ? 'text-indigo-400' : '' } {item.className}"
 								>
 									<div class="flex items-center">
 										{#if item.icon}
@@ -135,7 +135,7 @@
 									<!-- External Link -->
 									<button
 										onclick={(e) => { e.stopPropagation(); selectItem(item); }}
-										class="flex items-center justify-center w-full text-center text-white hover:text-indigo-400 transition-colors duration-200 px-4 py-8 {item.active ? 'text-indigo-400' : '' } {item.className}"
+										class="flex cursor-context-menu items-center justify-center w-full text-center text-white hover:text-indigo-400 transition-colors duration-200 px-4 py-8 {item.active ? 'text-indigo-400' : '' } {item.className}"
 									>
 										<div class="flex items-center">
 											{#if item.icon}
@@ -156,7 +156,7 @@
 									<!-- Plain Button -->
 									<button
 										onclick={(e) => { e.stopPropagation(); selectItem(item); }}
-										class="flex items-center justify-center w-full text-center text-white hover:text-indigo-400 transition-colors duration-200 px-4 py-8 {item.active ? 'text-indigo-400' : '' } {item.className}"
+										class="flex cursor-context-menu items-center justify-center w-full text-center text-white hover:text-indigo-400 transition-colors duration-200 px-4 py-8 {item.active ? 'text-indigo-400' : '' } {item.className}"
 									>
 										<div class="flex items-center">
 											{#if item.icon}

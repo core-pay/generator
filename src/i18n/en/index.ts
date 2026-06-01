@@ -143,9 +143,9 @@ const en: Translation = {
 
 	content: {
 		homePage: {
-			metaTitle: "CorePay — Payment links, embeds & APIs",
+			metaTitle: "CorePay — Decentralized Global Payment Links",
 			metaDescription:
-				"Build /link payment URLs and static HTML embeds, browse providers, verify webhook signatures, and read the CorePay system reference—₡ore and partner integrations.",
+				"Create payment links and static HTML embeds for decentralized global payments in one click.",
 			heroTitle: "CorePay",
 			heroTagline: "Payment links, static embeds, and APIs for ₡ore and partner providers.",
 			heroLead:
@@ -258,7 +258,7 @@ const en: Translation = {
 			fieldAmount: "Amount",
 			fieldDigitize: "Digitize assets",
 			fieldDigitizeHint:
-				"If the provider doesn't have the corresponding fiat, allow a digitized alternative (USDX, USDC, RUBX, …). Preference is set by the exchange or your settings.",
+				"If the provider doesn't have the corresponding fiat, allow a digitized alternative (USDX, USDC, RUBX, …). Preference is set by the provider or the user's settings.",
 			fieldDl: "Deadline",
 			fieldDlHint: "≤400 = minutes from payment; higher = Unix timestamp (seconds if <1e12, else ms).",
 			fieldFiat: "Fiat quote",
@@ -375,7 +375,7 @@ const en: Translation = {
 			linkParamDescAmount:
 				"Optional positive decimal amount forwarded to the payment app.",
 			linkParamDescDigitize:
-				"Optional. When <code>true</code>, <code>1</code>, or <code>yes</code>, forwarded as <code>digitize=true</code> so the provider may offer digitized alternatives (USDX, USDC, RUBX, …) when the corresponding fiat is unavailable. Preference is set by the exchange or your settings. When <code>false</code>, <code>0</code>, <code>no</code>, or omitted, the parameter is not sent—providers treat absence as false.",
+				"Optional. When <code>true</code>, <code>1</code>, or <code>yes</code>, forwarded as <code>digitize=true</code> so the provider may offer digitized alternatives (USDX, USDC, RUBX, …) when the corresponding fiat is unavailable. Preference is set by the provider or the user's settings. When <code>false</code>, <code>0</code>, <code>no</code>, or omitted, the parameter is not sent—providers treat absence as false.",
 			linkParamDescDonate:
 				"Send donate=1 to mark a donation flow when the provider supports it.",
 			linkParamDescRc:

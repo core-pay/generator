@@ -255,6 +255,8 @@
 	$: providersAvailableToAdd = providersSorted.filter(
 		(p) => !addressRows.some((r) => r.providerId === p.id)
 	);
+	$: addProvider = providersAvailableToAdd.find((p) => p.id === addProviderId);
+	$: addReceiverPlaceholder = addProvider?.userIdPlaceholder?.trim() || 'CB…';
 
 	$: {
 		providersAvailableToAdd;
@@ -618,7 +620,8 @@
 									id="gen-add-provider"
 									bind:value={addProviderId}
 									disabled={!providersAvailableToAdd.length}
-									class="{genControl} w-full"
+									dir="ltr"
+									class="{genControl} w-full cursor-context-menu text-left [text-align-last:left]"
 								>
 									{#each providersAvailableToAdd as p (p.id)}
 										<option value={p.id}>{p.title}</option>
@@ -635,7 +638,7 @@
 										bind:value={addReceiver}
 										type="text"
 										autocomplete="off"
-										placeholder={t('content.generatorPage.addressBookReceiverPlaceholder', $LL)}
+										placeholder={addReceiverPlaceholder}
 										class="{genControl} {addReceiverInputStateClass} w-full min-w-0 font-zephirum"
 									/>
 									{#if addReceiverCoreIdError}
@@ -725,7 +728,7 @@
 								id="gen-rc-period"
 								bind:value={rcPeriod}
 								aria-labelledby="gen-rc-label"
-								class="{genControl} min-w-0 flex-1"
+								class="{genControl} min-w-0 flex-1 cursor-context-menu"
 							>
 								<option value="">{t('content.generatorPage.rcPeriodNone', $LL)}</option>
 								<option value="d">{t('content.generatorPage.rcPeriodDay', $LL)}</option>
@@ -761,7 +764,7 @@
 						<select
 							id="gen-embed-lang"
 							bind:value={embedLang}
-							class="{genControl} w-full"
+							class="{genControl} w-full cursor-context-menu"
 							onchange={() => (embedLangTouched = true)}
 						>
 							{#each data.localeOptions as lo (lo.code)}

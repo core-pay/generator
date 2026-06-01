@@ -104,9 +104,9 @@ const trPartial: DeepPartial<Translation> = {
 
 	content: {
 		homePage: {
-			metaTitle: 'CorePay — Ödeme bağlantıları, gömmeler ve API’ler',
+			metaTitle: 'CorePay — Merkeziyetsiz küresel ödeme bağlantıları',
 			metaDescription:
-				'/link ödeme URL’leri ve statik HTML gömmeleri oluşturun, sağlayıcıları inceleyin, webhook imzalarını doğrulayın ve CorePay sistem referansını okuyun.',
+				'Tek tıkla merkeziyetsiz küresel ödemeler için ödeme bağlantıları ve statik HTML gömmeleri oluşturun.',
 			heroTagline: '₡ore ve iş ortağı sağlayıcılar için ödeme bağlantıları, statik gömmeler ve API’ler.',
 			heroLead:
 				'Ödeyenleri GET /link ile yapılandırılmış uygulamalara yönlendirin, oluşturucudan JavaScript içermeyen HTML formu kopyalayın ve JOSE imzalı webhook’ları doğrulayın.',
@@ -206,7 +206,7 @@ const trPartial: DeepPartial<Translation> = {
 			fieldAmount: 'Tutar',
 			fieldDigitize: 'Varlıkları dijitalleştir',
 			fieldDigitizeHint:
-				'Sağlayıcıda karşılık gelen fiat yoksa sayısallaştırılmış bir alternatifin (USDX, USDC, RUBX, …) kullanılmasına izin verin. Öncelik borsa veya ayarlarınız tarafından belirlenir.',
+				'Sağlayıcıda karşılık gelen fiat yoksa sayısallaştırılmış bir alternatifin (USDX, USDC, RUBX, …) kullanılmasına izin verin. Öncelik sağlayıcı veya kullanıcının ayarları tarafından belirlenir.',
 			fieldDl: 'Son tarih',
 			fieldFiat: 'Fiat kuru',
 			fieldDonate: 'Bağış',
@@ -290,7 +290,7 @@ const trPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'Ödeme uygulamasına iletilen isteğe bağlı pozitif ondalık tutar.',
 			linkParamDescDigitize:
-				'İsteğe bağlıdır. <code>true</code>, <code>1</code> veya <code>yes</code> olduğunda <code>digitize=true</code> olarak iletilir; böylece ilgili fiat kullanılamadığında sağlayıcı dijital alternatifler (USDX, USDC, RUBX, …) sunabilir. Öncelik borsa veya ayarlarınız tarafından belirlenir. <code>false</code>, <code>0</code>, <code>no</code> olduğunda veya parametre atlandığında gönderilmez; sağlayıcılar eksikliğini false olarak yorumlar.',
+				'İsteğe bağlıdır. <code>true</code>, <code>1</code> veya <code>yes</code> olduğunda <code>digitize=true</code> olarak iletilir; böylece ilgili fiat kullanılamadığında sağlayıcı dijital alternatifler (USDX, USDC, RUBX, …) sunabilir. Öncelik sağlayıcı veya kullanıcının ayarları tarafından belirlenir. <code>false</code>, <code>0</code>, <code>no</code> olduğunda veya parametre atlandığında gönderilmez; sağlayıcılar eksikliğini false olarak yorumlar.',
 			linkParamDescDonate:
 				'Sağlayıcı destekliyorsa akışı bağış akışı olarak işaretlemek için donate=1 gönderin.',
 			linkParamDescRc:

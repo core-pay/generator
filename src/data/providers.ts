@@ -29,6 +29,8 @@ export type Provider = {
 	 * Use `remapKeys` if the provider expects a different parameter name.
 	 */
 	refCode?: string;
+	/** Optional placeholder for the provider user/client id input on the payment embed generator. */
+	userIdPlaceholder?: string;
 	/**
 	 * Optional map from **canonical** outbound names CorePay emits to **provider** query names.
 	 * Example: `{ "ref-code": "affiliate", "payment-id": "txn" }`. Omitted keys keep the default name.
@@ -49,6 +51,7 @@ export const providers: Provider[] = [
 		refCode: 'c3nBSzDn',
 		keyFile: 'https://app.hextestnet.eu/frontoffice/.well-known/jwks.json',
 		keyId: 'signing-key-01',
-		signatureHeader: 'X-Signature'
+		signatureHeader: 'X-Signature',
+		userIdPlaceholder: 'CB…'
 	}
 ];

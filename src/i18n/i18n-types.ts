@@ -483,11 +483,11 @@ type RootTranslation = {
 	content: {
 		homePage: {
 			/**
-			 * C​o​r​e​P​a​y​ ​—​ ​P​a​y​m​e​n​t​ ​l​i​n​k​s​,​ ​e​m​b​e​d​s​ ​&​ ​A​P​I​s
+			 * C​o​r​e​P​a​y​ ​—​ ​D​e​c​e​n​t​r​a​l​i​z​e​d​ ​G​l​o​b​a​l​ ​P​a​y​m​e​n​t​ ​L​i​n​k​s
 			 */
 			metaTitle: string
 			/**
-			 * B​u​i​l​d​ ​/​l​i​n​k​ ​p​a​y​m​e​n​t​ ​U​R​L​s​ ​a​n​d​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​e​m​b​e​d​s​,​ ​b​r​o​w​s​e​ ​p​r​o​v​i​d​e​r​s​,​ ​v​e​r​i​f​y​ ​w​e​b​h​o​o​k​ ​s​i​g​n​a​t​u​r​e​s​,​ ​a​n​d​ ​r​e​a​d​ ​t​h​e​ ​C​o​r​e​P​a​y​ ​s​y​s​t​e​m​ ​r​e​f​e​r​e​n​c​e​—​₡​o​r​e​ ​a​n​d​ ​p​a​r​t​n​e​r​ ​i​n​t​e​g​r​a​t​i​o​n​s​.
+			 * C​r​e​a​t​e​ ​p​a​y​m​e​n​t​ ​l​i​n​k​s​ ​a​n​d​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​e​m​b​e​d​s​ ​f​o​r​ ​d​e​c​e​n​t​r​a​l​i​z​e​d​ ​g​l​o​b​a​l​ ​p​a​y​m​e​n​t​s​ ​i​n​ ​o​n​e​ ​c​l​i​c​k​.
 			 */
 			metaDescription: string
 			/**
@@ -647,7 +647,7 @@ type RootTranslation = {
 			providers: {
 				ping: {
 					/**
-					 * �​�​�​�​ ​S​w​i​s​s​-​b​a​s​e​d​ ​h​y​b​r​i​d​ ​e​x​c​h​a​n​g​e​ ​f​o​r​ ​c​r​y​p​t​o​c​u​r​r​e​n​c​i​e​s​ ​a​n​d​ ​t​r​a​d​i​t​i​o​n​a​l​ ​p​a​y​m​e​n​t​ ​m​e​t​h​o​d​s​.
+					 * �​�​�​�​ ​S​w​i​s​s​-​b​a​s​e​d​ ​h​y​b​r​i​d​ ​e​x​c​h​a​n​g​e​ ​f​o​r​ ​c​r​y​p​t​o​c​u​r​r​e​n​c​i​e​s​ ​a​n​d​ ​d​i​g​i​t​i​z​e​d​ ​a​s​s​e​t​s​.
 					 */
 					description: string
 				}
@@ -772,11 +772,11 @@ type RootTranslation = {
 			 */
 			addressBookPickProvider: string
 			/**
-			 * W​a​l​l​e​t​ ​o​r​ ​c​l​i​e​n​t​ ​I​D
+			 * C​B​…
 			 */
 			addressBookReceiverPlaceholder: string
 			/**
-			 * C​o​r​e​ ​I​D​ ​/​ ​R​e​c​e​i​v​e​r​ ​w​a​l​l​e​t​ ​/​ ​I​D
+			 * C​o​r​e​ ​I​D​ ​/​ ​I​D
 			 */
 			addressBookReceiverColumn: string
 			/**
@@ -804,7 +804,7 @@ type RootTranslation = {
 			 */
 			addressBookEmpty: string
 			/**
-			 * C​u​r​r​e​n​c​y
+			 * A​s​s​e​t
 			 */
 			fieldCurrency: string
 			/**
@@ -844,7 +844,7 @@ type RootTranslation = {
 			 */
 			fieldDigitize: string
 			/**
-			 * I​f​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​d​o​e​s​n​'​t​ ​h​a​v​e​ ​t​h​e​ ​c​o​r​r​e​s​p​o​n​d​i​n​g​ ​f​i​a​t​,​ ​a​l​l​o​w​ ​a​ ​d​i​g​i​t​i​z​e​d​ ​a​l​t​e​r​n​a​t​i​v​e​ ​(​U​S​D​X​,​ ​U​S​D​C​,​ ​R​U​B​X​,​ ​…​)​.​ ​P​r​e​f​e​r​e​n​c​e​ ​i​s​ ​s​e​t​ ​b​y​ ​t​h​e​ ​e​x​c​h​a​n​g​e​ ​o​r​ ​y​o​u​r​ ​s​e​t​t​i​n​g​s​.
+			 * I​f​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​d​o​e​s​n​'​t​ ​h​a​v​e​ ​t​h​e​ ​c​o​r​r​e​s​p​o​n​d​i​n​g​ ​f​i​a​t​,​ ​a​l​l​o​w​ ​a​ ​d​i​g​i​t​i​z​e​d​ ​a​l​t​e​r​n​a​t​i​v​e​ ​(​U​S​D​X​,​ ​U​S​D​C​,​ ​R​U​B​X​,​ ​…​)​.​ ​P​r​e​f​e​r​e​n​c​e​ ​i​s​ ​s​e​t​ ​b​y​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​o​r​ ​t​h​e​ ​u​s​e​r​'​s​ ​s​e​t​t​i​n​g​s​.
 			 */
 			fieldDigitizeHint: string
 			/**
@@ -896,15 +896,15 @@ type RootTranslation = {
 			 */
 			fieldSwap: string
 			/**
-			 * O​r​g​a​n​i​z​a​t​i​o​n​ ​(​≤​2​5​ ​c​h​a​r​s​)
+			 * O​r​g​a​n​i​z​a​t​i​o​n​ ​(​≤​2​5​ ​c​h​a​r​a​c​t​e​r​s​)
 			 */
 			fieldOrg: string
 			/**
-			 * I​t​e​m​ ​/​ ​p​u​r​p​o​s​e​ ​(​≤​4​0​ ​c​h​a​r​s​)
+			 * I​t​e​m​ ​/​ ​p​u​r​p​o​s​e​ ​(​≤​4​0​ ​c​h​a​r​a​c​t​e​r​s​)
 			 */
 			fieldItem: string
 			/**
-			 * A​d​d​i​t​i​o​n​a​l​ ​d​a​t​a​ ​(​J​S​O​N​ ​o​b​j​e​c​t​,​ ​≤​2​5​0​ ​c​h​a​r​s​ ​c​a​n​o​n​i​c​a​l​)
+			 * A​d​d​i​t​i​o​n​a​l​ ​d​a​t​a​ ​(​J​S​O​N​ ​o​b​j​e​c​t​,​ ​≤​2​5​0​ ​c​h​a​r​a​c​t​e​r​s​ ​c​a​n​o​n​i​c​a​l​)
 			 */
 			fieldDataJson: string
 			/**
@@ -940,7 +940,7 @@ type RootTranslation = {
 			 */
 			sectionAdvancedSettings: string
 			/**
-			 * A​d​d​ ​a​t​ ​l​e​a​s​t​ ​o​n​e​ ​p​r​o​v​i​d​e​r​ ​a​d​d​r​e​s​s​.​ ​C​u​r​r​e​n​c​y​ ​i​s​ ​r​e​q​u​i​r​e​d​.
+			 * A​d​d​ ​a​t​ ​l​e​a​s​t​ ​o​n​e​ ​p​r​o​v​i​d​e​r​ ​a​d​d​r​e​s​s​.​ ​A​s​s​e​t​ ​i​s​ ​r​e​q​u​i​r​e​d​.
 			 */
 			requiredNote: string
 			/**
@@ -965,7 +965,7 @@ type RootTranslation = {
 				 */
 				providerIdNoColon: string
 				/**
-				 * R​e​c​e​i​v​e​r​ ​w​a​l​l​e​t​ ​o​r​ ​c​l​i​e​n​t​ ​I​D​ ​c​a​n​n​o​t​ ​b​e​ ​e​m​p​t​y​.
+				 * C​o​r​e​ ​I​D​ ​o​r​ ​I​D​ ​c​a​n​n​o​t​ ​b​e​ ​e​m​p​t​y​.
 				 */
 				receiverRequired: string
 				/**
@@ -973,7 +973,7 @@ type RootTranslation = {
 				 */
 				receiverNoComma: string
 				/**
-				 * C​u​r​r​e​n​c​y​ ​i​s​ ​r​e​q​u​i​r​e​d​.
+				 * A​s​s​e​t​ ​i​s​ ​r​e​q​u​i​r​e​d​.
 				 */
 				currencyRequired: string
 				/**
@@ -1230,7 +1230,7 @@ type RootTranslation = {
 			 */
 			linkParamDescAmount: string
 			/**
-			 * O​p​t​i​o​n​a​l​.​ ​W​h​e​n​ ​<​c​o​d​e​>​t​r​u​e​<​/​c​o​d​e​>​,​ ​<​c​o​d​e​>​1​<​/​c​o​d​e​>​,​ ​o​r​ ​<​c​o​d​e​>​y​e​s​<​/​c​o​d​e​>​,​ ​f​o​r​w​a​r​d​e​d​ ​a​s​ ​<​c​o​d​e​>​d​i​g​i​t​i​z​e​=​t​r​u​e​<​/​c​o​d​e​>​ ​s​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​m​a​y​ ​o​f​f​e​r​ ​d​i​g​i​t​i​z​e​d​ ​a​l​t​e​r​n​a​t​i​v​e​s​ ​(​U​S​D​X​,​ ​U​S​D​C​,​ ​R​U​B​X​,​ ​…​)​ ​w​h​e​n​ ​t​h​e​ ​c​o​r​r​e​s​p​o​n​d​i​n​g​ ​f​i​a​t​ ​i​s​ ​u​n​a​v​a​i​l​a​b​l​e​.​ ​P​r​e​f​e​r​e​n​c​e​ ​i​s​ ​s​e​t​ ​b​y​ ​t​h​e​ ​e​x​c​h​a​n​g​e​ ​o​r​ ​y​o​u​r​ ​s​e​t​t​i​n​g​s​.​ ​W​h​e​n​ ​<​c​o​d​e​>​f​a​l​s​e​<​/​c​o​d​e​>​,​ ​<​c​o​d​e​>​0​<​/​c​o​d​e​>​,​ ​<​c​o​d​e​>​n​o​<​/​c​o​d​e​>​,​ ​o​r​ ​o​m​i​t​t​e​d​,​ ​t​h​e​ ​p​a​r​a​m​e​t​e​r​ ​i​s​ ​n​o​t​ ​s​e​n​t​—​p​r​o​v​i​d​e​r​s​ ​t​r​e​a​t​ ​a​b​s​e​n​c​e​ ​a​s​ ​f​a​l​s​e​.
+			 * O​p​t​i​o​n​a​l​.​ ​W​h​e​n​ ​<​c​o​d​e​>​t​r​u​e​<​/​c​o​d​e​>​,​ ​<​c​o​d​e​>​1​<​/​c​o​d​e​>​,​ ​o​r​ ​<​c​o​d​e​>​y​e​s​<​/​c​o​d​e​>​,​ ​f​o​r​w​a​r​d​e​d​ ​a​s​ ​<​c​o​d​e​>​d​i​g​i​t​i​z​e​=​t​r​u​e​<​/​c​o​d​e​>​ ​s​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​m​a​y​ ​o​f​f​e​r​ ​d​i​g​i​t​i​z​e​d​ ​a​l​t​e​r​n​a​t​i​v​e​s​ ​(​U​S​D​X​,​ ​U​S​D​C​,​ ​R​U​B​X​,​ ​…​)​ ​w​h​e​n​ ​t​h​e​ ​c​o​r​r​e​s​p​o​n​d​i​n​g​ ​f​i​a​t​ ​i​s​ ​u​n​a​v​a​i​l​a​b​l​e​.​ ​P​r​e​f​e​r​e​n​c​e​ ​i​s​ ​s​e​t​ ​b​y​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​o​r​ ​t​h​e​ ​u​s​e​r​'​s​ ​s​e​t​t​i​n​g​s​.​ ​W​h​e​n​ ​<​c​o​d​e​>​f​a​l​s​e​<​/​c​o​d​e​>​,​ ​<​c​o​d​e​>​0​<​/​c​o​d​e​>​,​ ​<​c​o​d​e​>​n​o​<​/​c​o​d​e​>​,​ ​o​r​ ​o​m​i​t​t​e​d​,​ ​t​h​e​ ​p​a​r​a​m​e​t​e​r​ ​i​s​ ​n​o​t​ ​s​e​n​t​—​p​r​o​v​i​d​e​r​s​ ​t​r​e​a​t​ ​a​b​s​e​n​c​e​ ​a​s​ ​f​a​l​s​e​.
 			 */
 			linkParamDescDigitize: string
 			/**
@@ -2007,11 +2007,11 @@ export type TranslationFunctions = {
 	content: {
 		homePage: {
 			/**
-			 * CorePay — Payment links, embeds & APIs
+			 * CorePay — Decentralized Global Payment Links
 			 */
 			metaTitle: () => LocalizedString
 			/**
-			 * Build /link payment URLs and static HTML embeds, browse providers, verify webhook signatures, and read the CorePay system reference—₡ore and partner integrations.
+			 * Create payment links and static HTML embeds for decentralized global payments in one click.
 			 */
 			metaDescription: () => LocalizedString
 			/**
@@ -2171,7 +2171,7 @@ export type TranslationFunctions = {
 			providers: {
 				ping: {
 					/**
-					 * 🇨🇭 Swiss-based hybrid exchange for cryptocurrencies and traditional payment methods.
+					 * 🇨🇭 Swiss-based hybrid exchange for cryptocurrencies and digitized assets.
 					 */
 					description: () => LocalizedString
 				}
@@ -2295,11 +2295,11 @@ export type TranslationFunctions = {
 			 */
 			addressBookPickProvider: () => LocalizedString
 			/**
-			 * Wallet or client ID
+			 * CB…
 			 */
 			addressBookReceiverPlaceholder: () => LocalizedString
 			/**
-			 * Core ID / Receiver wallet / ID
+			 * Core ID / ID
 			 */
 			addressBookReceiverColumn: () => LocalizedString
 			/**
@@ -2327,7 +2327,7 @@ export type TranslationFunctions = {
 			 */
 			addressBookEmpty: () => LocalizedString
 			/**
-			 * Currency
+			 * Asset
 			 */
 			fieldCurrency: () => LocalizedString
 			/**
@@ -2367,7 +2367,7 @@ export type TranslationFunctions = {
 			 */
 			fieldDigitize: () => LocalizedString
 			/**
-			 * If the provider doesn't have the corresponding fiat, allow a digitized alternative (USDX, USDC, RUBX, …). Preference is set by the exchange or your settings.
+			 * If the provider doesn't have the corresponding fiat, allow a digitized alternative (USDX, USDC, RUBX, …). Preference is set by the provider or the user's settings.
 			 */
 			fieldDigitizeHint: () => LocalizedString
 			/**
@@ -2419,15 +2419,15 @@ export type TranslationFunctions = {
 			 */
 			fieldSwap: () => LocalizedString
 			/**
-			 * Organization (≤25 chars)
+			 * Organization (≤25 characters)
 			 */
 			fieldOrg: () => LocalizedString
 			/**
-			 * Item / purpose (≤40 chars)
+			 * Item / purpose (≤40 characters)
 			 */
 			fieldItem: () => LocalizedString
 			/**
-			 * Additional data (JSON object, ≤250 chars canonical)
+			 * Additional data (JSON object, ≤250 characters canonical)
 			 */
 			fieldDataJson: () => LocalizedString
 			/**
@@ -2463,7 +2463,7 @@ export type TranslationFunctions = {
 			 */
 			sectionAdvancedSettings: () => LocalizedString
 			/**
-			 * Add at least one provider address. Currency is required.
+			 * Add at least one provider address. Asset is required.
 			 */
 			requiredNote: () => LocalizedString
 			/**
@@ -2488,7 +2488,7 @@ export type TranslationFunctions = {
 				 */
 				providerIdNoColon: () => LocalizedString
 				/**
-				 * Receiver wallet or client ID cannot be empty.
+				 * Core ID or ID cannot be empty.
 				 */
 				receiverRequired: () => LocalizedString
 				/**
@@ -2496,7 +2496,7 @@ export type TranslationFunctions = {
 				 */
 				receiverNoComma: () => LocalizedString
 				/**
-				 * Currency is required.
+				 * Asset is required.
 				 */
 				currencyRequired: () => LocalizedString
 				/**
@@ -2751,7 +2751,7 @@ export type TranslationFunctions = {
 			 */
 			linkParamDescAmount: () => LocalizedString
 			/**
-			 * Optional. When <code>true</code>, <code>1</code>, or <code>yes</code>, forwarded as <code>digitize=true</code> so the provider may offer digitized alternatives (USDX, USDC, RUBX, …) when the corresponding fiat is unavailable. Preference is set by the exchange or your settings. When <code>false</code>, <code>0</code>, <code>no</code>, or omitted, the parameter is not sent—providers treat absence as false.
+			 * Optional. When <code>true</code>, <code>1</code>, or <code>yes</code>, forwarded as <code>digitize=true</code> so the provider may offer digitized alternatives (USDX, USDC, RUBX, …) when the corresponding fiat is unavailable. Preference is set by the provider or the user's settings. When <code>false</code>, <code>0</code>, <code>no</code>, or omitted, the parameter is not sent—providers treat absence as false.
 			 */
 			linkParamDescDigitize: () => LocalizedString
 			/**

@@ -88,9 +88,9 @@ const faPartial: DeepPartial<Translation> = {
 
 	content: {
 		homePage: {
-			metaTitle: 'CorePay — لینک‌های پرداخت، فرم‌های تعبیه‌شده و APIها',
+			metaTitle: 'CorePay — لینک‌های پرداخت جهانی غیرمتمرکز',
 			metaDescription:
-				'URLهای پرداخت /link و فرم‌های HTML ایستا بسازید، ارائه‌دهندگان را مرور کنید، امضای webhook را بررسی کنید و مرجع سیستم CorePay را بخوانید.',
+				'لینک‌های پرداخت و فرم‌های HTML ایستا برای پرداخت‌های جهانی غیرمتمرکز با یک کلیک بسازید.',
 			heroTagline: 'لینک‌های پرداخت، فرم‌های ایستا و APIها برای ₡ore و ارائه‌دهندگان همکار.',
 			heroLead:
 				'با GET /link پرداخت‌کنندگان را به برنامه‌های تنظیم‌شده بفرستید، فرم HTML بدون JavaScript را از سازنده کپی کنید و webhookهای امضاشده JOSE را بررسی کنید.',
@@ -186,7 +186,7 @@ const faPartial: DeepPartial<Translation> = {
 			fieldAmount: 'مقدار',
 			fieldDigitize: 'دیجیتالی‌سازی دارایی‌ها',
 			fieldDigitizeHint:
-				'اگر ارائه‌دهنده fiat متناظر را نداشته باشد، یک جایگزین دیجیتالی (USDX، USDC، RUBX و …) مجاز شود. اولویت را صرافی یا تنظیمات شما تعیین می‌کند.',
+				'اگر ارائه‌دهنده fiat متناظر را نداشته باشد، یک جایگزین دیجیتالی (USDX، USDC، RUBX و …) مجاز شود. اولویت را ارائه‌دهنده یا تنظیمات کاربر تعیین می‌کند.',
 			fieldDl: 'مهلت',
 			fieldDlHint: '≤400 = دقیقه از زمان پرداخت؛ مقدار بالاتر = زمان Unix (ثانیه اگر <1e12، وگرنه ms).',
 			fieldFiat: 'نرخ فیات',
@@ -270,7 +270,7 @@ const faPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'مقدار دهدهی مثبت اختیاری که به برنامه پرداخت ارسال می‌شود.',
 			linkParamDescDigitize:
-				'اختیاری. وقتی مقدار <code>true</code>، <code>1</code> یا <code>yes</code> باشد، به صورت <code>digitize=true</code> ارسال می‌شود تا ارائه‌دهنده در صورت نبود fiat متناظر، گزینه‌های دیجیتالی (USDX، USDC، RUBX و …) را پیشنهاد دهد. اولویت را صرافی یا تنظیمات شما تعیین می‌کند. وقتی <code>false</code>، <code>0</code>، <code>no</code> یا حذف‌شده باشد، این پارامتر ارسال نمی‌شود و ارائه‌دهنده نبود آن را false در نظر می‌گیرد.',
+				'اختیاری. وقتی مقدار <code>true</code>، <code>1</code> یا <code>yes</code> باشد، به صورت <code>digitize=true</code> ارسال می‌شود تا ارائه‌دهنده در صورت نبود fiat متناظر، گزینه‌های دیجیتالی (USDX، USDC، RUBX و …) را پیشنهاد دهد. اولویت را ارائه‌دهنده یا تنظیمات کاربر تعیین می‌کند. وقتی <code>false</code>، <code>0</code>، <code>no</code> یا حذف‌شده باشد، این پارامتر ارسال نمی‌شود و ارائه‌دهنده نبود آن را false در نظر می‌گیرد.',
 			linkParamDescDonate:
 				'برای علامت‌گذاری فرایند اهدا، وقتی ارائه‌دهنده پشتیبانی می‌کند donate=1 بفرستید.',
 			linkParamDescRc:

@@ -76,9 +76,9 @@ const filPartial: DeepPartial<Translation> = {
 	},
 	content: {
 		homePage: {
-			metaTitle: 'CorePay — Mga payment link, embed, at API',
+			metaTitle: 'CorePay — Decentralized global payment links',
 			metaDescription:
-				'Bumuo ng mga URL ng pagbabayad na /link at static HTML embed, mag-browse ng mga provider, mag-verify ng mga lagda ng webhook, at basahin ang system reference ng CorePay.',
+				'Gumawa ng mga payment link at static HTML embed para sa decentralized global payments sa isang click.',
 			heroTitle: 'CorePay',
 			heroTagline: 'Mga payment link, static embed, at API para sa ₡ore at mga partner provider.',
 			heroLead:
@@ -176,7 +176,7 @@ const filPartial: DeepPartial<Translation> = {
 			fieldAmount: 'Halaga',
 			fieldDigitize: 'I-digitize ang mga asset',
 			fieldDigitizeHint:
-				'Kung walang katumbas na fiat ang provider, payagan ang digitized alternative (USDX, USDC, RUBX, …). Ang preference ay itinatakda ng exchange o ng settings mo.',
+				'Kung walang katumbas na fiat ang provider, payagan ang digitized alternative (USDX, USDC, RUBX, …). Ang preference ay itinatakda ng provider o ng settings ng user.',
 			fieldDl: 'Deadline',
 			fieldDlHint: '≤400 = minuto mula sa pagbabayad; mas mataas = Unix timestamp (segundo kung <1e12, kung hindi ms).',
 			fieldFiat: 'Fiat quote',
@@ -260,7 +260,7 @@ const filPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'Optional na positibong decimal amount na ipinapasa sa payment app.',
 			linkParamDescDigitize:
-				'Optional. Kapag <code>true</code>, <code>1</code>, o <code>yes</code>, ipinapasa ito bilang <code>digitize=true</code> para puwedeng mag-alok ang provider ng digitized alternatives (USDX, USDC, RUBX, …) kapag hindi available ang katumbas na fiat. Ang preference ay itinatalaga ng exchange o ng settings mo. Kapag <code>false</code>, <code>0</code>, <code>no</code>, o omitted, hindi ipinapadala ang parameter at tinuturing ng provider ang kawalan nito bilang false.',
+				'Optional. Kapag <code>true</code>, <code>1</code>, o <code>yes</code>, ipinapasa ito bilang <code>digitize=true</code> para puwedeng mag-alok ang provider ng digitized alternatives (USDX, USDC, RUBX, …) kapag hindi available ang katumbas na fiat. Ang preference ay itinatalaga ng provider o ng settings ng user. Kapag <code>false</code>, <code>0</code>, <code>no</code>, o omitted, hindi ipinapadala ang parameter at tinuturing ng provider ang kawalan nito bilang false.',
 			linkParamDescDonate:
 				'Ipadala ang donate=1 para markahan ang daloy bilang donation flow kapag suportado ng provider.',
 			linkParamDescRc:
