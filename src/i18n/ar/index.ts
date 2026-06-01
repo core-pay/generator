@@ -77,9 +77,9 @@ const arPartial: DeepPartial<Translation> = {
 	},
 	content: {
 		homePage: {
-			metaTitle: 'CorePay — روابط الدفع والنماذج المضمنة وواجهات API',
+			metaTitle: 'CorePay — روابط دفع عالمية لامركزية',
 			metaDescription:
-				'أنشئ عناوين دفع /link ونماذج HTML ثابتة، وتصفّح المزوّدين، وتحقق من توقيعات webhook، واقرأ مرجع نظام CorePay.',
+				'أنشئ روابط دفع وتضمينات HTML ثابتة لمدفوعات عالمية لامركزية بنقرة واحدة.',
 			heroTitle: 'CorePay',
 			heroTagline: 'روابط دفع ونماذج ثابتة وواجهات API لـ ₡ore والمزوّدين الشركاء.',
 			heroLead:
@@ -177,7 +177,7 @@ const arPartial: DeepPartial<Translation> = {
 			fieldAmount: 'المبلغ',
 			fieldDigitize: 'رقمنة الأصول',
 			fieldDigitizeHint:
-				'إذا لم يكن لدى المزوّد fiat المقابل، اسمح ببديل رقمي (USDX وUSDC وRUBX و…). تحدد المنصة أو إعداداتك الأولوية.',
+				'إذا لم يكن لدى المزوّد fiat المقابل، اسمح ببديل رقمي (USDX وUSDC وRUBX و…). يحدد المزوّد أو إعدادات المستخدم الأولوية.',
 			fieldDl: 'المهلة',
 			fieldDlHint: '≤400 = دقائق من وقت الدفع؛ القيم الأعلى = طابع Unix الزمني (ثوانٍ إذا كانت <1e12، وإلا ms).',
 			fieldFiat: 'تسعير fiat',
@@ -261,7 +261,7 @@ const arPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'مقدار عشري موجب اختياري يُمرَّر إلى تطبيق الدفع.',
 			linkParamDescDigitize:
-				'اختياري. عند استخدام <code>true</code> أو <code>1</code> أو <code>yes</code> يُمرَّر كـ <code>digitize=true</code> لكي يتمكن المزوّد من تقديم بدائل رقمية (USDX وUSDC وRUBX وغيرها) عندما لا تكون العملة الورقية المقابلة متاحة. تحدد المنصة أو إعداداتك الأولوية. وعند <code>false</code> أو <code>0</code> أو <code>no</code> أو عند الحذف لا تُرسل المعلمة، ويعتبر المزوّد غيابها بمثابة false.',
+				'اختياري. عند استخدام <code>true</code> أو <code>1</code> أو <code>yes</code> يُمرَّر كـ <code>digitize=true</code> لكي يتمكن المزوّد من تقديم بدائل رقمية (USDX وUSDC وRUBX وغيرها) عندما لا تكون العملة الورقية المقابلة متاحة. يحدد المزوّد أو إعدادات المستخدم الأولوية. وعند <code>false</code> أو <code>0</code> أو <code>no</code> أو عند الحذف لا تُرسل المعلمة، ويعتبر المزوّد غيابها بمثابة false.',
 			linkParamDescDonate:
 				'أرسل donate=1 لتمييز التدفق كتدفق تبرع عندما يدعم المزوّد ذلك.',
 			linkParamDescRc:

@@ -114,9 +114,9 @@ const dePartial: DeepPartial<Translation> = {
 
 	content: {
 		homePage: {
-			metaTitle: 'CorePay — Zahlungslinks, Einbettungen & APIs',
+			metaTitle: 'CorePay — Dezentrale globale Zahlungslinks',
 			metaDescription:
-				'Erstellen Sie /link-Zahlungs-URLs und statische HTML-Einbettungen, durchsuchen Sie Anbieter, prüfen Sie Webhook-Signaturen und lesen Sie die CorePay-Systemreferenz—₡ore- und Partnerintegrationen.',
+				'Erstellen Sie Zahlungslinks und statische HTML-Einbettungen für dezentrale globale Zahlungen mit einem Klick.',
 			heroTitle: 'CorePay',
 			heroTagline: 'Zahlungslinks, statische Einbettungen und APIs für ₡ore und Partneranbieter.',
 			heroLead:
@@ -212,7 +212,7 @@ const dePartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'Optionaler positiver Dezimalbetrag, der an die Zahlungs-App weitergegeben wird.',
 			linkParamDescDigitize:
-				'Optional. Bei <code>true</code>, <code>1</code> oder <code>yes</code> wird <code>digitize=true</code> weitergegeben, damit der Anbieter digitalisierte Alternativen (USDX, USDC, RUBX, …) anbieten kann, wenn das passende Fiat fehlt. Priorität legen Börse oder Ihre Einstellungen fest. Bei <code>false</code>, <code>0</code>, <code>no</code> oder wenn weggelassen, wird der Parameter nicht gesendet—Anbieter werten Fehlen als false.',
+				'Optional. Bei <code>true</code>, <code>1</code> oder <code>yes</code> wird <code>digitize=true</code> weitergegeben, damit der Anbieter digitalisierte Alternativen (USDX, USDC, RUBX, …) anbieten kann, wenn das passende Fiat fehlt. Die Priorität legt der Anbieter oder die Benutzereinstellung fest. Bei <code>false</code>, <code>0</code>, <code>no</code> oder wenn weggelassen, wird der Parameter nicht gesendet—Anbieter werten Fehlen als false.',
 			linkParamDescDonate:
 				'donate=1 senden, um einen Spendenfluss zu kennzeichnen, falls der Anbieter das unterstützt.',
 			linkParamDescRc:
@@ -433,7 +433,7 @@ const dePartial: DeepPartial<Translation> = {
 			fieldAmount: 'Betrag',
 			fieldDigitize: 'Assets digitalisieren',
 			fieldDigitizeHint:
-				'Wenn der Anbieter das passende Fiat nicht anbietet, eine digitalisierte Alternative zulassen (z. B. USD→USDC, RUB→RUBX). Die Priorität legt die Börse oder Ihre Einstellungen fest.',
+				'Wenn der Anbieter das passende Fiat nicht anbietet, eine digitalisierte Alternative zulassen (z. B. USD→USDC, RUB→RUBX). Die Priorität legt der Anbieter oder die Benutzereinstellung fest.',
 			fieldDl: 'Frist',
 			fieldDlHint:
 				'≤400 = Minuten ab Zahlung; höher = Unix-Zeitstempel (Sekunden wenn <1e12, sonst ms).',

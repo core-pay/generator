@@ -41,6 +41,7 @@ var server = new Server(manifest);
 var app_path = `/${manifest.appPath}`;
 var immutable = `${app_path}/immutable/`;
 var version_file = `${app_path}/version.json`;
+var DEFAULT_LINK_WEBHOOK_PENDING_RETENTION_DAYS = 7;
 var origin;
 var initialized = server.init({
   // @ts-expect-error env contains environment variables and bindings
@@ -59,6 +60,31 @@ var initialized = server.init({
     return response.body;
   }
 });
+function resolveLinkWebhookPendingRetentionDays(env2) {
+  const raw = env2.LINK_WEBHOOK_PENDING_RETENTION_DAYS;
+  const parsed = typeof raw === "string" ? Number.parseInt(raw, 10) : Number(raw);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_LINK_WEBHOOK_PENDING_RETENTION_DAYS;
+}
+function resolveLinkWebhookD1(env2) {
+  const bindingName = typeof env2.DB_BINDING_NAME === "string" ? env2.DB_BINDING_NAME.trim() : "";
+  const db = bindingName ? env2[bindingName] : void 0;
+  return db && typeof db === "object" && typeof db.prepare === "function" ? db : void 0;
+}
+async function cleanupExpiredLinkWebhooks(env2) {
+  const db = resolveLinkWebhookD1(env2);
+  if (!db) {
+    console.warn("[scheduled] D1 missing: set DB_BINDING_NAME and bind D1 on the worker");
+    return;
+  }
+  const retentionDays = resolveLinkWebhookPendingRetentionDays(env2);
+  const cutoffIso = new Date(Date.now() - retentionDays * 24 * 60 * 60 * 1e3).toISOString();
+  try {
+    const result = await db.prepare("DELETE FROM link_webhook_pending WHERE created_at < ?").bind(cutoffIso).run();
+    console.log(`[scheduled] Deleted expired webhook links older than ${retentionDays} days`, result);
+  } catch (error) {
+    console.error("[scheduled] Failed to delete expired webhook links:", error);
+  }
+}
 var worker_default = {
   /**
    * @param {Request} req
@@ -118,6 +144,14 @@ var worker_default = {
     }
     pragma = res.headers.get("cache-control") || "";
     return pragma && res.status < 400 ? c(req, res, ctx) : res;
+  },
+  /**
+   * @param {ScheduledController} _controller
+   * @param {{ [key: string]: any }} env2
+   * @param {ExecutionContext} ctx
+   */
+  scheduled(_controller, env2, ctx) {
+    ctx.waitUntil(cleanupExpiredLinkWebhooks(env2));
   }
 };
 export {

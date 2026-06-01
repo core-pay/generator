@@ -77,9 +77,9 @@ const viPartial: DeepPartial<Translation> = {
 	},
 	content: {
 		homePage: {
-			metaTitle: 'CorePay — Liên kết thanh toán, biểu mẫu nhúng và API',
+			metaTitle: 'CorePay — Liên kết thanh toán toàn cầu phi tập trung',
 			metaDescription:
-				'Tạo URL thanh toán /link và biểu mẫu HTML tĩnh, duyệt nhà cung cấp, xác minh chữ ký webhook và đọc tài liệu tham chiếu hệ thống CorePay.',
+				'Tạo liên kết thanh toán và biểu mẫu HTML tĩnh cho thanh toán toàn cầu phi tập trung chỉ với một cú nhấp.',
 			heroTitle: 'CorePay',
 			heroTagline: 'Liên kết thanh toán, biểu mẫu tĩnh và API cho ₡ore và các nhà cung cấp đối tác.',
 			heroLead:
@@ -177,7 +177,7 @@ const viPartial: DeepPartial<Translation> = {
 			fieldAmount: 'Số tiền',
 			fieldDigitize: 'Số hóa tài sản',
 			fieldDigitizeHint:
-				'Nếu nhà cung cấp không có fiat tương ứng, hãy cho phép một lựa chọn số hóa thay thế (USDX, USDC, RUBX, …). Ưu tiên do sàn giao dịch hoặc cài đặt của bạn quyết định.',
+				'Nếu nhà cung cấp không có fiat tương ứng, hãy cho phép một lựa chọn số hóa thay thế (USDX, USDC, RUBX, …). Ưu tiên do nhà cung cấp hoặc cài đặt của người dùng quyết định.',
 			fieldDl: 'Thời hạn',
 			fieldDlHint: '≤400 = số phút từ lúc thanh toán; cao hơn = Unix timestamp (giây nếu <1e12, nếu không là ms).',
 			fieldFiat: 'Báo giá fiat',
@@ -261,7 +261,7 @@ const viPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'Số tiền thập phân dương tùy chọn được chuyển tới payment app.',
 			linkParamDescDigitize:
-				'Tùy chọn. Khi giá trị là <code>true</code>, <code>1</code> hoặc <code>yes</code>, nó được chuyển thành <code>digitize=true</code> để provider có thể đưa ra các tài sản số thay thế (USDX, USDC, RUBX, …) khi fiat tương ứng không khả dụng. Ưu tiên do sàn hoặc thiết lập của bạn quyết định. Khi là <code>false</code>, <code>0</code>, <code>no</code> hoặc bị bỏ qua, tham số sẽ không được gửi đi.',
+				'Tùy chọn. Khi giá trị là <code>true</code>, <code>1</code> hoặc <code>yes</code>, nó được chuyển thành <code>digitize=true</code> để provider có thể đưa ra các tài sản số thay thế (USDX, USDC, RUBX, …) khi fiat tương ứng không khả dụng. Ưu tiên do nhà cung cấp hoặc thiết lập của người dùng quyết định. Khi là <code>false</code>, <code>0</code>, <code>no</code> hoặc bị bỏ qua, tham số sẽ không được gửi đi.',
 			linkParamDescDonate:
 				'Gửi donate=1 để đánh dấu luồng quyên góp khi provider hỗ trợ.',
 			linkParamDescRc:

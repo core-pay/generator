@@ -98,9 +98,9 @@ const zhCNPartial: DeepPartial<Translation> = {
 
 	content: {
 		homePage: {
-			metaTitle: 'CorePay — 支付链接、嵌入与 API',
+			metaTitle: 'CorePay — 去中心化全球支付链接',
 			metaDescription:
-				'创建 /link 支付 URL 与静态 HTML 嵌入，浏览提供商，验证 Webhook 签名，阅读 CorePay 系统参考——₡ore 与合作伙伴集成。',
+				'一键创建支付链接和静态 HTML 嵌入，支持去中心化全球支付。',
 			heroTitle: 'CorePay',
 			heroTagline: '面向 ₡ore 与合作支付商的支付链接、静态嵌入与 API。',
 			heroLead:
@@ -196,7 +196,7 @@ const zhCNPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				"可选的正小数金额，会转发给支付应用。",
 			linkParamDescDigitize:
-				"可选。为 <code>true</code>、<code>1</code> 或 <code>yes</code> 时，会作为 <code>digitize=true</code> 转发，以便在对应法币不可用时提供商可提供数字化替代（USDX、USDC、RUBX 等）。优先级由交易所或您的设置决定。为 <code>false</code>、<code>0</code>、<code>no</code> 或省略时不发送该参数—提供商将未发送视为 false。",
+				"可选。为 <code>true</code>、<code>1</code> 或 <code>yes</code> 时，会作为 <code>digitize=true</code> 转发，以便在对应法币不可用时提供商可提供数字化替代（USDX、USDC、RUBX 等）。优先级由提供商或用户设置决定。为 <code>false</code>、<code>0</code>、<code>no</code> 或省略时不发送该参数—提供商将未发送视为 false。",
 			linkParamDescDonate:
 				"若提供商支持，可发送 donate=1 表示捐赠流程。",
 			linkParamDescRc:
@@ -413,7 +413,7 @@ const zhCNPartial: DeepPartial<Translation> = {
 			fieldAmount: '金额',
 			fieldDigitize: '数字化资产',
 			fieldDigitizeHint:
-				'若交易所不提供对应法币，则允许使用数字化替代（如 USD→USDC、RUB→RUBX）。具体优先级由交易所或您的设置决定。',
+				'若提供商不提供对应法币，则允许使用数字化替代（如 USD→USDC、RUB→RUBX）。具体优先级由提供商或用户设置决定。',
 			fieldDl: '截止时间',
 			fieldDlHint:
 				'≤400 表示自支付起计的分钟数；更大值为 Unix 时间戳（<1e12 为秒，否则为毫秒）。',

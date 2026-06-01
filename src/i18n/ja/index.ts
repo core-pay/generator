@@ -140,9 +140,9 @@ const jaPartial: DeepPartial<Translation> = {
 
 	content: {
 		homePage: {
-			metaTitle: 'CorePay — 決済リンク、埋め込み、API',
+			metaTitle: 'CorePay — 分散型グローバル決済リンク',
 			metaDescription:
-				'/link 決済 URL と静的 HTML 埋め込みの作成、プロバイダー閲覧、Webhook 署名の検証、CorePay システムリファレンス（₡ore とパートナー連携）。',
+				'ワンクリックで分散型グローバル決済に対応する決済リンクと静的 HTML 埋め込みを作成。',
 			heroTitle: 'CorePay',
 			heroTagline: '₡ore とパートナー向けの決済リンク、静的埋め込み、API。',
 			heroLead:
@@ -238,7 +238,7 @@ const jaPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'任意の正の小数金額。決済アプリへ転送されます。',
 			linkParamDescDigitize:
-				'任意。<code>true</code>、<code>1</code>、<code>yes</code> のとき <code>digitize=true</code> として転送され、対応するフィアットが使えない場合にプロバイダーがデジタル代替（USDX、USDC、RUBX など）を提示できます。優先度は取引所または設定で決まります。<code>false</code>、<code>0</code>、<code>no</code>、または省略時はパラメーターを送らず—プロバイダーは未送信を false とみなします。',
+				'任意。<code>true</code>、<code>1</code>、<code>yes</code> のとき <code>digitize=true</code> として転送され、対応するフィアットが使えない場合にプロバイダーがデジタル代替（USDX、USDC、RUBX など）を提示できます。優先度はプロバイダーまたはユーザー設定で決まります。<code>false</code>、<code>0</code>、<code>no</code>、または省略時はパラメーターを送らず—プロバイダーは未送信を false とみなします。',
 			linkParamDescDonate:
 				'プロバイダーが対応している場合、寄付フローを示すために donate=1 を送ります。',
 			linkParamDescRc:
@@ -456,7 +456,7 @@ const jaPartial: DeepPartial<Translation> = {
 			fieldAmount: '金額',
 			fieldDigitize: 'アセットのデジタル化',
 			fieldDigitizeHint:
-				'プロバイダーが該当する法定通貨を扱わない場合、デジタル化された代替（例：USD→USDC、RUB→RUBX）を許可します。優先度は取引所または設定によります。',
+				'プロバイダーが該当する法定通貨を扱わない場合、デジタル化された代替（例：USD→USDC、RUB→RUBX）を許可します。優先度はプロバイダーまたはユーザー設定によります。',
 			fieldDl: '期限',
 			fieldDlHint:
 				'≤400 は支払いからの分数、それ以上は Unix 時刻（<1e12 なら秒、それ以外はミリ秒）。',

@@ -145,9 +145,9 @@ const skPartial: DeepPartial<Translation> = {
 
 	content: {
 		homePage: {
-			metaTitle: 'CorePay — Platobné odkazy, vloženia a API',
+			metaTitle: 'CorePay — Decentralizované globálne platobné odkazy',
 			metaDescription:
-				'Vytvárajte platobné URL /link a statické HTML vloženia, prehliadajte poskytovateľov, overujte podpisy webhookov a čítajte referenciu systému CorePay—integrácie ₡ore a partnerov.',
+				'Vytvárajte platobné odkazy a statické HTML vloženia pre decentralizované globálne platby jedným kliknutím.',
 			heroTitle: 'CorePay',
 			heroTagline: 'Platobné odkazy, statické vloženia a API pre ₡ore a partnerských poskytovateľov.',
 			heroLead:
@@ -243,7 +243,7 @@ const skPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'Voliteľná kladná desatinná suma poslaná do platobnej aplikácie.',
 			linkParamDescDigitize:
-				'Voliteľné. Pri <code>true</code>, <code>1</code> alebo <code>yes</code> sa prepošle ako <code>digitize=true</code>, aby poskytovateľ mohol ponúknuť digitalizované alternatívy (USDX, USDC, RUBX, …), keď príslušný fiat nie je k dispozícii. Preferenciu určuje burza alebo vaše nastavenia. Pri <code>false</code>, <code>0</code>, <code>no</code> alebo ak chýba, parameter sa neposiela—poskytovatelia absenciu berú ako false.',
+				'Voliteľné. Pri <code>true</code>, <code>1</code> alebo <code>yes</code> sa prepošle ako <code>digitize=true</code>, aby poskytovateľ mohol ponúknuť digitalizované alternatívy (USDX, USDC, RUBX, …), keď príslušný fiat nie je k dispozícii. Preferenciu určuje poskytovateľ alebo nastavenia používateľa. Pri <code>false</code>, <code>0</code>, <code>no</code> alebo ak chýba, parameter sa neposiela—poskytovatelia absenciu berú ako false.',
 			linkParamDescDonate:
 				'Pošlite donate=1 na označenie darovacieho toku, ak to poskytovateľ podporuje.',
 			linkParamDescRc:
@@ -464,7 +464,7 @@ const skPartial: DeepPartial<Translation> = {
 			fieldAmount: 'Suma',
 			fieldDigitize: 'Digitalizovať aktíva',
 			fieldDigitizeHint:
-				'Ak poskytovateľ nemá zodpovedajúci fiat, povoliť digitálnu alternatívu (napr. USD→USDC, RUB→RUBX). Preferenciu určuje burza alebo vaše nastavenia.',
+				'Ak poskytovateľ nemá zodpovedajúci fiat, povoliť digitálnu alternatívu (napr. USD→USDC, RUB→RUBX). Preferenciu určuje poskytovateľ alebo nastavenia používateľa.',
 			fieldDl: 'Termín',
 			fieldDlHint:
 				'≤400 = minúty od platby; vyššie = Unix časová pečiatka (sekundy ak <1e12, inak ms).',

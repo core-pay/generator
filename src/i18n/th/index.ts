@@ -140,9 +140,9 @@ const thPartial: DeepPartial<Translation> = {
 
 	content: {
 		homePage: {
-			metaTitle: 'CorePay — ลิงก์ชำระเงิน การฝัง และ API',
+			metaTitle: 'CorePay — ลิงก์ชำระเงินทั่วโลกแบบกระจายศูนย์',
 			metaDescription:
-				'สร้าง URL ชำระเงิน /link และ HTML ฝังแบบ static เรียกดูผู้ให้บริการ ตรวจสอบลายเซ็นเว็บฮุก และอ่านเอกสารอ้างอิงระบบ CorePay — การผสาน ₡ore และพาร์ทเนอร์',
+				'สร้างลิงก์ชำระเงินและ HTML ฝังแบบ static สำหรับการชำระเงินทั่วโลกแบบกระจายศูนย์ในคลิกเดียว',
 			heroTitle: 'CorePay',
 			heroTagline: 'ลิงก์ชำระเงิน การฝังแบบ static และ API สำหรับ ₡ore และผู้ให้บริการพันธมิตร',
 			heroLead:
@@ -238,7 +238,7 @@ const thPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'จำนวนเงินทศนิยมบวกตัวเลือก ส่งต่อไปแอปชำระเงิน',
 			linkParamDescDigitize:
-				'ตัวเลือก เมื่อ <code>true</code> <code>1</code> หรือ <code>yes</code> ส่งต่อเป็น <code>digitize=true</code> เพื่อให้ผู้ให้บริการเสนอทางเลือกดิจิทัล (USDX USDC RUBX …) เมื่อ fiat ที่ตรงกันไม่มี ลำดับความสำคัญตั้งโดยแลกเปลี่ยนหรือการตั้งค่าของคุณ เมื่อ <code>false</code> <code>0</code> <code>no</code> หรือไม่ส่ง จะไม่ส่งพารามิเตอร์—ผู้ให้บริการถือว่าไม่ส่งคือ false',
+				'ตัวเลือก เมื่อ <code>true</code> <code>1</code> หรือ <code>yes</code> ส่งต่อเป็น <code>digitize=true</code> เพื่อให้ผู้ให้บริการเสนอทางเลือกดิจิทัล (USDX USDC RUBX …) เมื่อ fiat ที่ตรงกันไม่มี ลำดับความสำคัญตั้งโดยผู้ให้บริการหรือการตั้งค่าของผู้ใช้ เมื่อ <code>false</code> <code>0</code> <code>no</code> หรือไม่ส่ง จะไม่ส่งพารามิเตอร์—ผู้ให้บริการถือว่าไม่ส่งคือ false',
 			linkParamDescDonate:
 				'ส่ง donate=1 เพื่อทำเครื่องหมายโฟลว์บริจาคเมื่อผู้ให้บริการรองรับ',
 			linkParamDescRc:
@@ -459,7 +459,7 @@ const thPartial: DeepPartial<Translation> = {
 			fieldAmount: 'จำนวนเงิน',
 			fieldDigitize: 'แปลงสินทรัพย์เป็นดิจิทัล',
 			fieldDigitizeHint:
-				'หากผู้ให้บริการไม่มี fiat ที่สอดคล้องกัน อนุญาตทางเลือกดิจิทัล (เช่น USD→USDC, RUB→RUBX) การตั้งค่าขึ้นกับตลาดแลกเปลี่ยนหรือการตั้งค่าของคุณ',
+				'หากผู้ให้บริการไม่มี fiat ที่สอดคล้องกัน อนุญาตทางเลือกดิจิทัล (เช่น USD→USDC, RUB→RUBX) การตั้งค่าขึ้นกับผู้ให้บริการหรือการตั้งค่าของผู้ใช้',
 			fieldDl: 'กำหนดเวลา',
 			fieldDlHint:
 				'≤400 = นาทีนับจากการชำระ มากกว่านั้น = Unix timestamp (วินาทีถ้า <1e12 ไม่เช่นนั้น ms)',

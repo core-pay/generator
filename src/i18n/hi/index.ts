@@ -76,9 +76,9 @@ const hiPartial: DeepPartial<Translation> = {
 	},
 	content: {
 		homePage: {
-			metaTitle: 'CorePay — भुगतान लिंक, एम्बेड और API',
+			metaTitle: 'CorePay — Decentralized global payment links',
 			metaDescription:
-				'/link भुगतान URL और स्थिर HTML एम्बेड बनाएँ, प्रदाताओं को देखें, webhook हस्ताक्षरों का सत्यापन करें और CorePay सिस्टम संदर्भ पढ़ें।',
+				'एक क्लिक में decentralized global payments के लिए payment links और static HTML embeds बनाएँ।',
 			heroTitle: 'CorePay',
 			heroTagline: '₡ore और पार्टनर प्रदाताओं के लिए भुगतान लिंक, स्थिर एम्बेड और API.',
 			heroLead:
@@ -176,7 +176,7 @@ const hiPartial: DeepPartial<Translation> = {
 			fieldAmount: 'राशि',
 			fieldDigitize: 'डिजिटाइज़्ड एसेट्स',
 			fieldDigitizeHint:
-				'यदि प्रदाता के पास संबंधित fiat उपलब्ध नहीं है, तो digitized alternative (USDX, USDC, RUBX, …) की अनुमति दें। Preference exchange या आपकी settings तय करती हैं।',
+				'यदि प्रदाता के पास संबंधित fiat उपलब्ध नहीं है, तो digitized alternative (USDX, USDC, RUBX, …) की अनुमति दें। Preference provider या user की settings तय करती हैं।',
 			fieldDl: 'समय-सीमा',
 			fieldDlHint: '≤400 = भुगतान से मिनट; अधिक = Unix timestamp (यदि <1e12 तो सेकंड, नहीं तो ms)।',
 			fieldFiat: 'Fiat quote',
@@ -260,7 +260,7 @@ const hiPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'Optional positive decimal amount जो payment app को forward होता है।',
 			linkParamDescDigitize:
-				'वैकल्पिक। जब value <code>true</code>, <code>1</code> या <code>yes</code> हो, तो इसे <code>digitize=true</code> के रूप में forward किया जाता है ताकि संबंधित fiat उपलब्ध न होने पर provider digitized alternatives (USDX, USDC, RUBX, …) दिखा सके। Preference exchange या आपकी settings से तय होती है। <code>false</code>, <code>0</code>, <code>no</code> या omission की स्थिति में parameter नहीं भेजा जाता।',
+				'वैकल्पिक। जब value <code>true</code>, <code>1</code> या <code>yes</code> हो, तो इसे <code>digitize=true</code> के रूप में forward किया जाता है ताकि संबंधित fiat उपलब्ध न होने पर provider digitized alternatives (USDX, USDC, RUBX, …) दिखा सके। Preference provider या user की settings से तय होती है। <code>false</code>, <code>0</code>, <code>no</code> या omission की स्थिति में parameter नहीं भेजा जाता।',
 			linkParamDescDonate:
 				'जब provider support करे, donation flow चिह्नित करने के लिए donate=1 भेजें।',
 			linkParamDescRc:
