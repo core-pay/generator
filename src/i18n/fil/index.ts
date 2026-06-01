@@ -80,9 +80,9 @@ const filPartial: DeepPartial<Translation> = {
 			metaDescription:
 				'Gumawa ng mga payment link at static HTML embed para sa decentralized global payments sa isang click.',
 			heroTitle: 'CorePay',
-			heroTagline: 'Mga payment link, static embed, at API para sa ₡ore at mga partner provider.',
+			heroTagline: 'Decentralized global payment links at static HTML embeds para sa kahit anong website.',
 			heroLead:
-				'Idirekta ang mga nagbabayad sa mga naka-configure na app gamit ang GET /link, kopyahin ang HTML form na walang JavaScript mula sa generator, at i-verify ang mga webhook na nilagdaan gamit ang JOSE.',
+				'Gumawa ng one-click payment links, kopyahin ang no-JavaScript HTML embed, at hayaang magbayad ang customers gamit ang supported providers sa buong mundo.',
 			ctaBuildEmbed: 'Gumawa ng payment embed',
 			ctaSystemInfo: 'Impormasyon ng system',
 			ctaProviders: 'Mga provider',

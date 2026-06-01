@@ -80,9 +80,9 @@ const hiPartial: DeepPartial<Translation> = {
 			metaDescription:
 				'एक क्लिक में decentralized global payments के लिए payment links और static HTML embeds बनाएँ।',
 			heroTitle: 'CorePay',
-			heroTagline: '₡ore और पार्टनर प्रदाताओं के लिए भुगतान लिंक, स्थिर एम्बेड और API.',
+			heroTagline: 'किसी भी वेबसाइट के लिए decentralized global payment links और static HTML embeds.',
 			heroLead:
-				'GET /link से भुगतानकर्ताओं को कॉन्फ़िगर किए गए ऐप्स पर भेजें, जनरेटर से बिना JavaScript वाला HTML फ़ॉर्म कॉपी करें, और JOSE-हस्ताक्षरित webhook सत्यापित करें।',
+							'One-click payment links बनाएँ, no-JavaScript HTML embed कॉपी करें, और customers को supported providers के ज़रिए दुनिया भर में भुगतान करने दें।',
 			ctaBuildEmbed: 'पेमेंट एम्बेड बनाएँ',
 			ctaSystemInfo: 'सिस्टम जानकारी',
 			ctaProviders: 'प्रदाता',

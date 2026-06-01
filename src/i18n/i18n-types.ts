@@ -495,11 +495,11 @@ type RootTranslation = {
 			 */
 			heroTitle: string
 			/**
-			 * P​a​y​m​e​n​t​ ​l​i​n​k​s​,​ ​s​t​a​t​i​c​ ​e​m​b​e​d​s​,​ ​a​n​d​ ​A​P​I​s​ ​f​o​r​ ​₡​o​r​e​ ​a​n​d​ ​p​a​r​t​n​e​r​ ​p​r​o​v​i​d​e​r​s​.
+			 * D​e​c​e​n​t​r​a​l​i​z​e​d​ ​g​l​o​b​a​l​ ​p​a​y​m​e​n​t​ ​l​i​n​k​s​ ​a​n​d​ ​s​t​a​t​i​c​ ​e​m​b​e​d​s​ ​f​o​r​ ​a​n​y​ ​w​e​b​s​i​t​e​.
 			 */
 			heroTagline: string
 			/**
-			 * S​e​n​d​ ​p​a​y​e​r​s​ ​t​o​ ​c​o​n​f​i​g​u​r​e​d​ ​a​p​p​s​ ​w​i​t​h​ ​G​E​T​ ​/​l​i​n​k​,​ ​c​o​p​y​ ​a​ ​n​o​-​J​S​ ​H​T​M​L​ ​f​o​r​m​ ​f​r​o​m​ ​t​h​e​ ​g​e​n​e​r​a​t​o​r​,​ ​a​n​d​ ​v​e​r​i​f​y​ ​J​O​S​E​-​s​i​g​n​e​d​ ​w​e​b​h​o​o​k​s​ ​(​E​d​D​S​A​)​.​ ​O​n​e​ ​s​i​t​e​ ​f​o​r​ ​i​n​t​e​g​r​a​t​i​o​n​s​,​ ​k​e​y​s​,​ ​a​n​d​ ​d​o​c​s​.
+			 * C​r​e​a​t​e​ ​o​n​e​-​c​l​i​c​k​ ​p​a​y​m​e​n​t​ ​l​i​n​k​s​,​ ​c​o​p​y​ ​a​ ​n​o​-​J​a​v​a​S​c​r​i​p​t​ ​H​T​M​L​ ​e​m​b​e​d​,​ ​a​n​d​ ​l​e​t​ ​c​u​s​t​o​m​e​r​s​ ​p​a​y​ ​t​h​r​o​u​g​h​ ​s​u​p​p​o​r​t​e​d​ ​p​r​o​v​i​d​e​r​s​ ​w​o​r​l​d​w​i​d​e​.
 			 */
 			heroLead: string
 			/**
@@ -2019,11 +2019,11 @@ export type TranslationFunctions = {
 			 */
 			heroTitle: () => LocalizedString
 			/**
-			 * Payment links, static embeds, and APIs for ₡ore and partner providers.
+			 * Decentralized global payment links and static embeds for any website.
 			 */
 			heroTagline: () => LocalizedString
 			/**
-			 * Send payers to configured apps with GET /link, copy a no-JS HTML form from the generator, and verify JOSE-signed webhooks (EdDSA). One site for integrations, keys, and docs.
+			 * Create one-click payment links, copy a no-JavaScript HTML embed, and let customers pay through supported providers worldwide.
 			 */
 			heroLead: () => LocalizedString
 			/**

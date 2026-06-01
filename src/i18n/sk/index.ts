@@ -149,9 +149,9 @@ const skPartial: DeepPartial<Translation> = {
 			metaDescription:
 				'Vytvárajte platobné odkazy a statické HTML vloženia pre decentralizované globálne platby jedným kliknutím.',
 			heroTitle: 'CorePay',
-			heroTagline: 'Platobné odkazy, statické vloženia a API pre ₡ore a partnerských poskytovateľov.',
+			heroTagline: 'Decentralizované globálne platobné odkazy a statické HTML vloženia pre každý web.',
 			heroLead:
-				'Smerujte platiteľov na nakonfigurované aplikácie cez GET /link, skopírujte HTML formulár bez JS z generátora a overujte webhooky podpísané OpenPGP. Jeden web pre integrácie, kľúče a dokumentáciu.',
+				'Vytvárajte platobné odkazy jedným kliknutím, skopírujte HTML vloženie bez JavaScriptu a umožnite zákazníkom platiť cez podporovaných poskytovateľov na celom svete.',
 			ctaBuildEmbed: 'Vytvoriť platobné vloženie',
 			ctaSystemInfo: 'Systémové informácie',
 			ctaProviders: 'Poskytovatelia',
