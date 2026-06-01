@@ -179,7 +179,7 @@
 				{#each sortedLocales as locale}
 					<button
 						onclick={() => changeLanguage(locale.code)}
-						class="w-full cursor-pointer px-4 py-2 text-start text-slate-300 hover:bg-slate-700 transition-colors duration-200 flex items-center justify-between gap-2 {locale.code === actualCurrentLocale ? 'bg-slate-700 font-medium' : ''}"
+						class="w-full cursor-context-menu px-4 py-2 text-start text-slate-300 hover:bg-slate-700 transition-colors duration-200 flex items-center justify-between gap-2 {locale.code === actualCurrentLocale ? 'bg-slate-700 font-medium' : ''}"
 					>
 						<span class="flex items-center gap-2">
 							{#if addIcons && locale.icon}

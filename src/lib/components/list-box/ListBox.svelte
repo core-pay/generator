@@ -107,7 +107,7 @@
 								aria-label={subItem.label}
 								on:click={() => select(subItem)}
 								on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && select(subItem)}
-								class="flex cursor-pointer items-center w-full px-3 py-2 text-slate-900 dark:text-slate-100 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors duration-200"
+								class="flex cursor-context-menu items-center w-full px-3 py-2 text-slate-900 dark:text-slate-100 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors duration-200"
 							>
 								{#if String(selectedValue) === String(subItem.value)}
 									<span class="w-3 h-3 mr-2 rounded-full bg-indigo-500 dark:bg-indigo-400"></span>
@@ -128,7 +128,7 @@
 							aria-label={item.label}
 							on:click={() => select(item)}
 							on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && select(item)}
-							class="flex cursor-pointer items-center w-full px-3 py-2 text-slate-900 dark:text-slate-100 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors duration-200"
+							class="flex cursor-context-menu items-center w-full px-3 py-2 text-slate-900 dark:text-slate-100 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors duration-200"
 						>
 							{#if String(selectedValue) === String(item.value)}
 								<span class="w-3 h-3 mr-2 rounded-full bg-indigo-500 dark:bg-indigo-400"></span>
