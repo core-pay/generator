@@ -118,9 +118,9 @@ const dePartial: DeepPartial<Translation> = {
 			metaDescription:
 				'Erstellen Sie Zahlungslinks und statische HTML-Einbettungen für dezentrale globale Zahlungen mit einem Klick.',
 			heroTitle: 'CorePay',
-			heroTagline: 'Zahlungslinks, statische Einbettungen und APIs für ₡ore und Partneranbieter.',
+			heroTagline: 'Dezentrale globale Zahlungslinks und statische Einbettungen für jede Website.',
 			heroLead:
-				'Leiten Sie Zahler mit GET /link zu konfigurierten Apps, kopieren Sie ein HTML-Formular ohne JS aus dem Generator und prüfen Sie JOSE-signierte Webhooks (EdDSA). Eine Website für Integrationen, Schlüssel und Dokumentation.',
+							'Erstellen Sie Zahlungslinks mit einem Klick, kopieren Sie eine HTML-Einbettung ohne JavaScript und lassen Sie Kunden weltweit über unterstützte Anbieter bezahlen.',
 			ctaBuildEmbed: 'Zahlungseinbettung erstellen',
 			ctaSystemInfo: 'Systeminformationen',
 			ctaProviders: 'Anbieter',

@@ -144,9 +144,9 @@ const jaPartial: DeepPartial<Translation> = {
 			metaDescription:
 				'ワンクリックで分散型グローバル決済に対応する決済リンクと静的 HTML 埋め込みを作成。',
 			heroTitle: 'CorePay',
-			heroTagline: '₡ore とパートナー向けの決済リンク、静的埋め込み、API。',
+			heroTagline: 'あらゆるサイト向けの分散型グローバル決済リンクと静的 HTML 埋め込み。',
 			heroLead:
-				'GET /link で支払者を設定済みアプリへ誘導し、ジェネレーターから JavaScript なしの HTML フォームをコピーし、OpenPGP 署名付き Webhook を検証。連携・鍵・ドキュメントをこのサイトで。',
+							'ワンクリック決済リンクを作成し、JavaScript 不要の HTML 埋め込みをコピーして、世界中の顧客が対応プロバイダー経由で支払えるようにします。',
 			ctaBuildEmbed: '決済埋め込みを作成',
 			ctaSystemInfo: 'システム情報',
 			ctaProviders: 'プロバイダー',

@@ -107,9 +107,9 @@ const trPartial: DeepPartial<Translation> = {
 			metaTitle: 'CorePay — Merkeziyetsiz küresel ödeme bağlantıları',
 			metaDescription:
 				'Tek tıkla merkeziyetsiz küresel ödemeler için ödeme bağlantıları ve statik HTML gömmeleri oluşturun.',
-			heroTagline: '₡ore ve iş ortağı sağlayıcılar için ödeme bağlantıları, statik gömmeler ve API’ler.',
+			heroTagline: 'Her web sitesi için merkeziyetsiz küresel ödeme bağlantıları ve statik HTML gömmeleri.',
 			heroLead:
-				'Ödeyenleri GET /link ile yapılandırılmış uygulamalara yönlendirin, oluşturucudan JavaScript içermeyen HTML formu kopyalayın ve JOSE imzalı webhook’ları doğrulayın.',
+				'Tek tıkla ödeme bağlantıları oluşturun, JavaScript gerektirmeyen HTML gömmesini kopyalayın ve müşterilerinizin desteklenen sağlayıcılarla dünya çapında ödeme yapmasını sağlayın.',
 			ctaBuildEmbed: 'Ödeme gömmesi oluştur',
 			ctaSystemInfo: 'Sistem bilgisi',
 			ctaProviders: 'Sağlayıcılar',

@@ -81,9 +81,9 @@ const arPartial: DeepPartial<Translation> = {
 			metaDescription:
 				'أنشئ روابط دفع وتضمينات HTML ثابتة لمدفوعات عالمية لامركزية بنقرة واحدة.',
 			heroTitle: 'CorePay',
-			heroTagline: 'روابط دفع ونماذج ثابتة وواجهات API لـ ₡ore والمزوّدين الشركاء.',
+			heroTagline: 'روابط دفع عالمية لامركزية وتضمينات HTML ثابتة لأي موقع.',
 			heroLead:
-				'أرسل الدافعين إلى التطبيقات المهيأة باستخدام GET /link، وانسخ نموذج HTML بدون JavaScript من المنشئ، وتحقق من webhook الموقّع بـ JOSE.',
+				'أنشئ روابط دفع بنقرة واحدة، وانسخ تضمين HTML بلا JavaScript، ودع العملاء يدفعون عبر المزوّدين المدعومين حول العالم.',
 			ctaBuildEmbed: 'إنشاء نموذج دفع',
 			ctaSystemInfo: 'معلومات النظام',
 			ctaProviders: 'المزوّدون',

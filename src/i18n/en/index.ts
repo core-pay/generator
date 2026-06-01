@@ -147,9 +147,9 @@ const en: Translation = {
 			metaDescription:
 				"Create payment links and static HTML embeds for decentralized global payments in one click.",
 			heroTitle: "CorePay",
-			heroTagline: "Payment links, static embeds, and APIs for ₡ore and partner providers.",
+			heroTagline: "Decentralized global payment links and static embeds for any website.",
 			heroLead:
-				"Send payers to configured apps with GET /link, copy a no-JS HTML form from the generator, and verify JOSE-signed webhooks (EdDSA). One site for integrations, keys, and docs.",
+				"Create one-click payment links, copy a no-JavaScript HTML embed, and let customers pay through supported providers worldwide.",
 			ctaBuildEmbed: "Build payment embed",
 			ctaSystemInfo: "System information",
 			ctaProviders: "Providers",

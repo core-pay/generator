@@ -81,9 +81,9 @@ const viPartial: DeepPartial<Translation> = {
 			metaDescription:
 				'Tạo liên kết thanh toán và biểu mẫu HTML tĩnh cho thanh toán toàn cầu phi tập trung chỉ với một cú nhấp.',
 			heroTitle: 'CorePay',
-			heroTagline: 'Liên kết thanh toán, biểu mẫu tĩnh và API cho ₡ore và các nhà cung cấp đối tác.',
+			heroTagline: 'Liên kết thanh toán toàn cầu phi tập trung và biểu mẫu HTML tĩnh cho mọi website.',
 			heroLead:
-				'Gửi người trả tiền đến các ứng dụng đã cấu hình bằng GET /link, sao chép biểu mẫu HTML không cần JavaScript từ trình tạo và xác minh webhook được ký bằng JOSE.',
+				'Tạo liên kết thanh toán chỉ với một cú nhấp, sao chép biểu mẫu HTML không cần JavaScript và cho phép khách hàng thanh toán toàn cầu qua các nhà cung cấp được hỗ trợ.',
 			ctaBuildEmbed: 'Tạo biểu mẫu thanh toán',
 			ctaSystemInfo: 'Thông tin hệ thống',
 			ctaProviders: 'Nhà cung cấp',

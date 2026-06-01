@@ -102,9 +102,9 @@ const zhCNPartial: DeepPartial<Translation> = {
 			metaDescription:
 				'一键创建支付链接和静态 HTML 嵌入，支持去中心化全球支付。',
 			heroTitle: 'CorePay',
-			heroTagline: '面向 ₡ore 与合作支付商的支付链接、静态嵌入与 API。',
+			heroTagline: '适用于任何网站的去中心化全球支付链接和静态 HTML 嵌入。',
 			heroLead:
-				'通过 GET /link 将付款人导向已配置应用，从生成器复制无 JS 的 HTML 表单，并验证 OpenPGP 签名的 Webhook。集成、密钥与文档尽在一站。',
+				'一键创建支付链接，复制无需 JavaScript 的 HTML 嵌入，让客户通过受支持的提供商进行全球支付。',
 			ctaBuildEmbed: '创建支付嵌入',
 			ctaSystemInfo: '系统信息',
 			ctaProviders: '提供商',

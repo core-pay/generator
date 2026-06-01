@@ -114,9 +114,9 @@ const frPartial: DeepPartial<Translation> = {
 			metaTitle: 'CorePay — Liens de paiement mondiaux décentralisés',
 			metaDescription:
 				'Créez des liens de paiement et des intégrations HTML statiques pour des paiements mondiaux décentralisés en un clic.',
-			heroTagline: 'Liens de paiement, intégrations statiques et API pour ₡ore et les fournisseurs partenaires.',
+			heroTagline: 'Liens de paiement mondiaux décentralisés et intégrations HTML statiques pour tout site web.',
 			heroLead:
-				'Envoyez les payeurs vers des applications configurées avec GET /link, copiez un formulaire HTML sans JavaScript depuis le générateur et vérifiez les webhooks signés JOSE (EdDSA).',
+				'Créez des liens de paiement en un clic, copiez une intégration HTML sans JavaScript et laissez vos clients payer dans le monde entier via les fournisseurs pris en charge.',
 			ctaBuildEmbed: 'Créer une intégration',
 			ctaSystemInfo: 'Informations système',
 			ctaProviders: 'Fournisseurs',
