@@ -145,7 +145,7 @@
 	<!-- Language Button -->
 	<button
 		onclick={() => isOpen = !isOpen}
-		class="flex items-center gap-1 px-1 py-2 transition-colors duration-200 {orientation === 'vertical' ? 'w-full justify-center' : ''} {theme === 'auto' ? 'text-white hover:text-slate-300 dark:text-slate-900 dark:hover:text-slate-600' : theme === 'transparent' ? 'text-slate-900 hover:text-slate-600 dark:text-white dark:hover:text-slate-300' : 'text-white hover:text-slate-300'} {className}"
+		class="flex cursor-context-menu items-center gap-1 px-1 py-2 transition-colors duration-200 {orientation === 'vertical' ? 'w-full justify-center' : ''} {theme === 'auto' ? 'text-white hover:text-slate-300 dark:text-slate-900 dark:hover:text-slate-600' : theme === 'transparent' ? 'text-slate-900 hover:text-slate-600 dark:text-white dark:hover:text-slate-300' : 'text-white hover:text-slate-300'} {className}"
 		aria-expanded={isOpen}
 		aria-haspopup="true"
 	>
@@ -179,7 +179,7 @@
 				{#each sortedLocales as locale}
 					<button
 						onclick={() => changeLanguage(locale.code)}
-						class="w-full px-4 py-2 text-start text-slate-300 hover:bg-slate-700 transition-colors duration-200 flex items-center justify-between gap-2 {locale.code === actualCurrentLocale ? 'bg-slate-700 font-medium' : ''}"
+						class="w-full cursor-context-menu px-4 py-2 text-start text-slate-300 hover:bg-slate-700 transition-colors duration-200 flex items-center justify-between gap-2 {locale.code === actualCurrentLocale ? 'bg-slate-700 font-medium' : ''}"
 					>
 						<span class="flex items-center gap-2">
 							{#if addIcons && locale.icon}

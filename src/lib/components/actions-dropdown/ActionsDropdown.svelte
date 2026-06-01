@@ -136,7 +136,7 @@
 <div class="relative hidden lg:block {className}" bind:this={dropdownRef}>
 	<button
 		onclick={handleToggle}
-		class="group {orientation === 'vertical' ? 'w-full justify-start px-4 py-2' : 'px-1 py-2'} flex cursor-pointer items-center gap-1.5 text-base font-medium transition-colors duration-200 {theme === 'auto' ? 'text-white hover:text-slate-300 dark:text-slate-900 dark:hover:text-slate-600' : theme === 'transparent' ? 'text-slate-900 hover:text-slate-600 dark:text-white dark:hover:text-slate-300' : 'text-white hover:text-slate-300'}"
+		class="group {orientation === 'vertical' ? 'w-full justify-start px-4 py-2' : 'px-1 py-2'} flex cursor-context-menu items-center gap-1.5 text-base font-medium transition-colors duration-200 {theme === 'auto' ? 'text-white hover:text-slate-300 dark:text-slate-900 dark:hover:text-slate-600' : theme === 'transparent' ? 'text-slate-900 hover:text-slate-600 dark:text-white dark:hover:text-slate-300' : 'text-white hover:text-slate-300'}"
 		aria-expanded={isOpen}
 		aria-haspopup="true"
 	>
@@ -178,7 +178,7 @@
 							target={item.target ? item.target : undefined}
 							rel={item.rel ? item.rel : undefined}
 							onclick={(event) => item.action ? handleActionClick(item, event) : handleLinkClick(event)}
-							class="flex w-full items-center justify-start gap-1.5 px-4 py-2 text-left text-slate-300 transition-colors hover:bg-slate-700 {item.active ? 'bg-slate-700' : ''} {item.className ?? ''}"
+							class="flex w-full cursor-context-menu items-center justify-start gap-1.5 px-4 py-2 text-left text-slate-300 transition-colors hover:bg-slate-700 {item.active ? 'bg-slate-700' : ''} {item.className ?? ''}"
 						>
 							{#if item.icon}
 								{#if typeof item.icon === 'string'}
@@ -198,7 +198,7 @@
 							target={item.target ? item.target : undefined}
 							rel={item.rel ? item.rel : undefined}
 							onclick={(event) => item.action ? handleActionClick(item, event) : handleLinkClick(event)}
-							class="flex w-full items-center justify-start gap-1.5 px-4 py-2 text-left text-slate-300 transition-colors hover:bg-slate-700 {item.active ? 'bg-slate-700' : ''} {item.className ?? ''}"
+							class="flex w-full cursor-context-menu items-center justify-start gap-1.5 px-4 py-2 text-left text-slate-300 transition-colors hover:bg-slate-700 {item.active ? 'bg-slate-700' : ''} {item.className ?? ''}"
 						>
 							{#if item.icon}
 								{#if typeof item.icon === 'string'}
@@ -220,7 +220,7 @@
 						<button
 							type="button"
 							onclick={(event) => handleActionClick(item, event)}
-							class="flex w-full items-center justify-start gap-1.5 px-4 py-2 text-left text-slate-300 transition-colors hover:bg-slate-700 {item.active ? 'bg-slate-700' : ''} {item.className ?? ''}"
+							class="flex w-full cursor-context-menu items-center justify-start gap-1.5 px-4 py-2 text-left text-slate-300 transition-colors hover:bg-slate-700 {item.active ? 'bg-slate-700' : ''} {item.className ?? ''}"
 						>
 							{#if item.icon}
 								{#if typeof item.icon === 'string'}
@@ -245,7 +245,7 @@
 	<button
 		type="button"
 		onclick={handleToggle}
-		class="grid w-full grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center px-4 py-8 text-white transition-colors duration-200 hover:text-indigo-400"
+		class="grid w-full cursor-context-menu grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center px-4 py-8 text-white transition-colors duration-200 hover:text-indigo-400"
 	>
 		<div class="w-full shrink-0" aria-hidden="true"></div>
 		<div class="flex min-w-0 items-center justify-center gap-2" dir="auto">
@@ -293,7 +293,7 @@
 									event.stopPropagation();
 									closeDropdown({ animated: true });
 								}}
-								class="grid w-full grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center px-4 py-8 [direction:ltr] text-white transition-colors duration-200 hover:text-indigo-400"
+								class="grid w-full cursor-context-menu grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center px-4 py-8 [direction:ltr] text-white transition-colors duration-200 hover:text-indigo-400"
 							>
 								<div class="flex w-full shrink-0 items-center justify-center">
 									<ChevronLeft class="h-5 w-5" aria-hidden="true" />
@@ -312,7 +312,7 @@
 											target={item.target ? item.target : undefined}
 											rel={item.rel ? item.rel : undefined}
 											onclick={(event) => item.action ? handleActionClick(item, event) : handleLinkClick(event)}
-											class="flex w-full items-center justify-center px-4 py-8 text-center text-white transition-colors duration-200 hover:text-indigo-400 {item.active ? 'text-indigo-400' : ''} {isSmall ? '' : item.className ?? ''}"
+											class="flex w-full cursor-context-menu items-center justify-center px-4 py-8 text-center text-white transition-colors duration-200 hover:text-indigo-400 {item.active ? 'text-indigo-400' : ''} {isSmall ? '' : item.className ?? ''}"
 										>
 											<div class="flex max-w-full min-w-0 flex-nowrap items-center justify-center gap-2">
 												{#if item.icon}
@@ -332,7 +332,7 @@
 											target={item.target ? item.target : undefined}
 											rel={item.rel ? item.rel : undefined}
 											onclick={(event) => item.action ? handleActionClick(item, event) : handleLinkClick(event)}
-											class="flex w-full items-center justify-center px-4 py-8 text-center text-white transition-colors duration-200 hover:text-indigo-400 {item.active ? 'text-indigo-400' : ''} {isSmall ? '' : item.className ?? ''}"
+											class="flex w-full cursor-context-menu items-center justify-center px-4 py-8 text-center text-white transition-colors duration-200 hover:text-indigo-400 {item.active ? 'text-indigo-400' : ''} {isSmall ? '' : item.className ?? ''}"
 										>
 											<div class="flex max-w-full min-w-0 flex-nowrap items-center justify-center gap-2">
 												{#if item.icon}
@@ -354,7 +354,7 @@
 										<button
 											type="button"
 											onclick={(event) => handleActionClick(item, event)}
-											class="flex w-full items-center justify-center px-4 py-8 text-center text-white transition-colors duration-200 hover:text-indigo-400 {item.active ? 'text-indigo-400' : ''} {isSmall ? '' : item.className ?? ''}"
+											class="flex w-full cursor-context-menu items-center justify-center px-4 py-8 text-center text-white transition-colors duration-200 hover:text-indigo-400 {item.active ? 'text-indigo-400' : ''} {isSmall ? '' : item.className ?? ''}"
 										>
 											<div class="flex max-w-full min-w-0 flex-nowrap items-center justify-center gap-2">
 												{#if item.icon}

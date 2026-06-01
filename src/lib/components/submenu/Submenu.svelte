@@ -69,7 +69,7 @@
 <div class="relative" bind:this={dropdownRef}>
 	<button
 		onclick={toggleDropdown}
-		class="group {orientation === 'vertical' ? 'px-4 py-2 w-full justify-start' : 'px-1 py-2'} font-medium text-base flex items-center cursor-pointer transition-colors duration-200 {theme === 'auto' ? 'text-white hover:text-slate-300 dark:text-slate-900 dark:hover:text-slate-600' : theme === 'transparent' ? 'text-slate-900 hover:text-slate-600 dark:text-white dark:hover:text-slate-300' : 'text-white hover:text-slate-300'}"
+		class="group {orientation === 'vertical' ? 'px-4 py-2 w-full justify-start' : 'px-1 py-2'} font-medium text-base flex items-center cursor-context-menu transition-colors duration-200 {theme === 'auto' ? 'text-white hover:text-slate-300 dark:text-slate-900 dark:hover:text-slate-600' : theme === 'transparent' ? 'text-slate-900 hover:text-slate-600 dark:text-white dark:hover:text-slate-300' : 'text-white hover:text-slate-300'}"
 		aria-expanded={isOpen}
 		aria-haspopup="true"
 	>
@@ -103,7 +103,7 @@
 						target={item.target ? item.target : undefined}
 						rel={item.rel ? item.rel : undefined}
 						onclick={(e) => { e.stopPropagation(); handleItemClick(item); }}
-						class="w-full flex items-center justify-start px-4 py-2 text-left hover:bg-slate-700 transition-colors text-slate-300 {item.active ? 'bg-slate-700' : ''} {item.className}"
+						class="w-full cursor-context-menu flex items-center justify-start px-4 py-2 text-left hover:bg-slate-700 transition-colors text-slate-300 {item.active ? 'bg-slate-700' : ''} {item.className}"
 					>
 						{#if item.icon}
 							{#if typeof item.icon === 'string'}
@@ -121,7 +121,7 @@
 						<!-- External Link -->
 						<button
 							onclick={(e) => { e.stopPropagation(); handleItemClick(item); }}
-							class="w-full flex items-center justify-start px-4 py-2 text-left hover:bg-slate-700 transition-colors text-slate-300 {item.active ? 'bg-slate-700' : ''} {item.className}"
+							class="w-full cursor-context-menu flex items-center justify-start px-4 py-2 text-left hover:bg-slate-700 transition-colors text-slate-300 {item.active ? 'bg-slate-700' : ''} {item.className}"
 						>
 							{#if item.icon}
 								{#if typeof item.icon === 'string'}
@@ -142,7 +142,7 @@
 						<!-- Plain Button -->
 						<button
 							onclick={(e) => { e.stopPropagation(); handleItemClick(item); }}
-							class="w-full flex items-center justify-start px-4 py-2 text-left hover:bg-slate-700 transition-colors text-slate-300 {item.active ? 'bg-slate-700' : ''} {item.className}"
+							class="w-full cursor-context-menu flex items-center justify-start px-4 py-2 text-left hover:bg-slate-700 transition-colors text-slate-300 {item.active ? 'bg-slate-700' : ''} {item.className}"
 						>
 							{#if item.icon}
 								{#if typeof item.icon === 'string'}

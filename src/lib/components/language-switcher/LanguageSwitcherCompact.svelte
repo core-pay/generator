@@ -104,7 +104,7 @@
 <button
 	type="button"
 	onclick={toggleSubmenu}
-	class="flex w-full flex-row items-center px-4 py-8 text-white transition-colors duration-200 hover:text-indigo-400 {className}"
+	class="flex w-full cursor-context-menu flex-row items-center px-4 py-8 text-white transition-colors duration-200 hover:text-indigo-400 {className}"
 >
 	<div class="w-11 shrink-0" aria-hidden="true"></div>
 	<div class="flex min-w-0 flex-1 items-center justify-center gap-2" dir="auto">
@@ -141,7 +141,7 @@
 								e.stopPropagation();
 								goBackToMainMenu();
 							}}
-							class="grid w-full grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center px-4 py-8 [direction:ltr] text-white transition-colors duration-200 hover:text-indigo-400"
+							class="grid w-full cursor-context-menu grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center px-4 py-8 [direction:ltr] text-white transition-colors duration-200 hover:text-indigo-400"
 						>
 							<div class="flex w-full shrink-0 items-center justify-center">
 								<ChevronLeft class="h-5 w-5" aria-hidden="true" />
@@ -157,7 +157,7 @@
 							<li class="flex justify-center w-full border-b border-slate-600/30">
 								<button
 									onclick={(e) => { e.stopPropagation(); selectItem(item); }}
-									class="flex items-center justify-center w-full text-center text-white hover:text-indigo-400 transition-colors duration-200 px-4 py-8 {item.active ? 'text-indigo-400' : ''}"
+									class="flex cursor-context-menu items-center justify-center w-full text-center text-white hover:text-indigo-400 transition-colors duration-200 px-4 py-8 {item.active ? 'text-indigo-400' : ''}"
 								>
 									<div class="flex items-center gap-2">
 										{#if item.icon}
