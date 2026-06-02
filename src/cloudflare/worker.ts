@@ -79,8 +79,8 @@ async function cleanupExpiredLinkWebhooks(env2) {
   const retentionDays = resolveLinkWebhookPendingRetentionDays(env2);
   const cutoffIso = new Date(Date.now() - retentionDays * 24 * 60 * 60 * 1e3).toISOString();
   try {
-    const result = await db.prepare("DELETE FROM link_webhook_pending WHERE created_at < ?").bind(cutoffIso).run();
-    console.log(`[scheduled] Deleted expired webhook links older than ${retentionDays} days`, result);
+    const result = await db.prepare("DELETE FROM link_webhook_pending WHERE created_at < ? AND (rc IS NULL OR rc = '')").bind(cutoffIso).run();
+    console.log(`[scheduled] Deleted expired non-recurring webhook links older than ${retentionDays} days`, result);
   } catch (error) {
     console.error("[scheduled] Failed to delete expired webhook links:", error);
   }

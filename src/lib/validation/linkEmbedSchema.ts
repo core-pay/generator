@@ -9,6 +9,7 @@ import { providers } from '$data/providers';
 import type { Translation } from '../../i18n/i18n-types';
 
 const RC_RE = /^([1-9]\d*)?[ymwd]$/;
+const BIC_RE = /^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$/i;
 
 /** `rc` period letter for `/link`; empty string = not recurring in the UI. */
 export type RcPeriodKey = '' | 'd' | 'm' | 'w' | 'y';
@@ -99,8 +100,8 @@ export function createLinkEmbedFormSchema(m: LinkEmbedValidationMessages) {
 				.string()
 				.trim()
 				.min(1, m.currencyRequired)
-				.transform((s) => s.toLowerCase())
-				.refine((s) => /^[a-z0-9._-]+$/.test(s), m.currencyInvalid),
+				.transform((s) => s.toUpperCase())
+				.refine((s) => /^[A-Z0-9._-]+$/.test(s), m.currencyInvalid),
 			amount: z
 				.string()
 				.trim()
@@ -115,7 +116,7 @@ export function createLinkEmbedFormSchema(m: LinkEmbedValidationMessages) {
 			fiat: z
 				.string()
 				.trim()
-				.transform((s) => (s === '' ? undefined : s.toLowerCase())),
+				.transform((s) => (s === '' ? undefined : s.toUpperCase())),
 			donate: z.boolean().optional(),
 			rc: z
 				.string()
@@ -129,7 +130,7 @@ export function createLinkEmbedFormSchema(m: LinkEmbedValidationMessages) {
 			org: z
 				.string()
 				.trim()
-				.transform((s) => (s === '' ? undefined : s))
+				.transform((s) => (s === '' ? undefined : BIC_RE.test(s) ? s.toUpperCase() : s))
 				.refine((s) => !s || [...s].length <= 25, m.orgTooLong),
 			item: z
 				.string()

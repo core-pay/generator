@@ -2667,7 +2667,7 @@ export type TranslationFunctions = {
 			 */
 			stackP1: () => LocalizedString
 			/**
-			 * The payment link handler lives under src/lib/server/link; optional wh + data on GET /link are persisted in Cloudflare D1 using the Workers binding named by env DB_BINDING_NAME. Apply SQL from _migrations/ on that database. POST /api/v1/data from the provider composes the signed webhook body and delivers it to the stored URL.
+			 * The payment link handler lives under src/lib/server/link; optional wh + data on GET /link are persisted in Cloudflare D1 using the Workers binding named by env DB_BINDING_NAME, including rc for recurring links. Apply SQL from _migrations/ on that database. POST /api/v1/data from the provider composes the signed webhook body and delivers it to the stored URL; one-time rows are removed after delivery, recurring rows are kept.
 			 */
 			stackP2: () => LocalizedString
 			/**
@@ -2731,7 +2731,7 @@ export type TranslationFunctions = {
 			 */
 			linkParamDescAddress: () => LocalizedString
 			/**
-			 * Receiving asset code (lowercased by the server). Letters, digits, “.”, “_”, and “-” only.
+			 * Receiving asset code (uppercased by the server). Letters, digits, “.”, “_”, and “-” only.
 			 */
 			linkParamDescCurrency: () => LocalizedString
 			/**
@@ -2763,7 +2763,7 @@ export type TranslationFunctions = {
 			 */
 			linkParamDescRc: () => LocalizedString
 			/**
-			 * Optional fiat quote ticker (lowercased when forwarded).
+			 * Optional fiat quote ticker (uppercased when forwarded).
 			 */
 			linkParamDescFiat: () => LocalizedString
 			/**
@@ -2775,7 +2775,7 @@ export type TranslationFunctions = {
 			 */
 			linkParamDescSwap: () => LocalizedString
 			/**
-			 * Optional organization label, at most 25 Unicode characters.
+			 * Optional organization label, at most 25 Unicode characters. BIC/SWIFT-like values are uppercased on outbound URLs.
 			 */
 			linkParamDescOrg: () => LocalizedString
 			/**
@@ -2803,7 +2803,7 @@ export type TranslationFunctions = {
 			 */
 			linkParamsOutboundTitle: () => LocalizedString
 			/**
-			 * The browser follows the redirect to the provider’s real payment entry—the environment where the payer completes the transfer. CorePay sends address= (resolved payee id), currency= (lowercased), and payment-id (new for each redirect). ref-code is included when providers.ts sets refCode. lang= is included when the resolved UI language is not English; omitted for English. Each optional row below is sent only when present and valid on GET /link. The data and wh parameters are never sent to the provider. The compact book, portal, and provider selector parameters never appear on this URL.
+			 * The browser follows the redirect to the provider’s real payment entry—the environment where the payer completes the transfer. CorePay sends address= (resolved payee id), currency= (uppercased), and payment-id (new for each redirect). ref-code is included when providers.ts sets refCode. lang= is included when the resolved UI language is not English; omitted for English. Each optional row below is sent only when present and valid on GET /link. The data and wh parameters are never sent to the provider. The compact book, portal, and provider selector parameters never appear on this URL.
 			 */
 			linkParamsOutboundIntro: () => LocalizedString
 			/**
@@ -2815,7 +2815,7 @@ export type TranslationFunctions = {
 			 */
 			linkOutDescAddress: () => LocalizedString
 			/**
-			 * Lowercased currency from the request.
+			 * Uppercased currency from the request.
 			 */
 			linkOutDescCurrency: () => LocalizedString
 			/**
@@ -2843,7 +2843,7 @@ export type TranslationFunctions = {
 			 */
 			linkOutDescDl: () => LocalizedString
 			/**
-			 * Optional. Included when sent on GET /link; value is lowercased on the outbound URL.
+			 * Optional. Included when sent on GET /link; value is uppercased on the outbound URL.
 			 */
 			linkOutDescFiat: () => LocalizedString
 			/**
@@ -2859,7 +2859,7 @@ export type TranslationFunctions = {
 			 */
 			linkOutDescSwap: () => LocalizedString
 			/**
-			 * Optional. Included when sent on GET /link and valid: organization label, at most 25 Unicode characters.
+			 * Optional. Included when sent on GET /link and valid: organization label, at most 25 Unicode characters. BIC/SWIFT-like values are uppercased on outbound URLs.
 			 */
 			linkOutDescOrg: () => LocalizedString
 			/**
@@ -2903,7 +2903,7 @@ export type TranslationFunctions = {
 			 */
 			apiLiProviders: () => LocalizedString
 			/**
-			 * POST /api/v1/data — provider backend reports a payment: strict JSON with required paymentId, amount, currency, status (sent or completed), addressTo, addressFrom, plus optional boolean <code>swap</code>. CorePay looks up the payment-id in D1; if missing, returns HTTP 200 with JSON body {{"ok", "wh"}}. If found, builds canonical JSON (plus optional customData from the link), signs it, POSTs to the stored wh with X-Signature, retries up to three times, then returns HTTP 200 with {{"ok", "wh"}}. Max body 64 KiB.
+			 * POST /api/v1/data — provider backend reports a payment: strict JSON with required paymentId, amount, currency, status (sent or completed), addressTo, addressFrom, plus optional boolean <code>swap</code>. CorePay looks up the payment-id in D1; if missing, returns HTTP 200 with JSON body {{"ok", "wh"}}. If found, builds canonical JSON (plus optional rc/customData from the link), signs it, POSTs to the stored wh with X-Signature, retries up to three times, then returns HTTP 200 with {{"ok", "wh"}}. One-time rows are removed after successful delivery; recurring rows are kept. Max body 64 KiB.
 			 */
 			apiLiData: (arg: { "status": number | string | boolean }) => LocalizedString
 			/**
@@ -2923,7 +2923,7 @@ export type TranslationFunctions = {
 			 */
 			webhooksP1: () => LocalizedString
 			/**
-			 * The provider’s backend calls <code>POST /api/v1/data</code> with the required keys in the table below and may add optional <code>swap</code> (boolean)—unknown keys are rejected with 400. CorePay merges them with optional <code>customData</code> from the link, canonicalizes the full object (sorted keys, minified), signs it, and <code>POST</code>s it to the registered <code>wh</code> with <code>Content-Type: application/json</code>.
+			 * The provider’s backend calls <code>POST /api/v1/data</code> with the required keys in the table below and may add optional <code>swap</code> (boolean)—unknown keys are rejected with 400. CorePay merges them with optional stored <code>rc</code> and <code>customData</code> from the link, canonicalizes the full object (sorted keys, minified), signs it, and <code>POST</code>s it to the registered <code>wh</code> with <code>Content-Type: application/json</code>.
 			 */
 			webhooksP2: () => LocalizedString
 			/**
@@ -2987,7 +2987,7 @@ export type TranslationFunctions = {
 			 */
 			dataApiP1: () => LocalizedString
 			/**
-			 * If no row exists for paymentId, the response is still HTTP 200 with <code>{{"ok", "wh"}}</code>. If a row exists, CorePay first verifies <code>X-Signature</code> against the provider JWKS resolved from the stored payment link, then signs and POSTs to the registered wh; the response is <code>{{"ok", "wh"}}</code> after attempts complete. Missing or invalid provider signatures return 401. If signing is not configured, env DB_BINDING_NAME is unset, D1 is unavailable, or the provider metadata migration is missing, you may receive 503.
+			 * If no row exists for paymentId, the response is still HTTP 200 with <code>{{"ok", "wh"}}</code>. If a row exists, CorePay first verifies <code>X-Signature</code> against the provider JWKS resolved from the stored payment link, then signs and POSTs to the registered wh; the response is <code>{{"ok", "wh"}}</code> after attempts complete. One-time rows are removed after successful delivery; recurring rows with <code>rc</code> are kept. Missing or invalid provider signatures return 401. If signing is not configured, env DB_BINDING_NAME is unset, D1 is unavailable, or the provider metadata/rc migrations are missing, you may receive 503.
 			 */
 			dataApiP2: (arg: { "status": number | string | boolean }) => LocalizedString
 			/**

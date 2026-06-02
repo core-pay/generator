@@ -109,6 +109,7 @@ export function buildPortalWebhookBody(row: LinkWebhookPendingRow, f: PortalData
 		currency: f.currency,
 		paymentId: f.normalizedPaymentId,
 		status: f.status,
+		...(row.rc?.trim() ? { rc: row.rc.trim() } : {}),
 		...(f.swap !== undefined ? { swap: f.swap } : {})
 	};
 

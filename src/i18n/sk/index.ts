@@ -464,7 +464,7 @@ const skPartial: DeepPartial<Translation> = {
 			fieldAmount: 'Suma',
 			fieldDigitize: 'Digitalizovať aktíva',
 			fieldDigitizeHint:
-				'Ak poskytovateľ nemá zodpovedajúci fiat, povoliť digitálnu alternatívu (napr. USD→USDC, RUB→RUBX). Preferenciu určuje poskytovateľ alebo nastavenia používateľa.',
+				'Ak poskytovateľ nemá zodpovedajúci fiat, povoliť digitálnu alternatívu (USDX, USDC, RUBX, …). Preferenciu určuje poskytovateľ alebo nastavenia používateľa.',
 			fieldDl: 'Termín',
 			fieldDlHint:
 				'≤400 = minúty od platby; vyššie = Unix časová pečiatka (sekundy ak <1e12, inak ms).',

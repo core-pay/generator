@@ -27,6 +27,7 @@ function parseDl(dl: string | null): { expired: boolean; forward: string | null;
 }
 
 const RC_RE = /^([1-9]\d*)?[ymwd]$/;
+const BIC_RE = /^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$/i;
 
 function isIpHostname(hostname: string): boolean {
 	return (
@@ -158,8 +159,8 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 
 		const cur = sp.get('currency')?.trim();
 		if (!cur) throw new Error('Missing required parameter: currency.');
-		currency = cur.toLowerCase();
-		if (!/^[a-z0-9._-]+$/.test(currency)) throw new Error('Invalid currency.');
+		currency = cur.toUpperCase();
+		if (!/^[A-Z0-9._-]+$/.test(currency)) throw new Error('Invalid currency.');
 
 		const amountRaw = sp.get('amount')?.trim();
 		if (amountRaw) {
@@ -175,7 +176,7 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 		dlForward = dlParsed.forward;
 
 		const fiatRaw = sp.get('fiat')?.trim();
-		if (fiatRaw) fiat = fiatRaw.toLowerCase();
+		if (fiatRaw) fiat = fiatRaw.toUpperCase();
 
 		const donateRaw = sp.get('donate')?.trim();
 		if (donateRaw === '1' || donateRaw?.toLowerCase() === 'true') donate = '1';
@@ -200,7 +201,7 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 		const orgRaw = sp.get('org')?.trim();
 		if (orgRaw) {
 			if ([...orgRaw].length > 25) throw new Error('org must be at most 25 characters.');
-			org = orgRaw;
+			org = BIC_RE.test(orgRaw) ? orgRaw.toUpperCase() : orgRaw;
 		}
 
 		const itemRaw = sp.get('item')?.trim();
@@ -300,6 +301,7 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 				wh,
 				data: dataStr,
 				providerId: provider.id,
+				rc,
 				createdAtIso
 			});
 		} catch (e) {

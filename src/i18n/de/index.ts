@@ -459,7 +459,7 @@ const dePartial: DeepPartial<Translation> = {
 			fieldAmount: 'Betrag',
 			fieldDigitize: 'Assets digitalisieren',
 			fieldDigitizeHint:
-				'Wenn der Anbieter das passende Fiat nicht anbietet, eine digitalisierte Alternative zulassen (z. B. USD→USDC, RUB→RUBX). Die Priorität legt der Anbieter oder die Benutzereinstellung fest.',
+				'Wenn der Anbieter das passende Fiat nicht anbietet, eine digitalisierte Alternative zulassen (USDX, USDC, RUBX, …). Die Priorität legt der Anbieter oder die Benutzereinstellung fest.',
 			fieldDl: 'Frist',
 			fieldDlHint:
 				'≤400 = Minuten ab Zahlung; höher = Unix-Zeitstempel (Sekunden wenn <1e12, sonst ms).',
