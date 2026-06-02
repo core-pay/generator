@@ -459,7 +459,7 @@ const esPartial: DeepPartial<Translation> = {
 			fieldAmount: 'Importe',
 			fieldDigitize: 'Digitalizar activos',
 			fieldDigitizeHint:
-				'Si el proveedor no ofrece el fiat correspondiente, permitir una alternativa digitalizada (p. ej. USD→USDC, RUB→RUBX). La preferencia la fija el proveedor o la configuración del usuario.',
+				'Si el proveedor no ofrece el fiat correspondiente, permitir una alternativa digitalizada (USDX, USDC, RUBX, …). La preferencia la fija el proveedor o la configuración del usuario.',
 			fieldDl: 'Plazo',
 			fieldDlHint:
 				'≤400 = minutos desde el pago; mayor = marca de tiempo Unix (segundos si <1e12, si no ms).',

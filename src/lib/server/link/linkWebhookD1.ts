@@ -17,6 +17,7 @@ export type LinkWebhookPendingRow = {
 	wh: string;
 	data: string | null;
 	provider_id: string | null;
+	rc: string | null;
 	created_at: string;
 };
 
@@ -41,13 +42,20 @@ export function getLinkWebhookD1(event: RequestEvent): LinkWebhookD1 | undefined
 
 export async function insertLinkWebhookPending(
 	db: LinkWebhookD1,
-	row: { id: string; wh: string; data: string | null; providerId: string; createdAtIso: string }
+	row: {
+		id: string;
+		wh: string;
+		data: string | null;
+		providerId: string;
+		rc: string | null;
+		createdAtIso: string;
+	}
 ): Promise<void> {
 	await db
 		.prepare(
-			'INSERT INTO link_webhook_pending (id, wh, data, provider_id, created_at) VALUES (?, ?, ?, ?, ?)'
+			'INSERT INTO link_webhook_pending (id, wh, data, provider_id, rc, created_at) VALUES (?, ?, ?, ?, ?, ?)'
 		)
-		.bind(row.id, row.wh, row.data, row.providerId, row.createdAtIso)
+		.bind(row.id, row.wh, row.data, row.providerId, row.rc, row.createdAtIso)
 		.run();
 }
 
@@ -56,7 +64,7 @@ export async function selectLinkWebhookPending(
 	id: string
 ): Promise<LinkWebhookPendingRow | null> {
 	const row = await db
-		.prepare('SELECT id, wh, data, provider_id, created_at FROM link_webhook_pending WHERE id = ?')
+		.prepare('SELECT id, wh, data, provider_id, rc, created_at FROM link_webhook_pending WHERE id = ?')
 		.bind(id)
 		.first<LinkWebhookPendingRow>();
 	return row ?? null;

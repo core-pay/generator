@@ -463,7 +463,7 @@ const ptBRPartial: DeepPartial<Translation> = {
 			fieldAmount: 'Valor',
 			fieldDigitize: 'Digitalizar ativos',
 			fieldDigitizeHint:
-				'Se o provedor não oferecer o fiat correspondente, permitir alternativa digitalizada (ex.: USD→USDC, RUB→RUBX). A preferência é definida pelo provedor ou pelas configurações do usuário.',
+				'Se o provedor não oferecer o fiat correspondente, permitir alternativa digitalizada (USDX, USDC, RUBX, …). A preferência é definida pelo provedor ou pelas configurações do usuário.',
 			fieldDl: 'Prazo',
 			fieldDlHint:
 				'≤400 = minutos a partir do pagamento; maior = carimbo de tempo Unix (segundos se <1e12, senão ms).',

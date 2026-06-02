@@ -117,7 +117,7 @@ export const POST: RequestHandler = async (event) => {
 
 		const delivered = await deliverWebhookWithRetriesSuccess(row.wh, body, signature, event.fetch);
 
-		if (delivered) {
+		if (delivered && !row.rc?.trim()) {
 			try {
 				await deleteLinkWebhookPending(db, parsedObj.fields.normalizedPaymentId);
 			} catch (e) {

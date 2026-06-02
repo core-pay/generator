@@ -35,6 +35,7 @@
 	type AddressRow = { providerId: string; receiver: string };
 	const CORE_ID_RE = /^(CB|CE|AB)[0-9]{2}[A-F0-9]{40}$/i;
 	const CORE_ID_LIKE_RE = /^(CB|CE|AB)[0-9A-F]*$/i;
+	const BIC_RE = /^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$/i;
 	const BREAKING_CHAR_RE = /[\s\u00A0\u1680\u2000-\u200D\u2028\u2029\u202F\u205F\u3000\uFEFF]+/g;
 
 	let addressRows: AddressRow[] = [];
@@ -61,7 +62,7 @@
 	let advancedOpen = false;
 	let snippet = '';
 	let previewPortal = '';
-	let embedLang = data.defaultEmbedLang || 'en';
+	let embedLang = getPreferredEmbedLang((page.data as { locale?: string }).locale);
 	let embedLangTouched = false;
 	let embedPreviewLL: LLType = get(LL) as LLType;
 	let embedPreviewSeq = 0;
@@ -78,6 +79,15 @@
 
 	function sanitizeTokenInput(value: string): string {
 		return stripBreakingCharacters(value);
+	}
+
+	function sanitizeTickerInput(value: string): string {
+		return sanitizeTokenInput(value).toUpperCase();
+	}
+
+	function sanitizeOrganizationInput(value: string): string {
+		const cleaned = stripBreakingCharacters(value);
+		return BIC_RE.test(cleaned) ? cleaned.toUpperCase() : cleaned;
 	}
 
 	function sanitizeIntegerInput(value: string): string {
@@ -184,11 +194,17 @@
 		return allowedCodes.find((c) => c.toLowerCase() === normalized) ?? 'en';
 	}
 
-	function getPreferredEmbedLang(pageLocale: string): string {
+	function getPreferredEmbedLang(pageLocale?: string): string {
 		const allowedCodes = data.localeOptions.map((o) => o.code);
-		const pageMatch = allowedCodes.find((c) => c.toLowerCase() === pageLocale.toLowerCase());
+		const normalizedPageLocale = (pageLocale ?? defaultLocale).toLowerCase();
+		const pageMatch = allowedCodes.find((c) => c.toLowerCase() === normalizedPageLocale);
 		if (pageMatch) return pageMatch;
-		return data.defaultEmbedLang || 'en';
+		return (
+			allowedCodes.find((c) => c.toLowerCase() === 'en') ??
+			data.defaultEmbedLang ??
+			allowedCodes[0] ??
+			'en'
+		);
 	}
 
 	async function syncEmbedPreviewLL() {
@@ -223,7 +239,7 @@
 	}
 
 	$: {
-		const next = sanitizeTokenInput(currency);
+		const next = sanitizeTickerInput(currency);
 		if (next !== currency) currency = next;
 	}
 
@@ -238,7 +254,7 @@
 	}
 
 	$: {
-		const next = sanitizeTokenInput(fiat);
+		const next = sanitizeTickerInput(fiat);
 		if (next !== fiat) fiat = next;
 	}
 
@@ -250,6 +266,11 @@
 	$: {
 		const next = sanitizeTokenInput(swap);
 		if (next !== swap) swap = next;
+	}
+
+	$: {
+		const next = sanitizeOrganizationInput(org);
+		if (next !== org) org = next;
 	}
 
 	$: providersAvailableToAdd = providersSorted.filter(
@@ -665,7 +686,7 @@
 							id="gen-currency"
 							bind:value={currency}
 							type="text"
-							placeholder="xcb"
+							placeholder="XCB"
 							autocomplete="off"
 							inputmode="text"
 							class="{genControl} w-full font-zephirum"
@@ -749,7 +770,7 @@
 							id="gen-fiat"
 							bind:value={fiat}
 							type="text"
-							placeholder="usd"
+							placeholder="USD"
 							inputmode="text"
 							class="{genControl} w-full font-zephirum"
 						/>

@@ -456,7 +456,7 @@ const jaPartial: DeepPartial<Translation> = {
 			fieldAmount: '金額',
 			fieldDigitize: 'アセットのデジタル化',
 			fieldDigitizeHint:
-				'プロバイダーが該当する法定通貨を扱わない場合、デジタル化された代替（例：USD→USDC、RUB→RUBX）を許可します。優先度はプロバイダーまたはユーザー設定によります。',
+				'プロバイダーが該当する法定通貨を扱わない場合、デジタル化された代替(USDX, USDC, RUBX, …)を許可します。優先度はプロバイダーまたはユーザー設定によります。',
 			fieldDl: '期限',
 			fieldDlHint:
 				'≤400 は支払いからの分数、それ以上は Unix 時刻（<1e12 なら秒、それ以外はミリ秒）。',

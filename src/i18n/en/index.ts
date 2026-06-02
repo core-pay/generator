@@ -343,7 +343,7 @@ const en: Translation = {
 			stackP1:
 				"The app uses the MOTA ĐApp stack (SvelteKit). Locales and navigation come from site config (e.g. vite-plugin-config); payment providers are defined in src/data/providers.ts (ids, URLs, optional dataUrl, optional refCode, optional remapKeys, suspension, expiration).",
 			stackP2:
-				"The payment link handler lives under src/lib/server/link; optional wh + data on GET /link are persisted in Cloudflare D1 using the Workers binding named by env DB_BINDING_NAME. Apply SQL from _migrations/ on that database. POST /api/v1/data from the provider composes the signed webhook body and delivers it to the stored URL.",
+				"The payment link handler lives under src/lib/server/link; optional wh + data on GET /link are persisted in Cloudflare D1 using the Workers binding named by env DB_BINDING_NAME, including rc for recurring links. Apply SQL from _migrations/ on that database. POST /api/v1/data from the provider composes the signed webhook body and delivers it to the stored URL; one-time rows are removed after delivery, recurring rows are kept.",
 			tableColRequirement: "Requirement",
 			tableColDesc: "Description",
 			generatorTitle: "Payment embed generator",
@@ -365,7 +365,7 @@ const en: Translation = {
 			linkParamDescAddress:
 				"Required on GET /link only: comma-separated providerId:receiver compact book. CorePay resolves it to one provider and one payee id. On the redirect, that id is sent as a single address= query value (not the whole book string). Every provider id must be registered and active here.",
 			linkParamDescCurrency:
-				"Receiving asset code (lowercased by the server). Letters, digits, “.”, “_”, and “-” only.",
+				"Receiving asset code (uppercased by the server). Letters, digits, “.”, “_”, and “-” only.",
 			linkParamDescPortal:
 				"When <code>address</code> lists multiple <code>providerId:receiver</code> pairs, required: that provider id selects the payee row. With a single pair, optional (if present it must match that id). CorePay-only; not sent on the redirect.",
 			linkParamDescProvider:
@@ -381,13 +381,13 @@ const en: Translation = {
 			linkParamDescRc:
 				"Optional recurring pattern (e.g. d, m, 3d, 2w) validated by the gateway.",
 			linkParamDescFiat:
-				"Optional fiat quote ticker (lowercased when forwarded).",
+				"Optional fiat quote ticker (uppercased when forwarded).",
 			linkParamDescDl:
 				"Optional deadline: values ≤400 are treated as minutes from now; larger values as Unix time (seconds if &lt;1e12, else ms). Past deadlines are rejected.",
 			linkParamDescSwap:
 				"Optional delivered-currency hint for the payment app.",
 			linkParamDescOrg:
-				"Optional organization label, at most 25 Unicode characters.",
+				"Optional organization label, at most 25 Unicode characters. BIC/SWIFT-like values are uppercased on outbound URLs.",
 			linkParamDescItem:
 				"Optional item or purpose label, at most 40 Unicode characters.",
 			linkParamDescPhoto:
@@ -400,12 +400,12 @@ const en: Translation = {
 				"Optional JSON object (URL-encoded); only allowed when wh is set. Canonicalized (keys sorted, minified) before storage. Not sent on the provider payment URL. Becomes <code>customData</code> on the outgoing webhook when present.",
 			linkParamsOutboundTitle: "What the end provider’s payment URL receives",
 			linkParamsOutboundIntro:
-				"The browser follows the redirect to the provider’s real payment entry—the environment where the payer completes the transfer. CorePay sends address= (resolved payee id), currency= (lowercased), and payment-id (new for each redirect). ref-code is included when providers.ts sets refCode. lang= is included when the resolved UI language is not English; omitted for English. Each optional row below is sent only when present and valid on GET /link. The data and wh parameters are never sent to the provider. The compact book, portal, and provider selector parameters never appear on this URL.",
+				"The browser follows the redirect to the provider’s real payment entry—the environment where the payer completes the transfer. CorePay sends address= (resolved payee id), currency= (uppercased), and payment-id (new for each redirect). ref-code is included when providers.ts sets refCode. lang= is included when the resolved UI language is not English; omitted for English. Each optional row below is sent only when present and valid on GET /link. The data and wh parameters are never sent to the provider. The compact book, portal, and provider selector parameters never appear on this URL.",
 			linkParamsOutboundRemapNote:
 				"Optional per-provider remapKeys in providers.ts renames any default query key (e.g. ref-code → affiliate, payment-id → txn, amount → amt) for that provider’s payment app. Keys in the map are CorePay’s canonical names; omitted keys keep the default. The same applies to every optional forwarded parameter in the table.",
 			linkOutDescAddress:
 				"Single payee id: the receiver from your book for the selected provider (the value after providerId: in that row). The name address matches GET /link, but here it is one id, not the comma-separated book. The payment app reads it from the address query parameter.",
-			linkOutDescCurrency: "Lowercased currency from the request.",
+			linkOutDescCurrency: "Uppercased currency from the request.",
 			linkOutDescLang:
 				"Omitted when the payment language is English (the default). Present as lang= when the request resolves to a non-English locale enabled on this site.",
 			linkOutDescRefCode:
@@ -419,7 +419,7 @@ const en: Translation = {
 			linkOutDescDl:
 				"Optional. Included when sent on GET /link and valid: deadline (≤400 = minutes from now; larger = Unix time in seconds if &lt;1e12, else ms). Past deadlines are rejected on the gateway.",
 			linkOutDescFiat:
-				"Optional. Included when sent on GET /link; value is lowercased on the outbound URL.",
+				"Optional. Included when sent on GET /link; value is uppercased on the outbound URL.",
 			linkOutDescDonate:
 				"Optional. Included when donate=1 or true on GET /link.",
 			linkOutDescRc:
@@ -427,7 +427,7 @@ const en: Translation = {
 			linkOutDescSwap:
 				"Optional. Included when sent on GET /link (delivered-currency hint for the payment app).",
 			linkOutDescOrg:
-				"Optional. Included when sent on GET /link and valid: organization label, at most 25 Unicode characters.",
+				"Optional. Included when sent on GET /link and valid: organization label, at most 25 Unicode characters. BIC/SWIFT-like values are uppercased on outbound URLs.",
 			linkOutDescItem:
 				"Optional. Included when sent on GET /link and valid: item or purpose label, at most 40 Unicode characters.",
 			linkOutDescPhoto:
@@ -446,7 +446,7 @@ const en: Translation = {
 			apiLiProviders:
 				"GET /api/v1/providers — JSON object with a providers array of entries (id, title, url, icon) for each active provider (not suspended, not past expiration).",
 			apiLiData:
-				'POST /api/v1/data — provider backend reports a payment: strict JSON with required paymentId, amount, currency, status (sent or completed), addressTo, addressFrom, plus optional boolean <code>swap</code>. CorePay looks up the payment-id in D1; if missing, returns HTTP 200 with JSON body {{ "status": "ok", "wh": "notFound" }}. If found, builds canonical JSON (plus optional customData from the link), signs it, POSTs to the stored wh with X-Signature, retries up to three times, then returns HTTP 200 with {{ "status": "ok", "wh": "found", "delivered": &lt;boolean&gt; }}. Max body 64 KiB.',
+				'POST /api/v1/data — provider backend reports a payment: strict JSON with required paymentId, amount, currency, status (sent or completed), addressTo, addressFrom, plus optional boolean <code>swap</code>. CorePay looks up the payment-id in D1; if missing, returns HTTP 200 with JSON body {{ "status": "ok", "wh": "notFound" }}. If found, builds canonical JSON (plus optional rc/customData from the link), signs it, POSTs to the stored wh with X-Signature, retries up to three times, then returns HTTP 200 with {{ "status": "ok", "wh": "found", "delivered": &lt;boolean&gt; }}. One-time rows are removed after successful delivery; recurring rows are kept. Max body 64 KiB.',
 			apiLiHealth:
 				"GET /api/v1/health — JSON with status, timestamp, environment, and version fields for uptime checks.",
 			apiLiPing:
@@ -455,7 +455,7 @@ const en: Translation = {
 			webhooksP1:
 				"When a payer opens GET /link with wh, CorePay stores the webhook URL and optional data in D1 under the generated payment-id, then redirects the browser to the provider. No POST to your server happens at redirect time.",
 			webhooksP2:
-				"The provider’s backend calls <code>POST /api/v1/data</code> with the required keys in the table below and may add optional <code>swap</code> (boolean)—unknown keys are rejected with 400. CorePay merges them with optional <code>customData</code> from the link, canonicalizes the full object (sorted keys, minified), signs it, and <code>POST</code>s it to the registered <code>wh</code> with <code>Content-Type: application/json</code>.",
+				"The provider’s backend calls <code>POST /api/v1/data</code> with the required keys in the table below and may add optional <code>swap</code> (boolean)—unknown keys are rejected with 400. CorePay merges them with optional stored <code>rc</code> and <code>customData</code> from the link, canonicalizes the full object (sorted keys, minified), signs it, and <code>POST</code>s it to the registered <code>wh</code> with <code>Content-Type: application/json</code>.",
 			webhooksTableTitle: "JSON body POSTed to your webhook URL",
 			webhooksTableColKey: "JSON key",
 			webhooksBodyDescPaymentId:
@@ -484,7 +484,7 @@ const en: Translation = {
 			dataApiP1:
 				"Called by the provider’s servers (not the payer’s browser). Body must be a JSON object with only the required webhook keys in the table above, optional <code>swap</code> (boolean), and no <code>customData</code> or <code>wh</code>—the target URL was set on the original GET /link. When the provider has a configured JWKS, sign the exact UTF-8 body and send the detached compact JWS in <code>X-Signature</code>.",
 			dataApiP2:
-				'If no row exists for paymentId, the response is still HTTP 200 with <code>{{ "status": "ok", "wh": "notFound" }}</code>. If a row exists, CorePay first verifies <code>X-Signature</code> against the provider JWKS resolved from the stored payment link, then signs and POSTs to the registered wh; the response is <code>{{ "status": "ok", "wh": "found", "delivered": &lt;boolean&gt; }}</code> after attempts complete. Missing or invalid provider signatures return 401. If signing is not configured, env DB_BINDING_NAME is unset, D1 is unavailable, or the provider metadata migration is missing, you may receive 503.',
+				'If no row exists for paymentId, the response is still HTTP 200 with <code>{{ "status": "ok", "wh": "notFound" }}</code>. If a row exists, CorePay first verifies <code>X-Signature</code> against the provider JWKS resolved from the stored payment link, then signs and POSTs to the registered wh; the response is <code>{{ "status": "ok", "wh": "found", "delivered": &lt;boolean&gt; }}</code> after attempts complete. One-time rows are removed after successful delivery; recurring rows with <code>rc</code> are kept. Missing or invalid provider signatures return 401. If signing is not configured, env DB_BINDING_NAME is unset, D1 is unavailable, or the provider metadata/rc migrations are missing, you may receive 503.',
 			providerRequirementsTitle: "Provider requirements",
 			providerRequirementsIntro:
 				"Expectations for payment providers integrating with CorePay: provide a payment link that prefills transfer details in your portal, accept our payment ID, confirm settlements to us, and give us a referral code for users we send.",
