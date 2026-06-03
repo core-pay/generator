@@ -321,8 +321,8 @@
 		}
 	}
 
-	function capitalizeProviderId(id: string): string {
-		return id ? id.charAt(0).toUpperCase() + id.slice(1) : id;
+	function providerTitle(providerId: string): string {
+		return data.activeProviders.find((p) => p.id === providerId)?.title ?? providerId;
 	}
 
 	function addAddressRow() {
@@ -586,7 +586,7 @@
 										{#each addressRows as row, i (row.providerId)}
 											<tr class="border-b border-slate-100 last:border-0 dark:border-slate-700/80">
 												<td class="px-3 py-2 align-middle font-medium text-gray-900 dark:text-white">
-													{capitalizeProviderId(row.providerId)}
+													{providerTitle(row.providerId)}
 												</td>
 												<td class="px-3 py-2 align-middle text-gray-800 dark:text-gray-200 font-zephirum" title={row.receiver}>
 													{formatReceiverDisplay(row.receiver)}

@@ -468,7 +468,7 @@ const skPartial: DeepPartial<Translation> = {
 			fieldDl: 'Termín',
 			fieldDlHint:
 				'≤400 = minúty od platby; vyššie = Unix časová pečiatka (sekundy ak <1e12, inak ms).',
-			fieldFiat: 'Fiatová kotácia',
+			fieldFiat: 'Kotácia vo fiat mene',
 			fieldDonate: 'Dar',
 			fieldRc: 'Opakovanie',
 			fieldRcHint: 'Nechajte číslo prázdne na opakovanie každé obdobie (napr. denne).',
