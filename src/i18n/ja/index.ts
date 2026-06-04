@@ -211,7 +211,7 @@ const jaPartial: DeepPartial<Translation> = {
 			tableColDesc: '説明',
 			generatorTitle: '決済埋め込みジェネレーター',
 			generatorP1:
-				'/generator は action が当サイト /link の静的 HTML フォーム（JavaScript なし）を生成。フィールドは決済リンクと同じルールに従います（通貨は必須）。本番ではスニペットのオリジンを本番 URL に。',
+				'/generator は、ネイティブ HTML embed（JavaScript なしの静的フォーム）または data-* 属性付きで /widget から読み込む Widget embed を生成できます。どちらも /link ゲートウェイと同じルール（通貨は必須）を使い、Widget はバージョン付き API からレンダリング済み HTML を取得します。',
 			linkParamsTitle: '決済リンクの構成（GET /link）',
 			linkParamsIntro1:
 				'このフローは整理された決済リンクです。CorePay がパラメーターを正規化し、支払者をプロバイダーの決済アプリへ直接送ります。プロバイダー独自のマーチャント／マーケティング用リンクとは別製品です。',
@@ -483,8 +483,6 @@ const jaPartial: DeepPartial<Translation> = {
 			sectionAdvancedSettings: '詳細設定',
 			requiredNote: '少なくとも1つのプロバイダーアドレスを追加してください。資産は必須です。',
 			snippetEmpty: '「HTML を生成」で埋め込みコードを出力します。',
-			embedNote:
-				'フォームは当サイトの /link（生成したページからの絶対 URL）へ送信します。本番ではオリジンを本番ドメインに置き換えてください。',
 			buttonPayment: '支払う',
 			buttonDonation: '寄付する',
 			buttonPayWithReceiving: '{currency}で受け取り',

@@ -211,7 +211,7 @@ const esPartial: DeepPartial<Translation> = {
 			tableColDesc: 'Descripción',
 			generatorTitle: 'Generador de incrustación de pago',
 			generatorP1:
-				'La página /generator genera un formulario HTML estático (sin JavaScript) cuya acción es la URL /link de este sitio. Los campos siguen las mismas reglas que el enlace de pago (divisa obligatoria). Use el origen de producción en el fragmento al publicar.',
+				'La página /generator puede generar un embed HTML nativo (un formulario estático sin JavaScript) o un embed Widget cargado desde /widget con atributos data-*. Ambos modos usan las mismas reglas de la pasarela /link (divisa obligatoria) y el widget solicita HTML renderizado desde la API versionada.',
 			linkParamsTitle: 'Composición del enlace de pago (GET /link)',
 			linkParamsIntro1:
 				'Este flujo es un enlace de pago depurado: CorePay normaliza sus parámetros y envía al pagador directamente a la app de pago del proveedor. No es lo mismo que el enlace comercial o de comerciante propio del proveedor—son productos distintos.',
@@ -487,8 +487,6 @@ const esPartial: DeepPartial<Translation> = {
 			sectionAdvancedSettings: 'Ajustes avanzados',
 			requiredNote: 'Al menos una dirección de proveedor. El activo es obligatorio.',
 			snippetEmpty: 'Ejecute «Generar HTML» para obtener el código de incrustación.',
-			embedNote:
-				'El formulario envía a la URL /link de este sitio (URL absoluta desde la página donde genera). Sustituya el origen por su dominio de producción al publicar.',
 			validation: {
 				addressBookMin: 'Añada al menos un proveedor y una dirección de recepción.',
 				providerRequired: 'El proveedor es obligatorio.',

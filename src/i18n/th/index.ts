@@ -211,7 +211,7 @@ const thPartial: DeepPartial<Translation> = {
 			tableColDesc: 'คำอธิบาย',
 			generatorTitle: 'ตัวสร้างการฝังชำระเงิน',
 			generatorP1:
-				'หน้า /generator สร้างแบบฟอร์ม HTML แบบ static (ไม่มี JavaScript) โดย action เป็น URL /link ของไซต์นี้ ฟิลด์เป็นไปตามกฎเดียวกับลิงก์ชำระเงิน (สกุลเงินจำเป็น) ใช้ origin โปรดักชันในสนิปเป็ตเมื่อเปิดใช้งานจริง',
+				'หน้า /generator สามารถสร้าง native HTML embed (ฟอร์ม static ที่ไม่มี JavaScript) หรือ Widget embed ที่โหลดจาก /widget ด้วยแอตทริบิวต์ data-* ได้ ทั้งสองโหมดใช้กฎเดียวกับ gateway /link (ต้องระบุสกุลเงิน) และ widget จะขอ HTML ที่เรนเดอร์แล้วจาก API แบบมีเวอร์ชัน',
 			linkParamsTitle: 'การประกอบลิงก์ชำระเงิน (GET /link)',
 			linkParamsIntro1:
 				'เส้นทางนี้คือลิงก์ชำระเงินที่ CorePay จัดรูปแบบให้: CorePay ทำให้พารามิเตอร์ของคุณเป็นมาตรฐานแล้วส่งผู้ชำระเงินไปยังแอปชำระเงินของผู้ให้บริการโดยตรง ไม่ใช่ลิงก์ค้าปลีกหรือการตลาดของผู้ให้บริการเอง—เป็นคนละผลิตภัณฑ์',
@@ -486,8 +486,6 @@ const thPartial: DeepPartial<Translation> = {
 			sectionAdvancedSettings: 'การตั้งค่าขั้นสูง',
 			requiredNote: 'เพิ่มที่อยู่ผู้ให้บริการอย่างน้อยหนึ่งรายการ สินทรัพย์เป็นสิ่งจำเป็น',
 			snippetEmpty: 'รัน «สร้าง HTML» เพื่อสร้างโค้ดฝัง',
-			embedNote:
-				'แบบฟอร์มส่งไปที่ URL /link ของไซต์นี้ (URL แบบสัมบูรณ์จากหน้าที่คุณสร้าง) เมื่อเปิดใช้งานจริงให้แทนที่ต้นทางด้วยโดเมนโปรดักชัน',
 			validation: {
 				addressBookMin: 'เพิ่มอย่างน้อยหนึ่งผู้ให้บริการและหนึ่งที่อยู่รับเงิน',
 				providerRequired: 'ต้องระบุผู้ให้บริการ',

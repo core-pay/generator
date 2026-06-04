@@ -7,7 +7,7 @@
 	import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
 	import { copyToClipboard } from '$lib/helpers/keys';
 	import { buildLinkGatewayHref } from '$lib/helpers/linkGatewayQuery';
-	import { buildLinkEmbedFormHtml } from '$lib/helpers/linkEmbedSnippet';
+	import { buildLinkEmbedFormHtml, escapeHtmlAttr } from '$lib/helpers/linkEmbedSnippet';
 	import { get } from 'svelte/store';
 	import { LL, pathWithLocale, t, type LLType } from '$lib/helpers/i18n';
 	import { formatPaymentEmbedButtonLabel } from '$lib/helpers/paymentButtonLabel';
@@ -37,6 +37,7 @@
 	const CORE_ID_LIKE_RE = /^(CB|CE|AB)[0-9A-F]*$/i;
 	const BIC_RE = /^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$/i;
 	const BREAKING_CHAR_RE = /[\s\u00A0\u1680\u2000-\u200D\u2028\u2029\u202F\u205F\u3000\uFEFF]+/g;
+	type EmbedMode = 'native_html' | 'widget_script';
 
 	let addressRows: AddressRow[] = [];
 	let addProviderId = '';
@@ -60,13 +61,16 @@
 	let fieldErrors: Record<string, string[]> = {};
 	let formError = '';
 	let advancedOpen = false;
-	let snippet = '';
+	let nativeSnippet = '';
+	let widgetSnippet = '';
 	let previewPortal = '';
 	let embedLang = getPreferredEmbedLang((page.data as { locale?: string }).locale);
+	let embedMode: EmbedMode = 'native_html';
 	let embedLangTouched = false;
 	let embedPreviewLL: LLType = get(LL) as LLType;
 	let embedPreviewSeq = 0;
 	const embedLocaleModules = import.meta.glob('../../../i18n/*/index.ts');
+	$: snippet = embedMode === 'widget_script' ? widgetSnippet : nativeSnippet;
 
 	function stripBreakingCharacters(value: string): string {
 		return value.replace(BREAKING_CHAR_RE, '');
@@ -414,7 +418,9 @@
 	async function generateEmbed() {
 		formError = '';
 		fieldErrors = {};
-		snippet = '';
+		embedMode = 'native_html';
+		nativeSnippet = '';
+		widgetSnippet = '';
 
 		if (!data.activeProviders.length) {
 			formError = t('content.generatorPage.noProviders', $LL);
@@ -434,31 +440,33 @@
 			const resolvedLang = resolveEmbedLangCode();
 			const ll = await getEmbedLL(resolvedLang);
 			const linkAction = new URL('/link', data.linkBaseUrl).href;
+			const fields = {
+				address: d.address,
+				currency: d.currency,
+				...(resolvedLang.toLowerCase() !== 'en' ? { lang: resolvedLang } : {}),
+				amount: d.amount,
+				digitize: d.digitize,
+				dl: d.dl,
+				fiat: d.fiat,
+				donate: d.donate,
+				rc: d.rc,
+				swap: d.swap,
+				org: d.org,
+				item: d.item,
+				dataCanonical,
+				photo: d.photo,
+				itemPhoto: d.itemPhoto,
+				wh: d.wh
+			};
+			const portalOptions = addressRows.map((r) => ({
+				id: r.providerId,
+				title: data.activeProviders.find((p) => p.id === r.providerId)?.title ?? r.providerId
+			}));
 
-			snippet = buildLinkEmbedFormHtml({
+			nativeSnippet = buildLinkEmbedFormHtml({
 				linkAction,
-				portalOptions: addressRows.map((r) => ({
-					id: r.providerId,
-					title: data.activeProviders.find((p) => p.id === r.providerId)?.title ?? r.providerId
-				})),
-				fields: {
-					address: d.address,
-					currency: d.currency,
-					...(resolvedLang.toLowerCase() !== 'en' ? { lang: resolvedLang } : {}),
-					amount: d.amount,
-					digitize: d.digitize,
-					dl: d.dl,
-					fiat: d.fiat,
-					donate: d.donate,
-					rc: d.rc,
-					swap: d.swap,
-					org: d.org,
-					item: d.item,
-					dataCanonical,
-					photo: d.photo,
-					itemPhoto: d.itemPhoto,
-					wh: d.wh
-				},
+				portalOptions,
+				fields,
 				labels: {
 					brandName: t('content.generatorPage.brandName', ll),
 					paymentVia: t('content.generatorPage.paymentVia', ll),
@@ -473,9 +481,71 @@
 				},
 				rtl: llIsRtl(ll)
 			});
+			widgetSnippet = buildWidgetEmbedScriptHtml({
+				baseUrl: data.linkBaseUrl,
+				targetId: 'corepay-widget',
+				fields
+			});
 		} catch (error) {
 			formError = error instanceof Error && error.message ? error.message : t('common.error', $LL);
 		}
+	}
+
+	function buildWidgetEmbedScriptHtml(opts: {
+		baseUrl: string;
+		targetId: string;
+		fields: {
+			address: string;
+			currency: string;
+			lang?: string;
+			amount?: string;
+			digitize?: boolean;
+			dl?: string;
+			fiat?: string;
+			donate?: boolean;
+			rc?: string;
+			swap?: string;
+			org?: string;
+			item?: string;
+			dataCanonical?: string;
+			photo?: string;
+			itemPhoto?: string;
+			wh?: string;
+		};
+	}): string {
+		const attrs: Array<[string, string]> = [
+			['src', new URL('/widget', opts.baseUrl).href],
+			['data-address', opts.fields.address],
+			['data-currency', opts.fields.currency],
+			['data-theme', 'auto'],
+			['data-target', opts.targetId]
+		];
+
+		if (opts.fields.lang) attrs.push(['data-lang', opts.fields.lang]);
+		if (opts.fields.amount) attrs.push(['data-amount', opts.fields.amount]);
+		if (opts.fields.digitize) attrs.push(['data-digitize', '1']);
+		if (opts.fields.dl) attrs.push(['data-dl', opts.fields.dl]);
+		if (opts.fields.fiat) attrs.push(['data-fiat', opts.fields.fiat]);
+		if (opts.fields.donate) attrs.push(['data-donate', '1']);
+		if (opts.fields.rc) attrs.push(['data-rc', opts.fields.rc]);
+		if (opts.fields.swap) attrs.push(['data-swap', opts.fields.swap]);
+		if (opts.fields.org) attrs.push(['data-org', opts.fields.org]);
+		if (opts.fields.item) attrs.push(['data-item', opts.fields.item]);
+		if (opts.fields.dataCanonical) attrs.push(['data-data', opts.fields.dataCanonical]);
+		if (opts.fields.photo) attrs.push(['data-photo', opts.fields.photo]);
+		if (opts.fields.itemPhoto) attrs.push(['data-item-photo', opts.fields.itemPhoto]);
+		if (opts.fields.wh) attrs.push(['data-wh', opts.fields.wh]);
+
+		const [src, ...dataAttrs] = attrs;
+		const attrLines = dataAttrs
+			.map(([name, value]) => `  ${name}="${escapeHtmlAttr(value)}"`)
+			.join('\n');
+
+		return `<div id="${escapeHtmlAttr(opts.targetId)}"></div>
+<${'script'}
+  src="${escapeHtmlAttr(src![1])}"
+${attrLines}>
+<${'/'}script>`;
 	}
 
 	function copySnippet() {
@@ -941,7 +1011,7 @@
 				</button>
 			</section>
 
-			<div class="space-y-10">
+			<div class="min-w-0 space-y-10">
 				<section>
 					<h2 class="mb-4 text-lg font-semibold text-gray-900 dark:text-white">
 						{t('content.generatorPage.sectionPreview', $LL)}
@@ -1009,21 +1079,35 @@
 					</div>
 				</section>
 
-				<section>
+				<section class="min-w-0">
 					<h2 class="mb-4 text-lg font-semibold text-gray-900 dark:text-white">
 						{t('content.generatorPage.sectionSnippet', $LL)}
 					</h2>
 					{#if snippet}
-						<div class="space-y-3">
-							<p class="text-xs text-gray-500 dark:text-gray-400">
-								{t('content.generatorPage.embedNote', $LL)}
-							</p>
-							<pre
-								class="max-h-80 overflow-auto rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-							><code>{snippet}</code></pre>
+						<div class="min-w-0 space-y-3">
+							<div>
+								<label for="gen-embed-mode" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
+									>{t('content.generatorPage.fieldEmbedMode', $LL)}</label
+								>
+								<select
+									id="gen-embed-mode"
+									bind:value={embedMode}
+									class="{genControl} w-full cursor-context-menu"
+								>
+									<option value="native_html">{t('content.generatorPage.embedModeNative', $LL)}</option>
+									<option value="widget_script">{t('content.generatorPage.embedModeWidget', $LL)}</option>
+								</select>
+							</div>
+							<textarea
+								readonly
+								rows="14"
+								value={snippet}
+								class="box-border max-h-80 min-h-48 w-full max-w-full resize-y overflow-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs leading-relaxed text-slate-800 outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+								aria-label={t('content.generatorPage.sectionSnippet', $LL)}
+							></textarea>
 							<button
 								type="button"
-								class="flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-4 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+								class="box-border flex h-10 w-full max-w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-4 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
 								onclick={copySnippet}
 							>
 								<Copy class="size-4 shrink-0" aria-hidden="true" />
@@ -1034,7 +1118,7 @@
 						<p class="text-sm text-gray-500 dark:text-gray-400">
 							{t('content.generatorPage.snippetEmpty', $LL)}
 						</p>
-					{/if}
+						{/if}
 				</section>
 			</div>
 		</div>

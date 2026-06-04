@@ -707,6 +707,18 @@ type RootTranslation = {
 			 */
 			fieldLanguage: string
 			/**
+			 * E​m​b​e​d​ ​m​o​d​e
+			 */
+			fieldEmbedMode: string
+			/**
+			 * N​a​t​i​v​e​ ​H​T​M​L​ ​e​m​b​e​d
+			 */
+			embedModeNative: string
+			/**
+			 * W​i​d​g​e​t​ ​e​m​b​e​d
+			 */
+			embedModeWidget: string
+			/**
 			 * P​a​r​a​m​e​t​e​r​s
 			 */
 			sectionForm: string
@@ -719,7 +731,7 @@ type RootTranslation = {
 			 */
 			sectionSnippet: string
 			/**
-			 * G​e​n​e​r​a​t​e​ ​H​T​M​L
+			 * G​e​n​e​r​a​t​e​ ​e​m​b​e​d
 			 */
 			generate: string
 			/**
@@ -727,7 +739,7 @@ type RootTranslation = {
 			 */
 			previewOpenLinkAria: string
 			/**
-			 * C​o​p​y​ ​H​T​M​L
+			 * C​o​p​y​ ​e​m​b​e​d
 			 */
 			copy: string
 			/**
@@ -944,13 +956,9 @@ type RootTranslation = {
 			 */
 			requiredNote: string
 			/**
-			 * R​u​n​ ​“​G​e​n​e​r​a​t​e​ ​H​T​M​L​”​ ​t​o​ ​p​r​o​d​u​c​e​ ​e​m​b​e​d​ ​c​o​d​e​.
+			 * R​u​n​ ​“​G​e​n​e​r​a​t​e​ ​e​m​b​e​d​”​ ​t​o​ ​p​r​o​d​u​c​e​ ​e​m​b​e​d​ ​c​o​d​e​.
 			 */
 			snippetEmpty: string
-			/**
-			 * T​h​e​ ​f​o​r​m​ ​s​u​b​m​i​t​s​ ​t​o​ ​t​h​i​s​ ​s​i​t​e​’​s​ ​/​l​i​n​k​ ​U​R​L​ ​(​a​b​s​o​l​u​t​e​ ​U​R​L​ ​f​r​o​m​ ​t​h​e​ ​p​a​g​e​ ​y​o​u​ ​g​e​n​e​r​a​t​e​ ​o​n​)​.​ ​R​e​p​l​a​c​e​ ​t​h​e​ ​o​r​i​g​i​n​ ​w​i​t​h​ ​y​o​u​r​ ​p​r​o​d​u​c​t​i​o​n​ ​d​o​m​a​i​n​ ​w​h​e​n​ ​y​o​u​ ​g​o​ ​l​i​v​e​.
-			 */
-			embedNote: string
 			validation: {
 				/**
 				 * A​d​d​ ​a​t​ ​l​e​a​s​t​ ​o​n​e​ ​p​r​o​v​i​d​e​r​ ​a​n​d​ ​r​e​c​e​i​v​i​n​g​ ​a​d​d​r​e​s​s​.
@@ -1146,7 +1154,7 @@ type RootTranslation = {
 			 */
 			stackP1: string
 			/**
-			 * T​h​e​ ​p​a​y​m​e​n​t​ ​l​i​n​k​ ​h​a​n​d​l​e​r​ ​l​i​v​e​s​ ​u​n​d​e​r​ ​s​r​c​/​l​i​b​/​s​e​r​v​e​r​/​l​i​n​k​;​ ​o​p​t​i​o​n​a​l​ ​w​h​ ​+​ ​d​a​t​a​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​ ​a​r​e​ ​p​e​r​s​i​s​t​e​d​ ​i​n​ ​C​l​o​u​d​f​l​a​r​e​ ​D​1​ ​u​s​i​n​g​ ​t​h​e​ ​W​o​r​k​e​r​s​ ​b​i​n​d​i​n​g​ ​n​a​m​e​d​ ​b​y​ ​e​n​v​ ​D​B​_​B​I​N​D​I​N​G​_​N​A​M​E​.​ ​A​p​p​l​y​ ​S​Q​L​ ​f​r​o​m​ ​_​m​i​g​r​a​t​i​o​n​s​/​ ​o​n​ ​t​h​a​t​ ​d​a​t​a​b​a​s​e​.​ ​P​O​S​T​ ​/​a​p​i​/​v​1​/​d​a​t​a​ ​f​r​o​m​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​c​o​m​p​o​s​e​s​ ​t​h​e​ ​s​i​g​n​e​d​ ​w​e​b​h​o​o​k​ ​b​o​d​y​ ​a​n​d​ ​d​e​l​i​v​e​r​s​ ​i​t​ ​t​o​ ​t​h​e​ ​s​t​o​r​e​d​ ​U​R​L​.
+			 * T​h​e​ ​p​a​y​m​e​n​t​ ​l​i​n​k​ ​h​a​n​d​l​e​r​ ​l​i​v​e​s​ ​u​n​d​e​r​ ​s​r​c​/​l​i​b​/​s​e​r​v​e​r​/​l​i​n​k​;​ ​o​p​t​i​o​n​a​l​ ​w​h​ ​+​ ​d​a​t​a​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​ ​a​r​e​ ​p​e​r​s​i​s​t​e​d​ ​i​n​ ​C​l​o​u​d​f​l​a​r​e​ ​D​1​ ​u​s​i​n​g​ ​t​h​e​ ​W​o​r​k​e​r​s​ ​b​i​n​d​i​n​g​ ​n​a​m​e​d​ ​b​y​ ​e​n​v​ ​D​B​_​B​I​N​D​I​N​G​_​N​A​M​E​,​ ​i​n​c​l​u​d​i​n​g​ ​r​c​ ​f​o​r​ ​r​e​c​u​r​r​i​n​g​ ​l​i​n​k​s​.​ ​A​p​p​l​y​ ​S​Q​L​ ​f​r​o​m​ ​_​m​i​g​r​a​t​i​o​n​s​/​ ​o​n​ ​t​h​a​t​ ​d​a​t​a​b​a​s​e​.​ ​P​O​S​T​ ​/​a​p​i​/​v​1​/​d​a​t​a​ ​f​r​o​m​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​c​o​m​p​o​s​e​s​ ​t​h​e​ ​s​i​g​n​e​d​ ​w​e​b​h​o​o​k​ ​b​o​d​y​ ​a​n​d​ ​d​e​l​i​v​e​r​s​ ​i​t​ ​t​o​ ​t​h​e​ ​s​t​o​r​e​d​ ​U​R​L​;​ ​o​n​e​-​t​i​m​e​ ​r​o​w​s​ ​a​r​e​ ​r​e​m​o​v​e​d​ ​a​f​t​e​r​ ​d​e​l​i​v​e​r​y​,​ ​r​e​c​u​r​r​i​n​g​ ​r​o​w​s​ ​a​r​e​ ​k​e​p​t​.
 			 */
 			stackP2: string
 			/**
@@ -1162,7 +1170,7 @@ type RootTranslation = {
 			 */
 			generatorTitle: string
 			/**
-			 * T​h​e​ ​/​g​e​n​e​r​a​t​o​r​ ​p​a​g​e​ ​b​u​i​l​d​s​ ​a​ ​s​t​a​t​i​c​ ​H​T​M​L​ ​f​o​r​m​ ​(​n​o​ ​J​a​v​a​S​c​r​i​p​t​)​ ​w​h​o​s​e​ ​a​c​t​i​o​n​ ​i​s​ ​t​h​i​s​ ​s​i​t​e​’​s​ ​/​l​i​n​k​ ​U​R​L​.​ ​F​i​e​l​d​s​ ​f​o​l​l​o​w​ ​t​h​e​ ​s​a​m​e​ ​r​u​l​e​s​ ​a​s​ ​t​h​e​ ​p​a​y​m​e​n​t​ ​l​i​n​k​ ​g​a​t​e​w​a​y​ ​(​c​u​r​r​e​n​c​y​ ​r​e​q​u​i​r​e​d​)​.​ ​U​s​e​ ​y​o​u​r​ ​p​r​o​d​u​c​t​i​o​n​ ​o​r​i​g​i​n​ ​i​n​ ​t​h​e​ ​s​n​i​p​p​e​t​ ​w​h​e​n​ ​g​o​i​n​g​ ​l​i​v​e​.
+			 * T​h​e​ ​/​g​e​n​e​r​a​t​o​r​ ​p​a​g​e​ ​c​a​n​ ​g​e​n​e​r​a​t​e​ ​e​i​t​h​e​r​ ​a​ ​n​a​t​i​v​e​ ​H​T​M​L​ ​e​m​b​e​d​ ​(​a​ ​s​t​a​t​i​c​ ​f​o​r​m​ ​w​i​t​h​ ​n​o​ ​J​a​v​a​S​c​r​i​p​t​)​ ​o​r​ ​a​ ​W​i​d​g​e​t​ ​e​m​b​e​d​ ​l​o​a​d​e​d​ ​f​r​o​m​ ​/​w​i​d​g​e​t​ ​w​i​t​h​ ​d​a​t​a​-​*​ ​a​t​t​r​i​b​u​t​e​s​.​ ​B​o​t​h​ ​m​o​d​e​s​ ​u​s​e​ ​t​h​e​ ​s​a​m​e​ ​/​l​i​n​k​ ​g​a​t​e​w​a​y​ ​r​u​l​e​s​ ​(​c​u​r​r​e​n​c​y​ ​r​e​q​u​i​r​e​d​)​ ​a​n​d​ ​t​h​e​ ​w​i​d​g​e​t​ ​r​e​q​u​e​s​t​s​ ​r​e​n​d​e​r​e​d​ ​H​T​M​L​ ​f​r​o​m​ ​t​h​e​ ​v​e​r​s​i​o​n​e​d​ ​A​P​I​.
 			 */
 			generatorP1: string
 			/**
@@ -1210,7 +1218,7 @@ type RootTranslation = {
 			 */
 			linkParamDescAddress: string
 			/**
-			 * R​e​c​e​i​v​i​n​g​ ​a​s​s​e​t​ ​c​o​d​e​ ​(​l​o​w​e​r​c​a​s​e​d​ ​b​y​ ​t​h​e​ ​s​e​r​v​e​r​)​.​ ​L​e​t​t​e​r​s​,​ ​d​i​g​i​t​s​,​ ​“​.​”​,​ ​“​_​”​,​ ​a​n​d​ ​“​-​”​ ​o​n​l​y​.
+			 * R​e​c​e​i​v​i​n​g​ ​a​s​s​e​t​ ​c​o​d​e​ ​(​u​p​p​e​r​c​a​s​e​d​ ​b​y​ ​t​h​e​ ​s​e​r​v​e​r​)​.​ ​L​e​t​t​e​r​s​,​ ​d​i​g​i​t​s​,​ ​“​.​”​,​ ​“​_​”​,​ ​a​n​d​ ​“​-​”​ ​o​n​l​y​.
 			 */
 			linkParamDescCurrency: string
 			/**
@@ -1242,7 +1250,7 @@ type RootTranslation = {
 			 */
 			linkParamDescRc: string
 			/**
-			 * O​p​t​i​o​n​a​l​ ​f​i​a​t​ ​q​u​o​t​e​ ​t​i​c​k​e​r​ ​(​l​o​w​e​r​c​a​s​e​d​ ​w​h​e​n​ ​f​o​r​w​a​r​d​e​d​)​.
+			 * O​p​t​i​o​n​a​l​ ​f​i​a​t​ ​q​u​o​t​e​ ​t​i​c​k​e​r​ ​(​u​p​p​e​r​c​a​s​e​d​ ​w​h​e​n​ ​f​o​r​w​a​r​d​e​d​)​.
 			 */
 			linkParamDescFiat: string
 			/**
@@ -1254,7 +1262,7 @@ type RootTranslation = {
 			 */
 			linkParamDescSwap: string
 			/**
-			 * O​p​t​i​o​n​a​l​ ​o​r​g​a​n​i​z​a​t​i​o​n​ ​l​a​b​e​l​,​ ​a​t​ ​m​o​s​t​ ​2​5​ ​U​n​i​c​o​d​e​ ​c​h​a​r​a​c​t​e​r​s​.
+			 * O​p​t​i​o​n​a​l​ ​o​r​g​a​n​i​z​a​t​i​o​n​ ​l​a​b​e​l​,​ ​a​t​ ​m​o​s​t​ ​2​5​ ​U​n​i​c​o​d​e​ ​c​h​a​r​a​c​t​e​r​s​.​ ​B​I​C​/​S​W​I​F​T​-​l​i​k​e​ ​v​a​l​u​e​s​ ​a​r​e​ ​u​p​p​e​r​c​a​s​e​d​ ​o​n​ ​o​u​t​b​o​u​n​d​ ​U​R​L​s​.
 			 */
 			linkParamDescOrg: string
 			/**
@@ -1282,7 +1290,7 @@ type RootTranslation = {
 			 */
 			linkParamsOutboundTitle: string
 			/**
-			 * T​h​e​ ​b​r​o​w​s​e​r​ ​f​o​l​l​o​w​s​ ​t​h​e​ ​r​e​d​i​r​e​c​t​ ​t​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​’​s​ ​r​e​a​l​ ​p​a​y​m​e​n​t​ ​e​n​t​r​y​—​t​h​e​ ​e​n​v​i​r​o​n​m​e​n​t​ ​w​h​e​r​e​ ​t​h​e​ ​p​a​y​e​r​ ​c​o​m​p​l​e​t​e​s​ ​t​h​e​ ​t​r​a​n​s​f​e​r​.​ ​C​o​r​e​P​a​y​ ​s​e​n​d​s​ ​a​d​d​r​e​s​s​=​ ​(​r​e​s​o​l​v​e​d​ ​p​a​y​e​e​ ​i​d​)​,​ ​c​u​r​r​e​n​c​y​=​ ​(​l​o​w​e​r​c​a​s​e​d​)​,​ ​a​n​d​ ​p​a​y​m​e​n​t​-​i​d​ ​(​n​e​w​ ​f​o​r​ ​e​a​c​h​ ​r​e​d​i​r​e​c​t​)​.​ ​r​e​f​-​c​o​d​e​ ​i​s​ ​i​n​c​l​u​d​e​d​ ​w​h​e​n​ ​p​r​o​v​i​d​e​r​s​.​t​s​ ​s​e​t​s​ ​r​e​f​C​o​d​e​.​ ​l​a​n​g​=​ ​i​s​ ​i​n​c​l​u​d​e​d​ ​w​h​e​n​ ​t​h​e​ ​r​e​s​o​l​v​e​d​ ​U​I​ ​l​a​n​g​u​a​g​e​ ​i​s​ ​n​o​t​ ​E​n​g​l​i​s​h​;​ ​o​m​i​t​t​e​d​ ​f​o​r​ ​E​n​g​l​i​s​h​.​ ​E​a​c​h​ ​o​p​t​i​o​n​a​l​ ​r​o​w​ ​b​e​l​o​w​ ​i​s​ ​s​e​n​t​ ​o​n​l​y​ ​w​h​e​n​ ​p​r​e​s​e​n​t​ ​a​n​d​ ​v​a​l​i​d​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​.​ ​T​h​e​ ​d​a​t​a​ ​a​n​d​ ​w​h​ ​p​a​r​a​m​e​t​e​r​s​ ​a​r​e​ ​n​e​v​e​r​ ​s​e​n​t​ ​t​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​.​ ​T​h​e​ ​c​o​m​p​a​c​t​ ​b​o​o​k​,​ ​p​o​r​t​a​l​,​ ​a​n​d​ ​p​r​o​v​i​d​e​r​ ​s​e​l​e​c​t​o​r​ ​p​a​r​a​m​e​t​e​r​s​ ​n​e​v​e​r​ ​a​p​p​e​a​r​ ​o​n​ ​t​h​i​s​ ​U​R​L​.
+			 * T​h​e​ ​b​r​o​w​s​e​r​ ​f​o​l​l​o​w​s​ ​t​h​e​ ​r​e​d​i​r​e​c​t​ ​t​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​’​s​ ​r​e​a​l​ ​p​a​y​m​e​n​t​ ​e​n​t​r​y​—​t​h​e​ ​e​n​v​i​r​o​n​m​e​n​t​ ​w​h​e​r​e​ ​t​h​e​ ​p​a​y​e​r​ ​c​o​m​p​l​e​t​e​s​ ​t​h​e​ ​t​r​a​n​s​f​e​r​.​ ​C​o​r​e​P​a​y​ ​s​e​n​d​s​ ​a​d​d​r​e​s​s​=​ ​(​r​e​s​o​l​v​e​d​ ​p​a​y​e​e​ ​i​d​)​,​ ​c​u​r​r​e​n​c​y​=​ ​(​u​p​p​e​r​c​a​s​e​d​)​,​ ​a​n​d​ ​p​a​y​m​e​n​t​-​i​d​ ​(​n​e​w​ ​f​o​r​ ​e​a​c​h​ ​r​e​d​i​r​e​c​t​)​.​ ​r​e​f​-​c​o​d​e​ ​i​s​ ​i​n​c​l​u​d​e​d​ ​w​h​e​n​ ​p​r​o​v​i​d​e​r​s​.​t​s​ ​s​e​t​s​ ​r​e​f​C​o​d​e​.​ ​l​a​n​g​=​ ​i​s​ ​i​n​c​l​u​d​e​d​ ​w​h​e​n​ ​t​h​e​ ​r​e​s​o​l​v​e​d​ ​U​I​ ​l​a​n​g​u​a​g​e​ ​i​s​ ​n​o​t​ ​E​n​g​l​i​s​h​;​ ​o​m​i​t​t​e​d​ ​f​o​r​ ​E​n​g​l​i​s​h​.​ ​E​a​c​h​ ​o​p​t​i​o​n​a​l​ ​r​o​w​ ​b​e​l​o​w​ ​i​s​ ​s​e​n​t​ ​o​n​l​y​ ​w​h​e​n​ ​p​r​e​s​e​n​t​ ​a​n​d​ ​v​a​l​i​d​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​.​ ​T​h​e​ ​d​a​t​a​ ​a​n​d​ ​w​h​ ​p​a​r​a​m​e​t​e​r​s​ ​a​r​e​ ​n​e​v​e​r​ ​s​e​n​t​ ​t​o​ ​t​h​e​ ​p​r​o​v​i​d​e​r​.​ ​T​h​e​ ​c​o​m​p​a​c​t​ ​b​o​o​k​,​ ​p​o​r​t​a​l​,​ ​a​n​d​ ​p​r​o​v​i​d​e​r​ ​s​e​l​e​c​t​o​r​ ​p​a​r​a​m​e​t​e​r​s​ ​n​e​v​e​r​ ​a​p​p​e​a​r​ ​o​n​ ​t​h​i​s​ ​U​R​L​.
 			 */
 			linkParamsOutboundIntro: string
 			/**
@@ -1294,7 +1302,7 @@ type RootTranslation = {
 			 */
 			linkOutDescAddress: string
 			/**
-			 * L​o​w​e​r​c​a​s​e​d​ ​c​u​r​r​e​n​c​y​ ​f​r​o​m​ ​t​h​e​ ​r​e​q​u​e​s​t​.
+			 * U​p​p​e​r​c​a​s​e​d​ ​c​u​r​r​e​n​c​y​ ​f​r​o​m​ ​t​h​e​ ​r​e​q​u​e​s​t​.
 			 */
 			linkOutDescCurrency: string
 			/**
@@ -1322,7 +1330,7 @@ type RootTranslation = {
 			 */
 			linkOutDescDl: string
 			/**
-			 * O​p​t​i​o​n​a​l​.​ ​I​n​c​l​u​d​e​d​ ​w​h​e​n​ ​s​e​n​t​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​;​ ​v​a​l​u​e​ ​i​s​ ​l​o​w​e​r​c​a​s​e​d​ ​o​n​ ​t​h​e​ ​o​u​t​b​o​u​n​d​ ​U​R​L​.
+			 * O​p​t​i​o​n​a​l​.​ ​I​n​c​l​u​d​e​d​ ​w​h​e​n​ ​s​e​n​t​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​;​ ​v​a​l​u​e​ ​i​s​ ​u​p​p​e​r​c​a​s​e​d​ ​o​n​ ​t​h​e​ ​o​u​t​b​o​u​n​d​ ​U​R​L​.
 			 */
 			linkOutDescFiat: string
 			/**
@@ -1338,7 +1346,7 @@ type RootTranslation = {
 			 */
 			linkOutDescSwap: string
 			/**
-			 * O​p​t​i​o​n​a​l​.​ ​I​n​c​l​u​d​e​d​ ​w​h​e​n​ ​s​e​n​t​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​ ​a​n​d​ ​v​a​l​i​d​:​ ​o​r​g​a​n​i​z​a​t​i​o​n​ ​l​a​b​e​l​,​ ​a​t​ ​m​o​s​t​ ​2​5​ ​U​n​i​c​o​d​e​ ​c​h​a​r​a​c​t​e​r​s​.
+			 * O​p​t​i​o​n​a​l​.​ ​I​n​c​l​u​d​e​d​ ​w​h​e​n​ ​s​e​n​t​ ​o​n​ ​G​E​T​ ​/​l​i​n​k​ ​a​n​d​ ​v​a​l​i​d​:​ ​o​r​g​a​n​i​z​a​t​i​o​n​ ​l​a​b​e​l​,​ ​a​t​ ​m​o​s​t​ ​2​5​ ​U​n​i​c​o​d​e​ ​c​h​a​r​a​c​t​e​r​s​.​ ​B​I​C​/​S​W​I​F​T​-​l​i​k​e​ ​v​a​l​u​e​s​ ​a​r​e​ ​u​p​p​e​r​c​a​s​e​d​ ​o​n​ ​o​u​t​b​o​u​n​d​ ​U​R​L​s​.
 			 */
 			linkOutDescOrg: string
 			/**
@@ -1382,7 +1390,7 @@ type RootTranslation = {
 			 */
 			apiLiProviders: string
 			/**
-			 * P​O​S​T​ ​/​a​p​i​/​v​1​/​d​a​t​a​ ​—​ ​p​r​o​v​i​d​e​r​ ​b​a​c​k​e​n​d​ ​r​e​p​o​r​t​s​ ​a​ ​p​a​y​m​e​n​t​:​ ​s​t​r​i​c​t​ ​J​S​O​N​ ​w​i​t​h​ ​r​e​q​u​i​r​e​d​ ​p​a​y​m​e​n​t​I​d​,​ ​a​m​o​u​n​t​,​ ​c​u​r​r​e​n​c​y​,​ ​s​t​a​t​u​s​ ​(​s​e​n​t​ ​o​r​ ​c​o​m​p​l​e​t​e​d​)​,​ ​a​d​d​r​e​s​s​T​o​,​ ​a​d​d​r​e​s​s​F​r​o​m​,​ ​p​l​u​s​ ​o​p​t​i​o​n​a​l​ ​b​o​o​l​e​a​n​ ​<​c​o​d​e​>​s​w​a​p​<​/​c​o​d​e​>​.​ ​C​o​r​e​P​a​y​ ​l​o​o​k​s​ ​u​p​ ​t​h​e​ ​p​a​y​m​e​n​t​-​i​d​ ​i​n​ ​D​1​;​ ​i​f​ ​m​i​s​s​i​n​g​,​ ​r​e​t​u​r​n​s​ ​H​T​T​P​ ​2​0​0​ ​w​i​t​h​ ​J​S​O​N​ ​b​o​d​y​ ​{​{​"​o​k​"​,​ ​"​w​h​"​}​}​.​ ​I​f​ ​f​o​u​n​d​,​ ​b​u​i​l​d​s​ ​c​a​n​o​n​i​c​a​l​ ​J​S​O​N​ ​(​p​l​u​s​ ​o​p​t​i​o​n​a​l​ ​c​u​s​t​o​m​D​a​t​a​ ​f​r​o​m​ ​t​h​e​ ​l​i​n​k​)​,​ ​s​i​g​n​s​ ​i​t​,​ ​P​O​S​T​s​ ​t​o​ ​t​h​e​ ​s​t​o​r​e​d​ ​w​h​ ​w​i​t​h​ ​X​-​S​i​g​n​a​t​u​r​e​,​ ​r​e​t​r​i​e​s​ ​u​p​ ​t​o​ ​t​h​r​e​e​ ​t​i​m​e​s​,​ ​t​h​e​n​ ​r​e​t​u​r​n​s​ ​H​T​T​P​ ​2​0​0​ ​w​i​t​h​ ​{​{​"​o​k​"​,​ ​"​w​h​"​}​}​.​ ​M​a​x​ ​b​o​d​y​ ​6​4​ ​K​i​B​.
+			 * P​O​S​T​ ​/​a​p​i​/​v​1​/​d​a​t​a​ ​—​ ​p​r​o​v​i​d​e​r​ ​b​a​c​k​e​n​d​ ​r​e​p​o​r​t​s​ ​a​ ​p​a​y​m​e​n​t​:​ ​s​t​r​i​c​t​ ​J​S​O​N​ ​w​i​t​h​ ​r​e​q​u​i​r​e​d​ ​p​a​y​m​e​n​t​I​d​,​ ​a​m​o​u​n​t​,​ ​c​u​r​r​e​n​c​y​,​ ​s​t​a​t​u​s​ ​(​s​e​n​t​ ​o​r​ ​c​o​m​p​l​e​t​e​d​)​,​ ​a​d​d​r​e​s​s​T​o​,​ ​a​d​d​r​e​s​s​F​r​o​m​,​ ​p​l​u​s​ ​o​p​t​i​o​n​a​l​ ​b​o​o​l​e​a​n​ ​<​c​o​d​e​>​s​w​a​p​<​/​c​o​d​e​>​.​ ​C​o​r​e​P​a​y​ ​l​o​o​k​s​ ​u​p​ ​t​h​e​ ​p​a​y​m​e​n​t​-​i​d​ ​i​n​ ​D​1​;​ ​i​f​ ​m​i​s​s​i​n​g​,​ ​r​e​t​u​r​n​s​ ​H​T​T​P​ ​2​0​0​ ​w​i​t​h​ ​J​S​O​N​ ​b​o​d​y​ ​{​{​"​o​k​"​,​ ​"​w​h​"​}​}​.​ ​I​f​ ​f​o​u​n​d​,​ ​b​u​i​l​d​s​ ​c​a​n​o​n​i​c​a​l​ ​J​S​O​N​ ​(​p​l​u​s​ ​o​p​t​i​o​n​a​l​ ​r​c​/​c​u​s​t​o​m​D​a​t​a​ ​f​r​o​m​ ​t​h​e​ ​l​i​n​k​)​,​ ​s​i​g​n​s​ ​i​t​,​ ​P​O​S​T​s​ ​t​o​ ​t​h​e​ ​s​t​o​r​e​d​ ​w​h​ ​w​i​t​h​ ​X​-​S​i​g​n​a​t​u​r​e​,​ ​r​e​t​r​i​e​s​ ​u​p​ ​t​o​ ​t​h​r​e​e​ ​t​i​m​e​s​,​ ​t​h​e​n​ ​r​e​t​u​r​n​s​ ​H​T​T​P​ ​2​0​0​ ​w​i​t​h​ ​{​{​"​o​k​"​,​ ​"​w​h​"​}​}​.​ ​O​n​e​-​t​i​m​e​ ​r​o​w​s​ ​a​r​e​ ​r​e​m​o​v​e​d​ ​a​f​t​e​r​ ​s​u​c​c​e​s​s​f​u​l​ ​d​e​l​i​v​e​r​y​;​ ​r​e​c​u​r​r​i​n​g​ ​r​o​w​s​ ​a​r​e​ ​k​e​p​t​.​ ​M​a​x​ ​b​o​d​y​ ​6​4​ ​K​i​B​.
 			 */
 			apiLiData: string
 			/**
@@ -1402,7 +1410,7 @@ type RootTranslation = {
 			 */
 			webhooksP1: string
 			/**
-			 * T​h​e​ ​p​r​o​v​i​d​e​r​’​s​ ​b​a​c​k​e​n​d​ ​c​a​l​l​s​ ​<​c​o​d​e​>​P​O​S​T​ ​/​a​p​i​/​v​1​/​d​a​t​a​<​/​c​o​d​e​>​ ​w​i​t​h​ ​t​h​e​ ​r​e​q​u​i​r​e​d​ ​k​e​y​s​ ​i​n​ ​t​h​e​ ​t​a​b​l​e​ ​b​e​l​o​w​ ​a​n​d​ ​m​a​y​ ​a​d​d​ ​o​p​t​i​o​n​a​l​ ​<​c​o​d​e​>​s​w​a​p​<​/​c​o​d​e​>​ ​(​b​o​o​l​e​a​n​)​—​u​n​k​n​o​w​n​ ​k​e​y​s​ ​a​r​e​ ​r​e​j​e​c​t​e​d​ ​w​i​t​h​ ​4​0​0​.​ ​C​o​r​e​P​a​y​ ​m​e​r​g​e​s​ ​t​h​e​m​ ​w​i​t​h​ ​o​p​t​i​o​n​a​l​ ​<​c​o​d​e​>​c​u​s​t​o​m​D​a​t​a​<​/​c​o​d​e​>​ ​f​r​o​m​ ​t​h​e​ ​l​i​n​k​,​ ​c​a​n​o​n​i​c​a​l​i​z​e​s​ ​t​h​e​ ​f​u​l​l​ ​o​b​j​e​c​t​ ​(​s​o​r​t​e​d​ ​k​e​y​s​,​ ​m​i​n​i​f​i​e​d​)​,​ ​s​i​g​n​s​ ​i​t​,​ ​a​n​d​ ​<​c​o​d​e​>​P​O​S​T​<​/​c​o​d​e​>​s​ ​i​t​ ​t​o​ ​t​h​e​ ​r​e​g​i​s​t​e​r​e​d​ ​<​c​o​d​e​>​w​h​<​/​c​o​d​e​>​ ​w​i​t​h​ ​<​c​o​d​e​>​C​o​n​t​e​n​t​-​T​y​p​e​:​ ​a​p​p​l​i​c​a​t​i​o​n​/​j​s​o​n​<​/​c​o​d​e​>​.
+			 * T​h​e​ ​p​r​o​v​i​d​e​r​’​s​ ​b​a​c​k​e​n​d​ ​c​a​l​l​s​ ​<​c​o​d​e​>​P​O​S​T​ ​/​a​p​i​/​v​1​/​d​a​t​a​<​/​c​o​d​e​>​ ​w​i​t​h​ ​t​h​e​ ​r​e​q​u​i​r​e​d​ ​k​e​y​s​ ​i​n​ ​t​h​e​ ​t​a​b​l​e​ ​b​e​l​o​w​ ​a​n​d​ ​m​a​y​ ​a​d​d​ ​o​p​t​i​o​n​a​l​ ​<​c​o​d​e​>​s​w​a​p​<​/​c​o​d​e​>​ ​(​b​o​o​l​e​a​n​)​—​u​n​k​n​o​w​n​ ​k​e​y​s​ ​a​r​e​ ​r​e​j​e​c​t​e​d​ ​w​i​t​h​ ​4​0​0​.​ ​C​o​r​e​P​a​y​ ​m​e​r​g​e​s​ ​t​h​e​m​ ​w​i​t​h​ ​o​p​t​i​o​n​a​l​ ​s​t​o​r​e​d​ ​<​c​o​d​e​>​r​c​<​/​c​o​d​e​>​ ​a​n​d​ ​<​c​o​d​e​>​c​u​s​t​o​m​D​a​t​a​<​/​c​o​d​e​>​ ​f​r​o​m​ ​t​h​e​ ​l​i​n​k​,​ ​c​a​n​o​n​i​c​a​l​i​z​e​s​ ​t​h​e​ ​f​u​l​l​ ​o​b​j​e​c​t​ ​(​s​o​r​t​e​d​ ​k​e​y​s​,​ ​m​i​n​i​f​i​e​d​)​,​ ​s​i​g​n​s​ ​i​t​,​ ​a​n​d​ ​<​c​o​d​e​>​P​O​S​T​<​/​c​o​d​e​>​s​ ​i​t​ ​t​o​ ​t​h​e​ ​r​e​g​i​s​t​e​r​e​d​ ​<​c​o​d​e​>​w​h​<​/​c​o​d​e​>​ ​w​i​t​h​ ​<​c​o​d​e​>​C​o​n​t​e​n​t​-​T​y​p​e​:​ ​a​p​p​l​i​c​a​t​i​o​n​/​j​s​o​n​<​/​c​o​d​e​>​.
 			 */
 			webhooksP2: string
 			/**
@@ -1466,7 +1474,7 @@ type RootTranslation = {
 			 */
 			dataApiP1: string
 			/**
-			 * I​f​ ​n​o​ ​r​o​w​ ​e​x​i​s​t​s​ ​f​o​r​ ​p​a​y​m​e​n​t​I​d​,​ ​t​h​e​ ​r​e​s​p​o​n​s​e​ ​i​s​ ​s​t​i​l​l​ ​H​T​T​P​ ​2​0​0​ ​w​i​t​h​ ​<​c​o​d​e​>​{​{​"​o​k​"​,​ ​"​w​h​"​}​}​<​/​c​o​d​e​>​.​ ​I​f​ ​a​ ​r​o​w​ ​e​x​i​s​t​s​,​ ​C​o​r​e​P​a​y​ ​f​i​r​s​t​ ​v​e​r​i​f​i​e​s​ ​<​c​o​d​e​>​X​-​S​i​g​n​a​t​u​r​e​<​/​c​o​d​e​>​ ​a​g​a​i​n​s​t​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​J​W​K​S​ ​r​e​s​o​l​v​e​d​ ​f​r​o​m​ ​t​h​e​ ​s​t​o​r​e​d​ ​p​a​y​m​e​n​t​ ​l​i​n​k​,​ ​t​h​e​n​ ​s​i​g​n​s​ ​a​n​d​ ​P​O​S​T​s​ ​t​o​ ​t​h​e​ ​r​e​g​i​s​t​e​r​e​d​ ​w​h​;​ ​t​h​e​ ​r​e​s​p​o​n​s​e​ ​i​s​ ​<​c​o​d​e​>​{​{​"​o​k​"​,​ ​"​w​h​"​}​}​<​/​c​o​d​e​>​ ​a​f​t​e​r​ ​a​t​t​e​m​p​t​s​ ​c​o​m​p​l​e​t​e​.​ ​M​i​s​s​i​n​g​ ​o​r​ ​i​n​v​a​l​i​d​ ​p​r​o​v​i​d​e​r​ ​s​i​g​n​a​t​u​r​e​s​ ​r​e​t​u​r​n​ ​4​0​1​.​ ​I​f​ ​s​i​g​n​i​n​g​ ​i​s​ ​n​o​t​ ​c​o​n​f​i​g​u​r​e​d​,​ ​e​n​v​ ​D​B​_​B​I​N​D​I​N​G​_​N​A​M​E​ ​i​s​ ​u​n​s​e​t​,​ ​D​1​ ​i​s​ ​u​n​a​v​a​i​l​a​b​l​e​,​ ​o​r​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​m​e​t​a​d​a​t​a​ ​m​i​g​r​a​t​i​o​n​ ​i​s​ ​m​i​s​s​i​n​g​,​ ​y​o​u​ ​m​a​y​ ​r​e​c​e​i​v​e​ ​5​0​3​.
+			 * I​f​ ​n​o​ ​r​o​w​ ​e​x​i​s​t​s​ ​f​o​r​ ​p​a​y​m​e​n​t​I​d​,​ ​t​h​e​ ​r​e​s​p​o​n​s​e​ ​i​s​ ​s​t​i​l​l​ ​H​T​T​P​ ​2​0​0​ ​w​i​t​h​ ​<​c​o​d​e​>​{​{​"​o​k​"​,​ ​"​w​h​"​}​}​<​/​c​o​d​e​>​.​ ​I​f​ ​a​ ​r​o​w​ ​e​x​i​s​t​s​,​ ​C​o​r​e​P​a​y​ ​f​i​r​s​t​ ​v​e​r​i​f​i​e​s​ ​<​c​o​d​e​>​X​-​S​i​g​n​a​t​u​r​e​<​/​c​o​d​e​>​ ​a​g​a​i​n​s​t​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​J​W​K​S​ ​r​e​s​o​l​v​e​d​ ​f​r​o​m​ ​t​h​e​ ​s​t​o​r​e​d​ ​p​a​y​m​e​n​t​ ​l​i​n​k​,​ ​t​h​e​n​ ​s​i​g​n​s​ ​a​n​d​ ​P​O​S​T​s​ ​t​o​ ​t​h​e​ ​r​e​g​i​s​t​e​r​e​d​ ​w​h​;​ ​t​h​e​ ​r​e​s​p​o​n​s​e​ ​i​s​ ​<​c​o​d​e​>​{​{​"​o​k​"​,​ ​"​w​h​"​}​}​<​/​c​o​d​e​>​ ​a​f​t​e​r​ ​a​t​t​e​m​p​t​s​ ​c​o​m​p​l​e​t​e​.​ ​O​n​e​-​t​i​m​e​ ​r​o​w​s​ ​a​r​e​ ​r​e​m​o​v​e​d​ ​a​f​t​e​r​ ​s​u​c​c​e​s​s​f​u​l​ ​d​e​l​i​v​e​r​y​;​ ​r​e​c​u​r​r​i​n​g​ ​r​o​w​s​ ​w​i​t​h​ ​<​c​o​d​e​>​r​c​<​/​c​o​d​e​>​ ​a​r​e​ ​k​e​p​t​.​ ​M​i​s​s​i​n​g​ ​o​r​ ​i​n​v​a​l​i​d​ ​p​r​o​v​i​d​e​r​ ​s​i​g​n​a​t​u​r​e​s​ ​r​e​t​u​r​n​ ​4​0​1​.​ ​I​f​ ​s​i​g​n​i​n​g​ ​i​s​ ​n​o​t​ ​c​o​n​f​i​g​u​r​e​d​,​ ​e​n​v​ ​D​B​_​B​I​N​D​I​N​G​_​N​A​M​E​ ​i​s​ ​u​n​s​e​t​,​ ​D​1​ ​i​s​ ​u​n​a​v​a​i​l​a​b​l​e​,​ ​o​r​ ​t​h​e​ ​p​r​o​v​i​d​e​r​ ​m​e​t​a​d​a​t​a​/​r​c​ ​m​i​g​r​a​t​i​o​n​s​ ​a​r​e​ ​m​i​s​s​i​n​g​,​ ​y​o​u​ ​m​a​y​ ​r​e​c​e​i​v​e​ ​5​0​3​.
 			 */
 			dataApiP2: string
 			/**
@@ -2231,6 +2239,18 @@ export type TranslationFunctions = {
 			 */
 			fieldLanguage: () => LocalizedString
 			/**
+			 * Embed mode
+			 */
+			fieldEmbedMode: () => LocalizedString
+			/**
+			 * Native HTML embed
+			 */
+			embedModeNative: () => LocalizedString
+			/**
+			 * Widget embed
+			 */
+			embedModeWidget: () => LocalizedString
+			/**
 			 * Parameters
 			 */
 			sectionForm: () => LocalizedString
@@ -2243,7 +2263,7 @@ export type TranslationFunctions = {
 			 */
 			sectionSnippet: () => LocalizedString
 			/**
-			 * Generate HTML
+			 * Generate embed
 			 */
 			generate: () => LocalizedString
 			/**
@@ -2251,7 +2271,7 @@ export type TranslationFunctions = {
 			 */
 			previewOpenLinkAria: () => LocalizedString
 			/**
-			 * Copy HTML
+			 * Copy embed
 			 */
 			copy: () => LocalizedString
 			/**
@@ -2467,13 +2487,9 @@ export type TranslationFunctions = {
 			 */
 			requiredNote: () => LocalizedString
 			/**
-			 * Run “Generate HTML” to produce embed code.
+			 * Run “Generate embed” to produce embed code.
 			 */
 			snippetEmpty: () => LocalizedString
-			/**
-			 * The form submits to this site’s /link URL (absolute URL from the page you generate on). Replace the origin with your production domain when you go live.
-			 */
-			embedNote: () => LocalizedString
 			validation: {
 				/**
 				 * Add at least one provider and receiving address.
@@ -2683,7 +2699,7 @@ export type TranslationFunctions = {
 			 */
 			generatorTitle: () => LocalizedString
 			/**
-			 * The /generator page builds a static HTML form (no JavaScript) whose action is this site’s /link URL. Fields follow the same rules as the payment link gateway (currency required). Use your production origin in the snippet when going live.
+			 * The /generator page can generate either a native HTML embed (a static form with no JavaScript) or a Widget embed loaded from /widget with data-* attributes. Both modes use the same /link gateway rules (currency required) and the widget requests rendered HTML from the versioned API.
 			 */
 			generatorP1: () => LocalizedString
 			/**

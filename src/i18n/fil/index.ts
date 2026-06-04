@@ -246,7 +246,7 @@ const filPartial: DeepPartial<Translation> = {
 			tableColDesc: 'Paglalarawan',
 			generatorTitle: 'Generator ng payment embed',
 			generatorP1:
-				'Ang pahinang /generator ay gumagawa ng static HTML form (walang JavaScript) na ang action ay ang /link URL ng site na ito. Sinusunod ng mga field ang parehong mga patakaran gaya ng payment link gateway (required ang currency). Gamitin ang production origin mo sa snippet kapag ilalagay na ito live.',
+				'Ang pahinang /generator ay puwedeng gumawa ng native HTML embed (static form na walang JavaScript) o Widget embed na nilo-load mula sa /widget gamit ang data-* attributes. Parehong sinusunod ng dalawang mode ang mga patakaran ng /link gateway (required ang currency), at kinukuha ng widget ang rendered HTML mula sa versioned API.',
 			linkParamsTitle: 'Pagbuo ng payment link (GET /link)',
 			linkParamsIntro1:
 				'Ang flow na ito ay isang nilinis na payment link: ni-no-normalize ng CorePay ang mga parameter mo at ipinapasa ang nagbabayad diretso sa payment app ng provider. Hindi ito kapareho ng sariling merchant o marketing link ng provider; magkahiwalay na produkto ang mga iyon.',

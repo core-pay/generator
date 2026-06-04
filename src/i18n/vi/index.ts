@@ -247,7 +247,7 @@ const viPartial: DeepPartial<Translation> = {
 			tableColDesc: 'Mô tả',
 			generatorTitle: 'Trình tạo payment embed',
 			generatorP1:
-				'Trang /generator tạo một biểu mẫu HTML tĩnh (không JavaScript) với action là URL /link của site này. Các field tuân theo cùng quy tắc như payment link gateway (currency là bắt buộc). Khi đưa vào production, hãy dùng origin production của bạn trong snippet.',
+				'Trang /generator có thể tạo native HTML embed (biểu mẫu tĩnh không JavaScript) hoặc Widget embed được tải từ /widget bằng các thuộc tính data-*. Cả hai chế độ dùng cùng quy tắc với gateway /link (currency là bắt buộc), và widget yêu cầu HTML đã render từ API có phiên bản.',
 			linkParamsTitle: 'Cấu tạo payment link (GET /link)',
 			linkParamsIntro1:
 				'Luồng này là một payment link đã được làm sạch: CorePay chuẩn hóa các tham số của bạn rồi chuyển người trả tiền thẳng tới payment app của provider. Nó không giống payment link merchant hay marketing riêng của provider; đó là các sản phẩm riêng biệt.',

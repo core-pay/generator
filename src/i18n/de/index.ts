@@ -211,7 +211,7 @@ const dePartial: DeepPartial<Translation> = {
 			tableColDesc: 'Beschreibung',
 			generatorTitle: 'Generator für Zahlungseinbettung',
 			generatorP1:
-				'Die Seite /generator erzeugt ein statisches HTML-Formular (ohne JavaScript), dessen Action die /link-URL dieser Site ist. Die Felder folgen denselben Regeln wie beim Zahlungslink (Währung Pflicht). Nutzen Sie bei Livegang Ihre Produktions-Origin im Snippet.',
+				'Die Seite /generator kann entweder einen nativen HTML-Embed (statisches Formular ohne JavaScript) oder einen Widget-Embed erzeugen, der über /widget mit data-*-Attributen geladen wird. Beide Modi verwenden dieselben Regeln wie der /link-Gateway (Währung Pflicht); das Widget ruft gerendertes HTML über die versionierte API ab.',
 			linkParamsTitle: 'Zusammensetzung des Zahlungslinks (GET /link)',
 			linkParamsIntro1:
 				'Dieser Ablauf ist ein klar strukturierter Zahlungslink: CorePay normalisiert Ihre Parameter und leitet den Zahler direkt zur Zahlungs-App des Anbieters weiter. Das ist nicht dasselbe wie der eigene Händler- oder Marketinglink des Anbieters—das sind getrennte Produkte.',
@@ -487,8 +487,6 @@ const dePartial: DeepPartial<Translation> = {
 			sectionAdvancedSettings: 'Erweiterte Einstellungen',
 			requiredNote: 'Mindestens eine Anbieteradresse. Asset ist erforderlich.',
 			snippetEmpty: '„HTML generieren“ ausführen, um Einbettungscode zu erzeugen.',
-			embedNote:
-				'Das Formular sendet an die /link-URL dieser Site (absolute URL von der Seite, auf der Sie generieren). Ersetzen Sie die Origin durch Ihre Produktions-Domain beim Livegang.',
 			validation: {
 				addressBookMin: 'Mindestens einen Anbieter und eine Empfängeradresse hinzufügen.',
 				providerRequired: 'Anbieter ist erforderlich.',

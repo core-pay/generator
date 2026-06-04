@@ -35,7 +35,7 @@
 	"alg": "EdDSA",
 	"x": "BASE64URL_PUBLIC_KEY",
 	"d": "BASE64URL_PRIVATE_KEY"
-	}`;
+}`;
 	const jwksStepKeys = [
 		'content.infoPage.jwksStep1',
 		'content.infoPage.jwksStep2',
