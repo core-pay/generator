@@ -222,12 +222,15 @@ const en: Translation = {
 			noProviders: "There are no active providers right now. Suspended or expired entries are excluded.",
 			sectionEmbed: "Embed settings",
 			fieldLanguage: "Language",
+			fieldEmbedMode: "Embed mode",
+			embedModeNative: "Native HTML embed",
+			embedModeWidget: "Widget embed",
 			sectionForm: "Parameters",
 			sectionPreview: "Preview",
 			sectionSnippet: "Embed code",
-			generate: "Generate HTML",
+			generate: "Generate embed",
 			previewOpenLinkAria: "Open payment link in a new tab",
-			copy: "Copy HTML",
+			copy: "Copy embed",
 			copied: "Copied",
 			copyFailed: "Could not copy to the clipboard.",
 			brandName: "CorePay",
@@ -284,9 +287,7 @@ const en: Translation = {
 			optionalLegend: "Optional fields",
 			sectionAdvancedSettings: "Advanced settings",
 			requiredNote: "Add at least one provider address. Asset is required.",
-			snippetEmpty: "Run “Generate HTML” to produce embed code.",
-			embedNote:
-				"The form submits to this site’s /link URL (absolute URL from the page you generate on). Replace the origin with your production domain when you go live.",
+			snippetEmpty: "Run “Generate embed” to produce embed code.",
 			validation: {
 				addressBookMin: "Add at least one provider and receiving address.",
 				providerRequired: "Provider is required.",
@@ -348,7 +349,7 @@ const en: Translation = {
 			tableColDesc: "Description",
 			generatorTitle: "Payment embed generator",
 			generatorP1:
-				"The /generator page builds a static HTML form (no JavaScript) whose action is this site’s /link URL. Fields follow the same rules as the payment link gateway (currency required). Use your production origin in the snippet when going live.",
+				"The /generator page can generate either a native HTML embed (a static form with no JavaScript) or a Widget embed loaded from /widget with data-* attributes. Both modes use the same /link gateway rules (currency required) and the widget requests rendered HTML from the versioned API.",
 			linkParamsTitle: "Payment link composition (GET /link)",
 			linkParamsIntro1:
 				"This flow is a cleaned payment link: CorePay normalizes your parameters and forwards the payer straight to the provider’s payment app. It is not the same as that provider’s own merchant or marketing link—those are separate products.",

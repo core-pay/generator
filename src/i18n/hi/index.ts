@@ -246,7 +246,7 @@ const hiPartial: DeepPartial<Translation> = {
 			tableColDesc: 'विवरण',
 			generatorTitle: 'पेमेंट embed generator',
 			generatorP1:
-				'/generator पेज एक static HTML form (बिना JavaScript) बनाता है जिसका action इस साइट का /link URL होता है। Fields payment link gateway के समान rules का पालन करते हैं (currency required है)। Live होने पर snippet में अपना production origin उपयोग करें।',
+				'/generator पेज native HTML embed (बिना JavaScript वाला static form) या /widget से data-* attributes के साथ लोड होने वाला Widget embed बना सकता है। दोनों modes /link gateway के समान rules इस्तेमाल करते हैं (currency required है), और widget versioned API से rendered HTML मांगता है।',
 			linkParamsTitle: 'पेमेंट लिंक संरचना (GET /link)',
 			linkParamsIntro1:
 				'यह flow एक साफ किया गया payment link है: CorePay आपके parameters normalize करता है और payer को सीधे provider की payment app पर forward करता है। यह provider के अपने merchant या marketing link जैसा नहीं है; वे अलग products हैं।',

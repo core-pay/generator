@@ -215,7 +215,7 @@ const ptBRPartial: DeepPartial<Translation> = {
 			tableColDesc: 'Descrição',
 			generatorTitle: 'Gerador de incorporação de pagamento',
 			generatorP1:
-				'A página /generator produz um formulário HTML estático (sem JavaScript) cuja action é a URL /link deste site. Os campos seguem as mesmas regras que o link de pagamento (moeda obrigatória). Use a origem de produção no trecho ao publicar.',
+				'A página /generator pode gerar um embed HTML nativo (um formulário estático sem JavaScript) ou um embed Widget carregado de /widget com atributos data-*. Os dois modos usam as mesmas regras do gateway /link (moeda obrigatória), e o widget solicita HTML renderizado pela API versionada.',
 			linkParamsTitle: 'Composição do link de pagamento (GET /link)',
 			linkParamsIntro1:
 				'Este fluxo é um link de pagamento padronizado: CorePay normaliza seus parâmetros e encaminha o pagador diretamente ao app de pagamento do provedor. Não é o mesmo que o link comercial ou de lojista próprio do provedor—são produtos diferentes.',
@@ -491,8 +491,6 @@ const ptBRPartial: DeepPartial<Translation> = {
 			sectionAdvancedSettings: 'Configurações avançadas',
 			requiredNote: 'Pelo menos um endereço de provedor. O ativo é obrigatório.',
 			snippetEmpty: 'Execute «Gerar HTML» para produzir o código de incorporação.',
-			embedNote:
-				'O formulário envia para a URL /link deste site (URL absoluta da página onde você gera). Substitua a origem pelo domínio de produção ao publicar.',
 			validation: {
 				addressBookMin: 'Adicione pelo menos um provedor e um endereço de recebimento.',
 				providerRequired: 'O provedor é obrigatório.',

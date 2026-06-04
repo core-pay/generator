@@ -272,7 +272,7 @@ const trPartial: DeepPartial<Translation> = {
 			tableColDesc: 'Açıklama',
 			generatorTitle: 'Ödeme gömme oluşturucu',
 			generatorP1:
-				'/generator sayfası, action alanı bu sitenin /link URL’si olan statik bir HTML formu (JavaScript yok) üretir. Alanlar ödeme bağlantısı ağ geçidiyle aynı kuralları izler (para birimi zorunludur). Canlıya geçerken snippet içinde üretim origin’inizi kullanın.',
+				'/generator sayfası native HTML embed (JavaScript içermeyen statik form) veya data-* öznitelikleriyle /widget üzerinden yüklenen Widget embed üretebilir. Her iki mod da /link ağ geçidiyle aynı kuralları kullanır (para birimi zorunludur) ve widget render edilmiş HTML’i sürümlü API’den ister.',
 			linkParamsTitle: 'Ödeme bağlantısı bileşimi (GET /link)',
 			linkParamsIntro1:
 				'Bu akış temizlenmiş bir ödeme bağlantısıdır: CorePay parametrelerinizi normalize eder ve ödeyeni doğrudan sağlayıcının ödeme uygulamasına yönlendirir. Bu, sağlayıcının kendi satıcı veya pazarlama bağlantısıyla aynı ürün değildir; bunlar ayrı ürünlerdir.',

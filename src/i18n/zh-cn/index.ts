@@ -210,7 +210,7 @@ const zhCNPartial: DeepPartial<Translation> = {
 			tableColDesc: '说明',
 			generatorTitle: '支付嵌入生成器',
 			generatorP1:
-				'/generator 页面生成静态 HTML 表单（无 JavaScript），action 为本站 /link URL。字段规则与支付链接网关一致（货币必填）。上线时请在生产片段中使用生产源站。',
+				'/generator 页面可以生成原生 HTML embed（无 JavaScript 的静态表单），也可以生成通过 data-* 属性从 /widget 加载的 Widget embed。两种模式都使用与 /link 网关相同的规则（货币必填），Widget 会通过带版本的 API 请求渲染后的 HTML。',
 			linkParamsTitle: "支付链接构成（GET /link）",
 			linkParamsIntro1:
 				"这是经过整理的支付链接流程：CorePay 会规范化您的参数，并将付款人直接导向支付合作商的支付应用。它与该支付合作商自有的商户或营销链接不是同一产品。",
@@ -481,8 +481,6 @@ const zhCNPartial: DeepPartial<Translation> = {
 			sectionAdvancedSettings: '高级设置',
 			requiredNote: '请至少添加一个支付合作商地址。资产必填。',
 			snippetEmpty: '运行「生成 HTML」以生成嵌入代码。',
-			embedNote:
-				'表单提交到本站的 /link 地址（从您生成时所在页面解析的绝对地址）。上线时请用生产域名替换源站。',
 			validation: {
 				addressBookMin: '请至少添加一个支付合作商和一条收款地址。',
 				providerRequired: '必须选择支付合作商。',

@@ -216,7 +216,7 @@ const skPartial: DeepPartial<Translation> = {
 			tableColDesc: 'Popis',
 			generatorTitle: 'Generátor platobného vloženia',
 			generatorP1:
-				'Stránka /generator vytvorí statický HTML formulár (bez JavaScriptu) s action na /link tejto lokality. Polia zodpovedajú rovnakým pravidlám ako pri platobnom odkaze (mena povinná). Pri nasadení do produkcie použite produkčný origin v úryvku.',
+				'Stránka /generator môže vytvoriť buď natívny HTML embed (statický formulár bez JavaScriptu), alebo Widget embed načítaný z /widget pomocou atribútov data-*. Oba režimy používajú rovnaké pravidlá brány /link (mena je povinná) a widget si vyžiada vyrenderované HTML z verziovaného API.',
 			linkParamsTitle: 'Zloženie platobného odkazu (GET /link)',
 			linkParamsIntro1:
 				'Tento tok je upravený platobný odkaz: CorePay normalizuje vaše parametre a pošle platiteľa priamo do platobnej aplikácie poskytovateľa. Nie je to isté ako vlastný obchodný alebo marketingový odkaz poskytovateľa—to sú oddelené produkty.',
@@ -491,8 +491,6 @@ const skPartial: DeepPartial<Translation> = {
 			sectionAdvancedSettings: 'Rozšírené nastavenia',
 			requiredNote: 'Pridajte aspoň jednu adresu poskytovateľa. Aktívum je povinné.',
 			snippetEmpty: 'Spustite „Generovať HTML“ na vytvorenie kódu vloženia.',
-			embedNote:
-				'Formulár odosiela na /link tejto lokality (absolútna URL zo stránky, kde generujete). Pri nasadení nahraďte origin produkčnou doménou.',
 			validation: {
 				addressBookMin: 'Pridajte aspoň jedného poskytovateľa a adresu príjemcu.',
 				providerRequired: 'Poskytovateľ je povinný.',

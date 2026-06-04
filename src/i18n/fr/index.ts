@@ -257,8 +257,6 @@ const frPartial: DeepPartial<Translation> = {
 			sectionAdvancedSettings: 'Paramètres avancés',
 			requiredNote: 'Ajoutez au moins une adresse fournisseur. L’actif est obligatoire.',
 			snippetEmpty: 'Exécutez « Générer le HTML » pour produire le code d’intégration.',
-			embedNote:
-				'Le formulaire envoie vers l’URL /link de ce site. Remplacez l’origine par votre domaine de production lors de la mise en ligne.'
 		},
 		infoPage: {
 			metaTitle: 'Informations système — CorePay',
@@ -289,7 +287,7 @@ const frPartial: DeepPartial<Translation> = {
 			tableColDesc: 'Description',
 			generatorTitle: 'Générateur d’intégration de paiement',
 			generatorP1:
-				'La page /generator crée un formulaire HTML statique (sans JavaScript) dont l’action est l’URL /link de ce site. Les champs suivent les mêmes règles que la passerelle de lien de paiement (devise obligatoire). Utilisez votre origine de production dans l’extrait lors de la mise en ligne.',
+				'La page /generator peut générer soit un embed HTML natif (formulaire statique sans JavaScript), soit un embed Widget chargé depuis /widget avec des attributs data-*. Les deux modes utilisent les mêmes règles que la passerelle /link (devise obligatoire), et le widget récupère le HTML rendu via l’API versionnée.',
 			linkParamsTitle: 'Composition du lien de paiement (GET /link)',
 			linkParamsIntro1:
 				'Ce flux est un lien de paiement normalisé : CorePay harmonise vos paramètres puis redirige directement le payeur vers l’application de paiement du fournisseur. Ce n’est pas le même produit que le lien marchand ou marketing natif du fournisseur ; ce sont des produits distincts.',
