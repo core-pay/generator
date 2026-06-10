@@ -76,7 +76,13 @@ function t(key: string, ll: LLType, vars?: Record<string, string>): string {
 		node = (node as Record<string, unknown> | undefined)?.[part];
 	}
 	if (typeof node === 'function') return String(node(vars ?? {}));
-	return typeof node === 'string' ? node : key;
+	if (typeof node === 'string') {
+		return Object.entries(vars ?? {}).reduce(
+			(text, [name, value]) => text.replaceAll(`{${name}}`, value),
+			node
+		);
+	}
+	return key;
 }
 
 function llIsRtl(ll: LLType): boolean {
