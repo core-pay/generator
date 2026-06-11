@@ -45,11 +45,11 @@ export const providers: Provider[] = [
 		description:
 			'🇨🇭 Swiss-based hybrid exchange for cryptocurrencies and digitized assets.',
 		icon: 'https://corecdn.info/mark/64/ping.svg',
-		url: 'https://app.hextestnet.eu',
-		paymentUrl: 'https://app.hextestnet.eu/pay',
-		dataUrl: 'https://app.hextestnet.eu',
+		url: 'https://app.ping.exchange',
+		paymentUrl: 'https://app.ping.exchange/pay',
+		dataUrl: 'https://app.ping.exchange',
 		refCode: 'kz3Xyxnn',
-		keyFile: 'https://api.hextestnet.eu/.well-known/jwks.json',
+		keyFile: 'https://api.ping.exchange/.well-known/jwks.json',
 		keyId: 'signing-key-01',
 		signatureHeader: 'X-Signature',
 		userIdPlaceholder: 'CB…'
