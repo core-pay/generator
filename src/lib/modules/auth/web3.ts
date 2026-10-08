@@ -1,10 +1,10 @@
 import { get, writable } from 'svelte/store';
-import { goto } from '$app/navigation';
+import { navigateTo } from '#lib/helpers/navigation.js';
 import { toast } from '$components';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { deviceSherlock } from 'device-sherlock';
-import { getRedirectTo } from '$lib/helpers/redirect';
-import { getSiteConfig } from '$lib/helpers/siteConfig';
+import { getRedirectTo } from '#lib/helpers/redirect.js';
+import { getSiteConfig } from '#lib/helpers/siteConfig.js';
 
 type Web3Config = NonNullable<NonNullable<NonNullable<ReturnType<typeof getSiteConfig>>['modules']>['auth']>['web3'];
 type Web3AppConfig = NonNullable<Web3Config>['app'];
@@ -69,9 +69,24 @@ declare global {
 type WalletDetector = { type: string; getProvider: () => unknown };
 
 const WALLET_DETECTORS: WalletDetector[] = [
-	{ type: 'core', getProvider: () => (typeof window !== 'undefined' && typeof (window as Window).corepass !== 'undefined' ? (window as Window).corepass : null) },
-	{ type: 'metamask', getProvider: () => (typeof window !== 'undefined' && (window as Window & { ethereum?: { isMetaMask?: boolean } }).ethereum?.isMetaMask === true ? (window as Window & { ethereum: unknown }).ethereum : null) },
-	{ type: 'ethereum', getProvider: () => (typeof window !== 'undefined' && typeof (window as Window & { ethereum?: unknown }).ethereum !== 'undefined' ? (window as Window & { ethereum: unknown }).ethereum : null) }
+	{
+		type: 'core',
+		getProvider: () => typeof window !== 'undefined' && typeof (window as Window).corepass !== 'undefined' ? (window as Window).corepass : null
+	},
+
+	{
+		type: 'metamask',
+		getProvider: () => typeof window !== 'undefined' && (window as Window & { ethereum?: { isMetaMask?: boolean } }).ethereum?.isMetaMask === true
+			? (window as Window & { ethereum: unknown }).ethereum
+			: null
+	},
+
+	{
+		type: 'ethereum',
+		getProvider: () => typeof window !== 'undefined' && typeof (window as Window & { ethereum?: unknown }).ethereum !== 'undefined'
+			? (window as Window & { ethereum: unknown }).ethereum
+			: null
+	}
 ];
 
 export function getWeb3Config(): ValidatedWeb3Config {
@@ -166,15 +181,7 @@ export function detectProvider(preferredRdns?: string): { type: string | null; p
 		const preferred = preferredRdns ?? web3?.provider ?? undefined;
 		// core = Core Blockchain (config); CorePass = wallet (EIP-6963 rdns/name)
 		const match = preferred
-			? list.find(
-					(d) =>
-						d.info.rdns === preferred ||
-						d.info.name === preferred ||
-						d.info.rdns.toLowerCase().includes(preferred.toLowerCase()) ||
-						d.info.name.toLowerCase().includes(preferred.toLowerCase()) ||
-						((preferred === 'core' || preferred === 'corepass') &&
-							(d.info.rdns.toLowerCase().includes('corepass') || d.info.name.toLowerCase().includes('corepass')))
-				) ?? list[0]
+			? list.find((d) => d.info.rdns === preferred || d.info.name === preferred || d.info.rdns.toLowerCase().includes(preferred.toLowerCase()) || d.info.name.toLowerCase().includes(preferred.toLowerCase()) || (preferred === 'core' || preferred === 'corepass') && (d.info.rdns.toLowerCase().includes('corepass') || d.info.name.toLowerCase().includes('corepass'))) ?? list[0]
 			: list[0];
 		return { type: match.info.rdns, provider: match.provider };
 	}
@@ -190,7 +197,7 @@ export async function requestAccounts(providerType?: string, explicitProvider?: 
 	const provider = explicitProvider ?? detectProvider(providerType ?? undefined).provider;
 	const type = providerType ?? (explicitProvider ? null : detectProvider().type);
 	if (!provider) return [];
-	const accounts = (await provider.request({ method: cfg.methods.requestAccounts })) as string[] | undefined;
+	const accounts = await provider.request({ method: cfg.methods.requestAccounts }) as string[] | undefined;
 	return Array.isArray(accounts) ? accounts : [];
 }
 
@@ -260,8 +267,8 @@ function subscribeToProviderEvents(provider: EIP1193Provider) {
 			clearWalletAutoConnect();
 			const redirect = getWeb3Redirect();
 			const redirectUrl = getRedirectTo(redirect?.disconnect);
-			if (browser && redirectUrl) goto(redirectUrl);
-			else if (browser && redirect?.disconnect) goto(redirect.disconnect);
+			if (browser && redirectUrl) navigateTo(redirectUrl);
+			else if (browser && redirect?.disconnect) navigateTo(redirect.disconnect);
 			return;
 		}
 		const next = accounts[0];
@@ -279,12 +286,12 @@ function subscribeToProviderEvents(provider: EIP1193Provider) {
 	provider.on('chainChanged', chainChangedHandler);
 	if (typeof provider.request === 'function') {
 		const cfg = getWeb3Config();
-		provider
-			.request({ method: cfg.methods.chainId })
-			.then((id: unknown) => {
-				const cid = (id as string) ?? null;
-				lastChainId = cid;
-				walletChainId.set(cid);
+
+		provider.request({ method: cfg.methods.chainId }).then((id: unknown) => {
+			const cid = id as string ?? null;
+
+			lastChainId = cid;
+			walletChainId.set(cid);
 			})
 			.catch(() => {});
 	}
@@ -345,7 +352,7 @@ export async function connectWallet(
 			const mayRedirect = !isAutoConnect || redirect?.onAutoConnect === true;
 			if (mayRedirect) {
 				const redirectUrl = getRedirectTo(redirect?.connect);
-				if (browser && redirectUrl) goto(redirectUrl);
+				if (browser && redirectUrl) navigateTo(redirectUrl);
 			}
 			return;
 		}
@@ -379,6 +386,6 @@ export function disconnectWallet(messages?: Record<string, string>) {
 	toast.success(messages?.walletDisconnected || 'Wallet disconnected.');
 	const redirect = getWeb3Redirect();
 	const redirectUrl = getRedirectTo(redirect?.disconnect);
-	if (browser && redirectUrl) goto(redirectUrl);
-	else if (browser && redirect?.disconnect) goto(redirect.disconnect);
+	if (browser && redirectUrl) navigateTo(redirectUrl);
+	else if (browser && redirect?.disconnect) navigateTo(redirect.disconnect);
 }

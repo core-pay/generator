@@ -2,9 +2,9 @@ import * as z from 'zod';
 import {
 	LINK_ADDRESS_BOOK_COMPACT_MAX_LENGTH,
 	serializeAddressBookCompact
-} from '$lib/helpers/linkAddressBookFormat';
-import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
-import { getActiveProviders } from '$lib/helpers/providerStatus';
+} from '#lib/helpers/linkAddressBookFormat.js';
+import { canonicalJson } from '#lib/helpers/linkCanonicalJson.js';
+import { getActiveProviders } from '#lib/helpers/providerStatus.js';
 import { providers } from '$data/providers';
 import type { Translation } from '../../i18n/i18n-types';
 

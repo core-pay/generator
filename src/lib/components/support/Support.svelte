@@ -4,8 +4,8 @@
 	import { Send, Sparkles } from '@lucide/svelte';
 	import { page } from '$app/state';
 	import { ListBox } from '$components';
-	import { LL, type LLType } from '$lib/helpers/i18n';
-	import { getSiteConfig } from '$lib/helpers/siteConfig';
+	import { LL, type LLType } from '#lib/helpers/i18n.js';
+	import { getSiteConfig } from '#lib/helpers/siteConfig.js';
 	import type { TranslationFunctions } from '../../../i18n/i18n-types';
 
 	function supportLL(ll: LLType): TranslationFunctions['modules']['support'] {

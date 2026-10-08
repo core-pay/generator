@@ -1,6 +1,6 @@
 import type { RequestHandler } from '@sveltejs/kit';
-import { handleOptions, withCorsHeaders } from '$lib/server/apiHandler';
-import { renderWidgetHtml } from '$lib/server/widget/render';
+import { handleOptions, withCorsHeaders } from '#lib/server/apiHandler.js';
+import { renderWidgetHtml } from '#lib/server/widget/render.js';
 
 export const OPTIONS = handleOptions;
 

@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { ArrowRight, House, CircleAlert, MessageCircleQuestionMark, LifeBuoy } from '@lucide/svelte';
 	import { page } from '$app/state';
-	import { getSiteConfig } from '$lib/helpers/siteConfig';
+	import { toStore } from 'svelte/store';
+	import { getSiteConfig } from '#lib/helpers/siteConfig.js';
 
 	export const data = {};
 	export let error: Error | null = null;
@@ -10,7 +11,8 @@
 	const organizationName = (_cfg?.organizationName as string) ?? '';
 	const projectName = (_cfg?.projectName as string) ?? '';
 	const communityUrl = `https://github.com/${organizationName}/${projectName}`;
-	$: status = page.status;
+	const pageStore = toStore(() => page);
+	$: status = $pageStore.status;
 
 	// Navigation items for different error scenarios
 	const getNavigations = () => {

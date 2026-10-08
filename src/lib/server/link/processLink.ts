@@ -1,10 +1,10 @@
 import type { RequestEvent } from '@sveltejs/kit';
-import { getAvailableLocales } from '$lib/helpers/i18n';
-import { parseAddressBookCompact } from '$lib/helpers/linkAddressBookFormat';
-import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
-import { providerInactiveReason } from '$lib/helpers/providerStatus';
-import { LINK_DATA_JSON_MAX_LENGTH } from '$lib/validation/linkEmbedSchema';
-import { outboundQueryKey } from '$lib/helpers/outboundQueryKey';
+import { getAvailableLocales } from '#lib/helpers/i18n.js';
+import { parseAddressBookCompact } from '#lib/helpers/linkAddressBookFormat.js';
+import { canonicalJson } from '#lib/helpers/linkCanonicalJson.js';
+import { providerInactiveReason } from '#lib/helpers/providerStatus.js';
+import { LINK_DATA_JSON_MAX_LENGTH } from '#lib/validation/linkEmbedSchema.js';
+import { outboundQueryKey } from '#lib/helpers/outboundQueryKey.js';
 import { providers, type Provider } from '$data/providers';
 import { linkGatewayErrorResponse } from './htmlError';
 import { getLinkWebhookD1, insertLinkWebhookPending } from './linkWebhookD1';

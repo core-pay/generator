@@ -1,7 +1,7 @@
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"name": "generator",
-	"main": "src/cloudflare/worker.ts",
+	"main": ".svelte-kit/cloudflare/_worker.js",
 	"compatibility_date": "2026-05-12",
 	"assets": {
 		"directory": ".svelte-kit/cloudflare",
@@ -12,7 +12,6 @@
 		"watch_dir": [
 			"src",
 			"static",
-			"svelte.config.js",
 			"vite.config.ts",
 			"wrangler.jsonc"
 		]

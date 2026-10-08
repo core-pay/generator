@@ -2,9 +2,9 @@
 	import { onMount } from 'svelte';
 	import { Copy, Download } from '@lucide/svelte';
 	import { goto } from '$app/navigation';
-	import { page } from '$app/stores';
-	import { copyToClipboard } from '$lib/helpers/keys';
-	import { LL } from '$lib/helpers/i18n';
+	import { page } from '$app/state';
+	import { copyToClipboard } from '#lib/helpers/keys.js';
+	import { LL } from '#lib/helpers/i18n.js';
 
 	type SigningKeyJwk = { kid: string } & Record<string, unknown>;
 
@@ -69,9 +69,7 @@
 				if (isSigningDoc(raw)) {
 					out.signing = {
 						keys: raw.keys,
-						...(typeof (raw as Record<string, unknown>).issuer === 'string'
-							? { issuer: raw.issuer }
-							: {})
+						...typeof (raw as Record<string, unknown>).issuer === 'string' ? { issuer: raw.issuer } : {}
 					};
 				} else {
 					w.push('jwks.json: expected an object with keys[] (each entry needs kid)');
@@ -127,14 +125,9 @@
 		}
 	});
 
-	const hasAnySection = $derived(
-		doc &&
-			((doc.signing && doc.signing.keys.length > 0) ||
-				(doc.oric && doc.oric.length > 0) ||
-				(doc.fintag && doc.fintag.length > 0))
-	);
+	const hasAnySection = $derived(doc && (doc.signing && doc.signing.keys.length > 0 || doc.oric && doc.oric.length > 0 || doc.fintag && doc.fintag.length > 0));
+	const hash = $derived(page.url.hash.slice(1) || '');
 
-	const hash = $derived($page.url.hash.slice(1) || '');
 	const hashParsed = $derived.by(() => {
 		const i = hash.indexOf('--');
 		if (i <= 0) return { type: null as string | null, id: null as string | null };
@@ -160,11 +153,11 @@
 
 	const selectedFintagIndex = $derived(
 		doc?.fintag && hashParsed.type === 'fintag' && hashParsed.id !== null
-			? (() => {
-					const n = Number.parseInt(hashParsed.id, 10);
-					if (!Number.isInteger(n) || n < 0 || n >= doc.fintag.length) return null;
-					return n;
-				})()
+		? (() => {
+			const n = Number.parseInt(hashParsed.id, 10);
+			if (!Number.isInteger(n) || n < 0 || n >= doc.fintag.length) return null;
+			return n;
+		})()
 			: null
 	);
 
@@ -211,8 +204,8 @@
 	}
 
 	function goHash(fragment: string) {
-		const path = $page.url.pathname + (fragment ? `#${fragment}` : '');
-		goto(path, { replaceState: false, noScroll: true, keepFocus: true });
+		const path = page.url.pathname + (fragment ? `#${fragment}` : '');
+		goto(path, { replace: false, reset: false });
 	}
 
 	function selectSigningKid(kid: string) {
@@ -376,15 +369,15 @@
 
 		{#if doc.oric && doc.oric.length > 0}
 			<section id="keys-oric" class="mb-10 scroll-mt-20">
-				<h2 class="text-lg md:text-2xl font-semibold mb-3">
-					{$LL.modules.keyRegistry.keyTypeRegistry({ key: 'ORIC' })}
-				</h2>
-				<p class="mb-4 text-sm text-gray-600 dark:text-gray-400">
-					{$LL.modules.keyRegistry.welcomeTypeRegistry({ key: 'ORIC' })}
-				</p>
-				<p class="mb-2 text-xs text-gray-500 dark:text-gray-500">
-					Source: <code>/.well-known/oric.json</code>
-				</p>
+				<h2 class="text-lg md:text-2xl font-semibold mb-3">{$LL.modules.keyRegistry.keyTypeRegistry({ key: 'ORIC' })}</h2>
+
+				<p
+					class="mb-4 text-sm text-gray-600 dark:text-gray-400"
+				>{$LL.modules.keyRegistry.welcomeTypeRegistry({ key: 'ORIC' })}</p>
+
+				<p
+					class="mb-2 text-xs text-gray-500 dark:text-gray-500"
+				>Source: <code>/.well-known/oric.json</code></p>
 
 				{#if selectedOricCode !== null}
 					<h3 class="text-base md:text-xl font-semibold mb-2 font-mono tracking-wide">
@@ -447,15 +440,15 @@
 
 		{#if doc.fintag && doc.fintag.length > 0}
 			<section id="keys-fintag" class="mb-6 scroll-mt-20">
-				<h2 class="text-lg md:text-2xl font-semibold mb-3">
-					{$LL.modules.keyRegistry.keyTypeRegistry({ key: 'FinTag' })}
-				</h2>
-				<p class="mb-4 text-sm text-gray-600 dark:text-gray-400">
-					{$LL.modules.keyRegistry.welcomeTypeRegistry({ key: 'FinTag' })}
-				</p>
-				<p class="mb-2 text-xs text-gray-500 dark:text-gray-500">
-					Source: <code>/.well-known/fintag.json</code>
-				</p>
+				<h2 class="text-lg md:text-2xl font-semibold mb-3">{$LL.modules.keyRegistry.keyTypeRegistry({ key: 'FinTag' })}</h2>
+
+				<p
+					class="mb-4 text-sm text-gray-600 dark:text-gray-400"
+				>{$LL.modules.keyRegistry.welcomeTypeRegistry({ key: 'FinTag' })}</p>
+
+				<p
+					class="mb-2 text-xs text-gray-500 dark:text-gray-500"
+				>Source: <code>/.well-known/fintag.json</code></p>
 
 				{#if selectedFintagEntry}
 					<h3 class="text-base md:text-xl font-semibold mb-2 font-mono break-all">

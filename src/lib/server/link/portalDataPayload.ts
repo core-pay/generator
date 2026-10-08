@@ -1,4 +1,4 @@
-import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
+import { canonicalJson } from '#lib/helpers/linkCanonicalJson.js';
 import type { LinkWebhookPendingRow } from './linkWebhookD1';
 
 const PAYMENT_ID_HEX = /^[0-9a-f]{32}$/;

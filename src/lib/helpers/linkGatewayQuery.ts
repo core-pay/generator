@@ -1,5 +1,5 @@
-import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
-import type { LinkEmbedFormValues } from '$lib/validation/linkEmbedSchema';
+import { canonicalJson } from '#lib/helpers/linkCanonicalJson.js';
+import type { LinkEmbedFormValues } from '#lib/validation/linkEmbedSchema.js';
 
 /** Builds absolute `GET /link?…` URL matching the static embed form and gateway validation. */
 export function buildLinkGatewayHref(

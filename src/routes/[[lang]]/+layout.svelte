@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Header, Footer } from '$components';
 	import { onMount, onDestroy } from 'svelte';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { page } from '$app/state';
 	import type { LayoutData } from './$types';
 	import {
@@ -9,10 +9,10 @@
 		detectLocale,
 		getAvailableLocales,
 		getFirstSegmentLocale
-	} from '$lib/helpers/i18n';
-	import { getStoredLocale, setStoredLocale } from '$lib/helpers/storageKeys';
-	import { getSiteConfig } from '$lib/helpers/siteConfig';
-	import { LL, t } from '$lib/helpers/i18n';
+	} from '#lib/helpers/i18n.js';
+	import { getStoredLocale, setStoredLocale } from '#lib/helpers/storageKeys.js';
+	import { getSiteConfig } from '#lib/helpers/siteConfig.js';
+	import { LL, t } from '#lib/helpers/i18n.js';
 	import type { Config } from 'vite-plugin-config';
 
 	export let data: LayoutData;
@@ -23,9 +23,8 @@
 	const _theme = themeConfig ?? {};
 	const { metadata, navbar } = _theme;
 	const metaList = (metadata ?? []) as (
-		| { name?: string; content: string; property?: string }
-		| { rel: string; href: string }
-	)[];
+		{ name?: string; content: string; property?: string } |
+		{ rel: string; href: string })[];
 
 	const enabled = language?.enabled || false;
 
@@ -44,36 +43,29 @@
 			const finalLocale = segmentLocale;
 			setStoredLocale(finalLocale);
 			applyLocale(finalLocale);
-		}
-		// Priority 1b: server said locale came from param (same as 1a when segment exists; covers edge cases)
-		else if (urlLocaleValid) {
+		} else // Priority 1b: server said locale came from param (same as 1a when segment exists; covers edge cases)
+		if (urlLocaleValid) {
 			const finalLocale = data.locale;
 			setStoredLocale(finalLocale);
 			applyLocale(finalLocale);
-		}
-		// Priority 2: stored locale (mota.locale)
-		else if (storedValid) {
+		} else // Priority 2: stored locale (mota.locale)
+		if (storedValid) {
 			const finalLocale = storedLocale!;
 			applyLocale(finalLocale);
-		}
-		// Priority 3: Auto-detect
-		else if (language?.autoDetect) {
-			detectLocale(navigator.language, localeCodes)
-				.then(detectedLocale => {
-					const finalLocale =
-						detectedLocale && localeCodes.includes(detectedLocale)
-							? detectedLocale
-							: language?.defaultLocale || 'en';
-					setStoredLocale(finalLocale);
-					applyLocale(finalLocale);
+		} else // Priority 3: Auto-detect
+		if (language?.autoDetect) {
+			detectLocale(navigator.language, localeCodes).then((detectedLocale) => {
+				const finalLocale = detectedLocale && localeCodes.includes(detectedLocale) ? detectedLocale : language?.defaultLocale || 'en';
+
+				setStoredLocale(finalLocale);
+				applyLocale(finalLocale);
 				})
 				.catch(() => {
-					const finalLocale = language?.defaultLocale || 'en';
-					applyLocale(finalLocale);
-				});
-		}
-		// Priority 4: Default
-		else {
+				const finalLocale = language?.defaultLocale || 'en';
+				applyLocale(finalLocale);
+			});
+		} else // Priority 4: Default
+		{
 			const finalLocale = language?.defaultLocale || 'en';
 			applyLocale(finalLocale);
 		}
@@ -131,8 +123,6 @@
 	</div>
 	<main
 		class={`container flex-1 mx-auto px-4 xl:px-0 min-w-0 ${navbar && navbar.orientation === 'vertical' && navbar.hideOnScroll ? 'transition-[width] duration-300 ease-in-out' : ''} ${navbar && navbar.orientation === 'vertical' ? 'max-lg:pt-8' : 'pt-8'}`}
-	>
-		<slot />
-	</main>
+	><slot></slot></main>
 </div>
 <Footer session={(data as { session?: App.Locals['session'] }).session} />

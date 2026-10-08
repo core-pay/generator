@@ -1,5 +1,5 @@
 import type { RequestEvent } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
+import { DB_BINDING_NAME } from '$app/env/private';
 
 /** Minimal D1 surface used by link webhook persistence. */
 export type LinkWebhookD1 = {
@@ -26,7 +26,7 @@ export type LinkWebhookPendingRow = {
  * Set env var **DB_BINDING_NAME** to the Workers binding identifier you configured (e.g. `COREPAY_DB`).
  */
 export function getLinkWebhookD1(event: RequestEvent): LinkWebhookD1 | undefined {
-	const bindingName = env.DB_BINDING_NAME?.trim();
+	const bindingName = DB_BINDING_NAME?.trim();
 	if (!bindingName) return undefined;
 	const platformEnv = (event.platform as { env?: Record<string, unknown> } | undefined)?.env;
 	const candidate = platformEnv?.[bindingName];

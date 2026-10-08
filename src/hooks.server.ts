@@ -1,11 +1,9 @@
-import type { Handle } from '@sveltejs/kit';
-import { sequence } from '@sveltejs/kit/hooks';
-import { json } from '@sveltejs/kit';
-import { ApiError } from '$lib/server/apiError';
-import { getGeoData } from '$lib/helpers/geo';
-import { getPrimaryAuthModuleName, isModuleEnabled } from '$lib/helpers/modules';
-import { loadAuthModuleServer } from '$lib/helpers/modules.server';
-import { getSiteConfig, isApiVersionEnabled } from '$lib/helpers/siteConfig';
+import { sequence, type Handle } from '@sveltejs/kit/hooks';
+import { ApiError } from '#lib/server/apiError.js';
+import { getGeoData } from '#lib/helpers/geo.js';
+import { getPrimaryAuthModuleName, isModuleEnabled } from '#lib/helpers/modules.js';
+import { loadAuthModuleServer } from '#lib/helpers/modules.server.js';
+import { getSiteConfig, isApiVersionEnabled } from '#lib/helpers/siteConfig.js';
 import type { Config } from 'vite-plugin-config';
 
 type ApiConfig = NonNullable<Config['api']>;
@@ -92,15 +90,15 @@ const handleApi: Handle = async ({ event, resolve }) => {
 			const api = getApiConfig();
 			if (api?.enabled === false) {
 				const allowOrigin = getApiAllowOrigin(event, api);
-				return json(
+				return Response.json(
 					{ status: 'error', code: 404, message: 'API is disabled', timestamp: new Date().toISOString() },
 					{ status: 404, headers: { 'Access-Control-Allow-Origin': allowOrigin } }
 				);
 			}
 			const allowOrigin = getApiAllowOrigin(event, api);
-			const apiVersion = (String((event.params as Record<string, string | undefined>)?.['version'] ?? '')).toLowerCase();
+			const apiVersion = String((event.params as Record<string, string | undefined>)?.['version'] ?? '').toLowerCase();
 			if (!isApiVersionEnabled(apiVersion)) {
-				return json(
+				return Response.json(
 					{
 						status: 'error',
 						code: 404,
@@ -116,7 +114,7 @@ const handleApi: Handle = async ({ event, resolve }) => {
 				try {
 					const data = await response.clone().json();
 					if (data.status === 'error') {
-						return json(data, {
+						return Response.json(data, {
 							status: data.code,
 							headers: {
 								'Access-Control-Allow-Origin': allowOrigin,
@@ -143,9 +141,9 @@ const handleApi: Handle = async ({ event, resolve }) => {
 		if (event.url.pathname.startsWith('/api/')) {
 			const api = getApiConfig();
 			const allowOrigin = getApiAllowOrigin(event, api);
-			const apiVersion = (String((event.params as Record<string, string | undefined>)?.['version'] ?? '')).toLowerCase();
+			const apiVersion = String((event.params as Record<string, string | undefined>)?.['version'] ?? '').toLowerCase();
 			if (error instanceof ApiError) {
-				return json(
+				return Response.json(
 					{
 						status: error.status,
 						code: error.code,
@@ -166,18 +164,16 @@ const handleApi: Handle = async ({ event, resolve }) => {
 			const status = error instanceof ApiError ? error.code : 500;
 			const message =
 				error instanceof ApiError
-					? error.message
-					: (statusMessages[500] ?? 'Internal Server Error');
+				? error.message
+				: statusMessages[500] ?? 'Internal Server Error';
 
-			return json(
+			return Response.json(
 				{
 					status: 'error',
 					code: status,
 					message,
 					timestamp: new Date().toISOString(),
-					...(import.meta.env.MODE === 'development' && {
-						error: error instanceof Error ? error.stack : String(error)
-					})
+					...import.meta.env.MODE === 'development' && { error: error instanceof Error ? error.stack : String(error) }
 				},
 				{
 					status,

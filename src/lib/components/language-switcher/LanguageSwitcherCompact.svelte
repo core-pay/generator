@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { ChevronLeft, ChevronRight } from '@lucide/svelte';
 	import { Icon } from '$components';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { getLocale, applyLocale, pathWithLocale } from '$lib/helpers/i18n';
-	import { getSiteConfig } from '$lib/helpers/siteConfig';
-	import { locale as localeStore } from '$lib/helpers/i18n';
+	import { getLocale, applyLocale, pathWithLocale } from '#lib/helpers/i18n.js';
+	import { getSiteConfig } from '#lib/helpers/siteConfig.js';
+	import { locale as localeStore } from '#lib/helpers/i18n.js';
 
 	let {
 		title = '',
@@ -43,7 +43,7 @@
 
 	// Use i18n store so active state persists across navigations
 	const effectiveLocale = $derived($localeStore ?? currentLocale);
-	const updatedItems = $derived(items.map(item => ({
+	const updatedItems = $derived(items.map((item) => ({
 		...item,
 		active: effectiveLocale ? item.id === effectiveLocale : item.active
 	})));
@@ -81,7 +81,7 @@
 
 		// Update URL: always strip any locale in the first segment, then prepend new one (locale only in first position).
 		const newPath = pathWithLocale(page.url.pathname, newLocale, defaultLocale);
-		await goto(newPath as any, { replaceState: true });
+		await goto(newPath as any, { replace: true });
 
 		onselect?.(item);
 		slideDirection = 'exit';
