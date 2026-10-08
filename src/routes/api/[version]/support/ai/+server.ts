@@ -1,11 +1,10 @@
-import { json } from '@sveltejs/kit';
 import type { RequestHandler } from '@sveltejs/kit';
-import { handleOptions, withCorsHeaders } from '$lib/server/apiHandler';
-import { ApiError } from '$lib/server/apiError';
-import { env } from '$env/dynamic/private';
+import { handleOptions, withCorsHeaders } from '#lib/server/apiHandler.js';
+import { ApiError } from '#lib/server/apiError.js';
+import { AI_API_KEY, AI_API_URL } from '$app/env/private';
 import ICAN from '@blockchainhub/ican';
 
-import { getSiteConfig } from '$lib/helpers/siteConfig';
+import { getSiteConfig } from '#lib/helpers/siteConfig.js';
 
 /** Module configs are flexible; assert the shape we need for support.ai. */
 type SupportAiConfig = {
@@ -34,7 +33,7 @@ export const POST: RequestHandler = async ({ request, url }) => {
 	}
 	try {
 		// Check if AI is enabled
-		if (!env.AI_API_KEY || !env.AI_API_URL) {
+		if (!AI_API_KEY || !AI_API_URL) {
 			throw new ApiError('error', 503, 'AI service is not configured');
 		}
 
@@ -101,11 +100,11 @@ export const POST: RequestHandler = async ({ request, url }) => {
 		const systemMessage = systemParts.join('\n\n');
 
 		// Call AI API
-		const aiResponse = await fetch(env.AI_API_URL, {
+		const aiResponse = await fetch(AI_API_URL, {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',
-				'Authorization': `Bearer ${env.AI_API_KEY}`
+				'Authorization': `Bearer ${AI_API_KEY}`
 			},
 			body: JSON.stringify({
 				model: supportAi.model || 'gpt-4o-mini',
@@ -141,7 +140,7 @@ export const POST: RequestHandler = async ({ request, url }) => {
 			}
 		};
 
-		return withCorsHeaders(json(response));
+		return withCorsHeaders(Response.json(response));
 	} catch (error) {
 		if (error instanceof ApiError) {
 			throw error;

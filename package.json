@@ -7,47 +7,56 @@
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
-		"prepare": "svelte-kit sync || echo ''",
+		"prepare": "svelte-kit sync",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"typesafe-i18n": "typesafe-i18n",
 		"i18n:extract": "typesafe-i18n --no-watch",
-		"i18n:watch": "typesafe-i18n"
+		"i18n:watch": "typesafe-i18n",
+		"test": "node --test tests/*.test.mjs",
+		"test:preview": "TEST_PREVIEW=1 node --test tests/*.test.mjs"
 	},
 	"devDependencies": {
-		"@sveltejs/adapter-cloudflare": "^7.2.8",
-		"@sveltejs/kit": "^2.64.0",
-		"@sveltejs/vite-plugin-svelte": "^7.1.2",
-		"@types/node": "^25.9.2",
-		"ejs": "^6.0.1",
+		"@sveltejs/adapter-cloudflare": "^8.0.0",
+		"@sveltejs/kit": "^3.0.1",
+		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"@types/node": "^24.19.1",
+		"ejs": "^7.0.1",
 		"hygen": "^6.2.11",
 		"json5": "^2.2.3",
 		"prompts": "^2.4.2",
-		"svelte": "^5.56.3",
-		"svelte-check": "^4.6.0",
+		"svelte": "^5.57.2",
+		"svelte-check": "^4.7.6",
 		"tiged": "^2.12.8",
 		"typescript": "^6.0.3",
-		"vite": "^8.0.16",
-		"wrangler": "^4.99.0"
+		"vite": "^8.3.3",
+		"wrangler": "^4.148.0"
 	},
 	"dependencies": {
 		"@blockchainhub/blo": "^1.2.7",
 		"@blockchainhub/ican": "^0.4.3",
-		"@lucide/svelte": "^1.17.0",
-		"@tailwindcss/vite": "^4.3.0",
+		"@lucide/svelte": "^1.53.0",
+		"@tailwindcss/vite": "^4.3.3",
 		"blockchain-wallet-validator": "^1.2.1",
 		"device-sherlock": "^0.2.1",
 		"exchange-rounding": "^1.1.8",
-		"jose": "^6.2.3",
-		"payto-rl": "^1.1.4",
-		"tailwindcss": "^4.3.0",
-		"txms.js": "^1.3.1",
+		"jose": "^6.2.12",
+		"payto-rl": "^1.1.7",
+		"tailwindcss": "^4.3.3",
+		"txms.js": "^1.4.0",
 		"typesafe-i18n": "^5.27.1",
-		"vite-plugin-pwa": "^1.3.0",
-		"zod": "^4.4.3"
+		"vite-plugin-pwa": "^2.0.0",
+		"zod": "^4.6.5"
 	},
 	"bin": {
 		"addon": "./bin/addon.mjs"
 	},
-	"license": "SEE LICENSE IN LICENSE"
+	"license": "SEE LICENSE IN LICENSE",
+	"imports": {
+		"#lib": "./src/lib/index.ts",
+		"#lib/*": "./src/lib/*"
+	},
+	"engines": {
+		"node": "^24.21.0"
+	}
 }

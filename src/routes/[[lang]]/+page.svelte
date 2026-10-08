@@ -12,9 +12,9 @@
 		ShieldCheck,
 		Zap
 	} from '@lucide/svelte';
-	import { LL } from '$lib/helpers/i18n';
-	import { t, pathWithLocale } from '$lib/helpers/i18n';
-	import { getSiteConfig } from '$lib/helpers/siteConfig';
+	import { LL } from '#lib/helpers/i18n.js';
+	import { t, pathWithLocale } from '#lib/helpers/i18n.js';
+	import { getSiteConfig } from '#lib/helpers/siteConfig.js';
 
 	const defaultLocale = getSiteConfig()?.language?.defaultLocale ?? 'en';
 	$: locale = (page.data as { locale?: string }).locale ?? defaultLocale;

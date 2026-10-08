@@ -1,16 +1,16 @@
 import { providers } from '$data/providers';
-import { getAvailableLocales } from '$lib/helpers/i18n';
-import { parseAddressBookCompact } from '$lib/helpers/linkAddressBookFormat';
-import { canonicalJson } from '$lib/helpers/linkCanonicalJson';
-import { buildLinkEmbedFormHtml } from '$lib/helpers/linkEmbedSnippet';
-import { formatPaymentEmbedButtonLabel } from '$lib/helpers/paymentButtonLabel';
-import { getActiveProviders } from '$lib/helpers/providerStatus';
+import { getAvailableLocales } from '#lib/helpers/i18n.js';
+import { parseAddressBookCompact } from '#lib/helpers/linkAddressBookFormat.js';
+import { canonicalJson } from '#lib/helpers/linkCanonicalJson.js';
+import { buildLinkEmbedFormHtml } from '#lib/helpers/linkEmbedSnippet.js';
+import { formatPaymentEmbedButtonLabel } from '#lib/helpers/paymentButtonLabel.js';
+import { getActiveProviders } from '#lib/helpers/providerStatus.js';
 import {
 	createLinkEmbedFormSchema,
 	LINK_DATA_JSON_MAX_LENGTH,
 	type LinkEmbedFormValues
-} from '$lib/validation/linkEmbedSchema';
-import type { LLType } from '$lib/helpers/i18n';
+} from '#lib/validation/linkEmbedSchema.js';
+import type { LLType } from '#lib/helpers/i18n.js';
 
 const localeModules = import.meta.glob<{ default: LLType }>('../../../i18n/*/index.ts');
 

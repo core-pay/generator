@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { page } from '$app/state';
 	import { ArrowUpLeft, ArrowUpRight, ChevronLeft, ChevronRight } from '@lucide/svelte';
 	import { Icon, Tooltip } from '$components';
 	import { Key } from '@lucide/svelte';
-	import { asDynamicIcon } from '$lib/helpers/icon';
-	import { getLocaleDictionaryAsync, LL, locale as localeStore } from '$lib/helpers/i18n';
-	import { t } from '$lib/helpers/i18n';
+	import { asDynamicIcon } from '#lib/helpers/icon.js';
+	import { getLocaleDictionaryAsync, LL, locale as localeStore } from '#lib/helpers/i18n.js';
+	import { t } from '#lib/helpers/i18n.js';
 	import { walletAddress } from '$modules/auth/web3';
 	import {
 		getAuthNavActions,
@@ -16,9 +16,9 @@
 		isLoggedIn as isLoggedInHelper,
 		getAuthProviders
 	} from '$modules/auth/nav-actions';
-	import { shouldShowItem, type ItemWithShow } from '$lib/helpers/nav';
-	import { loadModule } from '$lib/helpers/modules';
-	import { getSiteConfig, getSiteTitleParts } from '$lib/helpers/siteConfig';
+	import { shouldShowItem, type ItemWithShow } from '#lib/helpers/nav.js';
+	import { loadModule } from '#lib/helpers/modules.js';
+	import { getSiteConfig, getSiteTitleParts } from '#lib/helpers/siteConfig.js';
 
 	const _cfg = getSiteConfig();
 	const footerCfg = _cfg?.themeConfig?.footer;
@@ -39,17 +39,16 @@
 	/** Filter by show only when auth enabled; otherwise show all. */
 	const visibleLinks = $derived(
 		(links ?? []).map((section) => ({
-			...section,
-			items: authEnabled
-				? (section.items ?? []).filter((item) => shouldShowItem(item as unknown as ItemWithShow, showContext))
-				: (section.items ?? [])
-		})).filter((section) => section.items.length > 0)
-	);
-	const authNavActions = $derived(getAuthNavActions($LL));
+		...section,
+		items: authEnabled
+			? (section.items ?? []).filter((item) => shouldShowItem(item as unknown as ItemWithShow, showContext))
+			: section.items ?? []
+	})).filter((section) => section.items.length > 0));
 
+	const authNavActions = $derived(getAuthNavActions($LL));
 	let bankingModule = $state<unknown>(null);
 	onMount(() => {
-		loadModule('banking').then((m) => (bankingModule = m));
+		loadModule('banking').then((m) => bankingModule = m);
 	});
 
 	type LinerItem = {
@@ -77,10 +76,10 @@
 		return (withOric as Record<string, unknown>[]).map((item) => {
 			const action =
 				'action' in item && item.action !== undefined
-					? typeof item.action === 'string'
-						? resolveAuthNavAction(item.action, authNavActions)
-						: (item.action as () => void)
-					: undefined;
+				? typeof item.action === 'string'
+					? resolveAuthNavAction(item.action, authNavActions)
+					: item.action as () => void
+				: undefined;
 			return { ...item, action } as LinerItem;
 		});
 	});
@@ -265,92 +264,92 @@
 			<div
 				class="flex min-w-0 flex-1 flex-col flex-wrap items-center gap-4 sm:flex-row sm:items-center"
 			>
-			{#if logo}
+				{#if logo}
 				<a href="/" class="flex items-center mb-4 md:mb-0">
 					<img src={logo.src} alt={logo.alt} class="h-10" />
 				</a>
-			{:else if _cfg?.title}
-				{@const titleParts = getSiteTitleParts(_cfg)}
-				<a href="/" class="flex items-center mb-4 md:mb-0">
-					<h1 class="text-xl font-bold">{titleParts.brand}{titleParts.poweredBy ? ` | ${titleParts.poweredBy}` : ''}</h1>
-				</a>
-			{/if}
+				{:else if _cfg?.title}
+					{@const titleParts = getSiteTitleParts(_cfg)}
+					<a href="/" class="flex items-center mb-4 md:mb-0">
+						<h1 class="text-xl font-bold">{titleParts.brand}{titleParts.poweredBy ? ` | ${titleParts.poweredBy}` : ''}</h1>
+					</a>
+				{/if}
 			<div class="text-center text-sm text-footer-link sm:text-start max-w-full">
 				<span dir="ltr" class="inline-block [unicode-bidi:isolate]">
 					{t(copyright || 'footer.copyright', $LL, { year: new Date().getFullYear() })}
 				</span>
-			</div>
-			{#if visibleLiner && visibleLiner.length > 0}
-				<div
-					class="flex flex-wrap justify-center gap-4 text-sm md:justify-start md:ms-4 rtl:md:ms-0 rtl:md:me-4"
-				>
-					{#each visibleLiner as { label, to, href, target, rel, className, icon, action }}
-						<div class="flex items-center">
-							{#if to}
-								<a
-									href={to}
-									target={target ? target : undefined}
-									rel={rel ? rel : undefined}
-									class="hover:text-footer-link-hover inline-flex max-w-full min-w-0 flex-nowrap items-center gap-1 {className ?? ''}"
-								>
-									{#if icon}
-										{#if typeof icon === 'string'}
-											<Icon name={icon} className="h-4 w-4 shrink-0" />
-										{:else}
-											{@const IconC = asDynamicIcon(icon)}
-											<IconC class="h-4 w-4 shrink-0" />
+				</div>
+				{#if visibleLiner && visibleLiner.length > 0}
+					<div
+						class="flex flex-wrap justify-center gap-4 text-sm md:justify-start md:ms-4 rtl:md:ms-0 rtl:md:me-4"
+					>
+						{#each visibleLiner as { label, to, href, target, rel, className, icon, action }}
+							<div class="flex items-center">
+								{#if to}
+									<a
+										href={to}
+										target={target ? target : undefined}
+										rel={rel ? rel : undefined}
+										class="hover:text-footer-link-hover inline-flex max-w-full min-w-0 flex-nowrap items-center gap-1 {className ?? ''}"
+									>
+										{#if icon}
+											{#if typeof icon === 'string'}
+												<Icon name={icon} className="h-4 w-4 shrink-0" />
+											{:else}
+												{@const IconC = asDynamicIcon(icon)}
+												<IconC class="h-4 w-4 shrink-0" />
+											{/if}
 										{/if}
-									{/if}
-									{#if label}
-										<span class="min-w-0 whitespace-nowrap">{t(label, $LL)}</span>
-									{/if}
-								</a>
-							{:else if href}
-								<a
-									{href}
-									target={target ? target : undefined}
-									rel={rel ? rel : undefined}
-									class="hover:text-footer-link-hover inline-flex max-w-full min-w-0 flex-nowrap items-center gap-1.5 {className}"
-								>
-									{#if icon}
-										{#if typeof icon === 'string'}
-											<Icon name={icon} className="h-4 w-4 shrink-0" />
-										{:else}
-											{@const IconC = asDynamicIcon(icon)}
-											<IconC class="h-4 w-4 shrink-0" />
+										{#if label}
+											<span class="min-w-0 whitespace-nowrap">{t(label, $LL)}</span>
 										{/if}
-									{/if}
-									{#if label}
-										<span class="min-w-0 whitespace-nowrap">{t(label, $LL)}</span>
-									{/if}
-									{#if typeof iconExternal === 'undefined' || iconExternal === true}
+									</a>
+								{:else if href}
+									<a
+										href={href}
+										target={target ? target : undefined}
+										rel={rel ? rel : undefined}
+										class="hover:text-footer-link-hover inline-flex max-w-full min-w-0 flex-nowrap items-center gap-1.5 {className}"
+									>
+										{#if icon}
+											{#if typeof icon === 'string'}
+												<Icon name={icon} className="h-4 w-4 shrink-0" />
+											{:else}
+												{@const IconC = asDynamicIcon(icon)}
+												<IconC class="h-4 w-4 shrink-0" />
+											{/if}
+										{/if}
+										{#if label}
+											<span class="min-w-0 whitespace-nowrap">{t(label, $LL)}</span>
+										{/if}
+										{#if typeof iconExternal === 'undefined' || iconExternal === true}
 										<ArrowUpRight class="h-4 w-4 shrink-0 rtl:hidden" aria-hidden="true" />
 										<ArrowUpLeft class="hidden h-4 w-4 shrink-0 rtl:inline" aria-hidden="true" />
-									{/if}
-								</a>
-							{:else if action}
-								<button
-									type="button"
-									onclick={action}
-									class="hover:text-footer-link-hover flex items-center cursor-pointer border-0 bg-transparent p-0 text-inherit {className}"
-								>
-									{#if icon}
-										{#if typeof icon === 'string'}
-											<Icon name={icon} className="h-4 w-4 {label ? 'me-1' : ''}" />
-										{:else}
-											{@const IconC = asDynamicIcon(icon)}
-											<IconC class="h-4 w-4 {label ? 'me-1' : ''}" />
 										{/if}
-									{/if}
-									{#if label}
-										{t(label, $LL)}
-									{/if}
-								</button>
-							{/if}
-						</div>
-					{/each}
-				</div>
-			{/if}
+									</a>
+								{:else if action}
+									<button
+										type="button"
+										onclick={action}
+										class="hover:text-footer-link-hover flex items-center cursor-pointer border-0 bg-transparent p-0 text-inherit {className}"
+									>
+										{#if icon}
+											{#if typeof icon === 'string'}
+											<Icon name={icon} className="h-4 w-4 {label ? 'me-1' : ''}" />
+											{:else}
+												{@const IconC = asDynamicIcon(icon)}
+												<IconC class="h-4 w-4 {label ? 'me-1' : ''}" />
+											{/if}
+										{/if}
+										{#if label}
+											{t(label, $LL)}
+										{/if}
+									</button>
+								{/if}
+							</div>
+						{/each}
+					</div>
+				{/if}
 			</div>
 			<div
 				class="flex flex-wrap items-center justify-center gap-4 md:justify-end rtl:md:justify-start shrink-0"
@@ -386,7 +385,12 @@
 							? 'connected'
 							: ''}"
 					></span>
-					<span class="text-sm text-footer-link text-nowrap">{_cfg?.language?.enabled ? (connectionStatus ? t('common.online', $LL) : t('common.offline', $LL)) : (connectionStatus ? 'Online' : 'Offline')}</span>
+
+					<span class="text-sm text-footer-link text-nowrap">
+						{_cfg?.language?.enabled
+							? connectionStatus ? t('common.online', $LL) : t('common.offline', $LL)
+							: connectionStatus ? 'Online' : 'Offline'}
+					</span>
 				</div>
 			</div>
 		</div>

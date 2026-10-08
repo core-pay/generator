@@ -17,11 +17,13 @@ MOTA ĐApp Framework ₡ore (SvelteKit, Core Blockchain, multi-chain).
 ## Run dev server
 
 ```bash
+nvm install
+nvm use
 npm install
 npm run dev
 ```
 
-Installs use [`.npmrc`](.npmrc) **`legacy-peer-deps=true`** so `npm install` / `npm ci` succeed: **`vite-plugin-pwa`** still peers Vite ≤7, while **`@sveltejs/vite-plugin-svelte` v7** requires Vite 8. Remove the flag when `vite-plugin-pwa` adds Vite 8 to its peer range.
+Use Node **24.21.0 LTS** (`.nvmrc` / `.node-version`). The project uses SvelteKit 3, Vite 8, and TypeScript 6; TypeScript 7 is currently incompatible with SvelteKit sync and svelte-check. Configuration lives in `vite.config.ts`; library imports use `#lib/*`. Run `npm run check`, `npm test`, and `npm run build` before shipping.
 
 Production builds use **`@sveltejs/adapter-cloudflare`** for Cloudflare Workers/Pages. Add **`wrangler`** as a dev dependency (the adapter imports it at build time). Bind **D1** in the Cloudflare dashboard (or your own infra) and set server env **`DB_BINDING_NAME`** to the **binding property name** exposed on `event.platform.env` (see [`getLinkWebhookD1`](src/lib/server/link/linkWebhookD1.ts)). Server code avoids **`node:buffer`** / **`node:crypto`** where possible for edge-friendly runtimes.
 

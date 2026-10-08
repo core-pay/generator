@@ -2,10 +2,10 @@
 	import { ArrowUpRight } from '@lucide/svelte';
 	import { page } from '$app/state';
 	import { providers, type Provider } from '$data/providers';
-	import { outboundQueryKey } from '$lib/helpers/outboundQueryKey';
-	import { LL, t, type LLType, pathWithLocale } from '$lib/helpers/i18n';
-	import { providerInactiveReason } from '$lib/helpers/providerStatus';
-	import { getSiteConfig } from '$lib/helpers/siteConfig';
+	import { outboundQueryKey } from '#lib/helpers/outboundQueryKey.js';
+	import { LL, t, type LLType, pathWithLocale } from '#lib/helpers/i18n.js';
+	import { providerInactiveReason } from '#lib/helpers/providerStatus.js';
+	import { getSiteConfig } from '#lib/helpers/siteConfig.js';
 
 	const defaultLocale = getSiteConfig()?.language?.defaultLocale ?? 'en';
 	$: locale = (page.data as { locale?: string }).locale ?? defaultLocale;

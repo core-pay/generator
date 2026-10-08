@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Support } from '$components/support';
-	import { LL, t } from '$lib/helpers/i18n';
+	import { LL, t } from '#lib/helpers/i18n.js';
 </script>
 
 <svelte:head>

@@ -1,14 +1,27 @@
-import { browser } from '$app/environment';
-import { isDev } from '$lib/helpers/dev';
-import type { LLType } from '$lib/helpers/i18n';
-import { getSiteConfig } from '$lib/helpers/siteConfig';
+import { browser } from '$app/env';
+import { isDev } from '#lib/helpers/dev.js';
+import type { LLType } from '#lib/helpers/i18n.js';
+import { getSiteConfig } from '#lib/helpers/siteConfig.js';
 import { connectWallet, disconnectWallet } from './web3';
 
-type AuthConfig = { enabled?: boolean; strategy?: string | string[]; primaryStrategy?: string };
-type SessionLike = {
-	user?: { id?: string; userId?: string; name?: string | null; email?: string | null };
-	provider?: string;
-} | null | undefined;
+type AuthConfig = {
+	enabled?: boolean;
+	strategy?: string | string[];
+	primaryStrategy?: string
+ };
+
+type SessionLike =
+	{
+		user?: {
+			id?: string;
+			userId?: string;
+			name?: string | null;
+			email?: string | null
+		 };
+		provider?: string
+	 } |
+	null |
+	undefined;
 
 function getAuthConfig(): AuthConfig | undefined {
 	const c = getSiteConfig();
@@ -72,12 +85,12 @@ export type AuthItemFromConfig = {
 export function getAuthItemsFromConfig(): AuthItemFromConfig[] {
 	const c = getSiteConfig();
 	const items = (c?.themeConfig as { navbar?: { authItems?: unknown[] } })?.navbar?.authItems;
-	return Array.isArray(items) ? (items as AuthItemFromConfig[]) : [];
+	return Array.isArray(items) ? items as AuthItemFromConfig[] : [];
 }
 
 function getPrimaryStrategy(): string | undefined {
 	const auth = getAuthConfig();
-	return auth?.primaryStrategy ?? (Array.isArray(auth?.strategy) ? auth.strategy[0] : (auth?.strategy as string));
+	return auth?.primaryStrategy ?? (Array.isArray(auth?.strategy) ? auth.strategy[0] : auth?.strategy as string);
 }
 
 type PrimaryStrategyModule = {

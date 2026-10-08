@@ -1,7 +1,7 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { get, writable, type Writable } from 'svelte/store';
-import { getStoredLocale, setStoredLocale } from '$lib/helpers/storageKeys';
-import { getSiteConfig } from '$lib/helpers/siteConfig';
+import { getStoredLocale, setStoredLocale } from '#lib/helpers/storageKeys.js';
+import { getSiteConfig } from '#lib/helpers/siteConfig.js';
 
 const config = getSiteConfig()?.language;
 
@@ -16,13 +16,12 @@ function createKeyProxy(prefix = ''): unknown {
 	return new Proxy(
 		() => prefix || '(key)',
 		{
-			get(_, key: string) {
-				if (key === 'then' || key === 'toJSON') return undefined;
-				const path = prefix ? `${prefix}.${key}` : key;
-				return createKeyProxy(path);
-			}
+		get(_, key: string) {
+			if (key === 'then' || key === 'toJSON') return undefined;
+			const path = prefix ? `${prefix}.${key}` : key;
+			return createKeyProxy(path);
 		}
-	);
+	});
 }
 
 export const locale = writable<string>('en');
@@ -38,14 +37,8 @@ export const setLocale = setLocaleDefault;
 // -----------------------------
 // Locale types
 // -----------------------------
-
-export type DeepPartial<T> = {
-	[K in keyof T]?: T[K] extends (...args: any) => any
-		? T[K] // keep function signatures intact
-		: T[K] extends object
-			? DeepPartial<T[K]>
-			: T[K];
-};
+export type DeepPartial<T> = {[K in keyof T]?: T[K] extends (...args: any) => any ? T[K] : // keep function signatures intact
+T[K] extends object ? DeepPartial<T[K]> : T[K]};
 
 // -----------------------------
 // Deep merge helpers (exported)
@@ -87,9 +80,8 @@ function getConfiguredLocaleCodes(): string[] {
 	const locales = config?.availableLocales as string[] | Array<{ code: string }> | undefined;
 	if (!locales?.length) return [];
 	return (typeof locales[0] === 'string'
-		? (locales as string[])
-		: (locales as Array<{ code: string }>).map((loc) => loc.code)
-	).map((code) => code.toLowerCase());
+		? locales as string[]
+		: (locales as Array<{ code: string }>).map((loc) => loc.code)).map((code) => code.toLowerCase());
 }
 
 function isLocaleSegment(segment: string): boolean {
@@ -146,7 +138,7 @@ export function pathWithLocale(pathname: string, newLocale: string, defaultLocal
 const fallbackDetectLocale = (navigatorLanguage: string, availableLocales: string[]) => {
 	// Simple fallback: try to match language code (e.g., 'en-US' -> 'en')
 	const baseLanguage = navigatorLanguage.split('-')[0];
-	return availableLocales.find(locale => locale.startsWith(baseLanguage)) || availableLocales[0];
+	return availableLocales.find((locale) => locale.startsWith(baseLanguage)) || availableLocales[0];
 };
 
 // Smart detectLocale function that automatically detects and uses typesafe-i18n if available
@@ -179,7 +171,7 @@ export const getAvailableLocales = (): string[] => {
 	const locales = config?.availableLocales as string[] | Array<{ code: string }> | undefined;
 	if (!locales?.length) return ['en'];
 	return typeof locales[0] === 'string'
-		? (locales as string[])
+		? locales as string[]
 		: (locales as Array<{ code: string }>).map((loc) => loc.code);
 };
 
@@ -188,7 +180,11 @@ export const getAvailableLocalesWithNames = (): Array<{ code: string; name: stri
 	if (!config?.enabled) return [{ code: 'en', name: 'English' }];
 	const locales = config?.availableLocales as string[] | Array<{ code: string; name?: string; icon?: string }> | undefined;
 	if (!locales?.length) return [{ code: 'en', name: 'English' }];
-	const codes = typeof locales[0] === 'string' ? (locales as string[]) : (locales as Array<{ code: string }>).map((l) => l.code);
+
+	const codes = typeof locales[0] === 'string'
+		? locales as string[]
+		: (locales as Array<{ code: string }>).map((l) => l.code);
+
 	const withNames = typeof locales[0] === 'string'
 		? (codes as string[]).map((code) => ({ code, name: code }))
 		: (locales as Array<{ code: string; name?: string; icon?: string }>).map((loc) => ({
@@ -272,7 +268,11 @@ export function getLocaleDisplay(code: string): LocaleDisplay {
 export async function getAvailableLocalesWithNamesAsync(): Promise<Array<{ code: string; name: string; icon?: string }>> {
 	const locales = config?.availableLocales as string[] | Array<{ code: string; name?: string; icon?: string }> | undefined;
 	if (!config?.enabled || !locales?.length) return [{ code: 'en', name: 'English' }];
-	const codes = typeof locales[0] === 'string' ? (locales as string[]) : (locales as Array<{ code: string }>).map((l) => l.code);
+
+	const codes = typeof locales[0] === 'string'
+		? locales as string[]
+		: (locales as Array<{ code: string }>).map((l) => l.code);
+
 	if (typeof locales[0] !== 'string') {
 		return (locales as Array<{ code: string; name?: string; icon?: string }>).map((loc) => ({
 			code: loc.code,
@@ -280,9 +280,8 @@ export async function getAvailableLocalesWithNamesAsync(): Promise<Array<{ code:
 			icon: loc.icon
 		}));
 	}
-	return Promise.all(
-		(codes as string[]).map(async (code) => ({ code, ...(await getLocaleDisplayAsync(code)) }))
-	);
+
+	return Promise.all((codes as string[]).map(async (code) => ({ code, ...await getLocaleDisplayAsync(code) })));
 }
 
 // get the current locale
@@ -367,7 +366,7 @@ export async function getLLForLocale(localeToApply: string): Promise<LLType> {
 // - Returns { locale } so +layout.svelte can apply it
 export const createI18nLayoutLoad = () => {
 	return async ({ params }: any) => {
-		const locale = (params?.lang as any) || config?.defaultLocale || 'en';
+		const locale = params?.lang as any || config?.defaultLocale || 'en';
 
 		await loadLocaleAsync(locale);
 

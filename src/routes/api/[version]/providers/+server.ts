@@ -1,6 +1,5 @@
-import { json } from '@sveltejs/kit';
-import { getActiveProviders } from '$lib/helpers/providerStatus';
-import { handleOptions, withCorsHeaders } from '$lib/server/apiHandler';
+import { getActiveProviders } from '#lib/helpers/providerStatus.js';
+import { handleOptions, withCorsHeaders } from '#lib/server/apiHandler.js';
 import { providers } from '$data/providers';
 
 export const OPTIONS = handleOptions;
@@ -13,6 +12,6 @@ export const GET = async () => {
 		icon: p.icon
 	}));
 
-	const response = json({ providers: list });
+	const response = Response.json({ providers: list });
 	return withCorsHeaders(response);
 };

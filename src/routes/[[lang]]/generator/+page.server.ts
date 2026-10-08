@@ -1,6 +1,6 @@
 import { providers } from '$data/providers';
-import { getAvailableLocalesWithNamesAsync } from '$lib/helpers/i18n';
-import { getActiveProviders } from '$lib/helpers/providerStatus';
+import { getAvailableLocalesWithNamesAsync } from '#lib/helpers/i18n.js';
+import { getActiveProviders } from '#lib/helpers/providerStatus.js';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url }) => {

@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { page } from '$app/state';
 	import { ArrowUpLeft, ArrowUpRight, Eclipse, Menu, Moon, Sun, X } from '@lucide/svelte';
 	import { ActionsDropdown, Icon, LanguageSwitcher, LanguageSwitcherCompact, Submenu, SubmenuCompact } from '$components';
-	import { asDynamicIcon } from '$lib/helpers/icon';
-	import { LL, locale as localeStore } from '$lib/helpers/i18n';
-	import { t, getAvailableLocalesWithNamesAsync, applyLocale } from '$lib/helpers/i18n';
+	import { asDynamicIcon } from '#lib/helpers/icon.js';
+	import { LL, locale as localeStore } from '#lib/helpers/i18n.js';
+	import { t, getAvailableLocalesWithNamesAsync, applyLocale } from '#lib/helpers/i18n.js';
 	import { walletAddress, walletType, autoLogin, shouldAutoConnect, initPostInstallWalletAction, isCoreEcosystem } from '$modules/auth/web3';
-	import type { ShortFormatKind } from '$lib/helpers/shortFormat';
-	import { goto } from '$app/navigation';
+	import type { ShortFormatKind } from '#lib/helpers/shortFormat.js';
+	import { navigateTo } from '#lib/helpers/navigation.js';
 	import {
 		getAuthNavActions,
 		resolveAuthNavAction,
@@ -19,19 +19,15 @@
 		getAuthItemsFromConfig,
 		getNavbarItemsFromConfig
 	} from '$modules/auth/nav-actions';
-	import { filterNavItemsByAuth } from '$lib/helpers/nav';
-	import { evaluateShowRule } from '$lib/helpers/showRule';
-	import { getStoredTheme, setStoredTheme, removeStoredTheme } from '$lib/helpers/storageKeys';
-	import { getSiteConfig, getSiteTitleParts } from '$lib/helpers/siteConfig';
+	import { filterNavItemsByAuth } from '#lib/helpers/nav.js';
+	import { evaluateShowRule } from '#lib/helpers/showRule.js';
+	import { getStoredTheme, setStoredTheme, removeStoredTheme } from '#lib/helpers/storageKeys.js';
+	import { getSiteConfig, getSiteTitleParts } from '#lib/helpers/siteConfig.js';
 
 	const { layoutData, session: sessionProp = undefined }: { layoutData?: Record<string, unknown>; session?: App.Locals['session'] } = $props();
 
 	/** Session from layout or page data (passkey optional). */
-	const session = $derived(
-		(layoutData?.session as App.Locals['session']) ??
-			(page.data as { session?: App.Locals['session'] }).session ??
-			sessionProp
-	);
+	const session = $derived(layoutData?.session as App.Locals['session'] ?? (page.data as { session?: App.Locals['session'] }).session ?? sessionProp);
 
 	/** Auth is optional; only filter by show when auth is enabled (passkey or web3). */
 	const authEnabled = $derived(isAuthEnabled());
@@ -63,9 +59,8 @@
 
 	let isOpen = $state(false);
 	let dropdownOpen = $state(false);
-	let theme = $state(respectPrefersColorScheme
-		? 'system'
-		: (defaultMode ?? 'light'));
+	let theme = $state(respectPrefersColorScheme ? 'system' : defaultMode ?? 'light');
+
 	/** Resolved dark state for logo: true when user or system theme is dark (used for transparent/auto logo choice). */
 	let isResolvedDark = $state(false);
 
@@ -100,7 +95,7 @@
 	});
 
 	const visibleItems = $derived(
-		filterNavItemsByAuth(items as import('$lib/helpers/nav').ItemWithShow[], showContext, authEnabled) as NavbarItem[]
+		filterNavItemsByAuth(items as import('#lib/helpers/nav.js').ItemWithShow[], showContext, authEnabled) as NavbarItem[]
 	);
 
 	/** Display label for the user dropdown: wallet address or passkey session user; fallback to translated Account when no name. */
@@ -129,17 +124,17 @@
 
 	const visibleItemsWithActions = $derived(
 		visibleItems.map((item) => {
-			const connectIcon = typeof item.action === 'string' && item.action === 'manualConnect' && auth?.web3?.app?.icon ? auth.web3.app.icon : undefined;
-			return {
-				...item,
-				icon: connectIcon ?? item.icon,
+		const connectIcon = typeof item.action === 'string' && item.action === 'manualConnect' && auth?.web3?.app?.icon ? auth.web3.app.icon : undefined;
+		return {
+			...item,
+			icon: connectIcon ?? item.icon,
 				action:
 					item.action === undefined
-						? undefined
-						: typeof item.action === 'string'
-							? resolveAuthNavAction(item.action, authNavActions) ?? (() => {})
-							: item.action
-			};
+				? undefined
+				: typeof item.action === 'string'
+					? resolveAuthNavAction(item.action, authNavActions) ?? (() => {})
+					: item.action
+		};
 		})
 	);
 
@@ -157,10 +152,33 @@
 			className: item.className,
 			icon: item.icon
 		}));
-		const logoutItem: MenuItem = { label: t('common.logout', $LL), className: undefined, icon: undefined, action: () => Promise.resolve(authNavActions.signout()) };
-		const disconnectItem: MenuItem = { label: t('navbar.disconnect', $LL), className: undefined, icon: undefined, action: () => Promise.resolve(authNavActions.disconnect()) };
-		const dashboardItem: MenuItem | null = session?.user ? { label: t('content.dashboard.heading', $LL), to: '/dashboard', className: undefined, icon: undefined, action: () => goto('/dashboard') } : null;
-		const items: MenuItem[] = [...(dashboardItem ? [dashboardItem] : []), ...authMenuItems];
+
+		const logoutItem: MenuItem = {
+			label: t('common.logout', $LL),
+			className: undefined,
+			icon: undefined,
+			action: () => Promise.resolve(authNavActions.signout())
+		};
+
+		const disconnectItem: MenuItem = {
+			label: t('navbar.disconnect', $LL),
+			className: undefined,
+			icon: undefined,
+			action: () => Promise.resolve(authNavActions.disconnect())
+		};
+
+		const dashboardItem: MenuItem | null = session?.user
+			? {
+				label: t('content.dashboard.heading', $LL),
+				to: '/dashboard',
+				className: undefined,
+				icon: undefined,
+				action: () => navigateTo('/dashboard')
+			}
+			: null;
+
+		const items: MenuItem[] = [...dashboardItem ? [dashboardItem] : [], ...authMenuItems];
+
 		if (authEnabled && web3Enabled && $walletAddress) items.push(disconnectItem);
 		if (session?.user) items.push(logoutItem);
 		return items;
@@ -176,7 +194,7 @@
 	const navigateMenuItem = (item: { to?: string; href?: string; target?: string }) => {
 		if (item.to) {
 			if (!item.target || item.target === '_self') {
-				void goto(item.to);
+				void navigateTo(item.to);
 				return;
 			}
 			window.open(item.to, item.target);
@@ -197,7 +215,7 @@
 	};
 
 	const getCurrentLanguageName = () => {
-		const locale = availableLocales.find(l => l.code === currentLocale);
+		const locale = availableLocales.find((l) => l.code === currentLocale);
 		return locale?.name || currentLocale.toUpperCase();
 	};
 
@@ -386,7 +404,15 @@
 </script>
 
 <header
-	class={`site-header fixed top-8 left-0 right-0 z-50 w-full flex justify-center max-lg:justify-stretch lg:px-8 navigation ${style === 'transparent' ? 'transparent' : ''} ${orientation === 'vertical' ? 'vertical lg:mr-4 lg:static lg:top-auto lg:left-auto lg:right-auto lg:w-full' : 'horizontal'} ${orientation === 'vertical' && hideOnScroll ? 'transition-[transform,opacity] duration-300 ease-in-out' : 'transition-opacity duration-300 ease-in-out'} ${orientation === 'vertical' && hideOnScroll ? (!headerVisible ? '-translate-x-full opacity-0 pointer-events-none' : 'opacity-100') : (!headerVisible && hideOnScroll ? 'opacity-0' : 'opacity-100')}`}
+	class={`site-header fixed top-8 left-0 right-0 z-50 w-full flex justify-center max-lg:justify-stretch lg:px-8 navigation ${style === 'transparent' ? 'transparent' : ''} ${orientation === 'vertical'
+		? 'vertical lg:mr-4 lg:static lg:top-auto lg:left-auto lg:right-auto lg:w-full'
+		: 'horizontal'} ${orientation === 'vertical' && hideOnScroll
+		? 'transition-[transform,opacity] duration-300 ease-in-out'
+		: 'transition-opacity duration-300 ease-in-out'} ${orientation === 'vertical' && hideOnScroll
+		? !headerVisible
+			? '-translate-x-full opacity-0 pointer-events-none'
+			: 'opacity-100'
+		: !headerVisible && hideOnScroll ? 'opacity-0' : 'opacity-100'}`}
 >
 	<div class={`nav-container w-full max-w-full min-w-0 flex items-center lg:container lg:mx-3 p-3 lg:rounded-xl relative z-50 ${style === 'transparent' ? 'transparent' : style === 'blur' ? 'bg-slate-900/80 backdrop-blur-md border border-slate-700/50' : style === 'auto' ? 'bg-slate-900/90 border border-slate-700/50 dark:bg-slate-200/90 dark:border dark:border-slate-400/50' : 'bg-slate-900/90 border border-slate-700/50'} ${orientation === 'vertical' ? 'lg:mt-8' : 'lg:mt-6'} ${orientation === 'vertical' ? 'lg:flex-col lg:max-w-[300px] lg:pt-6' : ''}`} style={style === 'blur' ? 'backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);' : ''}>
 		<div class={`flex flex-1 min-w-0 items-center desktop-menu min-h-12 ${orientation === 'vertical' ? 'lg:flex-col lg:gap-4 lg:pb-6' : ''}`}>
@@ -423,7 +449,7 @@
 										<Submenu
 											title={label ? t(label, $LL) : ''}
 											icon={icon}
-											items={submenu.map(item => ({
+											items={submenu.map((item) => ({
 												label: item.label ? t(item.label, $LL) : '',
 												to: item.to,
 												href: item.href,
@@ -459,7 +485,7 @@
 										</a>
 									{:else if href}
 										<a
-											{href}
+											href={href}
 											target={target ? target : undefined}
 											rel={rel ? rel : 'noopener'}
 											class="group {style === 'auto' ? 'text-white! hover:text-slate-300! dark:text-slate-900! dark:hover:text-slate-600!' : style === 'transparent' ? 'text-slate-900! hover:text-slate-600! dark:text-white! dark:hover:text-slate-300!' : 'text-white! hover:text-slate-300!'} font-medium text-base flex items-center gap-1.5 cursor-pointer transition-colors duration-200 {orientation === 'vertical' ? 'w-full justify-start px-4 py-2' : ''} {className ?? ''}"
@@ -521,7 +547,7 @@
 										<Submenu
 											title={label ? t(label, $LL) : ''}
 											icon={icon}
-											items={submenu.map(item => ({
+											items={submenu.map((item) => ({
 												label: item.label ? t(item.label, $LL) : '',
 												to: item.to,
 												href: item.href,
@@ -541,27 +567,27 @@
 										/>
 									{:else if to}
 									<a href={to} target={target ? target : undefined} rel={rel ? rel : undefined} class="group {style === 'auto' ? 'text-white! hover:text-slate-300! dark:text-slate-900! dark:hover:text-slate-600!' : style === 'transparent' ? 'text-slate-900! hover:text-slate-600! dark:text-white! dark:hover:text-slate-300!' : 'text-white! hover:text-slate-300!'} font-medium text-base flex items-center gap-1.5 cursor-pointer transition-colors duration-200 {className ?? ''}">
-													{#if icon}
-														{#if typeof icon === 'string' && (icon.startsWith('http') || icon.startsWith('/'))}
-															<img src={icon} alt="" class="h-5 w-5 shrink-0" />
-														{:else if typeof icon === 'string'}
-															<Icon name={icon} className="h-5 w-5 shrink-0" />
-														{:else}
-															{@const IconC = asDynamicIcon(icon)}
-															<IconC class="h-5 w-5 shrink-0" />
-														{/if}
-													{/if}
-													{#if label}
-														<span class="whitespace-nowrap">{t(label, $LL)}</span>
-													{/if}
-												</a>
-											{:else if href}
-												<a
-													{href}
-													target={target ? target : undefined}
-													rel={rel ? rel : 'noopener'}
+											{#if icon}
+												{#if typeof icon === 'string' && (icon.startsWith('http') || icon.startsWith('/'))}
+													<img src={icon} alt="" class="h-5 w-5 shrink-0" />
+												{:else if typeof icon === 'string'}
+													<Icon name={icon} className="h-5 w-5 shrink-0" />
+												{:else}
+													{@const IconC = asDynamicIcon(icon)}
+													<IconC class="h-5 w-5 shrink-0" />
+												{/if}
+											{/if}
+											{#if label}
+												<span class="whitespace-nowrap">{t(label, $LL)}</span>
+											{/if}
+										</a>
+									{:else if href}
+										<a
+											href={href}
+											target={target ? target : undefined}
+											rel={rel ? rel : 'noopener'}
 													class="group {style === 'auto' ? 'text-white! hover:text-slate-300! dark:text-slate-900! dark:hover:text-slate-600!' : style === 'transparent' ? 'text-slate-900! hover:text-slate-600! dark:text-white! dark:hover:text-slate-300!' : 'text-white! hover:text-slate-300!'} font-medium text-base flex items-center gap-1.5 cursor-pointer transition-colors duration-200 {className ?? ''}"
-												>
+										>
 											{#if icon}
 												{#if typeof icon === 'string' && (icon.startsWith('http') || icon.startsWith('/'))}
 													<img src={icon} alt="" class="h-5 w-5 shrink-0" />
@@ -616,22 +642,24 @@
 								open={dropdownOpen}
 								items={menuItems}
 								position="right"
-								{iconExternal}
-								{orientation}
+								iconExternal={iconExternal}
+								orientation={orientation}
 								onChange={handleSelect}
 							/>
 						</div>
 					{/if}
 					<!-- Language Switcher -->
 					{#if (_cfg?.language as { enabled?: boolean } | undefined)?.enabled}
-						<div class="{orientation === 'vertical' ? 'w-full flex justify-center' : ''}">
+						<div
+							class={orientation === 'vertical' ? 'w-full flex justify-center' : ''}
+						>
 							<LanguageSwitcher
 								currentLocale={$localeStore ?? page.data.locale ?? (_cfg?.language as { defaultLocale?: string })?.defaultLocale ?? 'en'}
 								availableLocales={availableLocales}
 								addIcons={(_cfg?.language as { addIcons?: boolean })?.addIcons ?? false}
 								defaultLocale={(_cfg?.language as { defaultLocale?: string })?.defaultLocale || 'en'}
 								className={(_cfg?.language as { className?: string })?.className || ''}
-								{orientation}
+								orientation={orientation}
 								theme={style}
 							/>
 						</div>
@@ -686,7 +714,7 @@
 									<SubmenuCompact
 										title={label ? t(label, $LL) : ''}
 										icon={icon}
-										items={submenu.map(item => ({
+										items={submenu.map((item) => ({
 											label: item.label ? t(item.label, $LL) : '',
 											to: item.to,
 											href: item.href,
@@ -720,7 +748,7 @@
 									</a>
 								{:else if href}
 									<a
-										{href}
+										href={href}
 										target={target ? target : undefined}
 										rel={rel ? rel : 'noopener'}
 										onclick={closeMenu}
@@ -781,7 +809,7 @@
 									items={menuItems}
 									position="left"
 									isSmall={true}
-									{iconExternal}
+									iconExternal={iconExternal}
 									theme={style}
 									onChange={handleSelect}
 									onItemSelect={closeMenu}
