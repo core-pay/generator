@@ -132,6 +132,8 @@ The handler **does not** read or forward **`network`** or **`chain`**. Unknown e
 
 ## System information (`/info`)
 
+For a completed recurring payment, the provider must include a unique `transactionId` (8–128 letters, digits, `.`, `_`, `:`, or `-`) in `POST /api/v1/data`. CorePay forwards it in the signed merchant webhook. This lets merchants distinguish a new renewal from a retry; completed recurring reports without it are rejected with HTTP 400.
+
 The **`/info`** page (locale-aware when i18n is enabled) is the on-site **developer reference**: public routes, **`GET /link`** and **`/generator`**, REST API (`/api/v1/…`), webhooks and **`X-Signature`**, **`POST /api/v1/data`**, **`/.well-known/jwks.json`**, providers, and support. Navbar and footer already link to it.
 
 ## Payment embed generator (`/generator`)

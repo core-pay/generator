@@ -702,6 +702,7 @@ interface FooterLinkItem {
  */
 type MenuItem = NavbarItem & {
 	action?: () => void;
+	active?: boolean;
 };
 
 /**
