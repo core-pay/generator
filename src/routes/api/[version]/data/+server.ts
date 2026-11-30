@@ -56,6 +56,9 @@ export const POST: RequestHandler = async (event) => {
 		if (!row) {
 			return withCorsHeaders(Response.json({ status: 'ok', wh: 'notFound' }));
 		}
+		if (row.rc?.trim() && parsedObj.fields.status === 'completed' && !parsedObj.fields.transactionId) {
+			return withCorsHeaders(Response.json({ error: 'A unique transactionId is required for each completed recurring payment.' }, { status: 400 }));
+		}
 
 		if (!row.provider_id?.trim()) {
 			console.error('[api/data] Pending webhook row is missing provider_id. Apply migration 0002.');

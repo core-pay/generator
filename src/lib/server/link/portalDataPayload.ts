@@ -3,7 +3,7 @@ import type { LinkWebhookPendingRow } from './linkWebhookD1';
 
 const PAYMENT_ID_HEX = /^[0-9a-f]{32}$/;
 
-const PORTAL_KEYS = ['paymentId', 'amount', 'currency', 'status', 'addressTo', 'addressFrom', 'swap'] as const;
+const PORTAL_KEYS = ['paymentId', 'amount', 'currency', 'status', 'addressTo', 'addressFrom', 'swap', 'transactionId'] as const;
 
 export function normalizePortalPaymentId(raw: string): string {
 	return raw.trim().replace(/-/g, '').toLowerCase();
@@ -16,6 +16,8 @@ export type PortalDataFields = {
 	status: 'sent' | 'completed';
 	addressTo: string;
 	addressFrom: string;
+	/** Unique settlement reference; required for a completed recurring payment. */
+	transactionId?: string;
 	/** Present when provider sent `swap` on POST /api/v1/data. */
 	swap?: boolean;
 };
@@ -76,6 +78,10 @@ export function parsePortalDataObject(obj: Record<string, unknown>): PortalDataP
 	if (typeof from !== 'string' || !from.trim()) {
 		return { ok: false, message: 'addressFrom must be a non-empty string.' };
 	}
+	const transactionId = obj.transactionId;
+	if (transactionId !== undefined && (typeof transactionId !== 'string' || !/^[A-Za-z0-9._:-]{8,128}$/.test(transactionId.trim()))) {
+		return { ok: false, message: 'transactionId must be a unique 8–128 character settlement reference.' };
+	}
 
 	let swap: boolean | undefined;
 	if (Object.prototype.hasOwnProperty.call(obj, 'swap')) {
@@ -95,6 +101,7 @@ export function parsePortalDataObject(obj: Record<string, unknown>): PortalDataP
 			status: st,
 			addressTo: to.trim(),
 			addressFrom: from.trim(),
+			...(typeof transactionId === 'string' ? { transactionId: transactionId.trim() } : {}),
 			...(swap !== undefined ? { swap } : {})
 		}
 	};
@@ -110,6 +117,7 @@ export function buildPortalWebhookBody(row: LinkWebhookPendingRow, f: PortalData
 		paymentId: f.normalizedPaymentId,
 		status: f.status,
 		...(row.rc?.trim() ? { rc: row.rc.trim() } : {}),
+		...(f.transactionId ? { transactionId: f.transactionId } : {}),
 		...(f.swap !== undefined ? { swap: f.swap } : {})
 	};
 
