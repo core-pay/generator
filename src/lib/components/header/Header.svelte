@@ -184,7 +184,7 @@
 		return items;
 	});
 
-	const handleSelect = (event: CustomEvent<{ label: string; action?: () => void }>) => {
+	const handleSelect = (event: CustomEvent<MenuItem>) => {
 		if (event.detail.action) {
 			event.detail.action();
 		}

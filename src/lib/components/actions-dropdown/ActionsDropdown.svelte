@@ -21,7 +21,7 @@
 		theme = 'blur',
 		onChange,
 		onItemSelect
-	} = $props<{
+	}: {
 		title: string | null;
 		formatKind?: ShortFormatKind;
 		providerIcon?: 'web3' | 'passkey' | null;
@@ -33,9 +33,9 @@
 		className?: string;
 		orientation?: 'horizontal' | 'vertical';
 		theme?: 'auto' | 'blur' | 'transparent';
-		onChange?: (event: CustomEvent<{ label: string; action?: () => void }>) => void;
+		onChange?: (event: CustomEvent<MenuItem>) => void;
 		onItemSelect?: () => void;
-	}>();
+	} = $props();
 
 	let isOpen = $state(false);
 	let slideDirection = $state<'enter' | 'exit'>('exit');

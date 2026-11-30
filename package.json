@@ -13,11 +13,11 @@
 		"typesafe-i18n": "typesafe-i18n",
 		"i18n:extract": "typesafe-i18n --no-watch",
 		"i18n:watch": "typesafe-i18n",
-		"test": "node --test tests/*.test.mjs",
+		"test": "npm run build && npm run test:preview",
 		"test:preview": "TEST_PREVIEW=1 node --test tests/*.test.mjs"
 	},
 	"devDependencies": {
-		"@sveltejs/adapter-cloudflare": "^9.0.1",
+		"@sveltejs/adapter-cloudflare": "^8.0.4",
 		"@sveltejs/kit": "^3.4.1",
 		"@sveltejs/vite-plugin-svelte": "^7.3.2",
 		"@types/node": "^26.6.11",
@@ -28,14 +28,14 @@
 		"svelte": "^5.59.2",
 		"svelte-check": "^4.7.8",
 		"tiged": "^2.12.8",
-		"typescript": "^7.0.2",
+		"typescript": "^6.0.3",
 		"vite": "^8.4.0",
-		"wrangler": "^4.169.0"
+		"wrangler": "^4.169.1"
 	},
 	"dependencies": {
 		"@blockchainhub/blo": "^1.2.7",
 		"@blockchainhub/ican": "^0.4.3",
-		"@lucide/svelte": "^1.83.0",
+		"@lucide/svelte": "^1.84.0",
 		"@tailwindcss/vite": "^4.3.5",
 		"blockchain-wallet-validator": "^1.2.1",
 		"device-sherlock": "^0.2.1",
