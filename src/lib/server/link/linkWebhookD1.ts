@@ -1,5 +1,5 @@
-import type { RequestEvent } from '@sveltejs/kit';
 import { DB_BINDING_NAME } from '$app/env/private';
+import { env } from 'cloudflare:workers';
 
 /** Minimal D1 surface used by link webhook persistence. */
 export type LinkWebhookD1 = {
@@ -22,14 +22,13 @@ export type LinkWebhookPendingRow = {
 };
 
 /**
- * Resolves the D1 database from `event.platform.env[DB_BINDING_NAME]`.
+ * Resolves the D1 database from the Cloudflare Worker bindings.
  * Set env var **DB_BINDING_NAME** to the Workers binding identifier you configured (e.g. `COREPAY_DB`).
  */
-export function getLinkWebhookD1(event: RequestEvent): LinkWebhookD1 | undefined {
+export function getLinkWebhookD1(): LinkWebhookD1 | undefined {
 	const bindingName = DB_BINDING_NAME?.trim();
 	if (!bindingName) return undefined;
-	const platformEnv = (event.platform as { env?: Record<string, unknown> } | undefined)?.env;
-	const candidate = platformEnv?.[bindingName];
+	const candidate = (env as Record<string, unknown>)[bindingName];
 	if (
 		candidate &&
 		typeof candidate === 'object' &&

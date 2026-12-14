@@ -41,7 +41,7 @@ export const POST: RequestHandler = async (event) => {
 			return withCorsHeaders(Response.json({ error: parsedObj.message }, { status: 400 }));
 		}
 
-		const db = getLinkWebhookD1(event);
+		const db = getLinkWebhookD1();
 		if (!db) {
 			console.error('[api/data] D1 missing: set DB_BINDING_NAME and bind D1 on the worker');
 			return withCorsHeaders(
