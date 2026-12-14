@@ -67,9 +67,9 @@ logs
 # Wrangler
 /wrangler.toml
 /wrangler.jsonc
+/.wrangler-preview-migrations.jsonc
 
 # Migration files
-/_migrations/
 /better-auth_migrations/
 
 # Lock files

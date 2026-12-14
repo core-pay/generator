@@ -1,5 +1,6 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { previewDatabase } from '../cloudflare.config.ts';
 
 const outputRoot = '.cloudflare/output';
 const workerRoot = path.join(outputRoot, 'v1/workers/default');
@@ -17,7 +18,7 @@ for (const [binding, value] of Object.entries(workerConfig.env)) {
 	if (value.type === 'text') {
 		vars[binding] = value.value;
 	} else if (value.type === 'd1') {
-		d1Databases.push({ binding, database_name: value.name, database_id: value.id });
+		d1Databases.push({ binding, database_name: value.name, database_id: value.id, migrations_dir: './_migrations' });
 	} else if (binding !== 'ASSETS') {
 		throw new Error(`Unsupported Cloudflare binding type: ${binding} (${value.type})`);
 	}
@@ -33,6 +34,16 @@ const wranglerConfig = {
 	assets: { directory: `${wranglerRoot}/assets`, binding: 'ASSETS' },
 	vars,
 	d1_databases: d1Databases,
+	previews: {
+		vars,
+		d1_databases: d1Databases.map(({ binding }) => ({
+			binding,
+			database_name: previewDatabase.name,
+			database_id: previewDatabase.id,
+			migrations_dir: './_migrations'
+		})),
+		placement: workerConfig.placement
+	},
 	keep_vars: true
 };
 
