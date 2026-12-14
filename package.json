@@ -6,6 +6,7 @@
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
+		"deploy": "npm run build && cf deploy --prebuilt",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
@@ -17,30 +18,33 @@
 		"test:preview": "TEST_PREVIEW=1 node --test tests/*.test.mjs"
 	},
 	"devDependencies": {
-		"@sveltejs/adapter-cloudflare": "^8.0.4",
-		"@sveltejs/kit": "^3.4.1",
-		"@sveltejs/vite-plugin-svelte": "^7.3.2",
-		"@types/node": "^26.6.11",
+		"@cloudflare/vite-plugin": "^2.0.3",
+		"@sveltejs/adapter-cloudflare": "^10.0.1",
+		"@sveltejs/kit": "^3.5.3",
+		"@sveltejs/ts-content-mapper": "^0.2.0",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"@types/node": "^26.6.12",
+		"cf": "^1.1.0",
 		"ejs": "^7.0.2",
 		"hygen": "^6.2.11",
 		"json5": "^2.2.3",
 		"prompts": "^2.4.2",
-		"svelte": "^5.59.2",
-		"svelte-check": "^4.7.8",
+		"svelte": "^5.61.0",
+		"svelte-check": "^4.8.0",
 		"tiged": "^2.12.8",
-		"typescript": "^6.0.3",
-		"vite": "^8.4.0",
-		"wrangler": "^4.169.1"
+		"typescript": "^7.1.1-rc",
+		"vite": "^8.4.3",
+		"wrangler": "^4.173.1"
 	},
 	"dependencies": {
 		"@blockchainhub/blo": "^1.2.7",
 		"@blockchainhub/ican": "^0.4.3",
-		"@lucide/svelte": "^1.84.0",
+		"@lucide/svelte": "^1.91.0",
 		"@tailwindcss/vite": "^4.3.5",
 		"blockchain-wallet-validator": "^1.2.1",
 		"device-sherlock": "^0.2.1",
 		"exchange-rounding": "^1.1.9",
-		"jose": "^6.2.18",
+		"jose": "^6.3.1",
 		"payto-rl": "^1.1.9",
 		"tailwindcss": "^4.3.5",
 		"txms.js": "^1.4.0",
@@ -57,6 +61,6 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"engines": {
-		"node": "^24.21.0"
+		"node": "^24.24.0 || ^26.12.0"
 	}
 }

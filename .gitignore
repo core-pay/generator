@@ -61,6 +61,7 @@ logs
 /.netlify/
 /.wrangler/
 /.svelte-kit/
+/.cloudflare/
 /build/
 
 # Wrangler

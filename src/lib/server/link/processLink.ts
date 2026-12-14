@@ -287,7 +287,7 @@ export async function processLinkGet(event: RequestEvent): Promise<Response> {
 	const redirectUrl = out.toString();
 
 	if (wh) {
-		const db = getLinkWebhookD1(event);
+		const db = getLinkWebhookD1();
 		if (!db) {
 			return linkGatewayErrorResponse(
 				'Configuration error',

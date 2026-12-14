@@ -174,7 +174,7 @@ export default defineConfig({
 				$components: 'src/lib/components',
 				$modules: 'src/lib/modules'
 			},
-			adapter: adapter({ config: 'wrangler.jsonc' })
+			adapter: adapter()
 		}),
 
 		VitePWA({
@@ -209,6 +209,18 @@ export default defineConfig({
 		'import.meta.env.DEV': process.env.DEV_MODE === '1'
 	},
 	ssr: {
-		noExternal: ['@lucide/svelte']
+		noExternal: ['@lucide/svelte'],
+		optimizeDeps: {
+			noDiscovery: true,
+			exclude: [
+				'@sveltejs/kit',
+				'@sveltejs/kit/hooks',
+				'@sveltejs/kit/internal/env',
+				'@sveltejs/kit/env',
+				'svelte',
+				'svelte/internal/server',
+				'svelte/server'
+			]
+		}
 	}
 });
