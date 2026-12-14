@@ -5,9 +5,9 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev",
-		"build": "vite build",
-		"deploy": "npm run build && cf deploy --prebuilt",
-		"preview": "vite preview",
+		"build": "vite build && node scripts/prepare-wrangler.mjs",
+		"deploy": "npm run build && wrangler deploy",
+		"preview": "wrangler dev --local",
 		"prepare": "svelte-kit sync",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",

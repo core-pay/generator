@@ -9,7 +9,10 @@ let server;
 let output = '';
 
 before(async () => {
-	server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', process.env.TEST_PREVIEW ? 'preview' : 'dev', '--host', '127.0.0.1', '--port', '5175', '--strictPort'], {
+	const command = process.env.TEST_PREVIEW
+		? ['node_modules/wrangler/bin/wrangler.js', 'dev', '--local', '--port', '5175']
+		: ['node_modules/vite/bin/vite.js', 'dev', '--host', '127.0.0.1', '--port', '5175', '--strictPort'];
+	server = spawn(process.execPath, command, {
 		stdio: ['ignore', 'pipe', 'pipe']
 	});
 	server.stdout.on('data', (data) => { output += data; });
