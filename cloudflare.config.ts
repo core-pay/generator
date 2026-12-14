@@ -5,6 +5,7 @@ export default defineConfig({
 		name: 'corepay',
 		compatibilityDate: '2026-12-14',
 		compatibilityFlags: ['nodejs_als'],
+		placement: { mode: 'smart' },
 		env: {
 			COREPAY_DB: bindings.d1({
 				id: 'c7bf4608-0390-4534-926c-86c03bb4bd74',
