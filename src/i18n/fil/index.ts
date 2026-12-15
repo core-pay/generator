@@ -189,7 +189,7 @@ const filPartial: DeepPartial<Translation> = {
 			fieldAmount: 'Halaga',
 			fieldDigitize: 'I-digitize ang mga asset',
 			fieldDigitizeHint:
-				'Kung walang katumbas na fiat ang provider, payagan ang digitized alternative (USDX, USDC, RUBX, …). Ang preference ay itinatakda ng provider o ng settings ng user.',
+				'Kung hindi maialok ng provider ang hinihinging fiat currency, payagan ang digital na alternatibo. Ang provider o ang mga setting ng user ang magtatakda kung alin ang uunahin.',
 			fieldDl: 'Deadline',
 			fieldDlHint: '≤400 = minuto mula sa pagbabayad; mas mataas = Unix timestamp (segundo kung <1e12, kung hindi ms).',
 			fieldFiat: 'Fiat quote',
@@ -273,7 +273,7 @@ const filPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'Optional na positibong decimal amount na ipinapasa sa payment app.',
 			linkParamDescDigitize:
-				'Optional. Kapag <code>true</code>, <code>1</code>, o <code>yes</code>, ipinapasa ito bilang <code>digitize=true</code> para puwedeng mag-alok ang provider ng digitized alternatives (USDX, USDC, RUBX, …) kapag hindi available ang katumbas na fiat. Ang preference ay itinatalaga ng provider o ng settings ng user. Kapag <code>false</code>, <code>0</code>, <code>no</code>, o omitted, hindi ipinapadala ang parameter at tinuturing ng provider ang kawalan nito bilang false.',
+				'Opsyonal. Kapag <code>true</code>, <code>1</code>, o <code>yes</code> ang halaga, ipinapasa ito bilang <code>digitize=true</code>. Maaari nang mag-alok ang provider ng digital na alternatibo kung hindi available ang hinihinging fiat currency. Ang provider o ang mga setting ng user ang magtatakda kung alin ang uunahin. Kapag <code>false</code>, <code>0</code>, o <code>no</code> ang halaga, o kung inalis ang parameter, hindi ito ipinapadala. Itinuturing ng mga provider na false ang hindi ipinadalang parameter.',
 			linkParamDescDonate:
 				'Ipadala ang donate=1 para markahan ang daloy bilang donation flow kapag suportado ng provider.',
 			linkParamDescRc:

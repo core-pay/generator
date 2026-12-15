@@ -237,7 +237,7 @@ const zhCNPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				"可选的正小数金额，会转发给支付应用。",
 			linkParamDescDigitize:
-				"可选。为 <code>true</code>、<code>1</code> 或 <code>yes</code> 时，会作为 <code>digitize=true</code> 转发，以便在对应法币不可用时支付合作商可提供数字化替代（USDX、USDC、RUBX 等）。优先级由支付合作商或用户设置决定。为 <code>false</code>、<code>0</code>、<code>no</code> 或省略时不发送该参数—支付合作商将未发送视为 false。",
+				"可选。如果值为 <code>true</code>、<code>1</code> 或 <code>yes</code>，参数会以 <code>digitize=true</code> 的形式转发。当所需的法定货币不可用时，支付服务商便可提供数字替代方案。支付服务商或用户设置决定优先使用哪一种。如果值为 <code>false</code>、<code>0</code> 或 <code>no</code>，或省略该参数，系统就不会发送它。支付服务商将缺少该参数视为 false。",
 			linkParamDescDonate:
 				"若支付合作商支持，可发送 donate=1 表示捐赠流程。",
 			linkParamDescRc:
@@ -454,7 +454,7 @@ const zhCNPartial: DeepPartial<Translation> = {
 			fieldAmount: '金额',
 			fieldDigitize: '数字化资产',
 			fieldDigitizeHint:
-				'若合作渠道不支持对应法币结算，可选用 USDX、USDC、RUBX 等合规数字代币替代，结算优先级由渠道或用户自主配置。',
+				'如果支付服务商不支持所需的法定货币，可允许使用数字替代方案。支付服务商或用户设置决定优先使用哪一种。',
 			fieldDl: '截止时间',
 			fieldDlHint:
 				'≤400 表示自支付起计的分钟数；更大值为 Unix 时间戳（<1e12 为秒，否则为毫秒）。',

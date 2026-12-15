@@ -238,7 +238,7 @@ const esPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'Importe decimal positivo opcional reenviado a la app de pago.',
 			linkParamDescDigitize:
-				'Opcional. Con <code>true</code>, <code>1</code> o <code>yes</code>, se reenvía como <code>digitize=true</code> para que el proveedor pueda ofrecer alternativas digitalizadas (USDX, USDC, RUBX, …) cuando el fiat correspondiente no esté disponible. La preferencia la fija el proveedor o la configuración del usuario. Con <code>false</code>, <code>0</code>, <code>no</code> u omitido, el parámetro no se envía—los proveedores interpretan la ausencia como false.',
+				'Opcional. Si el valor es <code>true</code>, <code>1</code> o <code>yes</code>, se envía como <code>digitize=true</code>. Así, el proveedor puede ofrecer una alternativa digital si la moneda fiduciaria solicitada no está disponible. El proveedor o la configuración del usuario determinan qué opción se prefiere. Si el valor es <code>false</code>, <code>0</code> o <code>no</code>, o se omite, el parámetro no se envía. Los proveedores interpretan su ausencia como false.',
 			linkParamDescDonate:
 				'Envíe donate=1 para marcar un flujo de donación si el proveedor lo admite.',
 			linkParamDescRc:
@@ -459,7 +459,7 @@ const esPartial: DeepPartial<Translation> = {
 			fieldAmount: 'Importe',
 			fieldDigitize: 'Digitalizar activos',
 			fieldDigitizeHint:
-				'Si el proveedor no ofrece el fiat correspondiente, permitir una alternativa digitalizada (USDX, USDC, RUBX, …). La preferencia la fija el proveedor o la configuración del usuario.',
+				'Si el proveedor no ofrece la moneda fiduciaria solicitada, permite una alternativa digital. El proveedor o la configuración del usuario determinan qué opción se prefiere.',
 			fieldDl: 'Plazo',
 			fieldDlHint:
 				'≤400 = minutos desde el pago; mayor = marca de tiempo Unix (segundos si <1e12, si no ms).',

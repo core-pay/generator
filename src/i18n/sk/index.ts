@@ -243,7 +243,7 @@ const skPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'Voliteľná kladná desatinná suma poslaná do platobnej aplikácie.',
 			linkParamDescDigitize:
-				'Voliteľné. Pri <code>true</code>, <code>1</code> alebo <code>yes</code> sa prepošle ako <code>digitize=true</code>, aby poskytovateľ mohol ponúknuť digitalizované alternatívy (USDX, USDC, RUBX, …), keď príslušný fiat nie je k dispozícii. Preferenciu určuje poskytovateľ alebo nastavenia používateľa. Pri <code>false</code>, <code>0</code>, <code>no</code> alebo ak chýba, parameter sa neposiela—poskytovatelia absenciu berú ako false.',
+				'Voliteľné. Ak je hodnota <code>true</code>, <code>1</code> alebo <code>yes</code>, parameter sa odošle ako <code>digitize=true</code>. Poskytovateľ potom môže ponúknuť digitálnu alternatívu, ak požadovaná fiat mena nie je dostupná. Uprednostnenú možnosť určuje poskytovateľ alebo nastavenia používateľa. Ak je hodnota <code>false</code>, <code>0</code> alebo <code>no</code>, prípadne parameter chýba, neodošle sa. Poskytovatelia považujú chýbajúci parameter za false.',
 			linkParamDescDonate:
 				'Pošlite donate=1 na označenie darovacieho toku, ak to poskytovateľ podporuje.',
 			linkParamDescRc:
@@ -464,7 +464,7 @@ const skPartial: DeepPartial<Translation> = {
 			fieldAmount: 'Suma',
 			fieldDigitize: 'Digitalizovať aktíva',
 			fieldDigitizeHint:
-				'Ak poskytovateľ nemá zodpovedajúci fiat, povoliť digitálnu alternatívu (USDX, USDC, RUBX, …). Preferenciu určuje poskytovateľ alebo nastavenia používateľa.',
+				'Ak poskytovateľ neponúka požadovanú fiat menu, povoľte digitálnu alternatívu. Uprednostnenú možnosť určuje poskytovateľ alebo nastavenia používateľa.',
 			fieldDl: 'Termín',
 			fieldDlHint:
 				'≤400 = minúty od platby; vyššie = Unix časová pečiatka (sekundy ak <1e12, inak ms).',

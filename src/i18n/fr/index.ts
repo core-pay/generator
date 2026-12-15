@@ -230,7 +230,7 @@ const frPartial: DeepPartial<Translation> = {
 			fieldAmount: 'Montant',
 			fieldDigitize: 'Numériser les actifs',
 			fieldDigitizeHint:
-				'Si le fournisseur ne dispose pas du fiat correspondant, autorisez une alternative numérisée (USDX, USDC, RUBX, …). La préférence est définie par le fournisseur ou les réglages de l’utilisateur.',
+				'Si le prestataire ne propose pas la monnaie fiduciaire demandée, autorisez une solution numérique. Le prestataire ou les paramètres de l’utilisateur déterminent l’option privilégiée.',
 			fieldDl: 'Date limite',
 			fieldDlHint: '≤400 = minutes après le paiement ; valeur supérieure = horodatage Unix (secondes si <1e12, sinon ms).',
 			fieldFiat: 'Cotisation fiat',
@@ -314,7 +314,7 @@ const frPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'Montant décimal positif facultatif transmis à l’application de paiement.',
 			linkParamDescDigitize:
-				'Facultatif. Quand la valeur est <code>true</code>, <code>1</code> ou <code>yes</code>, elle est transmise comme <code>digitize=true</code> afin que le fournisseur puisse proposer des alternatives numérisées (USDX, USDC, RUBX, …) lorsque le fiat correspondant n’est pas disponible. La préférence est définie par le fournisseur ou les réglages de l’utilisateur. Avec <code>false</code>, <code>0</code>, <code>no</code> ou en l’absence du paramètre, celui-ci n’est pas envoyé ; les fournisseurs interprètent l’absence comme false.',
+				'Facultatif. Si la valeur est <code>true</code>, <code>1</code> ou <code>yes</code>, elle est transmise sous la forme <code>digitize=true</code>. Le prestataire peut alors proposer une solution numérique si la monnaie fiduciaire demandée n’est pas disponible. Le prestataire ou les paramètres de l’utilisateur déterminent l’option privilégiée. Si la valeur est <code>false</code>, <code>0</code> ou <code>no</code>, ou si le paramètre est omis, il n’est pas envoyé. Les prestataires considèrent son absence comme false.',
 			linkParamDescDonate:
 				'Envoyez donate=1 pour marquer un flux de don lorsque le fournisseur le prend en charge.',
 			linkParamDescRc:

@@ -238,7 +238,7 @@ const dePartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'Optionaler positiver Dezimalbetrag, der an die Zahlungs-App weitergegeben wird.',
 			linkParamDescDigitize:
-				'Optional. Bei <code>true</code>, <code>1</code> oder <code>yes</code> wird <code>digitize=true</code> weitergegeben, damit der Anbieter digitalisierte Alternativen (USDX, USDC, RUBX, …) anbieten kann, wenn das passende Fiat fehlt. Die Priorität legt der Anbieter oder die Benutzereinstellung fest. Bei <code>false</code>, <code>0</code>, <code>no</code> oder wenn weggelassen, wird der Parameter nicht gesendet—Anbieter werten Fehlen als false.',
+				'Optional. Bei <code>true</code>, <code>1</code> oder <code>yes</code> wird der Wert als <code>digitize=true</code> weitergegeben. Der Anbieter kann dann eine digitale Alternative anbieten, wenn die gewünschte Fiatwährung nicht verfügbar ist. Welche Option bevorzugt wird, bestimmen der Anbieter oder die Einstellungen des Nutzers. Bei <code>false</code>, <code>0</code>, <code>no</code> oder ohne Angabe wird der Parameter nicht gesendet. Anbieter werten einen fehlenden Parameter als false.',
 			linkParamDescDonate:
 				'donate=1 senden, um einen Spendenfluss zu kennzeichnen, falls der Anbieter das unterstützt.',
 			linkParamDescRc:
@@ -459,7 +459,7 @@ const dePartial: DeepPartial<Translation> = {
 			fieldAmount: 'Betrag',
 			fieldDigitize: 'Assets digitalisieren',
 			fieldDigitizeHint:
-				'Wenn der Anbieter das passende Fiat nicht anbietet, eine digitalisierte Alternative zulassen (USDX, USDC, RUBX, …). Die Priorität legt der Anbieter oder die Benutzereinstellung fest.',
+				'Wenn der Anbieter die gewünschte Fiatwährung nicht anbietet, kann er eine digitale Alternative anbieten. Welche Option bevorzugt wird, bestimmen der Anbieter oder die Einstellungen des Nutzers.',
 			fieldDl: 'Frist',
 			fieldDlHint:
 				'≤400 = Minuten ab Zahlung; höher = Unix-Zeitstempel (Sekunden wenn <1e12, sonst ms).',

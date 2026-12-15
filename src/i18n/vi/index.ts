@@ -190,7 +190,7 @@ const viPartial: DeepPartial<Translation> = {
 			fieldAmount: 'Số tiền',
 			fieldDigitize: 'Số hóa tài sản',
 			fieldDigitizeHint:
-				'Nếu nhà cung cấp không có fiat tương ứng, hãy cho phép một lựa chọn số hóa thay thế (USDX, USDC, RUBX, …). Ưu tiên do nhà cung cấp hoặc cài đặt của người dùng quyết định.',
+				'Nếu nhà cung cấp không hỗ trợ tiền pháp định được yêu cầu, hãy cho phép một lựa chọn kỹ thuật số thay thế. Nhà cung cấp hoặc cài đặt của người dùng quyết định lựa chọn nào được ưu tiên.',
 			fieldDl: 'Thời hạn',
 			fieldDlHint: '≤400 = số phút từ lúc thanh toán; cao hơn = Unix timestamp (giây nếu <1e12, nếu không là ms).',
 			fieldFiat: 'Báo giá fiat',
@@ -274,7 +274,7 @@ const viPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'Số tiền thập phân dương tùy chọn được chuyển tới payment app.',
 			linkParamDescDigitize:
-				'Tùy chọn. Khi giá trị là <code>true</code>, <code>1</code> hoặc <code>yes</code>, nó được chuyển thành <code>digitize=true</code> để provider có thể đưa ra các tài sản số thay thế (USDX, USDC, RUBX, …) khi fiat tương ứng không khả dụng. Ưu tiên do nhà cung cấp hoặc thiết lập của người dùng quyết định. Khi là <code>false</code>, <code>0</code>, <code>no</code> hoặc bị bỏ qua, tham số sẽ không được gửi đi.',
+				'Không bắt buộc. Nếu giá trị là <code>true</code>, <code>1</code> hoặc <code>yes</code>, tham số được gửi dưới dạng <code>digitize=true</code>. Khi đó, nhà cung cấp có thể đưa ra một lựa chọn kỹ thuật số thay thế nếu tiền pháp định được yêu cầu không có sẵn. Nhà cung cấp hoặc cài đặt của người dùng quyết định lựa chọn nào được ưu tiên. Nếu giá trị là <code>false</code>, <code>0</code> hoặc <code>no</code>, hoặc tham số bị bỏ qua, tham số sẽ không được gửi. Nhà cung cấp xem việc thiếu tham số là false.',
 			linkParamDescDonate:
 				'Gửi donate=1 để đánh dấu luồng quyên góp khi provider hỗ trợ.',
 			linkParamDescRc:

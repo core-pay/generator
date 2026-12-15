@@ -242,7 +242,7 @@ const ptBRPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'Valor decimal positivo opcional encaminhado ao app de pagamento.',
 			linkParamDescDigitize:
-				'Opcional. Com <code>true</code>, <code>1</code> ou <code>yes</code>, é encaminhado como <code>digitize=true</code> para que o provedor possa oferecer alternativas digitalizadas (USDX, USDC, RUBX, …) quando o fiat correspondente não estiver disponível. A preferência é definida pelo provedor ou pelas configurações do usuário. Com <code>false</code>, <code>0</code>, <code>no</code> ou omitido, o parâmetro não é enviado—os provedores interpretam a ausência como false.',
+				'Opcional. Se o valor for <code>true</code>, <code>1</code> ou <code>yes</code>, ele será enviado como <code>digitize=true</code>. Assim, o provedor poderá oferecer uma alternativa digital se a moeda fiduciária solicitada não estiver disponível. O provedor ou as configurações do usuário determinam qual opção tem preferência. Se o valor for <code>false</code>, <code>0</code> ou <code>no</code>, ou se o parâmetro for omitido, ele não será enviado. Os provedores interpretam a ausência do parâmetro como false.',
 			linkParamDescDonate:
 				'Envie donate=1 para marcar um fluxo de doação se o provedor suportar.',
 			linkParamDescRc:
@@ -463,7 +463,7 @@ const ptBRPartial: DeepPartial<Translation> = {
 			fieldAmount: 'Valor',
 			fieldDigitize: 'Digitalizar ativos',
 			fieldDigitizeHint:
-				'Se o provedor não oferecer o fiat correspondente, permitir alternativa digitalizada (USDX, USDC, RUBX, …). A preferência é definida pelo provedor ou pelas configurações do usuário.',
+				'Se o provedor não oferecer a moeda fiduciária solicitada, permita uma alternativa digital. O provedor ou as configurações do usuário determinam qual opção tem preferência.',
 			fieldDl: 'Prazo',
 			fieldDlHint:
 				'≤400 = minutos a partir do pagamento; maior = carimbo de tempo Unix (segundos se <1e12, senão ms).',
