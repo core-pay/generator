@@ -238,7 +238,7 @@ const jaPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'任意の正の小数金額。決済アプリへ転送されます。',
 			linkParamDescDigitize:
-				'任意。<code>true</code>、<code>1</code>、<code>yes</code> のとき <code>digitize=true</code> として転送され、対応するフィアットが使えない場合にプロバイダーがデジタル代替（USDX、USDC、RUBX など）を提示できます。優先度はプロバイダーまたはユーザー設定で決まります。<code>false</code>、<code>0</code>、<code>no</code>、または省略時はパラメーターを送らず—プロバイダーは未送信を false とみなします。',
+				'任意です。値が <code>true</code>、<code>1</code>、<code>yes</code> の場合、<code>digitize=true</code> として転送されます。希望する法定通貨が利用できない場合、プロバイダーはデジタルの代替手段を提示できます。どちらを優先するかは、プロバイダーまたはユーザーの設定で決まります。値が <code>false</code>、<code>0</code>、<code>no</code> の場合、または省略した場合、パラメーターは送信されません。プロバイダーは未送信を false とみなします。',
 			linkParamDescDonate:
 				'プロバイダーが対応している場合、寄付フローを示すために donate=1 を送ります。',
 			linkParamDescRc:
@@ -456,7 +456,7 @@ const jaPartial: DeepPartial<Translation> = {
 			fieldAmount: '金額',
 			fieldDigitize: 'アセットのデジタル化',
 			fieldDigitizeHint:
-				'プロバイダーが該当する法定通貨を扱わない場合、デジタル化された代替(USDX, USDC, RUBX, …)を許可します。優先度はプロバイダーまたはユーザー設定によります。',
+				'プロバイダーが希望する法定通貨を提供できない場合、デジタルの代替手段を許可します。どちらを優先するかは、プロバイダーまたはユーザーの設定で決まります。',
 			fieldDl: '期限',
 			fieldDlHint:
 				'≤400 は支払いからの分数、それ以上は Unix 時刻（<1e12 なら秒、それ以外はミリ秒）。',

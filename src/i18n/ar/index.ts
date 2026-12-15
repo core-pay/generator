@@ -190,7 +190,7 @@ const arPartial: DeepPartial<Translation> = {
 			fieldAmount: 'المبلغ',
 			fieldDigitize: 'رقمنة الأصول',
 			fieldDigitizeHint:
-				'إذا لم يكن لدى المزوّد fiat المقابل، اسمح ببديل رقمي (USDX وUSDC وRUBX و…). يحدد المزوّد أو إعدادات المستخدم الأولوية.',
+				'إذا لم يتمكن المزوّد من توفير العملة الورقية المطلوبة، فاسمح ببديل رقمي. يحدد المزوّد أو إعدادات المستخدم الخيار المفضّل.',
 			fieldDl: 'المهلة',
 			fieldDlHint: '≤400 = دقائق من وقت الدفع؛ القيم الأعلى = طابع Unix الزمني (ثوانٍ إذا كانت <1e12، وإلا ms).',
 			fieldFiat: 'تسعير fiat',
@@ -274,7 +274,7 @@ const arPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'مقدار عشري موجب اختياري يُمرَّر إلى تطبيق الدفع.',
 			linkParamDescDigitize:
-				'اختياري. عند استخدام <code>true</code> أو <code>1</code> أو <code>yes</code> يُمرَّر كـ <code>digitize=true</code> لكي يتمكن المزوّد من تقديم بدائل رقمية (USDX وUSDC وRUBX وغيرها) عندما لا تكون العملة الورقية المقابلة متاحة. يحدد المزوّد أو إعدادات المستخدم الأولوية. وعند <code>false</code> أو <code>0</code> أو <code>no</code> أو عند الحذف لا تُرسل المعلمة، ويعتبر المزوّد غيابها بمثابة false.',
+				'اختياري. إذا كانت القيمة <code>true</code> أو <code>1</code> أو <code>yes</code>، تُرسل المعلمة بصيغة <code>digitize=true</code>. عندئذٍ يمكن للمزوّد تقديم بديل رقمي إذا لم تتوفر العملة الورقية المطلوبة. يحدد المزوّد أو إعدادات المستخدم الخيار المفضّل. إذا كانت القيمة <code>false</code> أو <code>0</code> أو <code>no</code>، أو حُذفت المعلمة، فلن تُرسل. ويعدّ المزوّد عدم إرسالها مساويًا للقيمة false.',
 			linkParamDescDonate:
 				'أرسل donate=1 لتمييز التدفق كتدفق تبرع عندما يدعم المزوّد ذلك.',
 			linkParamDescRc:

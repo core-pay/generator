@@ -215,7 +215,7 @@ const trPartial: DeepPartial<Translation> = {
 			fieldAmount: 'Tutar',
 			fieldDigitize: 'Varlıkları dijitalleştir',
 			fieldDigitizeHint:
-				'Sağlayıcıda karşılık gelen fiat yoksa sayısallaştırılmış bir alternatifin (USDX, USDC, RUBX, …) kullanılmasına izin verin. Öncelik sağlayıcı veya kullanıcının ayarları tarafından belirlenir.',
+				'Sağlayıcı istenen itibari para birimini sunamıyorsa dijital bir alternatife izin verin. Hangi seçeneğin tercih edileceğini sağlayıcı veya kullanıcının ayarları belirler.',
 			fieldDl: 'Son tarih',
 			fieldFiat: 'Fiat kuru',
 			fieldDonate: 'Bağış',
@@ -299,7 +299,7 @@ const trPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'Ödeme uygulamasına iletilen isteğe bağlı pozitif ondalık tutar.',
 			linkParamDescDigitize:
-				'İsteğe bağlıdır. <code>true</code>, <code>1</code> veya <code>yes</code> olduğunda <code>digitize=true</code> olarak iletilir; böylece ilgili fiat kullanılamadığında sağlayıcı dijital alternatifler (USDX, USDC, RUBX, …) sunabilir. Öncelik sağlayıcı veya kullanıcının ayarları tarafından belirlenir. <code>false</code>, <code>0</code>, <code>no</code> olduğunda veya parametre atlandığında gönderilmez; sağlayıcılar eksikliğini false olarak yorumlar.',
+				'İsteğe bağlıdır. Değer <code>true</code>, <code>1</code> veya <code>yes</code> ise parametre <code>digitize=true</code> olarak iletilir. Böylece istenen itibari para birimi kullanılamadığında sağlayıcı dijital bir alternatif sunabilir. Hangi seçeneğin tercih edileceğini sağlayıcı veya kullanıcının ayarları belirler. Değer <code>false</code>, <code>0</code> veya <code>no</code> ise ya da parametre atlanırsa gönderilmez. Sağlayıcılar eksik parametreyi false olarak yorumlar.',
 			linkParamDescDonate:
 				'Sağlayıcı destekliyorsa akışı bağış akışı olarak işaretlemek için donate=1 gönderin.',
 			linkParamDescRc:

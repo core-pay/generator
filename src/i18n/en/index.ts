@@ -261,7 +261,7 @@ const en: Translation = {
 			fieldAmount: "Amount",
 			fieldDigitize: "Digitize assets",
 			fieldDigitizeHint:
-				"If the provider doesn't have the corresponding fiat, allow a digitized alternative (USDX, USDC, RUBX, …). Preference is set by the provider or the user's settings.",
+				"If the provider cannot offer the requested fiat currency, allow a digital alternative. The provider or the user's settings determine which option is preferred.",
 			fieldDl: "Deadline",
 			fieldDlHint: "≤400 = minutes from payment; higher = Unix timestamp (seconds if <1e12, else ms).",
 			fieldFiat: "Fiat quote",
@@ -376,7 +376,7 @@ const en: Translation = {
 			linkParamDescAmount:
 				"Optional positive decimal amount forwarded to the payment app.",
 			linkParamDescDigitize:
-				"Optional. When <code>true</code>, <code>1</code>, or <code>yes</code>, forwarded as <code>digitize=true</code> so the provider may offer digitized alternatives (USDX, USDC, RUBX, …) when the corresponding fiat is unavailable. Preference is set by the provider or the user's settings. When <code>false</code>, <code>0</code>, <code>no</code>, or omitted, the parameter is not sent—providers treat absence as false.",
+				"Optional. If set to <code>true</code>, <code>1</code>, or <code>yes</code>, this is forwarded as <code>digitize=true</code>. The provider can then offer a digital alternative when the requested fiat currency is unavailable. The provider or the user's settings determine which option is preferred. If set to <code>false</code>, <code>0</code>, or <code>no</code>, or if omitted, the parameter is not sent. Providers treat an omitted parameter as false.",
 			linkParamDescDonate:
 				"Send donate=1 to mark a donation flow when the provider supports it.",
 			linkParamDescRc:

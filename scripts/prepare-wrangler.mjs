@@ -41,8 +41,7 @@ const wranglerConfig = {
 			database_name: previewDatabase.name,
 			database_id: previewDatabase.id,
 			migrations_dir: './_migrations'
-		})),
-		placement: workerConfig.placement
+		}))
 	},
 	keep_vars: true
 };

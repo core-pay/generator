@@ -189,7 +189,7 @@ const hiPartial: DeepPartial<Translation> = {
 			fieldAmount: 'राशि',
 			fieldDigitize: 'डिजिटाइज़्ड एसेट्स',
 			fieldDigitizeHint:
-				'यदि प्रदाता के पास संबंधित fiat उपलब्ध नहीं है, तो digitized alternative (USDX, USDC, RUBX, …) की अनुमति दें। Preference provider या user की settings तय करती हैं।',
+				'अगर प्रदाता अनुरोधित फ़िएट मुद्रा उपलब्ध नहीं करा सकता, तो डिजिटल विकल्प की अनुमति दें। प्रदाता या उपयोगकर्ता की सेटिंग तय करती हैं कि किस विकल्प को प्राथमिकता मिलेगी।',
 			fieldDl: 'समय-सीमा',
 			fieldDlHint: '≤400 = भुगतान से मिनट; अधिक = Unix timestamp (यदि <1e12 तो सेकंड, नहीं तो ms)।',
 			fieldFiat: 'Fiat quote',
@@ -273,7 +273,7 @@ const hiPartial: DeepPartial<Translation> = {
 			linkParamDescAmount:
 				'Optional positive decimal amount जो payment app को forward होता है।',
 			linkParamDescDigitize:
-				'वैकल्पिक। जब value <code>true</code>, <code>1</code> या <code>yes</code> हो, तो इसे <code>digitize=true</code> के रूप में forward किया जाता है ताकि संबंधित fiat उपलब्ध न होने पर provider digitized alternatives (USDX, USDC, RUBX, …) दिखा सके। Preference provider या user की settings से तय होती है। <code>false</code>, <code>0</code>, <code>no</code> या omission की स्थिति में parameter नहीं भेजा जाता।',
+				'वैकल्पिक। मान <code>true</code>, <code>1</code> या <code>yes</code> होने पर इसे <code>digitize=true</code> के रूप में भेजा जाता है। यदि अनुरोधित फ़िएट मुद्रा उपलब्ध नहीं है, तो प्रदाता डिजिटल विकल्प दे सकता है। प्रदाता या उपयोगकर्ता की सेटिंग तय करती हैं कि किस विकल्प को प्राथमिकता मिलेगी। मान <code>false</code>, <code>0</code> या <code>no</code> होने पर, या पैरामीटर छोड़ देने पर, इसे नहीं भेजा जाता। प्रदाता अनुपस्थित पैरामीटर को false मानते हैं।',
 			linkParamDescDonate:
 				'जब provider support करे, donation flow चिह्नित करने के लिए donate=1 भेजें।',
 			linkParamDescRc:
